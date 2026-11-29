@@ -27,3 +27,15 @@ Answers to the exercises in each lesson.
 1. Because the same reflectance gives a different brightness on the screen with a different min and max. A difference in colour may be a difference in the settings, not in the ground. In our case, the B12 reflectance at the point outside the burn scar differed by 3%, but the blue light by 2.6 times.
 2. The brightness on the screen depends on the stretch. To talk about reflectance, we need to look at the numbers in Pixel Info or Pin Manager, or first set the same stretch on both images.
 3. In L1C, light from the atmosphere is mixed in with the ground's reflectance, and the amount varies from day to day. Part of the difference between the dates would then be a difference in the weather. In L2A, that contribution has been removed.
+
+## Lesson 6.2
+
+1. A single image only shows that right now there are few plants and a lot of charcoal or bare ground. That could be an old burn scar, ploughed land or rock. A fresh burn scar is a place where 'before' was one thing and 'after' became another. We need two images.
+2. The patch was blue before the fire too, on 3 April. And between the dates its B8A rose fourfold, whereas in a fire B8A falls. So it burned before 3 April.
+3. (2263 − 1000) / 10,000 = 0.1263. Since 2022, an offset of 1000 has been added to every number in the file, and the reflectance is multiplied by 10,000 so that it can be stored as a whole number. We subtract the offset and divide back.
+
+## Lesson 6.3
+
+1. The outline was drawn by hand, on a single image, and without the unburnt islands. This figure has no error estimate. The answer is an area with a confidence interval from a sample of check points.
+2. There are 10,000 m² in 1 hectare, not 10 m². 7,136,220 / 10,000 ≈ 713.6 ha.
+3. 43% is the cloud cover of the whole 110 × 110 km scene. The clouds were over the sea and the coast, and there were none over the burn scar or the frame around it. We check for clouds where we're working, not over the whole scene.
