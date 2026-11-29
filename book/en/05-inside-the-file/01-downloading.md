@@ -57,7 +57,7 @@ Outline of the 29TPJ product of 3 April 2026 (green): the frame (yellow) lies en
 
 The downloaded file is an archive ending in `.zip`. We open it with a double click in Finder. A folder appears next to it, with a name ending in `.SAFE`.
 
-`.SAFE` is the standard 'packaging' for Sentinel images. The folder name is the same as the product name, which we learnt to read in Chapter 4.
+`.SAFE` is the standard 'packaging' for Sentinel images. The folder name is the same as the product name, which we've already learnt to read.
 
 ## Step 4: Looking inside
 
@@ -79,7 +79,7 @@ We open the `.SAFE` folder in Finder and work our way down it step by step.
 The `.SAFE` folder of 3 April 2026 in Finder.
 ```
 
-Before we count, let's write down what we expect. In Chapter 3 we saw that bands B05, B06, B07, B8A, B11 and B12 have 20-metre pixels. So in the `R20m` folder we expect 6 band files.
+Before we count, let's write down what we expect. We already know that bands B05, B06, B07, B8A, B11 and B12 have 20-metre pixels. So in the `R20m` folder we expect 6 band files.
 
 Each file has a name something like `T29TPJ_20260403T112109_B12_20m.jp2`. It reads like this:
 
@@ -145,7 +145,7 @@ Let's work out where the extra eight came from:
 1. **6 bands with a native 20 m pixel:** B05, B06, B07, B8A, B11, B12. These are the ones we expected.
 2. **4 bands resampled from another pixel size.** B02, B03 and B04 are captured with a 10 m pixel, and B01 with a 60 m pixel. What we have here are copies of them resampled onto the 20 m grid. That makes it easy to compare them with the other bands pixel for pixel.
 3. **4 files that aren't bands at all:**
-   - SCL: the scene classification, the very layer from Lesson 4.2;
+   - SCL: the scene classification, the layer that classed part of our burn scar as shadow;
    - TCI: a ready-made natural-colour picture, just for viewing;
    - AOT: a map of aerosols, showing how hazy the air was;
    - WVP: a map of water vapour in the atmosphere.
@@ -229,13 +229,13 @@ TCI holds a picture for the eye, not measurements. Its values are squeezed into 
 
 1. Recall: what does the name of the folder holding a Sentinel-2 image end in once it's unpacked?
 2. Fix it: there's one mistake in the file name `T29TPJ_20260403T112109_B12_10m.jp2`. What is it?
-3. One lesson back (4.2): why didn't we use the Scene classification layer as a cloud mask over our burn scar?
+3. Looking back: why didn't we use the Scene classification layer as a cloud mask over our burn scar?
 
 The answers are on the [Solutions](../solutions.md) page.
 
 ## The open question
 
-We know where band B12 lives and what its file is called. But what's actually written in each pixel? It isn't yet a reflectance between 0 and 1: it's a whole number. What that number is, and how to convert it into reflectance, we'll find out in Lesson 5.2, when we open the band in SNAP.
+We know where band B12 lives and what its file is called. But what's actually written in each pixel? It isn't yet a reflectance between 0 and 1: it's a whole number. What that number is, and how to convert it into reflectance, we'll find out when we open the band in SNAP.
 
 ---
 

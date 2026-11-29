@@ -57,7 +57,7 @@ Contorno del producto 29TPJ del 3 de abril de 2026 (verde): el marco (amarillo) 
 
 El archivo descargado es un comprimido que termina en `.zip`. Lo abrimos con un doble clic en Finder. A su lado aparece una carpeta cuyo nombre termina en `.SAFE`.
 
-`.SAFE` es el «envoltorio» estándar de las imágenes Sentinel. El nombre de la carpeta coincide con el nombre del producto, que ya aprendimos a leer en el capítulo 4.
+`.SAFE` es el «envoltorio» estándar de las imágenes Sentinel. El nombre de la carpeta coincide con el nombre del producto, que ya aprendimos a leer.
 
 ## Paso 4. Vemos qué hay dentro
 
@@ -79,7 +79,7 @@ Abrimos la carpeta `.SAFE` en Finder y bajamos por ella paso a paso.
 La carpeta `.SAFE` del 3 de abril de 2026 en Finder.
 ```
 
-Antes de contar, apuntamos lo que esperamos. En el capítulo 3 vimos que las bandas B05, B06, B07, B8A, B11 y B12 tienen píxeles de 20 metros. Así que en la carpeta `R20m` esperamos 6 archivos de bandas.
+Antes de contar, apuntamos lo que esperamos. Ya sabemos que las bandas B05, B06, B07, B8A, B11 y B12 tienen píxeles de 20 metros. Así que en la carpeta `R20m` esperamos 6 archivos de bandas.
 
 Cada archivo se llama más o menos así: `T29TPJ_20260403T112109_B12_20m.jp2`. Se lee así:
 
@@ -145,7 +145,7 @@ Veamos de dónde salen los ocho que sobran:
 1. **6 bandas con su propio píxel de 20 m:** B05, B06, B07, B8A, B11 y B12. Son las que esperábamos.
 2. **4 bandas remuestreadas desde otro tamaño de píxel.** B02, B03 y B04 se toman con píxel de 10 m, y B01, con píxel de 60 m. Aquí están sus copias pasadas a la rejilla de 20 m. Así es fácil compararlas píxel a píxel con las demás bandas.
 3. **4 archivos que no son bandas:**
-   - SCL: la clasificación de la escena, la misma capa de la lección 4.2;
+   - SCL: la clasificación de la escena, la capa que clasificó parte de lo quemado como sombra;
    - TCI: una imagen ya hecha en color natural, solo para mirar;
    - AOT: un mapa de aerosoles, es decir, de lo turbio que estaba el aire;
    - WVP: un mapa del vapor de agua en la atmósfera.
@@ -229,13 +229,13 @@ El 8 de abril es la imagen de «después» de reserva. El 20 de abril hace falta
 
 1. Recordar: ¿cómo termina el nombre de la carpeta donde queda una imagen de Sentinel-2 después de descomprimirla?
 2. Corregir: en el nombre de archivo `T29TPJ_20260403T112109_B12_10m.jp2` hay un error. ¿Cuál?
-3. Repaso de la lección 4.2: ¿por qué no usamos la capa Scene classification como máscara de nubes sobre nuestra zona quemada?
+3. Repaso: ¿por qué no usamos la capa Scene classification como máscara de nubes sobre nuestra zona quemada?
 
 Las respuestas están en la página [Soluciones](../solutions.md).
 
 ## La pregunta que queda abierta
 
-Ya sabemos dónde está la banda B12 y cómo se llama su archivo. Pero ¿qué hay guardado en cada píxel? Todavía no es una reflectancia entre 0 y 1, sino un número entero. Qué número es y cómo se convierte en reflectancia lo veremos en la lección 5.2, cuando abramos la banda en SNAP.
+Ya sabemos dónde está la banda B12 y cómo se llama su archivo. Pero ¿qué hay guardado en cada píxel? Todavía no es una reflectancia entre 0 y 1, sino un número entero. Qué número es y cómo se convierte en reflectancia lo veremos cuando abramos la banda en SNAP.
 
 ---
 

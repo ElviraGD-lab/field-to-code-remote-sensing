@@ -4,7 +4,7 @@ title: "5.3. Qué ha hecho la atmósfera"
 
 ## Dónde lo dejamos
 
-En la lección 5.2 leímos, en un píxel cerca del centro de lo quemado, B12 = 0,1263. En la ficha, esta reflectancia aparece como BOA, *bottom of atmosphere*, «en la base de la atmósfera». Es decir, así refleja la propia superficie, como si no hubiera aire entre ella y el satélite.
+Ya leímos, en un píxel cerca del centro de lo quemado, B12 = 0,1263. En la ficha, esta reflectancia aparece como BOA, *bottom of atmosphere*, «en la base de la atmósfera». Es decir, así refleja la propia superficie, como si no hubiera aire entre ella y el satélite.
 
 Pero el satélite vuela a 786 km de altura, y la luz le llega atravesando toda la atmósfera. En esta lección vemos qué le hace el aire a la luz y cuánto ha cambiado el procesador los números para quitar su efecto.
 
@@ -20,7 +20,7 @@ De ahí salen dos niveles de procesado de Sentinel-2:
 - **L1C**: la reflectancia en la cima de la atmósfera, TOA (*top of atmosphere*). Es lo que ve el satélite, con el aire incluido;
 - **L2A**: la reflectancia en la superficie, BOA. El procesador Sen2Cor ha quitado la dispersión y la absorción.
 
-Para quitar el aire, el procesador necesita saber cuánto había. Para eso calcula él mismo, a partir de la imagen, dos mapas que ya vimos en la lección 5.1: `AOT` (cuánta bruma, es decir, cuántos aerosoles) y `WVP` (cuánto vapor de agua).
+Para quitar el aire, el procesador necesita saber cuánto había. Para eso calcula él mismo, a partir de la imagen, dos mapas que ya vimos en la carpeta del producto: `AOT` (cuánta bruma, es decir, cuántos aerosoles) y `WVP` (cuánto vapor de agua).
 
 ## Qué queremos saber
 
@@ -38,7 +38,7 @@ Para quitar el aire, el procesador necesita saber cuánto había. Para eso calcu
 1. En Copernicus Browser, abrimos la pestaña **Search**.
 2. En la lista de fuentes de datos dejamos solo **Sentinel-2** y, dentro, marcamos **L1C**. Quitamos las marcas de L2A y de otros satélites.
 3. Ponemos la fecha del **3 de abril de 2026** y pulsamos **Search**.
-4. En la lista aparecen dos productos, como en la lección 5.1: las teselas 29TPH y 29TPJ. Cogemos la **29TPJ**: `S2B_MSIL1C_20260403T112109_N0512_R037_T29TPJ_20260403T152544.SAFE`. En la lista aparece con un tamaño de **611 MB**.
+4. En la lista aparecen dos productos, como con el L2A: las teselas 29TPH y 29TPJ. Cogemos la **29TPJ**: `S2B_MSIL1C_20260403T112109_N0512_R037_T29TPJ_20260403T152544.SAFE`. En la lista aparece con un tamaño de **611 MB**.
 5. La descargamos en la misma carpeta `data/sentinel2` y la descomprimimos.
 
 La hora de la toma que aparece en la lista es 11:21:09 UTC, la misma que la de nuestro L2A. Es la misma imagen, de la misma pasada del satélite. Solo cambia el procesado.
@@ -54,7 +54,7 @@ Búsqueda de Sentinel-2 L1C del 3 de abril de 2026: dos productos, teselas 29TPH
 ## Paso 2. Abrimos los dos productos en SNAP
 
 1. **File → Open Product…** y abrimos `MTD_MSIL1C.xml` desde la nueva carpeta L1C.
-2. Si el L2A no está abierto, lo abrimos también: `MTD_MSIL2A.xml`, como en la lección 5.2.
+2. Si el L2A no está abierto, lo abrimos también: `MTD_MSIL2A.xml`, como antes.
 
 Ahora en **Product Explorer** hay dos productos: `[1]` y `[2]`. Por el nombre vemos cuál es `MSIL1C` y cuál `MSIL2A`.
 
@@ -62,7 +62,7 @@ Ahora en **Product Explorer** hay dos productos: `[1]` y `[2]`. Por el nombre ve
 
 Para comparar con honestidad, necesitamos el mismo píxel en los dos productos. Con el cursor no se acierta exactamente en el mismo punto. Para eso, SNAP tiene las marcas (*pins*): puntos con coordenadas exactas.
 
-Las coordenadas las tomamos del registro de EFFIS, como en la lección 5.2: latitud 43,3468, longitud −6,6746. En la ventana de SNAP las escribimos así: `43.3468` y `-6.6746`, con punto y con el guion normal del teclado.
+Las coordenadas las tomamos del registro de EFFIS, como antes: latitud 43,3468, longitud −6,6746. En la ventana de SNAP las escribimos así: `43.3468` y `-6.6746`, con punto y con el guion normal del teclado.
 
 1. Abrimos la banda **B2** del producto L2A con un doble clic.
 2. Abrimos **View → Tool Windows → Pin Manager**.
@@ -78,7 +78,7 @@ Lo hacemos en los dos productos. En el producto L2A marcamos además **quality_a
 
 ## Paso 5. Comprobamos que SNAP ha convertido los números igual
 
-En la lección 5.2 vimos que SNAP convierte solo el número del archivo en reflectancia, con la fórmula de la ficha. En el L1C comprobamos lo mismo: solo se pueden restar números que estén en las mismas unidades.
+Ya vimos que SNAP convierte solo el número del archivo en reflectancia, con la fórmula de la ficha. En el L1C comprobamos lo mismo: solo se pueden restar números que estén en las mismas unidades.
 
 1. En **Product Explorer**, seleccionamos **B2** del producto L1C y abrimos **Analysis → Information**. Apuntamos **Scaling factor** y **Scaling offset**.
 2. Abrimos la ficha del L1C: **Metadata → Level-1C_User_Product → General_Info → Product_Image_Characteristics**. Apuntamos **QUANTIFICATION_VALUE**. Desplegamos **Radiometric_Offset_List** y apuntamos los valores de **RADIO_ADD_OFFSET**.
@@ -124,13 +124,13 @@ La marca está en el mismo punto en los dos productos: Lon −6,674600, Lat 43,3
 
 ### ¿Se pueden comparar?
 
-Sí. En el L1C, la ventana **Information** de B2 muestra **Scaling factor 1.0E-4** y **Scaling offset −0.1**. En la ficha del L1C: **QUANTIFICATION_VALUE = 10000** y todos los **RADIO_ADD_OFFSET = −1000**. Es la misma fórmula que la del L2A en la lección 5.2:
+Sí. En el L1C, la ventana **Information** de B2 muestra **Scaling factor 1.0E-4** y **Scaling offset −0.1**. En la ficha del L1C: **QUANTIFICATION_VALUE = 10000** y todos los **RADIO_ADD_OFFSET = −1000**. Es la misma fórmula que la del L2A:
 
 reflectancia = (número del archivo − 1000) / 10 000
 
 Así que los dos productos se muestran en las mismas unidades, como reflectancias. Se pueden restar.
 
-Para comprobarlo, buscamos los números de los archivos, como en la lección 5.2: número = reflectancia × 10 000 + 1000.
+Para comprobarlo, buscamos los números de los archivos, como hicimos con el L2A: número = reflectancia × 10 000 + 1000.
 
 - L1C, B2: 0,1213 × 10 000 + 1000 = 1213 + 1000 = 2213
 - L2A, B2: 0,0848 × 10 000 + 1000 = 848 + 1000 = 1848
@@ -172,7 +172,7 @@ En nuestro píxel de B12 actúan a la vez dos correcciones:
 - la atmosférica: en B12 es pequeña, porque casi no hay dispersión;
 - la corrección por la ladera: actúa en todas las bandas y puede ser grande.
 
-Con dos números en un solo píxel no podemos decir cuál de las dos ha dado el −16 %. Pero la imagen muestra que la corrección del relieve funciona, y de forma notable. Y en el prólogo ya leímos que, en las laderas oscuras, esta corrección a veces se pasa. **Para nuestra segunda pregunta de investigación esto es importante: el L2A ya incluye una corrección de la iluminación, y tenemos que tenerla en cuenta.** Nos ocuparemos de ello a fondo en el capítulo 7.
+Con dos números en un solo píxel no podemos decir cuál de las dos ha dado el −16 %. Pero la imagen muestra que la corrección del relieve funciona, y de forma notable. Y en el prólogo ya leímos que, en las laderas oscuras, esta corrección a veces se pasa. **Para nuestra segunda pregunta de investigación esto es importante: el L2A ya incluye una corrección de la iluminación, y tenemos que tenerla en cuenta.** Nos ocuparemos de ello a fondo cuando estudiemos la luz en las laderas.
 
 ### Cuánta bruma y cuánto vapor había
 
@@ -206,7 +206,7 @@ Así que alrededor del 86 % de la luz directa atravesó la bruma, y alrededor de
 ## Si algo falla
 
 1. **En los resultados de la búsqueda aparece Sentinel-1, no Sentinel-2.** Si en la búsqueda está marcado Sentinel-1, en la lista saldrán productos con nombres `S1A_…`, `S1C_…` y con el instrumento SAR. Es un satélite radar: toma las imágenes a otra hora y no mide la luz del sol. Dejamos en la búsqueda solo Sentinel-2 L1C. Por las primeras letras del nombre del producto siempre se ve qué satélite es: `S2` es Sentinel-2 y `S1`, Sentinel-1.
-2. **El número de B12 no coincide con el de la lección 5.2.** En la lección 5.2, B12 valía 0,1263, y aquí, en el L2A, vale 0,198. Son píxeles distintos. La marca está en el punto X = 8847,3, Y = 9806,6 (columnas X e Y de **Pin Manager**). Son números de la rejilla de 10 m. La banda B12 está en la rejilla de 20 m, con píxeles el doble de grandes, así que dividimos entre 2: 8847,3 / 2 = 4423,65 → píxel **4423**; 9806,6 / 2 = 4903,3 → píxel **4903**. En la lección 5.2 era el píxel 4425, 4903. La diferencia es de 2 píxeles en X, es decir, 40 m. En la montaña, en 40 m puede cambiar la ladera o la vegetación. Por eso solo comparamos números en el mismo punto: para eso sirven las marcas.
+2. **El número de B12 no coincide con el que leímos antes.** Antes, B12 valía 0,1263, y aquí, en el L2A, vale 0,198. Son píxeles distintos. La marca está en el punto X = 8847,3, Y = 9806,6 (columnas X e Y de **Pin Manager**). Son números de la rejilla de 10 m. La banda B12 está en la rejilla de 20 m, con píxeles el doble de grandes, así que dividimos entre 2: 8847,3 / 2 = 4423,65 → píxel **4423**; 9806,6 / 2 = 4903,3 → píxel **4903**. Antes era el píxel 4425, 4903. La diferencia es de 2 píxeles en X, es decir, 40 m. En la montaña, en 40 m puede cambiar la ladera o la vegetación. Por eso solo comparamos números en el mismo punto: para eso sirven las marcas.
 3. **En la tabla de marcas no aparecen quality_aot ni quality_wvp.** Eso significa que la marca está en el producto L1C, que no tiene esas capas. Abrimos **Pin Manager** en el producto L2A.
 
 :::{admonition} Tus datos
@@ -250,7 +250,7 @@ Una misma diferencia significa cosas distintas en una superficie oscura y en una
 3. En B12, el L2A ha salido mayor que el L1C. ¿Significa que el procesador se ha equivocado?
 
 :::{dropdown} Respuesta
-No necesariamente. El procesador también corrige la iluminación de las laderas, y en un píxel de una ladera en sombra la reflectancia sube después de la corrección. Para saber si esa corrección es correcta, hay que comparar una misma superficie en laderas con orientaciones distintas. De eso nos ocuparemos en el capítulo 7.
+No necesariamente. El procesador también corrige la iluminación de las laderas, y en un píxel de una ladera en sombra la reflectancia sube después de la corrección. Para saber si esa corrección es correcta, hay que comparar una misma superficie en laderas con orientaciones distintas. De eso nos ocuparemos cuando estudiemos la luz en las laderas.
 :::
 
 
@@ -258,13 +258,13 @@ No necesariamente. El procesador también corrige la iluminación de las laderas
 
 1. **Recordar:** ¿qué significan las siglas TOA y BOA, y a qué nivel de procesado corresponde cada una?
 2. **Corregir:** en la frase «La atmósfera dispersa sobre todo la luz de la banda B12, porque es la que tiene la onda más larga» hay un error. ¿Cuál?
-3. **Repaso de hace siete lecciones (capítulo 1):** ¿por qué, en color natural, es fácil confundir lo quemado con la sombra de una nube?
+3. **Repaso:** ¿por qué, en color natural, es fácil confundir lo quemado con la sombra de una nube?
 
 Las respuestas están en la página [Soluciones](../solutions.md).
 
 ## La pregunta que queda abierta
 
-Ahora sabemos que en cada píxel del L2A hay una reflectancia en la superficie, ya corregida por la atmósfera y por la ladera. Sabemos leerla en un punto. Pero lo quemado son miles de píxeles. ¿Cómo mostramos las imágenes de «antes» y «después» para que lo quemado se vea entero y la comparación sea honesta: las mismas bandas, el mismo brillo y el mismo contraste? De eso trata el capítulo 6.
+Ahora sabemos que en cada píxel del L2A hay una reflectancia en la superficie, ya corregida por la atmósfera y por la ladera. Sabemos leerla en un punto. Pero lo quemado son miles de píxeles. ¿Cómo mostramos las imágenes de «antes» y «después» para que lo quemado se vea entero y la comparación sea honesta: las mismas bandas, el mismo brillo y el mismo contraste? Es lo que viene a continuación.
 
 ---
 

@@ -22,8 +22,11 @@ We answer it step by step with Sentinel-2 images, free platforms and one day of 
 
 *From Field to Code* is a series of open books for engineers and field specialists who want to work with spatial data the way the industry does today. Each book follows one real project from the question to a published result.
 
-1. [PyQGIS from Scratch](https://github.com/ElviraGD-lab/field-to-code-pyqgis)
-2. Remote Sensing from Scratch (this book)
+This is book 2. All books of the series are listed at https://elviragd-lab.github.io.
+
+## Research plan
+
+The questions, data, methods and pass criteria were recorded before any computation: [`research/analysis-plan.md`](research/analysis-plan.md) and [`research/image-selection-criteria.md`](research/image-selection-criteria.md). Every later change is listed there with its date and reason.
 
 ## Read and build
 

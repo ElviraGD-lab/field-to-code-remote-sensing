@@ -10,7 +10,7 @@ Las reglas para elegir las imágenes ya están escritas de antemano. Sabemos qu�
 
 Primero apuntamos lo que esperamos, como siempre.
 
-1. **La imagen de «después».** Lo más probable es que sea la del 8 de abril de 2026: sobre ella se trazaron las 681 ha, y en el capítulo 1 vimos que está despejada sobre lo quemado. Pero la regla pide la primera imagen despejada después del incendio. Así que hay que comprobar si hay alguna despejada antes, el 6 o el 7 de abril, cuando el fuego aún podía estar activo.
+1. **La imagen de «después».** Lo más probable es que sea la del 8 de abril de 2026: sobre ella se trazaron las 681 ha, y ya vimos que está despejada sobre lo quemado. Pero la regla pide la primera imagen despejada después del incendio. Así que hay que comprobar si hay alguna despejada antes, el 6 o el 7 de abril, cuando el fuego aún podía estar activo.
 2. **La imagen de «antes».** Aquí no sabemos nada. En primavera, Asturias suele estar nublada, así que puede que tengamos que alejarnos varias semanas del incendio.
 
 ## Paso 1. Marcamos nuestra zona
@@ -52,19 +52,19 @@ Después comprobamos el «antes»: desde el 5 de abril hacia atrás, día a día
 
 Con la fecha elegida, pulsamos «Find products for current view», debajo de la fecha. Copernicus Browser mostrará la lista de imágenes que cubren la pantalla. Cada una tiene un nombre largo, por ejemplo:
 
-S2B_MSIL2A_20260408T112119_N0511_R037_T29TPH_20260408T151234
+S2B_MSIL2A_20260403T112109_N0512_R037_T29TPJ_20260403T153931
 
-Ese nombre es la ficha de la imagen escrita en una sola línea. Vamos a desmontarlo por partes (los números del ejemplo son inventados):
+Ese nombre es la ficha de la imagen escrita en una sola línea. Vamos a desmontarlo por partes (es nuestra imagen real de «antes»):
 
 | Parte | Qué significa |
 |---|---|
 | S2B | satélite: Sentinel-2B |
 | MSIL2A | instrumento MSI, nivel de procesado L2A |
-| 20260408T112119 | fecha y hora de la toma en UTC: 8 de abril de 2026, 11:21:19 |
-| N0511 | versión del procesado: 05.11 |
+| 20260403T112109 | fecha y hora de la toma en UTC: 3 de abril de 2026, 11:21:09 |
+| N0512 | versión del procesado: 05.12 |
 | R037 | órbita relativa 37 |
-| T29TPH | tesela 29TPH |
-| última parte | cuándo se procesó la imagen |
+| T29TPJ | tesela 29TPJ |
+| última parte | cuándo se procesó la imagen: 3 de abril de 2026, 15:39:31 |
 
 Con solo el nombre, cualquiera encontrará exactamente la misma imagen. Por eso lo anotamos completo.
 
