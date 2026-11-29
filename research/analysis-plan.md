@@ -1,6 +1,6 @@
 # Analysis plan (written before any burn-area or time-series computation)
 
-Version 1, 19 November 2026. Image selection criteria were recorded on 10 November 2026 (`image-selection-criteria.md`). Any later change is listed under *Changes* with its date and reason, and results are reported under both the original and the changed plan.
+Version 1, 19 November 2026; last change 29 November 2026 (see *Changes*: Q2 reworded, Q3 redesigned). Image selection criteria were recorded on 10 November 2026 (`image-selection-criteria.md`). Any later change is listed under *Changes* with its date and reason, and results are reported under both the original and the changed plan.
 
 ## Questions
 
@@ -59,6 +59,16 @@ Any of these is a result and will be reported with numbers: the fading is mostly
 No field severity data straight after the fire (we study the spectral trace, not severity); April cloudiness leaves gaps; 20 m pixels blur edges and small unburnt islands; seven fires of one spring are not a regional sample; field points near paths are a biased sample.
 
 ## Changes
+
+**29 November 2026 — review of the plan (before any burn-area, illumination or time-series computation).** Reasons and details are in `decisions.md`.
+
+1. *Q2 reworded.* Q2 now reads: how does the spectral trace of fires of February–April 2026 in the mountain heathlands of Asturias change from the first clear post-fire image until November 2026, and what part of that change is **seasonal background** — the change of slope illumination and the normal seasonal change of vegetation between the date of the pre-fire image and each later date — rather than recovery after the fire? Secondary question: does the seasonal background differ between classes of slope illumination? Reason: a comparison with the same day of earlier years removes illumination and normal phenology together and cannot give the share of illumination alone.
+2. *Seasonal background for Q2.* For each pixel, the expected NBR for each day of the year is fitted to all clear observations of 2023–2025 from the same relative orbit (one annual and one half-yearly harmonic). The number of clear observations per fire and year is counted and reported first. The same-day comparison of version 1 (same day of year ± 5 days, 2024 and 2025) is kept as the simple version, and both are reported side by side. Pixels burnt in 2023–2025 are excluded as before.
+3. *Unit of analysis for Q2.* The unit is the fire. Results are given per fire; within a fire, uncertainty is estimated by spatial block bootstrap, with the block size taken from the range of the semivariogram of NBR in unburnt control and fixed before the computation. No significance is computed from pixel counts.
+4. *Q3 redesigned.* Main comparison: the L1C product is processed twice with the Sen2Cor stand-alone processor, with and without the terrain correction, using the terrain model named in the L2A metadata (`CopernicusDEM30`); the difference between the two runs is the effect of the terrain correction alone. Slope illumination cos i is computed on that terrain model and on PNOA MDT05, and both are reported. The ratio L2A / L1C of version 1 is kept as a description only, because it mixes the atmospheric and the terrain correction. If the stand-alone processor cannot be run, Q3 is limited to that description and says so.
+5. *Wording of the entry of 21 November 2026.* The sentence "The B12 increase cannot come from atmospheric scattering; ... it shows that the Sen2Cor terrain correction changes values on our slopes" claims too much for one pixel: absorption by gases also lowers B12 at the top of the atmosphere. The check added on that day stays unchanged.
+6. *Q1 accuracy assessment.* The design, the definition of burnt, the reference data and the labelling are fixed in `validation-protocol.md`. Field points chosen by access are a separate check and do not enter the area estimate.
+7. *Reproducibility.* Every published number is recomputed by a script in `code/` and stored in `results/`.
 
 **26 November 2026 — corrections to the Data section (no change to questions, methods or criteria).** (1) Tile: only 29TPJ is used; lesson 5.1 showed that 29TPH does not contain the whole burn. (2) The L1C products of 3 and 10 April 2026, already required by the processing-level check and by Q3, are now listed under Data. (3) Field date moved from 28–29 November to the first clear day between 5 and 12 December 2026, for time reasons; the field points are still collected before the Q1 accuracy assessment.
 

@@ -1,0 +1,87 @@
+# Decision log
+
+Dated record of the decisions and findings of the project, newest first. Each entry says what was decided, why, and where it is written down. A finding marked *screening* or *sketch* is not a result.
+
+## 29 November 2026 — review of the whole plan
+
+**Q2 reworded.** A comparison with the same day of earlier years removes the seasonal change of illumination and the normal seasonal change of vegetation together; it cannot give the share of illumination alone. Q2 now asks how much of the fading is seasonal background and how much is recovery after the fire; the role of slope illumination becomes a secondary question answered by illumination classes. The seasonal background is taken from all clear observations of 2023–2025, with the same-day comparison kept as the simple version. → `analysis-plan.md`, *Changes*.
+
+**Q3 redesigned.** The ratio L2A / L1C mixes the atmospheric correction with the terrain correction. The clean comparison is the same L1C product processed twice with Sen2Cor, with and without the terrain correction. The L2A metadata name the terrain model used (`CopernicusDEM30`), so slope illumination is computed on that model as well as on PNOA MDT05. → `analysis-plan.md`, *Changes*.
+
+**Wording of 21 November corrected.** We wrote that the increase of B12 from L1C to L2A in one pixel "cannot come from atmospheric scattering" and therefore shows the terrain correction. Scattering is not the only atmospheric effect: gases absorb part of the light in B12, and removing that absorption also raises the surface reflectance. One pixel cannot separate the two. → `analysis-plan.md`, *Changes*.
+
+**Screening of L1C against L2A (not a result).** Script `code/screen_l1c_l2a.py`, products of 3 April 2026, pixels of scene classes 4 and 5, no terrain model. Window of 10 km × 10 km around the burn: ratio L2A / L1C in B12 from 0.94 (5th percentile) to 2.51 (95th), median 1.35; NBR(L2A) − NBR(L1C) from −0.099 to −0.052, median −0.074. Whole tile: B12 ratio 0.99 to 1.96, median 1.23; NBR difference −0.100 to −0.032, median −0.066. Reading: single bands change by a factor that depends strongly on the place, which a uniform atmosphere cannot produce; the normalised index changes little and almost equally everywhere. This is why Q3 is kept, and why we do not assume in advance that illumination has a large effect on the burn index.
+
+**Validation protocol written** before the sample is drawn: definition of burnt, strata, reference data, labelling, field visit as a separate check. → `validation-protocol.md`.
+
+**Unit of analysis for Q2 is the fire**, not the pixel; uncertainty within a fire by spatial block bootstrap. → `analysis-plan.md`, *Changes*.
+
+**Reproducibility.** Every published number gets a file in `results/` and a script in `code/` that recomputes it from the files of `data-register.md`. Work done by hand in SNAP and QGIS is repeated by script as a second computation.
+
+**Sources.** The book and the research use only official sources (EFFIS, Copernicus and ESA, national and regional administrations, statistical offices), peer-reviewed papers and software documentation, each with its address and the date it was checked.
+
+**The figure of 786 ha.** An earlier note gave 786 ha for this fire "according to EFFIS". EFFIS holds two burnt areas in Allande with the same start, 6 April 2026 at 01:30: number 294223 with 700 ha (our fire, centre 43.3468° N, 6.6746° W) and number 294226 with 86 ha, about 15 km to the south (centre 43.2112° N, 6.6120° W). 700 + 86 = 786. The likely origin of 786 ha is the sum of both; the page where the figure was first seen was not saved. We use 700 ha for our fire.
+
+**Checked today.**
+- SNAP: current version 14.0.0 (released 18 August 2026), with an installer for Intel Macs. https://step.esa.int/main/download/snap-download/
+- QGIS 4.2: released 3 July 2026. https://qgis.org/project/visual-changelogs/visualchangelog42/
+- Google Earth Engine, non-commercial use: monthly quota since 27 April 2026; Community tier 150 EECU-hours, Contributor tier 1,000 EECU-hours with a billing account. https://developers.google.com/earth-engine/guides/noncommercial_tiers
+- RBR thresholds of Parks et al. (2014), Table 3, all plots: 0.035 unchanged / low, 0.130 low / moderate, 0.298 moderate / high; calibrated on 18 forest fires of the western United States. We use them only for comparison. https://doi.org/10.3390/rs6031827
+- Operational L2A products are processed with the terrain correction switched on; the L2A Data Quality Report lists over-correction in shaded areas as a known issue. https://sentinel.esa.int/documents/247904/685211/Sentinel-2-L2A-Data-Quality-Report
+- National orthophoto flight 2026 over Asturias: flight date 5 July 2026 in the project status table; orthophoto not yet published. https://pnoa.ign.es/web/portal/pnoa-imagen/estado-del-proyecto
+- PlanetScope: the Education and Research Basic programme gives university members 3,000 km² per month free of charge, on application. https://www.planet.com/markets/education-and-research/
+- Jahanianfard et al. (2025): dNBR falls by 0.0009 for each added day between fire and image; after 110 days the loss exceeds 0.1. https://doi.org/10.5194/essd-17-4957-2025
+- Olofsson et al. (2014), Stehman (2014), Verbyla et al. (2008), Veraverbeke et al. (2010): bibliographic records confirmed.
+
+**Still open.**
+- Bibliographic records of Han et al. (2026), Silva-Cardoza et al. (2022), Rodríguez-Puerta et al. (2024), Labenski et al. (2024) and Morresi et al. (2022) are not yet confirmed; none is cited until it is.
+- Whether the Sen2Cor stand-alone processor runs on our computer (needed for the clean Q3 comparison).
+- Publication date of the 2026 orthophoto.
+
+## 29 November 2026 — quick outline (sketch)
+
+Outline of the burn scar drawn by hand in SNAP on the image of 10 April 2026: 713.6 ha (713.622 ha on the ellipsoid, 713.675 ha in UTM 29N). EFFIS: 700 ha; edu.forestry.es: 681 ha. Used only to plan the sample and the field day.
+
+## 29 November 2026 — a darker patch east of the burn
+
+A patch about 4 km east of the EFFIS outline is already dark on 3 April 2026, before our fire, and becomes brighter by 10 April. It is an earlier burn outside the area of interest and is not part of this fire.
+
+## 26 November 2026 — field day and tile
+
+Field day moved to December 2026. Only tile 29TPJ is used: tile 29TPH does not contain the whole burn. → `analysis-plan.md`, *Changes*.
+
+## 25 November 2026 — relative orbit R080
+
+Tile 29TPJ is also imaged from orbit R080, but only its western part (longitude −7.77° to −6.97°); the burn (−6.69° to −6.66°) is not covered. All images of the project are from orbit R037.
+
+## 23 November 2026 — Q3 added
+
+How much the Sen2Cor terrain correction changes reflectance and burn indices on these slopes. → `analysis-plan.md`.
+
+## 21 November 2026 — processing-level check added
+
+Q1 is computed a second time from L1C only. → `analysis-plan.md`.
+
+## 20 November 2026 — tools
+
+The image is read and inspected in SNAP; vectors, maps and areas in QGIS; the time series of the seven fires in Google Earth Engine.
+
+## 19 November 2026 — fires, cloud mask, products
+
+- Seven fires for Q2 by one rule: EFFIS burnt areas of Asturias that started between 1 February and 30 April 2026, at least 200 ha.
+- Earlier fires at Bustantigo: the EFFIS burnt area of April 2017 (758 ha) covers 44% of the 2026 burn; that of March 2023 (1,178 ha) covers 1%.
+- The L2A scene classification is not used as the cloud mask: on the image of 8 April 2026 it classes much of the burn scar as shadow.
+- Computations use the full SAFE products, not image exports from the browser.
+- Analysis plan committed before any computation.
+
+## 11 November 2026 — image pair
+
+Pre-fire image 3 April 2026, post-fire image 10 April 2026. The image of 8 April 2026 has two small clouds over the area of interest and is kept as an alternative.
+
+## 10 November 2026 — image selection criteria
+
+Written and committed before the search. → `image-selection-criteria.md`.
+
+## 9 November 2026 — terrain and light
+
+Slope illumination is part of Q1 and Q2 from the start; no factor is excluded in advance, and any outcome is a result.

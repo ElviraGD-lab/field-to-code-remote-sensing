@@ -24,9 +24,16 @@ We answer it step by step with Sentinel-2 images, free platforms and one day of 
 
 This is book 2. All books of the series are listed at https://elviragd-lab.github.io.
 
-## Research plan
+## Research
 
-The questions, data, methods and pass criteria were recorded before any computation: [`research/analysis-plan.md`](research/analysis-plan.md) and [`research/image-selection-criteria.md`](research/image-selection-criteria.md). Every later change is listed there with its date and reason.
+The questions, data, methods and pass criteria were recorded before any computation, and every later change is listed with its date and reason. Everything is in [`research/`](research/):
+
+- [`analysis-plan.md`](research/analysis-plan.md) — questions, methods, criteria;
+- [`image-selection-criteria.md`](research/image-selection-criteria.md) — rules for choosing the images;
+- [`validation-protocol.md`](research/validation-protocol.md) — how the burnt-area map is checked;
+- [`data-register.md`](research/data-register.md) — every input file with its checksum;
+- [`decisions.md`](research/decisions.md) — dated log of decisions and findings;
+- [`code/`](research/code/) and [`results/`](research/results/) — scripts and tables behind every published number.
 
 ## Read and build
 
