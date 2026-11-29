@@ -66,7 +66,7 @@ Step by step:
 
 1. Open https://browser.dataspace.copernicus.eu
 2. **Create a free account:** 'Login' at the top right, then 'Register'. We'll need it throughout the book.
-3. **Find the place.** In the search bar at the top, type the fire's coordinates, 43.361, -6.671, or the name Bustantigo.
+3. **Find the place.** In the search bar at the top, type the coordinates of the centre of the fire according to EFFIS, 43.3468, -6.6746, or the name Bustantigo.
 4. **Choose the data.** In the search tab on the left: the Sentinel-2 collection, level L2A. Set the date to 8 April 2026, the image on which the 681 ha was outlined.
 5. **Look in natural colour:** the True Color visualisation. This is what the eye would see.
 6. **Look in the infrared:** the SWIR visualisation. Here the invisible bands are put in place of the visible colours.

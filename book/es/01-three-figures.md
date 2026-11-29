@@ -66,7 +66,7 @@ Paso a paso:
 
 1. Abrimos https://browser.dataspace.copernicus.eu
 2. **Creamos una cuenta gratuita:** arriba a la derecha, «Login» y después «Register». La necesitaremos durante todo el libro.
-3. **Buscamos el lugar.** En la barra de búsqueda de arriba escribimos las coordenadas del incendio, 43.361, -6.671, o el nombre Bustantigo.
+3. **Buscamos el lugar.** En la barra de búsqueda de arriba escribimos las coordenadas del centro del incendio según EFFIS, 43.3468, -6.6746, o el nombre Bustantigo.
 4. **Elegimos los datos.** A la izquierda, en la pestaña de búsqueda: colección Sentinel-2, nivel L2A. Ponemos la fecha del 8 de abril de 2026: es la imagen sobre la que se trazaron las 681 ha.
 5. **La vemos en color natural:** visualización True Color. Es lo que vería el ojo.
 6. **La vemos en infrarrojo:** visualización SWIR. Aquí se muestran las bandas invisibles.
