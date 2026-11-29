@@ -34,7 +34,7 @@ Three things stand out straight away.
 
 1. **All the images come from the same relative orbit, R037.** Rule 6 takes care of itself: on every image, the satellite views the slopes at the same angle.
 2. **The fire sits on the border between two tiles, 29TPH and 29TPJ.** That's why the catalogue shows two products for each date.
-3. **The acquisition time hardly changes:** about 11:21. That's the sun-synchronous orbit from Chapter 3 at work.
+3. **The acquisition time hardly changes:** about 11:21. That's the sun-synchronous orbit at work: the satellite crosses each latitude at the same local time.
 
 ## Scene cloud cover is misleading
 
@@ -105,7 +105,7 @@ Now we apply the rules we wrote down before the search, with no exceptions.
 
 The price of this decision is small. The trace of the fire barely fades in two days, and we keep the 8 April image as a reserve and for comparison.
 
-We don't need the 20 April image for the pair, but it will be useful for the time series in Chapter 13. There, the white spot in the centre of the burn scar will have to be excluded from the calculation.
+We don't need the 20 April image for the pair, but it will be useful for the time series, when we follow how the trace of the fire fades. There, the white spot in the centre of the burn scar will have to be excluded from the calculation.
 
 ```{figure} ../../images/ch04-before-2026-04-03-swir.jpg
 :label: en-fig-ch04-before-2026-04-03-swir
@@ -123,7 +123,7 @@ The 'before' image: 3 April 2026, SWIR. Contains modified Copernicus Sentinel da
 The 'after' image: 10 April 2026, SWIR. Contains modified Copernicus Sentinel data (2026).
 ```
 
-We'll download both tiles for each date we need. In Chapter 5 we'll open the files and check which tile covers our whole frame.
+We'll download both tiles for each date we need. When we open the files, we'll check which tile covers our whole frame.
 
 :::{admonition} Your data
 For your own fire, make the same table: date, what's in the frame, whether it's usable, and the image record sheet. The Scene classification layer is useful, but over a burn scar it can mistake burnt areas for shadow. Check it by eye.
@@ -165,7 +165,7 @@ Look at the same place on a neighbouring date. Within a few days a cloud will ha
 
 ## The open question
 
-Our pair of images is chosen: 3 and 10 April 2026. But what exactly is in the file we'll download? What are the numbers in it, and why are they already surface reflectance rather than just the light that reached the satellite? That's Chapter 5.
+Our pair of images is chosen: 3 and 10 April 2026. But what exactly is in the file we'll download? What are the numbers in it, and why are they already surface reflectance rather than just the light that reached the satellite? That's what we'll find out when we open the file.
 
 ---
 

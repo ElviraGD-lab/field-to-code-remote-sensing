@@ -34,7 +34,7 @@ La tabla nos dice tres cosas de un vistazo.
 
 1. **Todas las imágenes son de la misma órbita relativa, la R037.** La regla 6 se cumple sola: en todas las imágenes, el satélite mira las laderas con el mismo ángulo.
 2. **El incendio está en el límite entre dos teselas, la 29TPH y la 29TPJ.** Por eso el catálogo muestra dos productos para cada fecha.
-3. **La hora de la toma apenas cambia:** hacia las 11:21. Es la órbita heliosíncrona del capítulo 3.
+3. **La hora de la toma apenas cambia:** hacia las 11:21. Es la órbita heliosíncrona: el satélite pasa por cada latitud a la misma hora local.
 
 ## La nubosidad de la escena engaña
 
@@ -105,7 +105,7 @@ Ahora aplicamos las reglas que escribimos antes de buscar, sin hacer excepciones
 
 Esta decisión nos cuesta poco. En dos días, la huella del incendio casi no se debilita, y la imagen del 8 de abril la guardamos como reserva y para comparar.
 
-La imagen del 20 de abril no hace falta para la pareja, pero nos servirá para la serie temporal del capítulo 13. Allí tendremos que excluir del cálculo la mancha blanca del centro de lo quemado.
+La imagen del 20 de abril no hace falta para la pareja, pero nos servirá para la serie temporal, cuando sigamos cómo se apaga la huella del incendio. Allí tendremos que excluir del cálculo la mancha blanca del centro de lo quemado.
 
 ```{figure} ../../images/ch04-before-2026-04-03-swir.jpg
 :label: es-fig-ch04-before-2026-04-03-swir
@@ -123,7 +123,7 @@ Imagen de «antes»: 3 de abril de 2026, SWIR. Contiene datos modificados de Cop
 Imagen de «después»: 10 de abril de 2026, SWIR. Contiene datos modificados de Copernicus Sentinel (2026).
 ```
 
-Descargaremos las dos teselas de cada fecha que necesitamos. En el capítulo 5 abriremos los archivos y comprobaremos qué tesela cubre nuestro marco entero.
+Descargaremos las dos teselas de cada fecha que necesitamos. Cuando abramos los archivos, comprobaremos qué tesela cubre nuestro marco entero.
 
 :::{admonition} Tus datos
 Para nuestro propio incendio, hacemos una tabla igual: fecha, qué hay en el marco, si sirve y la ficha de la imagen. La capa Scene classification es útil, pero en zonas quemadas puede confundir lo quemado con sombras. La revisamos siempre a ojo.
@@ -165,7 +165,7 @@ Mirando el mismo sitio en una fecha cercana. En unos días, la nube se habrá id
 
 ## La pregunta que queda abierta
 
-Ya tenemos la pareja de imágenes: el 3 y el 10 de abril de 2026. Pero ¿qué hay exactamente en el archivo que vamos a descargar? ¿Qué números contiene, y por qué ya son reflectancia en la superficie y no simplemente la luz que llega al satélite? De eso trata el capítulo 5.
+Ya tenemos la pareja de imágenes: el 3 y el 10 de abril de 2026. Pero ¿qué hay exactamente en el archivo que vamos a descargar? ¿Qué números contiene, y por qué ya son reflectancia en la superficie y no simplemente la luz que llega al satélite? Lo veremos al abrir el archivo.
 
 ---
 

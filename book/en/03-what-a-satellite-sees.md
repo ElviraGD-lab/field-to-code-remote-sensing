@@ -194,7 +194,7 @@ The satellite doesn't work alone:
 
 ## Why it always passes over at the same time
 
-Sentinel-2's orbit is sun-synchronous. It slowly turns as the Earth moves around the Sun. As a result, the satellite always crosses the equator at 10:30 local solar time. Over Asturias that's about 11:20 GMT, the time we already used in the prologue.
+Sentinel-2's orbit is sun-synchronous. It slowly turns as the Earth moves around the Sun. As a result, the satellite always crosses the equator at 10:30 local solar time. Over Asturias that's about 11:20 UTC, the time we already used in the prologue.
 
 Why is it done this way? In the morning there are usually fewer clouds than later in the day, and the sun is already fairly high. Most importantly, images from different days can be compared: the sun is in the same position in the daily cycle on all of them.
 
@@ -256,7 +256,7 @@ Sentinel-2 passes over at the same local solar time anywhere on Earth. The easie
 - A fire turns this pattern upside down: near-infrared drops and SWIR rises.
 - A colour in an image depends on which band is sent to which screen colour.
 - A burn scar shows up best with the near-infrared–SWIR pair.
-- Sentinel-2 always passes over Asturias at about 11:20 GMT, so the difference in sun between images depends only on the season.
+- Sentinel-2 always passes over Asturias at about 11:20 UTC, so the difference in sun between images depends only on the season.
 - There are many passes but few clear images: the satellite can't see through clouds.
 - Slopes look different from different relative orbits.
 - A pixel is an average over a square; burn scar boundaries and small islands are blurred.

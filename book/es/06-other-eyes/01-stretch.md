@@ -21,7 +21,7 @@ Vamos a ver de dónde sale esa diferencia. Si no la entendemos, cualquier compar
 
 ## Cómo muestra la pantalla la reflectancia
 
-Primero recordemos la lección 3.1. En la pantalla, cada punto tiene tres bombillas: una roja, una verde y una azul. El brillo de cada una es un número de 0 (apagada) a 255 (encendida del todo). La reflectancia de una banda, en cambio, es un número decimal, normalmente entre 0 y 0,5. El programa tiene que pasar de uno a otro.
+Primero recordemos cómo funciona una pantalla. En la pantalla, cada punto tiene tres bombillas: una roja, una verde y una azul. El brillo de cada una es un número de 0 (apagada) a 255 (encendida del todo). La reflectancia de una banda, en cambio, es un número decimal, normalmente entre 0 y 0,5. El programa tiene que pasar de uno a otro.
 
 Para eso elige dos números para cada banda: **min** y **max**.
 
@@ -39,25 +39,13 @@ Si sale menos de 0, nos quedamos con 0. Si sale más de 255, con 255.
 
 Esto se llama **estiramiento del contraste** (*contrast stretch*): estiramos un intervalo estrecho de reflectancias hasta ocupar toda la escala de brillo de la pantalla.
 
-**Un ejemplo con números inventados.** Supongamos una reflectancia de 0,20, con min = 0,05 y max = 0,35:
-
-- reflectancia − min = 0,20 − 0,05 = 0,15;
-- max − min = 0,35 − 0,05 = 0,30;
-- 0,15 / 0,30 = 0,5;
-- 0,5 × 255 = 127,5 ≈ **128**: la bombilla brilla a la mitad.
-
-Ahora tomemos la misma reflectancia de 0,20, pero con min = 0,10 y max = 0,25:
-
-- reflectancia − min = 0,20 − 0,10 = 0,10;
-- max − min = 0,25 − 0,10 = 0,15;
-- 0,10 / 0,15 ≈ 0,667;
-- 0,667 × 255 ≈ **170**: la bombilla brilla bastante más.
+Comprobaremos esta fórmula con nuestros propios píxeles en el paso 4: allí, una misma reflectancia recibe dos brillos muy distintos.
 
 **La reflectancia es la misma, pero el color en pantalla es distinto.** Todo depende de qué min y qué max se elijan.
 
 ## Paso 1. Abrimos las dos imágenes con la misma composición
 
-1. Abrimos en SNAP los productos del 3 y del 10 de abril (`MTD_MSIL2A.xml`, como en la lección 5.2).
+1. Abrimos en SNAP los productos del 3 y del 10 de abril (`MTD_MSIL2A.xml`, como antes).
 2. En cada uno: **Window → Open RGB Image Window**, con las bandas **Red** = `B8A`, **Green** = `B11`, **Blue** = `B12`.
 3. Ponemos las ventanas una junto a otra: **Window → Tile Horizontally**.
 
@@ -109,11 +97,11 @@ Comparemos el max de cada banda: cuántas veces es mayor el max del 10 de abril 
 
 **La mayor diferencia está en la banda B12, que en pantalla es la azul.** Nos lo apuntamos.
 
-De dónde sale tanta diferencia. SNAP coloca los deslizadores por su cuenta, a partir del histograma de toda la imagen. Y la imagen del 10 de abril es toda la escena, de 110 × 110 km, con un 43 % de nubes (lección 4.2). En las bandas SWIR, las nubes son muy brillantes. Añaden al histograma muchos valores altos y «tiran» del max hacia arriba. Sobre nuestra zona quemada no hay nubes, pero SNAP elige el estiramiento mirando toda la escena.
+De dónde sale tanta diferencia. SNAP coloca los deslizadores por su cuenta, a partir del histograma de toda la imagen. Y la imagen del 10 de abril es toda la escena, de 110 × 110 km, con un 43 % de nubes según su ficha. En las bandas SWIR, las nubes son muy brillantes. Añaden al histograma muchos valores altos y «tiran» del max hacia arriba. Sobre nuestra zona quemada no hay nubes, pero SNAP elige el estiramiento mirando toda la escena.
 
 ## Paso 3. Comprobamos la reflectancia en un punto fuera de lo quemado
 
-Necesitamos un punto que seguro que no ha ardido. Nuestra marca de la lección 5.3 (Pin 1) está en el centro de lo quemado, así que no nos sirve. Ponemos una nueva.
+Necesitamos un punto que seguro que no ha ardido. La marca que pusimos al comparar L1C y L2A (Pin 1) está en el centro de lo quemado, así que no nos sirve. Ponemos una nueva.
 
 1. **View → Tool Windows → Pin Manager → New pin**.
 2. Escribimos Lat `43.3468` y Lon `-6.7000`. La latitud es la misma que la de Pin 1, y la longitud está más al oeste.
@@ -306,7 +294,7 @@ Después de escribir el mismo min y el mismo max, **las dos imágenes han quedad
 Las mismas dos imágenes con el estiramiento común: el terreno sin quemar tiene el mismo color el 3 y el 10 de abril; solo cambia lo quemado, azul el 10 de abril. Contiene datos modificados de Copernicus Sentinel (2026).
 ```
 
-Y una cosa más. Al este de lo quemado se ve una pequeña mancha azul oscuro que ya está el 3 de abril, antes de nuestro incendio. Con el estiramiento común se nota más. Qué es lo veremos en la lección 6.2.
+Y una cosa más. Al este de lo quemado se ve una pequeña mancha azul oscuro que ya está el 3 de abril, antes de nuestro incendio. Con el estiramiento común se nota más. Qué es lo veremos a continuación.
 
 ## Si algo falla
 
@@ -317,7 +305,7 @@ Y una cosa más. Al este de lo quemado se ve una pequeña mancha azul oscuro que
 5. **SNAP no acepta el signo menos.** El menos se escribe con el guion normal `-`, y el separador decimal es el punto.
 
 :::{tip} Dato curioso
-En el recuadro de estadísticas de la imagen del 3 de abril, Min = −0,1. No es una reflectancia real. Son píxeles sin datos: en el archivo hay un 0, y con la fórmula de la lección 5.2, (0 − 1000) / 10 000 = −0,1. Hasta las estadísticas muestran con honestidad cómo está hecho el archivo.
+En el recuadro de estadísticas de la imagen del 3 de abril, Min = −0,1. No es una reflectancia real. Son píxeles sin datos: en el archivo hay un 0, y con la fórmula que pasa los números del archivo a reflectancia, (0 − 1000) / 10 000 = −0,1. Hasta las estadísticas muestran con honestidad cómo está hecho el archivo.
 :::
 
 :::{admonition} Tus datos
@@ -329,7 +317,7 @@ En el recuadro de estadísticas de la imagen del 3 de abril, Min = −0,1. No es
 
 **Conceptos nuevos**
 
-- **Estiramiento del contraste** (*contrast stretch*): el paso de la reflectancia al brillo de la pantalla con dos números, min y max. Ejemplo: con min 0,05 y max 0,35, una reflectancia de 0,20 da un brillo de 128.
+- **Estiramiento del contraste** (*contrast stretch*): el paso de la reflectancia al brillo de la pantalla con dos números, min y max. Ejemplo: el 3 de abril, con min 0 y max 0,16 para B12, una reflectancia de 0,1155 da un brillo de 184.
 - **Histograma**: un gráfico que indica cuántos píxeles de la imagen tienen cada valor. Ejemplo: en **Colour Manipulation**, el pico alto de la izquierda son los píxeles oscuros del agua y de las sombras.
 - **Mismo estiramiento**: el mismo min y el mismo max para cada banda en todas las imágenes que comparamos. Ejemplo: B12 con min 0 y max 0,39 el 3 y el 10 de abril.
 
@@ -357,7 +345,7 @@ Así caben en el intervalo los valores de las dos imágenes, y en ninguna se «r
 3. Con el mismo estiramiento, ¿se puede medir lo quemado por el color?
 
 :::{dropdown} Respuesta
-No. El estiramiento es solo para la vista. Para los cálculos usamos los propios números de la reflectancia; en el capítulo 8 construiremos con ellos un índice.
+No. El estiramiento es solo para la vista. Para los cálculos usamos los propios números de la reflectancia; más adelante construiremos con ellos un índice.
 :::
 
 
@@ -365,13 +353,13 @@ No. El estiramiento es solo para la vista. Para los cálculos usamos los propios
 
 1. **Entender:** ¿por qué no se pueden comparar a ojo las imágenes de «antes» y «después» si el programa ha ajustado por su cuenta el contraste de cada una?
 2. **Corregir:** «En la imagen del 10 de abril, la ladera que no ha ardido sale más clara, así que su reflectancia ha subido después del incendio». ¿Qué falla?
-3. **Repaso de la lección anterior (5.3):** ¿por qué usamos el L2A, y no el L1C, para comparar «antes» y «después»?
+3. **Repaso:** ¿por qué usamos el L2A, y no el L1C, para comparar «antes» y «después»?
 
 Las respuestas están en la página [Soluciones](../solutions.md).
 
 ## La pregunta que queda abierta
 
-Con el mismo estiramiento, al este de lo quemado se ve una mancha azul oscuro que ya estaba el 3 de abril, antes del incendio. Parece una zona quemada más antigua. ¿Entra en nuestro marco? ¿La confundiremos con lo que ardió el 6 de abril? Lo veremos en la lección 6.2, donde además dibujaremos un contorno rápido de lo quemado.
+Con el mismo estiramiento, al este de lo quemado se ve una mancha azul oscuro que ya estaba el 3 de abril, antes del incendio. Parece una zona quemada más antigua. ¿Entra en nuestro marco? ¿La confundiremos con lo que ardió el 6 de abril? Lo veremos a continuación, y además dibujaremos un contorno rápido de lo quemado.
 
 ---
 

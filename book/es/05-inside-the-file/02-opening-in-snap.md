@@ -20,7 +20,7 @@ Los mapas, el marco y el contorno de lo quemado los haremos más adelante en QGI
 
 **Nuestra hipótesis antes de empezar:**
 
-1. En SNAP, cada banda aparecerá una sola vez, y no en tres tamaños de píxel, como en las carpetas. En total, 12 bandas: el satélite mide 13, pero B10 no entra en el producto L2A (lección 5.1).
+1. En SNAP, cada banda aparecerá una sola vez, y no en tres tamaños de píxel, como en las carpetas. En total, 12 bandas: el satélite mide 13, pero B10 no entra en el producto L2A.
 2. En el píxel de B12 veremos un número entero de varios miles, el mismo que hay en el archivo.
 
 **Cómo sabremos que nos hemos equivocado:** si hay otro número de bandas o si en el píxel aparece un número decimal.
@@ -184,7 +184,7 @@ Es un número decimal, no un entero de varios miles. La hipótesis 2 no se ha cu
 
 Vamos a comprobar el número de píxel nosotros mismos. Para eso necesitamos la esquina de la tesela.
 
-**De dónde la sacamos.** Abrimos el archivo `MTD_TL.xml` (la ficha de la tesela, lección 5.1) en cualquier editor de texto o en el navegador. Buscamos la línea `Geoposition resolution="20"`: es la rejilla con píxel de 20 m. Debajo hay cuatro valores:
+**De dónde la sacamos.** Abrimos el archivo `MTD_TL.xml` (la ficha de la tesela) en cualquier editor de texto o en el navegador. Buscamos la línea `Geoposition resolution="20"`: es la rejilla con píxel de 20 m. Debajo hay cuatro valores:
 
 - `ULX` = 600000: la coordenada X de la esquina superior izquierda de la tesela, en metros;
 - `ULY` = 4900020: la coordenada Y de esa misma esquina;
@@ -323,13 +323,13 @@ De momento no lo sabemos, porque no tenemos con qué comparar. Compararemos como
 
 1. **Recordar:** ¿qué archivo elegimos en SNAP para abrir todo el producto de una vez?
 2. **Corregir:** en la frase «SNAP muestra las bandas B1–B12, 13 bandas en total» hay un error. ¿Cuál?
-3. **Repaso de hace tres lecciones (4.1):** ¿para qué dibujamos un marco alrededor de lo quemado antes incluso de empezar a elegir las imágenes?
+3. **Repaso:** ¿para qué dibujamos un marco alrededor de lo quemado antes incluso de empezar a elegir las imágenes?
 
 Las respuestas están en la página [Soluciones](../solutions.md).
 
 ## La pregunta que queda abierta
 
-Ya tenemos la reflectancia. Pero en la ficha aparece como BOA, «en la base de la atmósfera» (*bottom of atmosphere*). El satélite vuela a 786 km de altura, y la luz le llega atravesando toda la atmósfera. ¿Cómo ha sabido el procesador cuánta luz reflejó el suelo y cuánta añadió el aire? Lo vemos en la lección 5.3.
+Ya tenemos la reflectancia. Pero en la ficha aparece como BOA, «en la base de la atmósfera» (*bottom of atmosphere*). El satélite vuela a 786 km de altura, y la luz le llega atravesando toda la atmósfera. ¿Cómo ha sabido el procesador cuánta luz reflejó el suelo y cuánta añadió el aire? Es lo siguiente que veremos.
 
 ---
 

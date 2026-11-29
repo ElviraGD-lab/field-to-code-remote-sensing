@@ -4,7 +4,7 @@ title: "5.3 What the atmosphere did"
 
 ## Where we left off
 
-In Lesson 5.2 we read B12 = 0.1263 in a pixel near the middle of the burn scar. The record sheet calls this reflectance BOA, bottom of atmosphere. In other words, it's how the surface itself reflects, as if there were no air between it and the satellite.
+We've already read B12 = 0.1263 in a pixel near the middle of the burn scar. The record sheet calls this reflectance BOA, bottom of atmosphere. In other words, it's how the surface itself reflects, as if there were no air between it and the satellite.
 
 But the satellite flies at an altitude of 786 km, and the light reaching it passes through the whole atmosphere. In this lesson we look at what the air does to light, and how much the processor changed the numbers to remove it.
 
@@ -20,7 +20,7 @@ That's where the two Sentinel-2 processing levels come from:
 - **L1C**: reflectance at the top of the atmosphere, TOA (top of atmosphere). This is what the satellite sees, air included;
 - **L2A**: reflectance at the surface, BOA. The Sen2Cor processor has removed the scattering and absorption.
 
-To remove the air, the processor needs to know how much of it there was. For that, it works out two maps from the image itself, the ones we saw in Lesson 5.1: `AOT` (how much haze, that is, aerosols) and `WVP` (how much water vapour).
+To remove the air, the processor needs to know how much of it there was. For that, it works out two maps from the image itself, the ones we've already seen in the product folder: `AOT` (how much haze, that is, aerosols) and `WVP` (how much water vapour).
 
 ## What we want to know
 
@@ -38,7 +38,7 @@ To remove the air, the processor needs to know how much of it there was. For tha
 1. In Copernicus Browser, we open the **Search** tab.
 2. In the list of data sources, we keep only **Sentinel-2** and tick **L1C** under it. We untick L2A and the other satellites.
 3. We set the date to **3 April 2026** and click **Search**.
-4. There are two products in the list, as in Lesson 5.1: tiles 29TPH and 29TPJ. We take **29TPJ**: `S2B_MSIL1C_20260403T112109_N0512_R037_T29TPJ_20260403T152544.SAFE`. Its size in the list is **611 MB**.
+4. There are two products in the list, as with L2A: tiles 29TPH and 29TPJ. We take **29TPJ**: `S2B_MSIL1C_20260403T112109_N0512_R037_T29TPJ_20260403T152544.SAFE`. Its size in the list is **611 MB**.
 5. We download it to the same `data/sentinel2` folder and unpack it.
 
 The acquisition time in the list is 11:21:09 UTC, the same as our L2A. It's the very same image, the same pass of the satellite. The only difference is the processing.
@@ -54,7 +54,7 @@ Search for Sentinel-2 L1C on 3 April 2026: two products, tiles 29TPH and 29TPJ; 
 ## Step 2: Opening both products in SNAP
 
 1. **File → Open Product…** and we open `MTD_MSIL1C.xml` from the new L1C folder.
-2. If the L2A isn't open yet, we open it too: `MTD_MSIL2A.xml`, as in Lesson 5.2.
+2. If the L2A isn't open yet, we open it too: `MTD_MSIL2A.xml`, as before.
 
 Product Explorer now has two products: `[1]` and `[2]`. We check their names to see which is `MSIL1C` and which is `MSIL2A`.
 
@@ -62,7 +62,7 @@ Product Explorer now has two products: `[1]` and `[2]`. We check their names to 
 
 To compare fairly, we need the same pixel in both products. We can't hit exactly the same spot with the cursor. That's what SNAP's pins are for: a point with exact coordinates.
 
-We take the coordinates from the EFFIS record, as in Lesson 5.2: latitude 43.3468, longitude −6.6746. In the SNAP window we type them as `43.3468` and `-6.6746`, with a point and the ordinary hyphen on the keyboard.
+We take the coordinates from the EFFIS record, as before: latitude 43.3468, longitude −6.6746. In the SNAP window we type them as `43.3468` and `-6.6746`, with a point and the ordinary hyphen on the keyboard.
 
 1. We open band **B2** of the L2A product with a double click.
 2. We open **View → Tool Windows → Pin Manager**.
@@ -78,7 +78,7 @@ We do this for both products. For the L2A product we also tick **quality_aot** a
 
 ## Step 5: Checking that SNAP converted the numbers in the same way
 
-In Lesson 5.2 we saw that SNAP converts the number from the file into reflectance by itself, using the formula from the record sheet. For L1C we check the same thing: we can only subtract numbers from each other if they're in the same units.
+We've already seen that SNAP converts the number from the file into reflectance by itself, using the formula from the record sheet. For L1C we check the same thing: we can only subtract numbers from each other if they're in the same units.
 
 1. In Product Explorer, we select **B2** of the L1C product and open **Analysis → Information**. We write down the **Scaling factor** and **Scaling offset**.
 2. We open the L1C record sheet: **Metadata → Level-1C_User_Product → General_Info → Product_Image_Characteristics**. We write down the **QUANTIFICATION_VALUE**. We expand **Radiometric_Offset_List** and write down the **RADIO_ADD_OFFSET** values.
@@ -124,13 +124,13 @@ The pin sits on the same point in both products: Lon −6.674600, Lat 43.346800.
 
 ### Can we compare them?
 
-Yes. For L1C, the Information window for B2 shows **Scaling factor 1.0E-4** and **Scaling offset −0.1**. In the L1C record sheet: **QUANTIFICATION_VALUE = 10000**, and every **RADIO_ADD_OFFSET = −1000**. That's the same formula as for L2A in Lesson 5.2:
+Yes. For L1C, the Information window for B2 shows **Scaling factor 1.0E-4** and **Scaling offset −0.1**. In the L1C record sheet: **QUANTIFICATION_VALUE = 10000**, and every **RADIO_ADD_OFFSET = −1000**. That's the same formula as for L2A:
 
 reflectance = (value in the file − 1,000) / 10,000
 
 So both products are shown in the same units, as reflectances. We can subtract them.
 
-As a check, let's find the numbers in the files, as in Lesson 5.2: value = reflectance × 10,000 + 1,000.
+As a check, let's find the numbers in the files, as we did for L2A: value = reflectance × 10,000 + 1,000.
 
 - L1C, B2: 0.1213 × 10,000 + 1,000 = 1,213 + 1,000 = 2,213
 - L2A, B2: 0.0848 × 10,000 + 1,000 = 848 + 1,000 = 1,848
@@ -172,7 +172,7 @@ In our B12 pixel, two corrections are at work at once:
 - the atmospheric one: in B12 it's small, as there's almost no scattering;
 - the slope correction: it acts in every band, and it can be large.
 
-From two numbers in a single pixel, we can't say which of them produced the −16%. But the picture shows that the terrain correction is working, and working noticeably. And in the prologue we read that on poorly lit slopes this correction can be too strong. **This matters for our second research question: L2A already contains a correction for lighting, and we have to take that into account.** We'll deal with this in detail in Chapter 7.
+From two numbers in a single pixel, we can't say which of them produced the −16%. But the picture shows that the terrain correction is working, and working noticeably. And in the prologue we read that on poorly lit slopes this correction can be too strong. **This matters for our second research question: L2A already contains a correction for lighting, and we have to take that into account.** We'll deal with this in detail when we look at the light on the slopes.
 
 ### How much haze and vapour there was
 
@@ -206,7 +206,7 @@ So about 86% of the direct light got through the haze, and the haze scattered or
 ## If something goes wrong
 
 1. **The search results show Sentinel-1, not Sentinel-2.** If Sentinel-1 is ticked in the search, the list will include products with names like `S1A_…` and `S1C_…` and the SAR instrument. That's a radar satellite: it passes over at a different time and doesn't measure sunlight. We keep only Sentinel-2 L1C in the search. The first letters of a product name always tell us which satellite it is: `S2` is Sentinel-2, `S1` is Sentinel-1.
-2. **The B12 number doesn't match Lesson 5.2.** In Lesson 5.2, B12 read 0.1263, but here the L2A value is 0.198. These are different pixels. The pin sits at X = 8847.3, Y = 9806.6 (the X and Y columns in Pin Manager). These numbers are on the 10 m grid. Band B12 is on the 20 m grid, where the pixels are twice as big, so we divide by 2: 8847.3 / 2 = 4423.65 → pixel **4423**; 9806.6 / 2 = 4903.3 → pixel **4903**. In Lesson 5.2 the pixel was 4425, 4903. The difference is 2 pixels along X, that is, 40 m. In the mountains, 40 m is enough for the slope or the vegetation to change. That's why we only compare numbers at the very same point, and that's what pins are for.
+2. **The B12 number doesn't match the one we read earlier.** Earlier, B12 read 0.1263, but here the L2A value is 0.198. These are different pixels. The pin sits at X = 8847.3, Y = 9806.6 (the X and Y columns in Pin Manager). These numbers are on the 10 m grid. Band B12 is on the 20 m grid, where the pixels are twice as big, so we divide by 2: 8847.3 / 2 = 4423.65 → pixel **4423**; 9806.6 / 2 = 4903.3 → pixel **4903**. Earlier, the pixel was 4425, 4903. The difference is 2 pixels along X, that is, 40 m. In the mountains, 40 m is enough for the slope or the vegetation to change. That's why we only compare numbers at the very same point, and that's what pins are for.
 3. **The pin table has no quality_aot or quality_wvp.** That means the pin is in the L1C product, which doesn't have these layers. We open Pin Manager for the L2A product.
 
 :::{admonition} Your data
@@ -250,7 +250,7 @@ The same difference means different things for a dark surface and a bright one. 
 3. In B12, L2A came out higher than L1C. Does that mean the processor got it wrong?
 
 :::{dropdown} Answer
-Not necessarily. The processor also corrects for how the slopes are lit, and in a pixel on a shaded slope the reflectance goes up after the correction. To find out whether the correction is right, we need to compare the same surface on slopes facing different ways. We'll do that in Chapter 7.
+Not necessarily. The processor also corrects for how the slopes are lit, and in a pixel on a shaded slope the reflectance goes up after the correction. To find out whether the correction is right, we need to compare the same surface on slopes facing different ways. We'll do that when we look at the light on the slopes.
 :::
 
 
@@ -258,13 +258,13 @@ Not necessarily. The processor also corrects for how the slopes are lit, and in 
 
 1. **Recall:** what do the abbreviations TOA and BOA stand for, and which processing level does each one belong to?
 2. **Fix it:** there's a mistake in the sentence 'The atmosphere scatters light most strongly in band B12, because it has the longest wavelength'. What is it?
-3. **Seven lessons back (Chapter 1):** why is it easy to mistake a burn scar for a cloud shadow in natural colour?
+3. **Looking back:** why is it easy to mistake a burn scar for a cloud shadow in natural colour?
 
 The answers are on the [Solutions](../solutions.md) page.
 
 ## The open question
 
-We now know that each L2A pixel holds the reflectance at the surface, already corrected for the atmosphere and for the slope. We can read it at a single point. But a burn scar is thousands of pixels. How do we show the 'before' and 'after' images so that the whole burn scar is visible and the comparison is fair: the same bands, the same brightness and the same contrast? That's Chapter 6.
+We now know that each L2A pixel holds the reflectance at the surface, already corrected for the atmosphere and for the slope. We can read it at a single point. But a burn scar is thousands of pixels. How do we show the 'before' and 'after' images so that the whole burn scar is visible and the comparison is fair: the same bands, the same brightness and the same contrast? That's what comes next.
 
 ---
 

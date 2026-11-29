@@ -20,7 +20,7 @@ The maps, the frame and the burn scar outline we'll make later in QGIS, which is
 
 **Our hypothesis before we start:**
 
-1. In SNAP, each band will appear once, not at three pixel sizes as in the folders. That makes 12 bands in all: the satellite captures 13, but B10 isn't included in the L2A product (Lesson 5.1).
+1. In SNAP, each band will appear once, not at three pixel sizes as in the folders. That makes 12 bands in all: the satellite captures 13, but B10 isn't included in the L2A product.
 2. In the B12 pixel we'll see a whole number in the thousands, the same as the one stored in the file.
 
 **How we'll know we were wrong:** if there's a different number of bands, or if the pixel holds a decimal number.
@@ -184,7 +184,7 @@ That's a decimal number, not a whole number in the thousands. Hypothesis 2 didn'
 
 Let's check the pixel number ourselves. For that we need the corner of the tile.
 
-**Where to get it.** We open the file `MTD_TL.xml` (the tile record sheet, Lesson 5.1) in any text editor or browser. We look for the line `Geoposition resolution="20"`: this is the grid with a 20 m pixel. Below it are four values:
+**Where to get it.** We open the file `MTD_TL.xml` (the tile record sheet) in any text editor or browser. We look for the line `Geoposition resolution="20"`: this is the grid with a 20 m pixel. Below it are four values:
 
 - `ULX` = 600000: the X coordinate of the tile's top left corner, in metres;
 - `ULY` = 4900020: the Y coordinate of the same corner;
@@ -323,13 +323,13 @@ We don't know yet: there's nothing to compare it with. We'll compare the enginee
 
 1. **Recall:** which file do we choose in SNAP to open the whole product at once?
 2. **Fix it:** there's a mistake in the sentence 'SNAP shows bands B1–B12, 13 bands in all'. What is it?
-3. **Three lessons back (4.1):** why did we draw the frame round the burn scar before we even started choosing images?
+3. **Looking back:** why did we draw the frame round the burn scar before we even started choosing images?
 
 The answers are on the [Solutions](../solutions.md) page.
 
 ## The open question
 
-We've got our reflectance. But the record sheet calls it BOA, 'bottom of atmosphere'. The satellite flies at an altitude of 786 km, and the light reaching it passes through the whole atmosphere. How did the processor work out how much light the ground itself reflected, and how much the air added? That's Lesson 5.3.
+We've got our reflectance. But the record sheet calls it BOA, 'bottom of atmosphere'. The satellite flies at an altitude of 786 km, and the light reaching it passes through the whole atmosphere. How did the processor work out how much light the ground itself reflected, and how much the air added? That's what we look at next.
 
 ---
 

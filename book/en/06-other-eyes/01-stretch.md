@@ -21,7 +21,7 @@ Let's work out where this difference comes from. If we don't understand it, any 
 
 ## How the screen shows reflectance
 
-First, let's recall Lesson 3.1. Each point on the screen has three lights: red, green and blue. The brightness of each is a number from 0 (off) to 255 (fully on). Reflectance in a band, on the other hand, is a decimal number, usually between 0 and 0.5. The software has to turn one into the other.
+First, let's recall how a screen works. Each point on the screen has three lights: red, green and blue. The brightness of each is a number from 0 (off) to 255 (fully on). Reflectance in a band, on the other hand, is a decimal number, usually between 0 and 0.5. The software has to turn one into the other.
 
 To do that, it picks two numbers for the band: **min** and **max**.
 
@@ -39,25 +39,13 @@ If the result is below 0, we take 0. If it's above 255, we take 255.
 
 This is called a **contrast stretch**: we stretch a narrow range of reflectances across the screen's whole brightness scale.
 
-**An example with made-up numbers.** Say the reflectance is 0.20, min = 0.05 and max = 0.35:
-
-- reflectance − min = 0.20 − 0.05 = 0.15;
-- max − min = 0.35 − 0.05 = 0.30;
-- 0.15 / 0.30 = 0.5;
-- 0.5 × 255 = 127.5 ≈ **128**: the light is half on.
-
-Now let's take the same reflectance, 0.20, but with min = 0.10 and max = 0.25:
-
-- reflectance − min = 0.20 − 0.10 = 0.10;
-- max − min = 0.25 − 0.10 = 0.15;
-- 0.10 / 0.15 ≈ 0.667;
-- 0.667 × 255 ≈ **170**: the light is noticeably brighter.
+We'll check this formula on our own pixels in Step 4: there, one and the same reflectance gets two very different brightnesses.
 
 **One reflectance, two different colours on the screen.** It all depends on which min and max are chosen.
 
 ## Step 1: Opening both images in the same composite
 
-1. In SNAP, we open the 3 and 10 April products (`MTD_MSIL2A.xml`, as in Lesson 5.2).
+1. In SNAP, we open the 3 and 10 April products (`MTD_MSIL2A.xml`, as before).
 2. For each one: **Window → Open RGB Image Window**, with the bands **Red** = `B8A`, **Green** = `B11`, **Blue** = `B12`.
 3. We put the windows side by side: **Window → Tile Horizontally**.
 
@@ -109,11 +97,11 @@ Let's compare the max values band by band: how many times bigger is the 10 April
 
 **The biggest difference is in band B12, which shows as blue on the screen.** Let's keep that in mind.
 
-Where does such a difference come from? SNAP sets the sliders by itself, from the histogram of the whole image. And the 10 April image is the whole 110 × 110 km scene, with 43% cloud cover (Lesson 4.2). Clouds are very bright in the SWIR bands. They add lots of high values to the histogram and drag max upwards. There are no clouds over our burn scar, but SNAP chooses the stretch from the whole scene.
+Where does such a difference come from? SNAP sets the sliders by itself, from the histogram of the whole image. And the 10 April image is the whole 110 × 110 km scene, with 43% cloud cover according to its record. Clouds are very bright in the SWIR bands. They add lots of high values to the histogram and drag max upwards. There are no clouds over our burn scar, but SNAP chooses the stretch from the whole scene.
 
 ## Step 3: Checking the reflectance at a point outside the burn scar
 
-We need a point that definitely didn't burn. Our pin from Lesson 5.3 (Pin 1) is in the middle of the burn scar, so it won't do. We put in a new one.
+We need a point that definitely didn't burn. Our pin from the L1C and L2A comparison (Pin 1) is in the middle of the burn scar, so it won't do. We put in a new one.
 
 1. **View → Tool Windows → Pin Manager → New pin**.
 2. We enter Lat `43.3468`, Lon `-6.7000`. The latitude is the same as Pin 1's, and the longitude is further west.
@@ -306,7 +294,7 @@ Once we entered the same min and max, **the images turned the same colour**. The
 The same two images with the common stretch: the unburnt ground is the same colour on 3 and 10 April; only the burn scar changes, blue on 10 April. Contains modified Copernicus Sentinel data (2026).
 ```
 
-And one more thing. A small dark blue patch east of the burn scar is already visible on 3 April, before our fire. With the common stretch it stands out more. We'll look at what it is in Lesson 6.2.
+And one more thing. A small dark blue patch east of the burn scar is already visible on 3 April, before our fire. With the common stretch it stands out more. We'll look at what it is next.
 
 ## If something goes wrong
 
@@ -317,7 +305,7 @@ And one more thing. A small dark blue patch east of the burn scar is already vis
 5. **SNAP won't accept the minus sign.** We type the minus as an ordinary hyphen `-`, and the decimal separator as a point.
 
 :::{tip} Did you know?
-In the statistics box, the 3 April image has Min = −0.1. That isn't a real reflectance. Those are pixels with no data: the file holds 0 there, and by the formula from Lesson 5.2, (0 − 1000) / 10000 = −0.1. Even the statistics faithfully show how the file is built.
+In the statistics box, the 3 April image has Min = −0.1. That isn't a real reflectance. Those are pixels with no data: the file holds 0 there, and by the formula that turns file numbers into reflectance, (0 − 1000) / 10,000 = −0.1. Even the statistics faithfully show how the file is built.
 :::
 
 :::{admonition} Your data
@@ -329,7 +317,7 @@ In the statistics box, the 3 April image has Min = −0.1. That isn't a real ref
 
 **New terms**
 
-- **Contrast stretch**: converting reflectance into screen brightness using two numbers, min and max. Example: with min 0.05 and max 0.35, a reflectance of 0.20 gives a brightness of 128.
+- **Contrast stretch**: converting reflectance into screen brightness using two numbers, min and max. Example: on 3 April, with min 0 and max 0.16 for B12, a reflectance of 0.1155 gives a brightness of 184.
 - **Histogram**: a graph of how many pixels in an image have each value. Example: in Colour Manipulation, a tall peak on the left is the dark pixels of water and shadow.
 - **Same stretch**: the same min and max for each band on all the images being compared. Example: B12 min 0, max 0.39 for 3 and 10 April.
 
@@ -357,7 +345,7 @@ That way the range holds the values from both images, and neither image has more
 3. Once the stretch is the same, can we measure the burn scar by its colour?
 
 :::{dropdown} Answer
-No. The stretch is only for the eye. For calculations we use the reflectance numbers themselves; in Chapter 8 we'll build an index from them.
+No. The stretch is only for the eye. For calculations we use the reflectance numbers themselves; later we'll build an index from them.
 :::
 
 
@@ -365,13 +353,13 @@ No. The stretch is only for the eye. For calculations we use the reflectance num
 
 1. **Understand:** why can't we compare 'before' and 'after' images by eye if the software has set the contrast for each one by itself?
 2. **Fix it:** 'On the 10 April image the unburnt slope is brighter, so its reflectance went up after the fire.' What's wrong?
-3. **One lesson back (5.3):** why do we use L2A rather than L1C to compare 'before' and 'after'?
+3. **Looking back:** why do we use L2A rather than L1C to compare 'before' and 'after'?
 
 The answers are on the [Solutions](../solutions.md) page.
 
 ## The open question
 
-With the same stretch, a dark blue patch is visible east of the burn scar, and it was already there on 3 April, before the fire. It looks like an older burn scar. Does it fall inside our frame, and could we mistake it for the burn scar of 6 April? We'll look at that in Lesson 6.2, and draw a quick outline of the burn scar there too.
+With the same stretch, a dark blue patch is visible east of the burn scar, and it was already there on 3 April, before the fire. It looks like an older burn scar. Does it fall inside our frame, and could we mistake it for the burn scar of 6 April? We'll look at that next, and also draw a quick outline of the burn scar.
 
 ---
 

@@ -10,7 +10,7 @@ The rules for choosing images are written down in advance. We know what the sate
 
 First, as always, let's write down what we expect.
 
-- **The 'after' image.** Most likely it's 8 April 2026: that's the image the 681 ha was outlined on, and in Chapter 1 we saw that it's clear over the burn scar. But the rule asks for the first clear image after the fire. So we need to check whether there's an earlier clear image, on 6 or 7 April, when the fire might still have been burning.
+- **The 'after' image.** Most likely it's 8 April 2026: that's the image the 681 ha was outlined on, and we've already seen that it's clear over the burn scar. But the rule asks for the first clear image after the fire. So we need to check whether there's an earlier clear image, on 6 or 7 April, when the fire might still have been burning.
 - **The 'before' image.** Here we know nothing. Asturias is often cloudy in spring, so we may have to go back several weeks from the fire.
 
 ## Step 1: Marking our area
@@ -52,19 +52,19 @@ Then we check 'before': from 5 April backwards, day by day, until we find the fi
 
 For the chosen date, we click 'Find products for current view' under the date. Copernicus Browser shows a list of the images that cover the screen. Each one has a long name, for example:
 
-S2B_MSIL2A_20260408T112119_N0511_R037_T29TPH_20260408T151234
+S2B_MSIL2A_20260403T112109_N0512_R037_T29TPJ_20260403T153931
 
-This name is the image's record sheet written as a single line. Let's take it apart (the numbers in the example are made up):
+This name is the image's record sheet written as a single line. Let's take it apart (this is our real 'before' image):
 
 | Part | What it means |
 |---|---|
 | S2B | satellite: Sentinel-2B |
 | MSIL2A | MSI instrument, processing level L2A |
-| 20260408T112119 | date and time of acquisition, GMT: 8 April 2026, 11:21:19 |
-| N0511 | processing version 05.11 |
+| 20260403T112109 | date and time of acquisition, UTC: 3 April 2026, 11:21:09 |
+| N0512 | processing version 05.12 |
 | R037 | relative orbit 37 |
-| T29TPH | tile 29TPH |
-| the last part | when the image was processed |
+| T29TPJ | tile 29TPJ |
+| the last part | when the image was processed: 3 April 2026, 15:39:31 |
 
 From this one name, anyone can find exactly the same image. So we always write the name down in full.
 
