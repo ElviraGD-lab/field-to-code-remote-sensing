@@ -43,6 +43,8 @@ project:
         - file: es/06-other-eyes/00-other-eyes.md
           children:
             - file: es/06-other-eyes/01-stretch.md
+            - file: es/06-other-eyes/02-earlier-burn.md
+            - file: es/06-other-eyes/03-quick-perimeter.md
         - file: es/solutions.md
     - title: English
       children:
@@ -63,6 +65,8 @@ project:
         - file: en/06-other-eyes/00-other-eyes.md
           children:
             - file: en/06-other-eyes/01-stretch.md
+            - file: en/06-other-eyes/02-earlier-burn.md
+            - file: en/06-other-eyes/03-quick-perimeter.md
         - file: en/solutions.md
 site:
   template: book-theme

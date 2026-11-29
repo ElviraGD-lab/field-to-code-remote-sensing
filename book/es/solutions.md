@@ -27,3 +27,15 @@ Respuestas a los ejercicios de cada lección.
 1. Porque una misma reflectancia, con distintos min y max, da un brillo distinto en pantalla. La diferencia de color puede ser una diferencia de ajustes, y no del terreno. En nuestro caso, la reflectancia de B12 en un punto fuera de lo quemado se diferenciaba en un 3 %, y la bombilla azul, 2,6 veces.
 2. El brillo en pantalla depende del estiramiento. Para hablar de reflectancia hay que mirar los números en **Pixel Info** o en **Pin Manager**. O, antes, poner el mismo estiramiento en las dos imágenes.
 3. En el L1C, la reflectancia del suelo lleva mezclada luz de la atmósfera, y cada día en una cantidad distinta. Entonces, parte de la diferencia entre fechas sería una diferencia de tiempo atmosférico. En el L2A esa aportación está eliminada.
+
+## Lección 6.2
+
+1. En una sola imagen solo se ve que ahora hay pocas plantas y mucho carbón o tierra desnuda. Puede ser una zona quemada antigua, una tierra arada o rocas. Una zona recién quemada es un sitio donde «antes» había una cosa y «después», otra. Hacen falta dos imágenes.
+2. La mancha ya salía azul antes del incendio, el 3 de abril. Y entre las dos fechas su B8A se ha multiplicado por 4, cuando en un incendio B8A baja. Así que ardió antes del 3 de abril.
+3. (2263 − 1000) / 10 000 = 0,1263. Desde 2022, a cada número del archivo se le suma un desplazamiento de 1000, y la reflectancia se multiplica por 10 000 para guardar números enteros. Nosotros restamos el desplazamiento y volvemos a dividir.
+
+## Lección 6.3
+
+1. El contorno está dibujado a mano, sobre una sola imagen y sin las islas sin quemar. Esta cifra no tiene estimación del error. La respuesta es una superficie con su intervalo de confianza, calculada con una muestra de puntos de control.
+2. 1 hectárea tiene 10 000 m², no 10 m². 7 136 220 / 10 000 ≈ 713,6 ha.
+3. El 43 % es la nubosidad de toda la escena, de 110 × 110 km. Las nubes estaban sobre el mar y la costa, y sobre lo quemado y el marco que lo rodea no había. Comprobamos las nubes donde trabajamos, no en toda la escena.
