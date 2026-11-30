@@ -27,21 +27,9 @@ project:
     - title: Español
       children:
         - file: es/index.md
-        - file: es/00-prologue.md
-        - file: es/00-how-to-read.md
-        - title: "Capítulo 1. Tres cifras de un mismo incendio"
-          children:
-            - file: es/01-three-figures/01-where-the-figures-come-from.md
-        - file: es/solutions.md
     - title: English
       children:
         - file: en/index.md
-        - file: en/00-prologue.md
-        - file: en/00-how-to-read.md
-        - title: "Chapter 1: Three figures for one fire"
-          children:
-            - file: en/01-three-figures/01-where-the-figures-come-from.md
-        - file: en/solutions.md
 site:
   template: book-theme
   options:
