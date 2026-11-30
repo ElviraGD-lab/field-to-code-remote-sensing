@@ -2,7 +2,7 @@
 
 Every input file of the project. Large files are not stored in this repository; with the name and the checksum below anyone can download the same file and confirm it is identical.
 
-Last update: 29 November 2026.
+Last update: 30 November 2026.
 
 ## Sentinel-2 products
 
@@ -52,5 +52,5 @@ Source: EFFIS burnt areas API, https://api.effis.emergency.copernicus.eu/rest/2/
 | Data | Source | For |
 |---|---|---|
 | Terrain model Copernicus DEM 30 m and PNOA MDT05 | Copernicus Data Space; CNIG download centre | slope illumination (Q1–Q3) |
-| Orthophoto of the 2026 national flight (PNOA) | CNIG download centre, when published | reference data (validation protocol) |
+| Orthophoto of the 2026 national flight (PNOA; flight 5 July – 19 September 2026, production pending on 30 November 2026) | CNIG download centre, when published | reference data (validation protocol) |
 | Sentinel-2 series February–November 2026 and 2023–2025 over the seven fires | Google Earth Engine, collection `COPERNICUS/S2_SR_HARMONIZED` | Q2 |

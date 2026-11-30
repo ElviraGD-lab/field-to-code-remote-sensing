@@ -29,15 +29,15 @@ Unclear units are reported. The area is computed twice, counting them once as bu
   1. *inside*: units more than 60 m inside the quick outline;
   2. *edge*: units within 60 m of the quick outline, on either side (three pixels each way);
   3. *outside*: the rest of the study area.
-- **Sample size:** computed from the areas of the three strata with equation 13 of Olofsson et al. (2014) for a target standard error of overall accuracy of 0.02, with at least 75 units in each stratum. The stratum areas, the assumed accuracies, the resulting sizes and the random seed are recorded in `decisions.md` before the draw.
+- **Sample size:** computed from the areas of the three strata with the sample-size formula for stratified random sampling given by Olofsson et al. (2014), for a target standard error of overall accuracy of 0.02, with at least 75 units in each stratum. The stratum areas, the assumed accuracies, the resulting sizes and the random seed are recorded in `decisions.md` before the draw.
 - **The sample file** (unit centre coordinates, stratum, no labels) is committed to `results/` before any unit is labelled.
 
 ## 4. Reference data
 
 For each unit the label comes from the best source available, in this order, and the source is recorded:
 
-1. **Aerial orthophoto of the 2026 national flight** (PNOA, flight over Asturias dated 5 July 2026 in the PNOA project status table), when it is published. It was flown three months after the fire: charred shrub stems and bare ground are expected to be still visible, new grass may hide lightly burnt ground. This limit is reported.
-2. **PlanetScope images** (about 3 m) of April 2026, if access is granted.
+1. **Aerial orthophoto of the 2026 national flight** (PNOA; flight over Asturias from 5 July to 19 September 2026 according to the PNOA project status table), if it is published by the time the units are labelled. It was flown three to five months after the fire: charred shrub stems and bare ground are expected to be still visible, new grass may hide lightly burnt ground. This limit is reported.
+2. **PlanetScope images** (about 3 m) of April 2026, if access has been granted by the time the units are labelled.
 3. **Sentinel-2 10 m bands** of 3, 8, 10 and 20 April 2026, in true colour and in false colour. This is the same sensor as the map, so it is not independent; units labelled only from this source are flagged, and the accuracy is also reported without them.
 
 ## 5. Labelling
@@ -79,4 +79,4 @@ The visit takes place eight months after the fire: it cannot measure burn severi
 
 ## Changes
 
-None yet.
+**30 November 2026 (before the sample is drawn).** Flight dates of the 2026 orthophoto completed from the PNOA status table; the rule for choosing the reference source made explicit: the best source available on the day the labelling starts is used, and that day and the sources available are recorded in `decisions.md`.

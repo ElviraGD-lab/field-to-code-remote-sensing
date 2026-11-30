@@ -18,8 +18,8 @@ Usage:
 import glob
 import sys
 
-import cv2
 import numpy as np
+import rasterio
 
 QUANTIFICATION = 10000.0  # digital number per unit of reflectance
 OFFSET = -1000.0          # radiometric offset, processing baseline 04.00 and later
@@ -30,10 +30,8 @@ def read(pattern):
     files = glob.glob(pattern)
     if len(files) != 1:
         sys.exit(f"expected one file for {pattern}, found {len(files)}")
-    band = cv2.imread(files[0], cv2.IMREAD_UNCHANGED)
-    if band is None:
-        sys.exit(f"cannot read {files[0]}")
-    return band.astype(np.float64)
+    with rasterio.open(files[0]) as src:
+        return src.read(1).astype(np.float64)
 
 
 def reflectance(dn):
