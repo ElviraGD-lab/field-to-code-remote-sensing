@@ -10,7 +10,7 @@ Book 2 of the *From Field to Code* series. Written in Spanish and English.
 
 **The series:** https://elviragd-lab.github.io
 
-> Status: work in progress (started November 2026).
+> Status: work in progress (started November 2026). Lessons are published as the project moves forward.
 
 ## The question
 
