@@ -1,6 +1,6 @@
 # Analysis plan (written before any burn-area or time-series computation)
 
-Version 1, 19 November 2026; last change 29 November 2026 (see *Changes*: Q2 reworded, Q3 redesigned). Image selection criteria were recorded on 10 November 2026 (`image-selection-criteria.md`). Any later change is listed under *Changes* with its date and reason, and results are reported under both the original and the changed plan.
+Version 1, 19 November 2026; last change 30 November 2026 (see *Changes*: Q2 reworded, Q3 method). Image selection criteria were recorded on 10 November 2026 (`image-selection-criteria.md`). Any later change is listed under *Changes* with its date and reason, and results are reported under both the original and the changed plan.
 
 ## Questions
 
@@ -59,6 +59,15 @@ Any of these is a result and will be reported with numbers: the fading is mostly
 No field severity data straight after the fire (we study the spectral trace, not severity); April cloudiness leaves gaps; 20 m pixels blur edges and small unburnt islands; seven fires of one spring are not a regional sample; field points near paths are a biased sample.
 
 ## Changes
+
+**30 November 2026 — Q3 method fixed (before any illumination computation).** The Sen2Cor stand-alone processor (version 2.12.04) is distributed for Windows and Linux only, and our computer runs macOS. The two-run comparison of 29 November (item 4) is therefore not possible, and Q3 uses this method instead:
+
+1. For each band, the ratio L2A / L1C is computed on near-flat ground (slope below 5°) inside the window around the burn. There the terrain correction has almost nothing to correct, so this ratio is the effect of the atmospheric correction alone. Its median is the *atmospheric factor* of the band, and its spread (5th to 95th percentile) is the uncertainty of that factor.
+2. On sloping ground, the ratio L2A / L1C divided by the atmospheric factor is the *terrain factor*: what the terrain correction did to that pixel.
+3. The terrain factor is reported per class of slope illumination cos i, for unburnt heath, burnt ground and invariant surfaces, for B8A and B12, together with the difference NBR(L2A) − NBR(L1C).
+4. Over-correction is reported if, for the same cover, L2A reflectance in the lowest illumination class exceeds that on near-flat ground by more than the spread between near-flat pixels (criterion unchanged).
+
+Limit: the atmospheric factor is assumed constant over the window; it changes with altitude, so near-flat pixels are compared within the same altitude band (steps of 200 m), and the number of near-flat pixels per band is reported.
 
 **29 November 2026 — review of the plan (before any burn-area, illumination or time-series computation).** Reasons and details are in `decisions.md`.
 

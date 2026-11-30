@@ -2,6 +2,28 @@
 
 Dated record of the decisions and findings of the project, newest first. Each entry says what was decided, why, and where it is written down. A finding marked *screening* or *sketch* is not a result.
 
+## 30 November 2026 — open points of 29 November closed
+
+**Sen2Cor.** The stand-alone processor 2.12.04 has installers for Windows and Linux only (https://step.esa.int/main/snap-supported-plugins/sen2cor/sen2cor-v2-12/); our computer runs macOS and has no container software. Q3 therefore separates the atmospheric and the terrain correction with near-flat ground as the reference. → `analysis-plan.md`, *Changes*, 30 November.
+
+**Reference data for the accuracy assessment.** PNOA status table: flight over Asturias from 5 July to 19 September 2026, 0.20 m, production pending; no orthophoto of 2026 is published yet. Rule: on the day the labelling starts we use the best source then available, in the order of the validation protocol, and record it here. → `validation-protocol.md`, *Changes*.
+
+**Bibliographic records confirmed.**
+- Han, L. et al. (2026). An Improved Framework for Forest Fire Severity Assessment in Mountainous Areas Based on the dNBR Index: A Case Study from Central Yunnan, China. *Remote Sensing* 18(8), 1118. https://doi.org/10.3390/rs18081118
+- Silva-Cardoza, A. I. et al. (2022). Evaluating a New Relative Phenological Correction and the Effect of Sentinel-Based Earth Engine Compositing Approaches to Map Fire Severity and Burned Area. *Remote Sensing* 14(13), 3122. https://doi.org/10.3390/rs14133122
+- Rodríguez-Puerta, F. et al. (2024). Five-Year Evaluation of Sentinel-2 Cloud-Free Mosaic Generation Under Varied Cloud Cover Conditions in Hawai'i. *Remote Sensing* 16(24), 4791. https://doi.org/10.3390/rs16244791
+- Morresi, D. et al. (2022). Mapping burn severity in the western Italian Alps through phenologically coherent reflectance composites derived from Sentinel-2 imagery. *Remote Sensing of Environment*. https://doi.org/10.1016/j.rse.2021.112800
+- An optical satellite-based analysis of phenology and post-fire vegetation recovery in UK upland moorlands (2024). *Environmental and Sustainability Indicators*. https://doi.org/10.1016/j.indic.2024.100492
+- Verbyla, Kasischke, Hoy (2008): *International Journal of Wildland Fire* 17(4), 527–534. Stehman (2014): *International Journal of Remote Sensing* 35, 4923–4939.
+
+**Law.** Ley 43/2003 de Montes, article 50: change of forest use of burnt forest land is forbidden for at least 30 years (wording introduced by Ley 10/2006).
+
+**Same-season images.** The processing outline of the Normalized Burn Ratio method (FIREMON, Landscape Assessment) asks that pre-fire and post-fire scenes match phenologically as far as possible.
+
+**Overlap with the 2017 burn recomputed.** EFFIS burnt area 10242 (April 2017) covers 44.4% of burnt area 294223 (2026): 312.9 of 704.0 ha on a 5 m grid.
+
+**Screening script.** `code/screen_l1c_l2a.py` now reads the bands with `rasterio`; the run on our computer reproduces the numbers of 29 November.
+
 ## 29 November 2026 — review of the whole plan
 
 **Q2 reworded.** A comparison with the same day of earlier years removes the seasonal change of illumination and the normal seasonal change of vegetation together; it cannot give the share of illumination alone. Q2 now asks how much of the fading is seasonal background and how much is recovery after the fire; the role of slope illumination becomes a secondary question answered by illumination classes. The seasonal background is taken from all clear observations of 2023–2025, with the same-day comparison kept as the simple version. → `analysis-plan.md`, *Changes*.
@@ -33,10 +55,7 @@ Dated record of the decisions and findings of the project, newest first. Each en
 - Jahanianfard et al. (2025): dNBR falls by 0.0009 for each added day between fire and image; after 110 days the loss exceeds 0.1. https://doi.org/10.5194/essd-17-4957-2025
 - Olofsson et al. (2014), Stehman (2014), Verbyla et al. (2008), Veraverbeke et al. (2010): bibliographic records confirmed.
 
-**Still open.**
-- Bibliographic records of Han et al. (2026), Silva-Cardoza et al. (2022), Rodríguez-Puerta et al. (2024), Labenski et al. (2024) and Morresi et al. (2022) are not yet confirmed; none is cited until it is.
-- Whether the Sen2Cor stand-alone processor runs on our computer (needed for the clean Q3 comparison).
-- Publication date of the 2026 orthophoto.
+The points left open on this day were closed on 30 November 2026 (entry above).
 
 ## 29 November 2026 — quick outline (sketch)
 
