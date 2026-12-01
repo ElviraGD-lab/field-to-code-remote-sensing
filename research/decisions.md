@@ -2,6 +2,24 @@
 
 Dated record of the decisions and findings of the project, newest first. Each entry says what was decided, why, and where it is written down. A finding marked *screening* or *sketch* is not a result.
 
+## 1 December 2026 — questions redefined; field visit cancelled; tools
+
+**Fire history of the slope.** In the attributes of all EFFIS burnt areas of Asturias (retrieved 19 November 2026), the bounding boxes of these records intersect the bounding box of the 2026 burn (294223): 248890 (9 August 2005, 34 ha), 8736 (30 March 2012, 1,106 ha), 10242 (20 April 2017, 758 ha), 11461 (15 October 2017, 46 ha), 45519 (18 November 2020, 21 ha), 48042 and 48043 (24 March 2021, 12 and 46 ha), 48685 (3 April 2021, 43 ha), 201504 (2 January 2022, 29 ha), 201501 (7 May 2022, 2 ha), 214237 (29 March 2023, 1,178 ha). A bounding box is larger than the outline: this is a list of candidates. The outlines intersected so far are those of 2017 (44.4%) and 2023 (1%).
+
+**Images for the history exist.** Copernicus Data Space catalogue, queried 1 December 2026 for tile T29TPJ, relative orbit R037, level L2A: spring 2017 — 26 March, 5, 10, 15, 25 and 30 April, 5, 15 and 20 May; 2016 — 10 and 20 April; 2018 to 2025 — six to nine products each year between 25 March and 25 April. Cloud cover over the area of interest not yet checked.
+
+**New questions.** Q1 kept and reduced; Q2 time since the last fire; Q3 years of spectral recovery after 2017; Q4 trace of the 2026 fire by time since the last fire. → `analysis-plan.md`, *Changes*, 1 December.
+
+**Literature read so far (abstracts only; full records to be confirmed here before they are cited in the book).** Fernández-Guisuraga et al. (2023), *Fire Ecology*: higher RBR in reburnt areas of the western Mediterranean Basin after fire-free periods of 10–15 years, with pre-fire fuel density from LiDAR. Fernández-Guisuraga et al. (2024), *Fire Ecology*: prescribed burning lowers the RBR of the next wildfire in shrublands of Portugal by about 24%, for about five years. Beltrán-Marcos et al. (2024), *Fire Ecology*: in Atlantic sites of Spain, frequent earlier fires of low to moderate severity go with a dominance of fire-prone shrublands. Saberi et al. (2023), *Fire Ecology*: satellite severity indices read differently in short-interval reburns. We did not find a measurement of this kind for the Atlantic heathlands of Asturias; three database queries are not a literature review.
+
+**Withdrawn.** The series of seven fires (Q2 of version 1) and the terrain-correction question (Q3 of version 1). No result existed for either.
+
+**Field visit cancelled.** It could not measure severity eight months after the fire, could not date earlier fires, and its points did not enter the area estimate.
+
+**Tools and formats.** Main tool: QGIS 4.2.2. Checked on our installation: it has no k-means for rasters (its k-means works on vector points), so the unsupervised classification is made in SNAP and exported. Results are stored as GeoTIFF (OGC standard; the cloud-optimised profile is an OGC standard since July 2023, https://docs.ogc.org/is/21-026/21-026.html) and GeoPackage, which QGIS, SNAP, ArcGIS and GDAL-based code all open.
+
+**Reference data.** Access to PlanetScope images is being requested through the Education and Research programme; the order of sources in the validation protocol is unchanged.
+
 ## 30 November 2026 — open points of 29 November closed
 
 **Sen2Cor.** The stand-alone processor 2.12.04 has installers for Windows and Linux only (https://step.esa.int/main/snap-supported-plugins/sen2cor/sen2cor-v2-12/); our computer runs macOS and has no container software. Q3 therefore separates the atmospheric and the terrain correction with near-flat ground as the reference. → `analysis-plan.md`, *Changes*, 30 November.

@@ -14,9 +14,9 @@ Book 2 of the *From Field to Code* series. Written in Spanish and English.
 
 ## The question
 
-On 6 April 2026 a wildfire burned the hills near Bustantigo, between Allande and Tineo (Asturias, Spain). Three public sources give three different burnt areas. How much really burned, how sure can we be, and how long does a satellite still "see" the fire?
+On 6 April 2026 a wildfire burned the hills near Bustantigo, between Allande and Tineo (Asturias, Spain). It was not the first fire on this slope: almost half of the burn had already burned in April 2017, and public records list more fires here since 2005. How much burned this time, how far can the map be trusted, how many years does the heath take to recover, and does ground that burned a few years ago burn differently?
 
-We answer it step by step with Sentinel-2 images, free platforms and one day of field work. No previous knowledge of remote sensing, physics or programming is needed: everything is explained when it is first used, including the dead ends.
+We answer it step by step with Sentinel-2 images and free tools. No previous knowledge of remote sensing, physics or programming is needed: everything is explained when it is first used, including the dead ends.
 
 ## The series
 
