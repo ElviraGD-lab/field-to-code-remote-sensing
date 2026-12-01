@@ -177,7 +177,7 @@ It will be like this after every lesson: what we did, which files appeared, whic
 
 ## Worth knowing
 
-The boundary between UTM zones runs right through Asturias. Zone 29 ends at the meridian 6° west [4], and that meridian crosses the region from north to south. Our slope (6.67° W) is in zone 29. Oviedo (5.84° W) is already in zone 30. Two places in one region live in different coordinate reference systems, and a map assembled from data of both halves without attention to this will drift apart by hundreds of kilometres.
+The boundary between UTM zones runs right through Asturias. Zone 29 ends at the meridian 6° west [4], and that meridian crosses the region from north to south. Our slope (6.67° W) is in zone 29. Oviedo (5.85° W) [6] is already in zone 30. Two places in one region live in different coordinate reference systems, and a map assembled from data of both halves without attention to this will drift apart by hundreds of kilometres.
 
 That is why we look at the button in the bottom right corner from the first lesson.
 
@@ -241,10 +241,10 @@ Take the folders and the naming rule as they are: they do not depend on the plac
 
 ## Three exercises
 
-1. Calculate the UTM zone and the EPSG code for Oviedo, longitude 5.84° W. Do not change the project.
+1. Calculate the UTM zone and the EPSG code for Oviedo, longitude 5.85° W. Do not change the project.
 
    :::{dropdown} Answer
-   `lon = -5.84`; `(-5.84 + 180) / 6 = 29.03`; we drop the fractional part – `29`; plus one – zone `30`; `EPSG = 32600 + 30 = 32630`.
+   `lon = -5.85`; `(-5.85 + 180) / 6 = 29.03`; we drop the fractional part – `29`; plus one – zone `30`; `EPSG = 32600 + 30 = 32630`.
    :::
 
 2. The prologue says that the EFFIS database for Asturias holds 2,693 burn scars, 290 of them in Allande and Tineo. What share is that?
@@ -276,3 +276,4 @@ Take the folders and the naming rule as they are: they do not depend on the plac
 3. European Forest Fire Information System (EFFIS). Burnt areas database, record 294223. <https://forest-fire.emergency.copernicus.eu> – downloaded 19 November 2026.
 4. EPSG:32629, WGS 84 / UTM zone 29N. <https://epsg.io/32629> – accessed 1 December 2026.
 5. QGIS Documentation. User Manual: Opening Data. <https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/opening_data.html> – accessed 1 December 2026.
+6. Instituto Geográfico Nacional. Red de Nivelación de Alta Precisión, línea 403, señal NP1997 (Oviedo): 5° 50′ 52″ W, 43° 21′ 42″ N (ETRS89). <https://datos-geodesia.ign.es/REDNAP/Lin00403/Lin00403.pdf> – accessed 1 December 2026.
