@@ -27,9 +27,19 @@ project:
     - title: Español
       children:
         - file: es/index.md
+        - file: es/00-prologue.md
+        - file: es/00-how-to-work.md
+        - title: "1. El incendio y la pregunta"
+          children:
+            - file: es/01-fire-and-question/01-workplace.md
     - title: English
       children:
         - file: en/index.md
+        - file: en/00-prologue.md
+        - file: en/00-how-to-work.md
+        - title: "1. The fire and the question"
+          children:
+            - file: en/01-fire-and-question/01-workplace.md
 site:
   template: book-theme
   options:

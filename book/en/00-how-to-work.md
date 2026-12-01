@@ -1,0 +1,96 @@
+---
+title: "How to work with this book"
+---
+
+## What the book gives
+
+By the last lesson you will have three things.
+
+**Understanding.** What a satellite image really is: not a picture but a table of measurements of reflected light. What each band measures, where the numbers in the file come from, what the atmosphere does to them and why the same slope looks different in two images.
+
+**Skill.** To find the right image and explain why this one was chosen. To calculate an index, build a map, check it against independent data and state the area together with its margin of error. To compare several years and separate real change from noise.
+
+**A finished project.** The map of the 2026 burn scar near Bustantigo, the map of the slope's past fires and the answer to the question of the prologue. All of it can be shown: files, maps, numbers and the path by which they were obtained.
+
+And one more thing that does not show in the table of contents: the habit of working so that the result can be defended. The question first, then the data; the criterion first, then the calculation; every number with its source.
+
+## What the book does not give
+
+- **Programming.** Here everything is done by hand in ready-made programs. This is deliberate: first we need to understand what happens to the image, and only then hand it over to code. The same path in code is in the book *Cloud Native*.
+- **The whole of remote sensing.** Radar images, thermal bands, hyperspectral imaging, neural networks – these are outside the book. We take a solid foundation and what the project needs.
+- **A statistics course.** We apply the sample and the confidence interval and explain them just enough to understand every step. The detail is in the book *Spatial Statistics*.
+- **A "click here" recipe.** If you need a burn scar map in ten minutes, there are ready-made instructions online. This book is for those who want to understand why the map came out as it did and whether it can be trusted.
+
+## What you need to know beforehand
+
+How to use a computer: folders, files, a browser, installing programs. School mathematics: percentages, fractions, the graph of a function. English at the level of button names.
+
+Experience with maps is useful but not required. We explain physics, terms and programs from scratch at the moment they are needed.
+
+## What you need to have
+
+| What | What for | Price |
+|---|---|---|
+| A computer with Windows, macOS or Linux | all the work | — |
+| About 20 GB of free space | one image takes roughly 1 GB, and the project will collect about fifteen of them; this is an estimate | — |
+| QGIS 4.4 or newer | maps, terrain, indices, areas, the sample | free |
+| SNAP | one step: classification of an image | free |
+| A browser and a Copernicus Data Space account | to search for, view and download images | free |
+
+The book was written on a MacBook with an Intel processor. Where a step looks different on Windows or Linux, the lesson says so directly, in a line marked "Windows / Linux".
+
+Nothing needs to be installed yet. Installing the programs, the project folders and the routine for saving work are the first lesson.
+
+## How a lesson is organised
+
+One lesson is one topic, covered in full. A lesson can be read on its own: everything its steps need is explained in the lesson itself, even if it came up before. We repeat on purpose – that is how things are remembered.
+
+Every lesson has the same parts:
+
+- **Where we are** – what the project already has and what we do now.
+- **What we will have at the end** – one result: a file, a map, a table or a number.
+- **The main part** – step by step. Before a calculation, the data that go into it are written out. After a step comes a check: what the result should be.
+- **Worth knowing** – a story or a fact on the topic.
+- **Programmer's tips** – techniques that save time and protect against losing work.
+- **New terms** – every word with a simple explanation.
+- **Possible mistakes** – what usually goes wrong and how to fix it.
+- **Try it on your own data** – where in this lesson to put in your own fire and your own image.
+- **Three questions** – to think over, about the most important things in the lesson.
+- **Three exercises** – one on the topic of the lesson and two on earlier ones, so that nothing is forgotten.
+- **Sources** – everything we used, with links.
+
+The answers to the questions and exercises are hidden under a button. Try on your own first.
+
+## How to learn so that it works
+
+**Do it, don't read it.** Open the program and repeat every step. A lesson that was read is forgotten in a week; a lesson that was done stays.
+
+**Compare the numbers.** After every step we give a number or a picture for checking. If you got something different, do not go on; look in "Possible mistakes". A mismatch almost always means one of three things: a different file, a different coordinate reference system, a skipped step.
+
+**Save as in the lesson.** Our file and folder names are not random: ten lessons later you will find the layer you need in a second.
+
+**Then take your own fire.** The best way to check that you have understood is to walk the same path in another place. Every lesson says what to change for that.
+
+**Do not be afraid of mistakes.** Our own are left in the book. A mistake whose cause you found yourself teaches more than three successful steps.
+
+## What you can take from the repository
+
+The book and all the project materials are openly available: <https://github.com/ElviraGD-lab/field-to-code-remote-sensing>
+
+| Folder | What is in it |
+|---|---|
+| `research/analysis-plan.md` | the project's questions, methods and criteria, written down before the calculations; all changes with date and reason |
+| `research/decisions.md` | the log of decisions and findings |
+| `research/data-register.md` | the list of all source files with checksums: with it you can download exactly the same images |
+| `research/validation-protocol.md` | how the map is checked |
+| `research/code/`, `research/results/` | calculations and tables behind the published numbers; added to as the book goes on |
+
+The images themselves are not in the repository: they are too large. The lessons show how to download them from the original source.
+
+The text and figures of the book can be used under the CC BY 4.0 licence, the code under the Apache 2.0 licence. This means: take them, change them, teach from them – with credit to the author.
+
+## If you find a mistake
+
+Write to us: <https://github.com/ElviraGD-lab/field-to-code-remote-sensing/issues/new>
+
+So that we can sort it out quickly, name the lesson and the language, quote the place with the mistake and, if a step does not work, tell us what you did, the full text of the error message, your system and the version of the program. Every correction helps everyone who comes after you.
