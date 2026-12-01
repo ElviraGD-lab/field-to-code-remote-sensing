@@ -49,7 +49,7 @@ La cuarta pregunta tiene una comprobación que puede fallar. Si nuestra ladera s
 
 **A quienes responden de los incendios en la región.** Si el fuego anterior protege una parcela cinco años y después deja de hacerlo, ese número es el intervalo con el que tiene sentido planificar quemas y desbroces, y una pista de qué parcelas junto a los pueblos están ya «maduras».
 
-**A quienes vigilan el terreno después del incendio.** La ley de montes española prohíbe cambiar el uso del suelo forestal quemado durante al menos 30 años [7]. Para eso hace falta el mapa «dónde y cuándo ardió por última vez»; lo haremos.
+**A quienes vigilan el terreno después del incendio.** La ley de montes española prohíbe cambiar el uso del suelo forestal quemado durante al menos 30 años; solo admite excepciones si el cambio estaba previsto antes del incendio o si lo exige un interés público reconocido por una ley propia [7]. Para eso hace falta el mapa «dónde y cuándo ardió por última vez»; lo haremos.
 
 **A quienes hacen mapas de zonas quemadas.** La zona quemada se localiza por la diferencia entre las imágenes de antes y de después del incendio. Pero en una parcela que ha ardido hace poco ya había poca vegetación antes del incendio; por tanto, la diferencia es menor, y un mapa con un único umbral general puede dejarse parte del reincendio. Si es así, las superficies se subestiman justo donde más a menudo arde. Es una suposición nuestra; la comprobaremos con un número.
 
@@ -92,6 +92,6 @@ Empezamos por donde empieza cualquier trabajo de ingeniería: abrimos la fuente 
 4. Fernández-Guisuraga, J. M., Fernandes, P. M. (2024). Prescribed burning mitigates the severity of subsequent wildfires in Mediterranean shrublands. *Fire Ecology* 20. https://doi.org/10.1186/s42408-023-00233-z
 5. Beltrán-Marcos, D., Suárez-Seoane, S., Fernández-Guisuraga, J. M., Azevedo, J. C., Calvo, L. (2024). Fire regime attributes shape pre-fire vegetation characteristics controlling extreme fire behavior under different bioregions in Spain. *Fire Ecology* 20. https://doi.org/10.1186/s42408-024-00276-w
 6. Saberi, S. J., Harvey, B. J. (2023). What is the color when black is burned? Quantifying (re)burn severity using field and satellite remote sensing indices. *Fire Ecology* 19, 24. https://doi.org/10.1186/s42408-023-00178-3
-7. Ley 43/2003, de 21 de noviembre, de Montes, artículo 50. Boletín Oficial del Estado, <https://www.boe.es>
+7. Ley 43/2003, de 21 de noviembre, de Montes, artículo 50. Boletín Oficial del Estado, <https://www.boe.es/buscar/act.php?id=BOE-A-2003-21339>
 
-Fuentes 3–6 consultadas el 1 de diciembre de 2026.
+Fuentes 3–7 consultadas el 1 de diciembre de 2026.

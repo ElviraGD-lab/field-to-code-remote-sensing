@@ -49,7 +49,7 @@ The fourth question has a test that can fail. If our slope behaves like the Port
 
 **Those responsible for fires in the region.** If a past fire protects a patch for five years and then stops, that number is the interval at which it makes sense to plan prescribed burns and clearing, and a hint as to which patches near the villages are already "ripe".
 
-**Those who watch over the land after a fire.** Spanish forest law forbids changing the use of burnt forest land for at least 30 years [7]. This needs a map of "where and when it last burnt" – we will build it.
+**Those who watch over the land after a fire.** Spanish forest law forbids changing the use of burnt forest land for at least 30 years; exceptions are allowed only if the change was planned before the fire or if a public interest recognised by a separate law requires it [7]. This needs a map of "where and when it last burnt" – we will build it.
 
 **Those who make burn scar maps.** A burn scar is found from the difference between the images before and after the fire. But on a patch that burnt recently there was little vegetation even before the fire – so the difference is smaller, and a map with one common threshold may miss part of a reburn. If so, areas are underestimated exactly where it burns most often. This is our assumption; we will test it with a number.
 
@@ -92,6 +92,6 @@ We begin where any engineering work begins: we open the source and check what is
 4. Fernández-Guisuraga, J. M., Fernandes, P. M. (2024). Prescribed burning mitigates the severity of subsequent wildfires in Mediterranean shrublands. *Fire Ecology* 20. https://doi.org/10.1186/s42408-023-00233-z
 5. Beltrán-Marcos, D., Suárez-Seoane, S., Fernández-Guisuraga, J. M., Azevedo, J. C., Calvo, L. (2024). Fire regime attributes shape pre-fire vegetation characteristics controlling extreme fire behavior under different bioregions in Spain. *Fire Ecology* 20. https://doi.org/10.1186/s42408-024-00276-w
 6. Saberi, S. J., Harvey, B. J. (2023). What is the color when black is burned? Quantifying (re)burn severity using field and satellite remote sensing indices. *Fire Ecology* 19, 24. https://doi.org/10.1186/s42408-023-00178-3
-7. Ley 43/2003, de 21 de noviembre, de Montes, artículo 50. Boletín Oficial del Estado, <https://www.boe.es>
+7. Ley 43/2003, de 21 de noviembre, de Montes, artículo 50. Boletín Oficial del Estado, <https://www.boe.es/buscar/act.php?id=BOE-A-2003-21339>
 
-Sources 3–6 accessed 1 December 2026.
+Sources 3–7 accessed 1 December 2026.
