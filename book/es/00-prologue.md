@@ -6,6 +6,8 @@ title: "Prólogo. La ladera que vuelve a arder"
 
 El 6 de abril de 2026, en las montañas del occidente de Asturias, junto al pueblo de Bustantigo, entre los municipios de Allande y Tineo, empezó un incendio. El sistema europeo EFFIS lo registró con el número 294223: inicio a las 01:30, superficie de 700 hectáreas [1]. En la base de datos de EFFIS es la mayor zona quemada de Asturias en 2026.
 
+![La zona quemada de Bustantigo en la imagen Sentinel-2 del 10 de abril de 2026, vista SWIR: lo quemado, en marrón oscuro; la vegetación viva, en verde. La mancha oscura de la derecha, junto a La Cebedal, es otra zona quemada, anterior. Contiene datos modificados de Copernicus Sentinel (2026).](../images/ch00-prologue-swir-2026-04-10.jpg)
+
 El bosque casi no sufrió. Según el registro de EFFIS, el bosque de frondosas es alrededor del 1 % de la superficie quemada; el 99 % restante está asignado a la clase «otras tierras naturales»: no es bosque ni son cultivos [1]. En Asturias así son las laderas de montaña cubiertas de matorral y hierba. Qué crece allí exactamente lo determinaremos en la primera parte del libro; de momento llamaremos a este sitio brezal.
 
 La pregunta habitual después de un incendio es cuánto se ha quemado. La responderemos. Pero cuando abrimos la historia de esta ladera, la pregunta resultó ser otra.

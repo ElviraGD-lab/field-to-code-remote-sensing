@@ -6,6 +6,8 @@ title: "Prologue. The slope that burns again"
 
 On 6 April 2026 a fire started in the mountains of western Asturias, near the village of Bustantigo, between the municipalities of Allande and Tineo. The European system EFFIS recorded it under number 294223: start at 01:30, area 700 hectares [1]. In the EFFIS database it is the largest burn scar in Asturias for 2026.
 
+![The burn scar near Bustantigo in the Sentinel-2 image of 10 April 2026, SWIR view: burnt ground is dark brown, living vegetation green. The dark patch on the right, near La Cebedal, is another, earlier burn scar. Contains modified Copernicus Sentinel data (2026).](../images/ch00-prologue-swir-2026-04-10.jpg)
+
 The forest was hardly affected. According to the EFFIS record, broadleaved forest makes up about 1% of the burnt area; the other 99% is assigned to the class "other natural land": neither forest nor fields [1]. In Asturias this is what mountain slopes under shrubs and grass look like. What exactly grows there we will establish in the first part of the book; for now we will call this place heath.
 
 The usual question after a fire is how much burnt. We will answer it. But when we opened the history of this slope, the question turned out to be a different one.
