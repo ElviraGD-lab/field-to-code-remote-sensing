@@ -79,4 +79,6 @@ The visit takes place eight months after the fire: it cannot measure burn severi
 
 ## Changes
 
+**1 December 2026 (before the sample is drawn).** The field visit is cancelled and section 6 no longer applies: eight months after the fire it cannot measure severity, and its points, chosen by access, never entered the area estimate. Three maps are assessed with the same sample: the dNBR threshold, the RBR threshold and the unsupervised classification. Access to PlanetScope images is being requested.
+
 **30 November 2026 (before the sample is drawn).** Flight dates of the 2026 orthophoto completed from the PNOA status table; the rule for choosing the reference source made explicit: the best source available on the day the labelling starts is used, and that day and the sources available are recorded in `decisions.md`.

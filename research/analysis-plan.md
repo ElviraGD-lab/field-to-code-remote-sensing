@@ -1,6 +1,8 @@
 # Analysis plan (written before any burn-area or time-series computation)
 
-Version 1, 19 November 2026; last change 30 November 2026 (see *Changes*: Q2 reworded, Q3 method). Image selection criteria were recorded on 10 November 2026 (`image-selection-criteria.md`). Any later change is listed under *Changes* with its date and reason, and results are reported under both the original and the changed plan.
+Version 1, 19 November 2026; last change 1 December 2026 (see *Changes*: questions redefined). Image selection criteria were recorded on 10 November 2026 (`image-selection-criteria.md`). Any later change is listed under *Changes* with its date and reason, and results are reported under both the original and the changed plan.
+
+> From 1 December 2026 the questions, methods and checks of the project are those of the entry of 1 December 2026 under *Changes*. The sections from *Questions* to *Limits stated in advance* are kept below as they stood on 30 November 2026, for the record.
 
 ## Questions
 
@@ -59,6 +61,31 @@ Any of these is a result and will be reported with numbers: the fading is mostly
 No field severity data straight after the fire (we study the spectral trace, not severity); April cloudiness leaves gaps; 20 m pixels blur edges and small unburnt islands; seven fires of one spring are not a regional sample; field points near paths are a biased sample.
 
 ## Changes
+
+**1 December 2026 — questions redefined (before any burn-area, illumination or time-series computation).** Reasons and details are in `decisions.md`.
+
+*Why.* The attributes of the EFFIS burnt areas of Asturias (file listed in `data-register.md`) show that the bounding boxes of eleven earlier burnt areas, from 2005 to 2023, intersect the bounding box of the 2026 burn. Among them are the burnt areas of March 2012 (1,106 ha), April 2017 (758 ha) and January 2022 (29 ha). Two outlines have been intersected so far: the 2017 burn covers 44.4% of the 2026 burn, the 2023 burn 1%. The slope therefore holds patches with a different time since the last fire, inside one fire and one pair of images. The project now asks whether, and for how long, an earlier fire changes the trace of the next one.
+
+*Questions from this date.*
+
+- **Q1 (kept, reduced).** What area burned in the fire of 6 April 2026 at Bustantigo, mapped from the pair of 3 and 10 April 2026 in three ways (dNBR threshold, RBR threshold, unsupervised k-means classification), how accurate is each map, and what is the burnt area with a 95% confidence interval (`validation-protocol.md`)? The dependence on slope illumination is reported as accuracy per illumination class; this replaces the three area computations of version 1.
+- **Q2 (new).** What share of the 2026 burn had burned before, and when? Result: a map of time since the last fire. Sources: EFFIS burnt areas since 2000; VIIRS active-fire detections 2012–2025 as an independent check; our own Sentinel-2 map of the April 2017 fire, made with the method of Q1.
+- **Q3 (new).** How many years after the fire of April 2017 did the NBR of the burnt heath return to the level of neighbouring unburnt heath? Data: one clear image per year, late March to April, 2016–2026, relative orbit R037. Compared: ground burnt in 2017 and not burnt again before 2026, against unburnt control of the same illumination class.
+- **Q4 (new).** Does the RBR of the 2026 fire differ between classes of time since the last fire (about 4, 9 and 14 years, and longer), inside the same illumination class? Second part: does a fixed dNBR threshold map a smaller share of the recently burnt patches than an RBR threshold does?
+
+*Expectation for Q4, stated before the computation.* A study of shrublands in Portugal reports that prescribed burning lowers the RBR of the next wildfire by about 24% and that the effect lasts about five years (Fernández-Guisuraga et al., 2024, *Fire Ecology*). If the same holds here, the patch burnt in 2022 shows a lower RBR than older fuel, and the patch burnt in 2017 does not differ from older fuel. Any outcome is a result.
+
+*Criterion for Q4.* The size of a difference that counts is written into this file as a number, taken from the spread of RBR in unburnt control measured for Q1, before Q4 is computed. A class of time since the last fire with fewer than 500 pixels of 20 m (20 ha) inside one illumination class is reported but not compared.
+
+*Added measurement.* For each image of April 2026, the share of the burn that the L2A scene classification assigns to the shadow and dark classes.
+
+*Withdrawn.* (1) Q2 of version 1, the fading of the trace of seven fires until November 2026: no computation was made; it needs long series in a cloud platform and is left for later work. (2) Q3 of version 1, the effect of the Sen2Cor terrain correction, and the processing-level check of 21 November: the screening of 29 November stays in `decisions.md` as screening; the analysis uses L2A only. (3) The checks of version 1 that belong to the withdrawn questions (negative control, autumn check, placebo fire, processing-level check).
+
+*Field visit cancelled.* Eight months after the fire a visit cannot measure severity, cannot date the earlier fires, and its points, chosen by access, did not enter the area estimate. The maps are checked with images (`validation-protocol.md`).
+
+*Tools.* Image search, first inspection and animation: Copernicus Browser. Rasters, vectors, terrain, sample, areas and maps: QGIS. Unsupervised classification: SNAP. Results are stored as GeoTIFF and GeoPackage. Google Earth Engine is not used.
+
+*Limits added.* One fire is a case, not a rule. Older EFFIS outlines are coarser than recent ones, so the 2017 outline is mapped again from Sentinel-2 and the 2012 outline is used as published, with that limit stated. The classes of time since the last fire differ in size, and the smallest may be too small to compare.
 
 **30 November 2026 — Q3 method fixed (before any illumination computation).** The Sen2Cor stand-alone processor (version 2.12.04) is distributed for Windows and Linux only, and our computer runs macOS. The two-run comparison of 29 November (item 4) is therefore not possible, and Q3 uses this method instead:
 
