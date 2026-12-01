@@ -2,6 +2,10 @@
 
 Dated record of the decisions and findings of the project, newest first. Each entry says what was decided, why, and where it is written down. A finding marked *screening* or *sketch* is not a result.
 
+## 1 December 2026 — QGIS version
+
+The work continues in QGIS 4.4.0 (released 20 November 2026, https://qgis.org/download/). Checked on our installation: like 4.2.2, it has k-means only for vector points, so the unsupervised classification stays in SNAP.
+
 ## 1 December 2026 — questions redefined; field visit cancelled; tools
 
 **Fire history of the slope.** In the attributes of all EFFIS burnt areas of Asturias (retrieved 19 November 2026), the bounding boxes of these records intersect the bounding box of the 2026 burn (294223): 248890 (9 August 2005, 34 ha), 8736 (30 March 2012, 1,106 ha), 10242 (20 April 2017, 758 ha), 11461 (15 October 2017, 46 ha), 45519 (18 November 2020, 21 ha), 48042 and 48043 (24 March 2021, 12 and 46 ha), 48685 (3 April 2021, 43 ha), 201504 (2 January 2022, 29 ha), 201501 (7 May 2022, 2 ha), 214237 (29 March 2023, 1,178 ha). A bounding box is larger than the outline: this is a list of candidates. The outlines intersected so far are those of 2017 (44.4%) and 2023 (1%).
