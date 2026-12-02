@@ -40,7 +40,7 @@ Such comparisons are usually hard: one fire was in the heat, another in the rain
 
 ## Four questions
 
-1. **How much burnt in April 2026, and how far can we trust the map?** We will build the burn scar map in three ways, check each against independent images and give the area with a confidence interval – that is, not one number but a number with an honest margin of error.
+1. **How much burnt in April 2026, and how far can we trust the map?** We will build the burn scar map in four ways, check each against independent images and give the area with a confidence interval – that is, not one number but a number with an honest margin of error.
 2. **What part of this burn scar had burnt before, and when?** The result is a map of "how many years have passed since the last fire".
 3. **In how many years did the heath recover after the 2017 fire** – so that the satellite stopped telling it apart from the neighbouring unburnt heath?
 4. **Does what has already burnt burn differently?** We will compare the trace of the 2026 fire on patches of different "age" – and only where slope illumination is the same, so as not to confuse the effect of fire with the play of light and shade.
@@ -76,11 +76,11 @@ We keep to rules that let an outsider check the work.
 - The data are only open and official: Sentinel-2 images of the Copernicus programme, EFFIS outlines, NASA satellite fire points, and the maps and elevation model of the Spanish national centre CNIG.
 - A result that was not confirmed is published in the same way as one that was.
 
-The tools are free: Copernicus Browser to search for and view images; QGIS for all the work with maps, terrain and areas; SNAP for one step, the classification of an image. No programming is needed in this book.
+The tools are free: Copernicus Browser to search for and view images; QGIS for all the work with maps, terrain and areas; SNAP for the classification of an image. No programming is needed in this book.
 
 ## How the book is organised
 
-The book is the diary of this project. It has 28 lessons in seven parts: the fire and the question; what the satellite measures; images; the burn scar map; whether the map can be trusted; the same slope burns again; the result. Each lesson covers one topic and ends with a finished piece of the project: a file, a map or a number.
+The book is the diary of this project. It has 29 lessons in seven parts: the fire and the question; what the satellite measures; images; the burn scar map; whether the map can be trusted; the same slope burns again; the result. Each lesson covers one topic and ends with a finished piece of the project: a file, a map or a number.
 
 It is written for an engineer who knows how to work in the field or in the office but has never opened a satellite image. Physics, terms, programs – everything is explained from scratch at the moment it is needed. Mistakes and dead ends stay in the text: they teach fastest.
 
