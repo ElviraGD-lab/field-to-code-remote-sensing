@@ -1,0 +1,365 @@
+---
+title: "1.2 Un incendio en las fuentes abiertas"
+---
+
+## Dónde estamos
+
+Tenemos la carpeta del proyecto `bustantigo`, un proyecto de QGIS en el sistema de coordenadas EPSG:32629 y un mapa base en el que se ve nuestra ladera. Datos del incendio en el proyecto todavía no hay ni uno. Hoy llegan los primeros: el perímetro de la zona quemada del sistema europeo EFFIS y su ficha. Y con ellos, la pregunta de la lección: ¿qué significa de verdad el «700 hectáreas» oficial?
+
+## Qué tendremos al final
+
+El fichero `work/effis_294223.gpkg`: el perímetro del incendio del 6 de abril de 2026 en nuestro sistema de coordenadas. Y una tabla de cuatro filas: qué número, quién lo obtuvo, cómo y cuándo. Es la primera línea de nuestra futura respuesta a la pregunta «cuánto se ha quemado».
+
+## Por qué empezamos por un número ajeno
+
+En el prólogo escribimos «700 hectáreas» y citamos EFFIS. Suena a hecho. Pero cualquier número sobre un incendio tiene tres preguntas sin cuya respuesta no vale nada:
+
+- **quién** lo obtuvo;
+- **cómo**: con qué datos y de qué manera;
+- **cuándo**: a qué fecha.
+
+Hoy le hacemos estas tres preguntas al número 700. De paso aprendemos a descargar datos abiertos, a leer su ficha, a elegir un objeto de una capa grande y a medir una superficie. Son cuatro acciones que se repiten en cualquier proyecto con datos espaciales.
+
+## Paso 1. Qué es EFFIS
+
+EFFIS (European Forest Fire Information System) es el sistema europeo de información sobre incendios forestales. Lo lleva el Centro Común de Investigación de la Comisión Europea, dentro del programa Copernicus. Cada día el sistema busca en las imágenes de satélite nuevas zonas quemadas en Europa, Oriente Próximo y el norte de África, y dibuja sus perímetros [1].
+
+Cómo lo hace lo describe el propio EFFIS. Primero un programa localiza la zona quemada de forma automática, sin entrenamiento: con umbrales en las bandas de las imágenes y con datos auxiliares, como el mapa de cobertura del suelo CORINE, los puntos de fuego activo de MODIS y VIIRS y las noticias sobre incendios. Después una persona la revisa a ojo y corrige el perímetro con imágenes MODIS y Sentinel-2 [1]. MODIS es un instrumento a bordo de dos satélites estadounidenses: toma imágenes cada día, pero con un píxel de 250 m. Sentinel-2 son satélites europeos con un píxel de 20 m; EFFIS los usa desde 2018 para encontrar incendios pequeños y afinar los perímetros dibujados con MODIS [1].
+
+Apuntamos ya tres advertencias que EFFIS hace sobre sus propios datos [1]:
+
+1. Las zonas sin quemar y las quemadas más pequeñas que un píxel de la imagen no entran en el mapa. Dentro del perímetro puede haber islas verdes que EFFIS no recorta.
+2. La fecha de inicio y la de la última actualización pueden no coincidir con la fecha en que el incendio empezó y en que se apagó.
+3. EFFIS aconseja comparar con prudencia con números obtenidos de otra manera.
+
+Hoy nos va a servir cada una de estas advertencias.
+
+## Paso 2. Descargamos la base de zonas quemadas
+
+**Data**
+
+- Página de EFFIS «Data and services»: <https://forest-fire.emergency.copernicus.eu/applications/data-and-services> [2]
+- Fichero `effis_layer.zip`: la base de zonas quemadas en formato shapefile; se actualiza a diario [2]. Nuestra copia del 2 de diciembre de 2026 contiene incendios de 2016 a 2026.
+- Licencia: CC BY 4.0, es decir, se puede usar citando la fuente e indicando los cambios [3].
+
+1. Abrimos la página «Data and services» y buscamos el enlace al shapefile en el apartado de zonas quemadas (burnt areas). Dirección directa del fichero: <https://forest-fire.emergency.copernicus.eu/downloads/data.request.form/effis_layer.zip>
+2. El fichero es grande: el 2 de diciembre de 2026 a nosotros nos pesaba 263 MB (262 684 120 bytes), y descomprimido, 524 MB.
+3. Dentro de la carpeta `bustantigo/data/` creamos la carpeta `effis_2026-12-02`, con la fecha de descarga en el nombre. Dejamos ahí el archivo descargado y lo descomprimimos en el mismo sitio: doble clic en el archivo en Finder. Windows: botón derecho en el archivo → `Extract All…`. Linux: botón derecho → `Extract Here`.
+
+Por qué la fecha en el nombre de la carpeta. La base se actualiza cada día: mañana puede aparecer en ella un incendio nuevo o cambiar el perímetro de uno antiguo. Si dentro de un mes te sale otro número, lo primero es comprobar de qué día es tu copia.
+
+**Comprobación.** En la carpeta `effis_2026-12-02/effis_layer/` hay seis ficheros: `modis.ba.poly` con las extensiones `.shp`, `.shx`, `.dbf`, `.prj`, `.cpg`, y `readme.txt`.
+
+![La base de EFFIS descomprimida en la carpeta effis_2026-12-02: cinco ficheros de la capa modis.ba.poly y readme.txt](../../images/ch01-02-effis-folder.jpg)
+
+## Paso 3. Leemos la ficha
+
+Abrimos `readme.txt` con cualquier editor de texto. Es la ficha de los datos: quién los ha hecho, cómo y con qué limitaciones. Leerla antes de abrir los propios datos es una costumbre que algún día te ahorrará una semana.
+
+Lo principal para nosotros:
+
+- fuente: base de datos de EFFIS, © Unión Europea;
+- las zonas quemadas se localizan con imágenes MODIS de píxel de 250 m; se cartografían incendios a partir de unas 30 hectáreas, aunque en la base los hay más pequeños;
+- para cada zona quemada se calcula qué proporción corresponde a cada tipo de cobertura del suelo, según el mapa CORINE Land Cover;
+- las mismas advertencias que en la web: las islas pequeñas dentro de la zona quemada no se recortan, las fechas pueden no coincidir con las reales y hay que comparar con otros datos con prudencia.
+
+## Paso 4. Abrimos la base en QGIS
+
+1. Abrimos nuestro proyecto `bustantigo.qgz`.
+2. Menú `Layer` → `Add Layer` → `Add Vector Layer…`
+3. En el campo `Source` pulsamos `…` y elegimos el fichero `modis.ba.poly.shp`. Pulsamos `Add` y después `Close`.
+
+La capa se llama `modis.ba.poly`. Son todas las zonas quemadas de la base, de Portugal a Turquía: en nuestra copia hay 109 545, de ellas 9540 en España. Espera unos segundos: QGIS las dibuja todas.
+
+Fíjate: QGIS no ha preguntado en qué sistema de coordenadas está la capa. Lo ha leído del fichero `.prj`: es WGS 84, con coordenadas en grados. El proyecto sigue en EPSG:32629, y QGIS recalcula los perímetros al vuelo para que encajen sobre el mapa base.
+
+**Comprobación.** Sobre el mapa base, en nuestra ladera, ha aparecido un perímetro. Si no se ve, haz clic con el botón derecho en la capa → `Zoom to Layer(s)` y después vuelve a la ladera igual que en la lección 1.1: escribe `688473,4801954` en el campo `Coordinate` de abajo y pulsa Enter.
+
+## Paso 5. Localizamos nuestro incendio
+
+En la base hay cien mil objetos y necesitamos uno. Lo buscamos por su número.
+
+1. En el panel `Layers` seleccionamos la capa `modis.ba.poly`.
+2. Menú `Edit` → `Select` → `Select Features by Expression…`
+3. En el cuadro de la izquierda escribimos:
+
+```
+"id" = '294223'
+```
+
+4. Pulsamos `Select Features` y después `Close`.
+
+![Ventana Select by Expression con la expresión "id" = '294223'](../../images/ch01-02-select-by-expression.jpg)
+
+Desmontamos la expresión por partes, porque en QGIS todo se escribe así:
+
+- `"id"` entre comillas **dobles**: el nombre del campo, es decir, de la columna de la tabla;
+- `=`: «igual a»;
+- `'294223'` entre comillas **simples**: el valor, un texto.
+
+¿Por qué el número va entre comillas, como texto? Porque en esta base todos los campos se guardan como texto, incluso el número y la superficie. Compruébalo tú: botón derecho en la capa → `Properties…` → pestaña `Fields`. En la columna `Type` todos los campos tienen `String`. Si el campo es de tipo texto, el valor con el que lo comparamos también se escribe como texto.
+
+**Comprobación.** Nuestro perímetro se ha vuelto amarillo en el mapa: está seleccionado. En la parte inferior de la ventana de QGIS pone que hay 1 objeto seleccionado.
+
+![La zona quemada 294223 seleccionada en amarillo entre otros perímetros de la base de EFFIS; por el suroeste entra en ella el perímetro de un incendio anterior. Perímetros © European Union, EFFIS; mapa base © colaboradores de OpenStreetMap.](../../images/ch01-02-selected-294223.jpg)
+
+Mira el mapa con más atención. Nuestro perímetro no es el único de la ladera: por el suroeste entra en él otro, verde oscuro. Es la zona quemada de algún año anterior. De momento solo lo apuntamos: a la historia de la ladera volveremos en la lección 1.5.
+
+## Paso 6. Lo guardamos en un fichero aparte
+
+Tener cien mil zonas quemadas en el proyecto por una sola es incómodo: cada movimiento del mapa irá lento. Guardamos nuestro perímetro en su propio fichero y, de paso, lo pasamos al sistema de coordenadas del proyecto.
+
+1. Botón derecho en la capa `modis.ba.poly` → `Export` → `Save Selected Features As…`
+2. `Format`: `GeoPackage`.
+3. `File name`: pulsamos `…`, elegimos la carpeta `bustantigo/work/` y el nombre `effis_294223`.
+4. `Layer name`: `effis_294223`.
+5. `CRS`: pulsamos el icono de selección del sistema y buscamos `EPSG:32629 - WGS 84 / UTM zone 29N`.
+6. Comprobamos que está marcada la casilla `Save only selected features`.
+7. `OK`.
+
+![Ventana Save Vector Layer As: GeoPackage, carpeta work, sistema EPSG:32629, casilla Save only selected features marcada](../../images/ch01-02-save-selected.jpg)
+
+En el proyecto ha aparecido la capa `effis_294223`. La capa grande `modis.ba.poly` ya se puede quitar del proyecto: botón derecho → `Remove Layer…`. El fichero sigue en el disco, en `data/`: no lo hemos cambiado y no lo borramos.
+
+GeoPackage es un solo fichero que contiene la geometría, la tabla y el sistema de coordenadas. El shapefile que hemos descargado son cinco ficheros que solo funcionan juntos: si se pierde el `.prj`, el programa no sabrá en qué coordenadas está el perímetro. Por eso nuestros resultados los guardamos en GeoPackage. Es un estándar abierto del OGC [4].
+
+**Comprobación.** Haz clic con el botón derecho en la capa `effis_294223` → `Properties…` → pestaña `Information`. En el apartado `Coordinate Reference System (CRS)` tiene que poner `EPSG:32629 - WGS 84 / UTM zone 29N`, y en la línea `Feature count`, `1`. En la línea `Geometry type` pone `Polygon (MultiPolygon)`: el «multipolígono» es un tipo que puede guardar varias partes separadas; nuestro incendio tiene una sola.
+
+## Paso 7. Leemos el registro
+
+Botón derecho en la capa `effis_294223` → `Open Attribute Table`. Una fila: diecinueve columnas de EFFIS y una primera columna `fid`, que ha añadido el propio GeoPackage y que es solo el número de orden del objeto en el fichero. Esto es lo que hay en las columnas de EFFIS y cómo se lee:
+
+| Campo | Valor | Qué es |
+|---|---|---|
+| `id` | 294223 | número de la zona quemada en la base de EFFIS |
+| `FIREDATE` | 2026-04-06 01:30:00 | inicio del incendio según EFFIS |
+| `FINALDATE` | 2026-04-07 04:04:00 | fin del incendio según EFFIS |
+| `LASTUPDATE` | 2026-04-09 10:03:40 | cuándo se modificó el perímetro por última vez |
+| `PROVINCE` | Asturias | provincia |
+| `COMMUNE` | Allande | municipio |
+| `AREA_HA` | 700 | superficie en hectáreas, en número entero |
+| `BROADLEA` | 1.13… | proporción de bosque de frondosas, % |
+| `OTHERNATLC` | 98.865… | proporción de «otras tierras naturales», % |
+
+Los demás campos de proporciones de cobertura (bosque de coníferas, bosque mixto, tierras agrícolas y otros) valen cero.
+
+Tres observaciones.
+
+**Las fechas.** Según EFFIS, el incendio duró algo más de un día. Pero el propio EFFIS advierte que estas fechas pueden no coincidir con el inicio y el fin reales. Son las fechas en que el sistema vio el incendio y en que dejó de verlo, no las de cuándo se prendió y cuándo se apagó.
+
+**El municipio.** En el campo solo pone Allande, aunque el incendio fue en el límite con Tineo. El campo guarda un solo nombre, y por el registro no se sabe qué parte del perímetro está en cada municipio. Eso lo calcularemos nosotros en la lección 1.3.
+
+**La superficie.** 700 es un número entero. Es decir, la superficie real del perímetro está en algún punto entre 699,5 y 700,5 ha, y EFFIS no dice más. Es justo lo que vamos a comprobar.
+
+## Paso 8. Medimos la superficie de dos maneras
+
+Primero, un ajuste. Menú `Project` → `Properties…` → pestaña `General` → apartado `Measurements`:
+
+- `Ellipsoid`: tiene que poner `WGS 84`;
+- `Units for distance measurement`: `Kilometers`;
+- `Units for area measurement`: `Hectares`.
+
+`OK`.
+
+![Propiedades del proyecto, apartado Measurements: elipsoide WGS 84, distancias en kilómetros, superficies en hectáreas](../../images/ch01-02-measurements.jpg)
+
+Ahora activamos la herramienta `Identify Features`: el botón con la flecha y la letra «i» de la barra superior. Hacemos clic con ella en nuestro perímetro. A la derecha se abre el panel `Identify Results`. Desplegamos en él el apartado `(Derived)`: son valores que QGIS calcula él mismo, no los toma de la tabla.
+
+Las etiquetas de la columna izquierda están cortadas. Arrastra con el ratón hacia la derecha el borde entre las columnas `Feature` y `Value`, y aparecen los nombres completos. Hay dos superficies y dos perímetros:
+
+- **Area (Ellipsoidal)**: la superficie sobre el elipsoide WGS 84, es decir, sobre el modelo de la Tierra real;
+- **Area (Cartesian)**: la superficie en el plano, en el sistema de coordenadas de la capa; en nuestro caso, en metros UTM 29N.
+
+Ahí mismo se ve que el perímetro tiene una sola parte (`Parts`: 1) y 1213 vértices (`Vertices`).
+
+![Panel Identify Results de la zona quemada 294223: apartado (Derived) con las superficies, los perímetros y el número de vértices. Mapa base © colaboradores de OpenStreetMap.](../../images/ch01-02-identify.jpg)
+
+Fíjate: el panel muestra «700 ha» y «16 km», sin décimas. Redondea los números al mostrarlos, y las dos superficies parecen iguales. Para ver en qué se diferencian hacen falta los valores exactos. Nos los da una expresión; lo vemos un poco más abajo.
+
+**Data**
+
+- perímetro: `work/effis_294223.gpkg`, una parte, 1213 vértices, sin huecos;
+- elipsoide: WGS 84; plano: EPSG:32629.
+
+Valores exactos, calculados con expresiones (cómo, más abajo):
+
+| Método | Superficie | Perímetro |
+|---|---|---|
+| sobre el elipsoide WGS 84 | 700,18 ha | 16,29 km |
+| en el plano UTM 29N | 700,23 ha | 16,29 km |
+
+La diferencia es de 0,05 hectáreas, quinientos metros cuadrados. En una ladera de tres por cuatro kilómetros, dentro de un solo huso UTM, el método casi no importa. Pero no siempre es así: la proyección UTM deforma las superficies tanto más cuanto más lejos se está del centro del huso, y para un área grande o situada en el borde del huso la diferencia crecerá. Por eso la regla es sencilla: calculamos sobre el elipsoide y guardamos la superficie en el plano como comprobación.
+
+Los mismos números se pueden obtener con una expresión, en el mismo lenguaje que en el paso 5. Menú `Layer` → `Toggle Editing` y después `Open Field Calculator` (el icono del ábaco en la barra de la tabla):
+
+```
+$area
+```
+
+`$area` es la superficie del objeto sobre el elipsoide, en las unidades que hemos elegido en los ajustes del proyecto, es decir, en hectáreas. La línea `Preview` de la parte inferior de la ventana muestra enseguida el resultado: `700.1759…`.
+
+![Field Calculator: nuevo campo area_ell_ha con la expresión $area; en la línea Preview, 700.1759…](../../images/ch01-02-field-calculator.jpg)
+
+```
+area($geometry) / 10000
+```
+
+`$geometry` es la geometría del objeto; `area(...)`, su superficie en el plano, en las unidades del sistema de coordenadas de la capa, es decir, en metros cuadrados; dividimos entre 10 000 para tenerla en hectáreas.
+
+Creamos dos campos nuevos de tipo `Decimal number (real)`: `area_ell_ha` con la primera expresión y `area_utm_ha` con la segunda. Guardamos: `Toggle Editing` otra vez y `Save`.
+
+## Paso 9. Qué significa de verdad «700»
+
+La superficie de EFFIS y la nuestra coinciden. ¿Quiere decir que se quemaron 700 hectáreas? No: solo quiere decir que hemos medido bien **el perímetro de EFFIS**. Hasta qué punto ese perímetro se parece a la zona quemada real es otra pregunta.
+
+Estimamos cuánto depende la superficie del borde del perímetro. El borde de una zona quemada en una imagen Sentinel-2 nunca es nítido: el píxel del límite es medio negro y medio verde. Si desplazamos el perímetro hacia fuera solo un píxel de Sentinel-2, 20 metros, a lo largo de todo el borde, la superficie crece aproximadamente en
+
+```
+band_ha = perimeter_m × shift_m / 10000
+```
+
+`perimeter_m` es el perímetro en metros, y `shift_m`, el desplazamiento del borde en metros. Sustituimos: `16286 × 20 / 10000 = 32.6` hectáreas. Es casi el 5 % de 700.
+
+No es un error de EFFIS, sino el orden de magnitud de la incertidumbre de cualquier perímetro de este tamaño y esta forma. Y es una estimación «de arriba abajo», no el error real: el error real lo mediremos en la parte 5 del libro con una muestra de puntos.
+
+Y otra cosa que se ve a simple vista. Vuelve a la figura SWIR del prólogo: dentro de la zona quemada hay islas verdes. Pero el perímetro de EFFIS no tiene ni un hueco; lo vimos en el paso 8. Es decir, las 700 hectáreas incluyen también las islas sin quemar. EFFIS dice claramente que no recorta las islas pequeñas. Nuestro propio mapa de la parte 4 las tendrá en cuenta.
+
+## Paso 10. Lo anotamos
+
+En `log.txt` añadimos:
+
+```
+## 1.2 One fire in open sources — <today's date>
+- EFFIS burnt areas, effis_layer.zip downloaded <date>, data/effis_<date>/
+- Fire 294223: work/effis_294223.gpkg, EPSG:32629, 1 polygon, no holes
+- 700 ha   | EFFIS | MODIS + Sentinel-2, band thresholds + visual check, whole hectares | record updated 2026-04-09
+- 700.18 ha | us   | EFFIS outline, ellipsoid WGS 84 | <today's date>
+- 700.23 ha | us   | EFFIS outline, plane UTM 29N    | <today's date>
+- Perimeter 16.29 km; one 20 m pixel along the edge = 32.6 ha (about 5 %)
+```
+
+En lugar de `<date>` y `<today's date>` ponemos nuestras fechas, como en la lección 1.1.
+
+## Dato curioso
+
+Dos textos oficiales del mismo sistema no coinciden en un número. En la web de EFFIS pone que las zonas quemadas que cartografía el sistema son alrededor del 95 % de toda la superficie quemada de la UE [1]. Y en el fichero `readme.txt`, que viene en el mismo archivo, que las zonas quemadas de ese tamaño suponen el 75–80 % [5]. Probablemente uno de los textos se escribió antes, cuando los incendios pequeños todavía no se cartografiaban con Sentinel-2; pero eso es una suposición nuestra, no lo que dice la fuente.
+
+La lección es sencilla: incluso de la fuente más fiable conviene leer las dos descripciones y anotar en cuál te apoyas. A nuestro trabajo esta discrepancia no le afecta: de EFFIS cogemos un perímetro, no una proporción.
+
+## Trucos de programador
+
+- **Primero la ficha, después los datos.** `readme.txt`, metadatos, descripción de los campos. Cinco minutos de lectura y sabes qué no pueden hacer los datos antes de haber sacado conclusiones de ellos.
+- **El tipo de campo lo decide todo.** En EFFIS hasta la superficie está guardada como texto. Sumar dos textos «700» y «86» no es lo mismo que sumar dos números. Antes de calcular, mira el tipo del campo: `Properties…` → `Fields`. Para convertir un texto en número dentro de una expresión está la función `to_real("AREA_HA")`.
+- **Comillas dobles, campo; simples, valor.** Si las confundes, QGIS buscará un campo llamado `294223`, no encontrará nada y no avisará de ningún error.
+- **Una capa grande, solo para elegir.** Eliges lo que necesitas, lo guardas aparte y quitas la capa grande del proyecto. El mapa irá rápido y el proyecto será ligero.
+- **La huella del fichero.** Para poder demostrar dentro de un mes que tienes el mismo fichero, anota su suma de comprobación. Terminal en macOS: `shasum -a 256 effis_layer.zip`. Windows, PowerShell: `Get-FileHash effis_layer.zip`. Linux: `sha256sum effis_layer.zip`. La suma de tu copia será distinta de la nuestra: la base se actualiza cada día.
+
+## Términos nuevos
+
+| Término | Qué es |
+|---|---|
+| EFFIS | el sistema europeo de información sobre incendios forestales; mantiene la base de perímetros de zonas quemadas |
+| MODIS | instrumento a bordo de los satélites Terra y Aqua: toma imágenes cada día, con píxel de 250 m |
+| Shapefile | formato antiguo de datos vectoriales: varios ficheros (`.shp`, `.shx`, `.dbf`, `.prj`) que solo funcionan juntos |
+| GeoPackage (`.gpkg`) | formato abierto moderno: geometría, tabla y sistema de coordenadas en un solo fichero |
+| Feature, objeto | un registro de la capa: una geometría y su fila en la tabla |
+| Attribute table, tabla de atributos | la tabla con las propiedades de los objetos; una fila, un objeto |
+| Field, campo | una columna de la tabla; cada campo tiene un tipo |
+| String, tipo texto | campo que guarda texto, aunque parezca un número |
+| Expression, expresión | una pequeña fórmula en el lenguaje de QGIS, por ejemplo `"id" = '294223'` |
+| Ellipsoidal area, superficie sobre el elipsoide | superficie calculada sobre el modelo de la Tierra; la más exacta |
+| Cartesian area, superficie en el plano | superficie calculada en la proyección; depende de las deformaciones de la proyección |
+| Vertex, vértice | cada uno de los puntos que forman el borde del perímetro |
+
+## Errores posibles
+
+**Hay 0 objetos seleccionados.** Revisa las comillas: `"id"`, dobles; `'294223'`, simples. Comprueba que la expresión se aplica a la capa `modis.ba.poly` y no al mapa base.
+
+**Se ha guardado toda Europa.** No estaba marcada la casilla `Save only selected features`. Borra el fichero de `work/` y repite el paso 6.
+
+**La superficie sale diminuta, algo como 0,0008.** Has medido la capa en grados: la `modis.ba.poly` original está en WGS 84, y su superficie «en el plano» sale en grados cuadrados, números sin sentido. Mide la capa `effis_294223`, guardada en EPSG:32629.
+
+**La superficie sale en metros cuadrados y no en hectáreas.** En los ajustes del proyecto no está elegido `Hectares` (paso 8). O en la expresión con `area($geometry)` falta dividir entre 10 000.
+
+**No se ve el apartado `(Derived)`.** Está plegado: haz clic en el triángulo de su izquierda.
+
+**En `Identify Results` las dos superficies ponen «700 ha».** El panel redondea los números al mostrarlos. No es un error: los valores exactos los da `Field Calculator` (paso 8).
+
+**Te sale otra superficie de EFFIS u otra fecha de actualización.** Has descargado la base otro día, y EFFIS puede haber afinado el perímetro. Anota tu fecha y tus números: así tiene que ser.
+
+## Pruébalo con tus datos
+
+Busca tu incendio en la misma base. Si sabes el municipio y el mes, la expresión es esta:
+
+```
+"COMMUNE" = 'Tineo' AND "FIREDATE" LIKE '2023-03%'
+```
+
+`AND` significa las dos condiciones a la vez; `LIKE '2023-03%'`, que el texto empieza por `2023-03`, y el signo `%`, «y después cualquier cosa». Pon tu municipio y tu mes. Selecciona tu zona quemada, guárdala en tu sistema de coordenadas y compara su superficie en EFFIS con las dos superficies de QGIS.
+
+## Tres preguntas
+
+1. La superficie de EFFIS y la nuestra coinciden hasta la hectárea. ¿Por qué eso todavía no quiere decir que se quemaran 700 hectáreas?
+
+   :::{dropdown} Respuesta
+   Hemos medido el perímetro que dibujó EFFIS y solo hemos comprobado que no nos hemos equivocado al medir. El propio perímetro puede haber incluido de más o haberse dejado parte de la zona quemada: no tiene huecos, aunque dentro se ven islas verdes, y su borde tiene una incertidumbre de alrededor de un píxel. Para saber cuánto se quemó hace falta un mapa propio y su comprobación.
+   :::
+
+2. ¿Por qué en la expresión el número del incendio va entre comillas simples?
+
+   :::{dropdown} Respuesta
+   En la base de EFFIS el campo `id` es de texto (`String`). El valor que se compara con un campo de texto se escribe como texto, entre comillas simples. Las comillas dobles en QGIS indican el nombre de un campo.
+   :::
+
+3. ¿Para qué lleva la fecha de descarga el nombre de la carpeta de la base?
+
+   :::{dropdown} Respuesta
+   La base de EFFIS se actualiza cada día y los perímetros pueden afinarse. La fecha dice con qué versión de la base se han obtenido nuestros números y explica por qué a otra persona, dentro de un mes, le pueden salir distintos.
+   :::
+
+## Tres ejercicios
+
+1. En la misma base hay una segunda zona quemada en Allande con la misma hora de inicio, el 6 de abril de 2026 a las 01:30: la número 294226. Búscala y mide su superficie sobre el elipsoide y su perímetro. Calcula cuántas hectáreas da un desplazamiento de su borde de 20 m y qué proporción es de su superficie. Compáralo con nuestro incendio.
+
+   :::{dropdown} Respuesta
+   A nosotros nos han salido 85,74 ha sobre el elipsoide (EFFIS: 86 ha) y un perímetro de 9,76 km. Desplazamiento del borde de 20 m: `9764 × 20 / 10000 = 19.5` ha, es decir, alrededor del 23 % de la superficie. En nuestro incendio, alrededor del 5 %. Cuanto más pequeña es la zona quemada y más sinuoso su borde, mayor es la proporción de la superficie que supone la incertidumbre del borde.
+   :::
+
+2. EFFIS entrega la capa `modis.ba.poly` en WGS 84. ¿Qué código EPSG tiene ese sistema y por qué no hemos guardado nuestro perímetro en él?
+
+   :::{dropdown} Respuesta
+   WGS 84 en grados es `EPSG:4326`. En él las coordenadas son grados, y la superficie en el plano sale en grados cuadrados, sin sentido. Trabajamos en `EPSG:32629`, en metros: el mismo sistema que las imágenes Sentinel-2 de nuestra ladera.
+   :::
+
+3. Según la regla de la lección 1.1, ¿dónde va el `effis_layer.zip` descargado y dónde `effis_294223.gpkg`? ¿Por qué así?
+
+   :::{dropdown} Respuesta
+   El archivo y sus ficheros descomprimidos, en `data/`, sin cambios: es lo que hemos descargado. `effis_294223.gpkg`, en `work/`: lo hemos hecho nosotros, eligiendo un objeto y reproyectándolo. Si se borra `work/`, el fichero se puede obtener de nuevo a partir de `data/` con los mismos pasos.
+   :::
+
+## Lo que ya sabemos hacer
+
+- Hacer a cualquier número tres preguntas, quién lo obtuvo, cómo y cuándo, y anotar las respuestas junto al número.
+- Leer la ficha de los datos antes que los propios datos y encontrar en ella las limitaciones.
+- Elegir un objeto de una capa grande con una expresión: el campo, entre comillas dobles; el valor, entre simples.
+- Guardar un objeto en GeoPackage directamente en el sistema de coordenadas del proyecto.
+- Medir una superficie sobre el elipsoide y en el plano, y estimar cuánto depende del borde del perímetro.
+
+## Qué hemos guardado
+
+| Fichero | Dónde |
+|---|---|
+| `effis_layer.zip` y la carpeta descomprimida `effis_layer/` | `bustantigo/data/effis_<date>/` |
+| `effis_294223.gpkg` con los campos `area_ell_ha` y `area_utm_ha` | `bustantigo/work/` |
+| el proyecto con la nueva capa | `bustantigo/project_qgis/bustantigo.qgz` |
+| la anotación de la lección | `bustantigo/log.txt` |
+
+## Fuentes
+
+Lectura de apoyo: QGIS Documentation. User Manual, 9.1 Expressions. <https://docs.qgis.org/latest/en/docs/user_manual/expressions/expression.html> — consultado el 2 de diciembre de 2026.
+
+1. EFFIS. Rapid Damage Assessment. <https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/rapid-damage-assessment> — consultado el 2 de diciembre de 2026.
+2. EFFIS. Data and services. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services> — consultado el 2 de diciembre de 2026.
+3. EFFIS. Data license. <https://forest-fire.emergency.copernicus.eu/about-effis/data-license> — consultado el 2 de diciembre de 2026.
+4. OGC GeoPackage Encoding Standard. <https://www.geopackage.org> — consultado el 2 de diciembre de 2026.
+5. EFFIS. `readme.txt` del archivo `effis_layer.zip`, descargado el 2 de diciembre de 2026.

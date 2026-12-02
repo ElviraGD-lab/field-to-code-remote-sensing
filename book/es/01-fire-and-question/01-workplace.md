@@ -4,7 +4,7 @@ title: "1.1 El puesto de trabajo"
 
 ## Dónde estamos
 
-Tenemos una pregunta: la ladera de Bustantigo arde una y otra vez; ¿cambia el incendio anterior al siguiente? Tenemos cuatro pasos hacia la respuesta. Lo que todavía no tenemos es con qué trabajar: ni programa, ni carpetas, ni proyecto. Por ahí empezamos.
+Tenemos una pregunta: la ladera de Bustantigo arde una y otra vez; ¿cambia el incendio anterior al siguiente? Tenemos cuatro pasos hacia la respuesta. Lo que todavía no tenemos es con qué trabajar: ni programa, ni carpetas, ni proyecto. Por ahí empezamos, y la pregunta de la lección es esta: ¿dónde y en qué coordenadas trabajar para que los metros sean metros?
 
 ## Qué tendremos al final
 
@@ -115,7 +115,7 @@ Ahora lo hacemos:
 
 **Comprobación.** En la esquina inferior derecha de la ventana de QGIS hay un botón con el texto `EPSG:32629`. Ese botón muestra siempre el sistema de coordenadas del proyecto [2]; acostúmbrate a echarle un vistazo.
 
-![La ventana Project Properties, pestaña CRS: seleccionado el sistema EPSG:32629](../../images/ch01-01-project-crs-32629.jpg)
+![Ventana Project Properties, pestaña CRS: seleccionado el sistema EPSG:32629](../../images/ch01-01-project-crs-32629.jpg)
 
 ## Paso 6. Añadimos un mapa base
 
@@ -148,7 +148,7 @@ Y = 4801954 m
 
 **Comprobación.** Llevamos el cursor al centro del mapa. Los números del campo `Coordinate` cambian siguiendo al cursor [2] y en el centro están cerca de `688473` y `4801954`. En el mapa, las montañas del occidente de Asturias: la carretera AS-364 y las cumbres Pico Agudo y Pico Mancebón.
 
-![La ventana de QGIS después del paso 7: mapa base, escala 1:50000 y, abajo a la derecha, EPSG:32629. Mapa base © colaboradores de OpenStreetMap.](../../images/ch01-01-qgis-slope-1-50000.jpg)
+![Ventana de QGIS después del paso 7: mapa base, escala 1:50000, abajo a la derecha EPSG:32629. Mapa base © colaboradores de OpenStreetMap.](../../images/ch01-01-qgis-slope-1-50000.jpg)
 
 ## Paso 8. Guardamos el proyecto
 
@@ -259,6 +259,14 @@ Las carpetas y la regla de nombres, cógelas tal cual: no dependen del lugar.
    Cinco productos: cuatro de nivel L2A (3, 8, 10 y 20 de abril de 2026) y uno de nivel L1C (3 de abril de 2026); todos de la órbita relativa R037, tesela T29TPJ.
    :::
 
+## Lo que ya sabemos hacer
+
+- Instalar QGIS y ponerlo en inglés, para que los nombres de la pantalla coincidan con el libro y con la documentación.
+- Crear la carpeta del proyecto de forma que lo descargado esté separado de lo que hacemos nosotros.
+- Poner a los ficheros nombres que dicen qué hay dentro y de qué fecha es.
+- Sacar el número de huso UTM a partir de la longitud y explicar por qué para las superficies hace falta un sistema de coordenadas en metros.
+- Localizar un lugar en el mapa por sus coordenadas y guardar el proyecto.
+
 ## Qué hemos guardado
 
 | Fichero | Dónde |
@@ -270,6 +278,8 @@ Las carpetas y la regla de nombres, cógelas tal cual: no dependen del lugar.
 ![La carpeta del proyecto después de la lección](../../images/ch01-01-project-folders.jpg)
 
 ## Fuentes
+
+Lectura de apoyo: QGIS Documentation. A Gentle Introduction to GIS, 8. Coordinate Reference Systems. <https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/coordinate_reference_systems.html> — consultado el 2 de diciembre de 2026.
 
 1. QGIS. Download. <https://qgis.org/download/> — consultado el 1 de diciembre de 2026.
 2. QGIS Documentation. User Manual: QGIS GUI. <https://docs.qgis.org/latest/en/docs/user_manual/introduction/qgis_gui.html> — consultado el 1 de diciembre de 2026.

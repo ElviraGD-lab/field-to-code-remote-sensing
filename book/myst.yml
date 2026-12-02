@@ -32,6 +32,7 @@ project:
         - title: "1. El incendio y la pregunta"
           children:
             - file: es/01-fire-and-question/01-workplace.md
+            - file: es/01-fire-and-question/02-one-fire-in-open-sources.md
     - title: English
       children:
         - file: en/index.md
@@ -40,6 +41,7 @@ project:
         - title: "1. The fire and the question"
           children:
             - file: en/01-fire-and-question/01-workplace.md
+            - file: en/01-fire-and-question/02-one-fire-in-open-sources.md
 site:
   template: book-theme
   options:

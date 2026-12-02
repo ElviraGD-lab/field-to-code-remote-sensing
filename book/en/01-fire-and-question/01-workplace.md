@@ -4,7 +4,7 @@ title: "1.1 Workplace"
 
 ## Where we are
 
-We have a question: the slope near Bustantigo burns again and again – does a past fire change the next one? We have four steps towards the answer. So far we have nothing to work with: no program, no folders, no project. That is where we start.
+We have a question: the slope near Bustantigo burns again and again – does a past fire change the next one? We have four steps towards the answer. So far we have nothing to work with: no program, no folders, no project. That is where we start, and the question of the lesson is this: where, and in which coordinates, do we work so that metres are metres?
 
 ## What we will have at the end
 
@@ -115,7 +115,7 @@ Now we do it:
 
 **Check.** In the bottom right corner of the QGIS window there is a button labelled `EPSG:32629`. This button always shows the project's coordinate reference system [2]; get used to glancing at it.
 
-![The Project Properties window, CRS tab: the system EPSG:32629 is selected](../../images/ch01-01-project-crs-32629.jpg)
+![The Project Properties window, CRS tab: EPSG:32629 selected](../../images/ch01-01-project-crs-32629.jpg)
 
 ## Step 6. We add a basemap
 
@@ -148,7 +148,7 @@ Y = 4801954 m
 
 **Check.** We move the cursor to the middle of the map. The numbers in the `Coordinate` field change with the cursor [2] and in the middle are close to `688473` and `4801954`. On the map are the mountains of western Asturias: the AS-364 road and the peaks Pico Agudo and Pico Mancebón.
 
-![The QGIS window after step 7: basemap, scale 1:50000 and, bottom right, EPSG:32629. Basemap © OpenStreetMap contributors.](../../images/ch01-01-qgis-slope-1-50000.jpg)
+![The QGIS window after step 7: basemap, scale 1:50000, EPSG:32629 at the bottom right. Basemap © OpenStreetMap contributors.](../../images/ch01-01-qgis-slope-1-50000.jpg)
 
 ## Step 8. We save the project
 
@@ -259,6 +259,14 @@ Take the folders and the naming rule as they are: they do not depend on the plac
    Five products – four at level L2A (3, 8, 10 and 20 April 2026) and one at level L1C (3 April 2026); all from relative orbit R037, tile T29TPJ.
    :::
 
+## What we can do now
+
+- Install QGIS and switch it to English, so that the names on screen match the book and the documentation.
+- Set up a project folder so that what we downloaded is kept apart from what we made.
+- Give files names that show what is inside and from which date.
+- Find the UTM zone number from the longitude and explain why areas need a coordinate reference system in metres.
+- Find a place on the map by its coordinates and save the project.
+
 ## What we saved
 
 | File | Where |
@@ -270,6 +278,8 @@ Take the folders and the naming rule as they are: they do not depend on the plac
 ![The project folder after the lesson](../../images/ch01-01-project-folders.jpg)
 
 ## Sources
+
+Background reading: QGIS Documentation. A Gentle Introduction to GIS, 8. Coordinate Reference Systems. <https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/coordinate_reference_systems.html> – accessed 2 December 2026.
 
 1. QGIS. Download. <https://qgis.org/download/> – accessed 1 December 2026.
 2. QGIS Documentation. User Manual: QGIS GUI. <https://docs.qgis.org/latest/en/docs/user_manual/introduction/qgis_gui.html> – accessed 1 December 2026.
