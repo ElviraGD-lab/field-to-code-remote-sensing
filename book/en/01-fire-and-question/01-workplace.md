@@ -148,7 +148,7 @@ Y = 4801954 m
 
 **Check.** We move the cursor to the middle of the map. The numbers in the `Coordinate` field change with the cursor [2] and in the middle are close to `688473` and `4801954`. On the map are the mountains of western Asturias: the AS-364 road and the peaks Pico Agudo and Pico Mancebón.
 
-![The QGIS window after step 7: basemap, scale 1:50000 and, bottom right, EPSG:32629](../../images/ch01-01-qgis-slope-1-50000.jpg)
+![The QGIS window after step 7: basemap, scale 1:50000 and, bottom right, EPSG:32629. Basemap © OpenStreetMap contributors.](../../images/ch01-01-qgis-slope-1-50000.jpg)
 
 ## Step 8. We save the project
 

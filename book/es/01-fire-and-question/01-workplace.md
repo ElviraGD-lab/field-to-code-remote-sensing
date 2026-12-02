@@ -148,7 +148,7 @@ Y = 4801954 m
 
 **Comprobación.** Llevamos el cursor al centro del mapa. Los números del campo `Coordinate` cambian siguiendo al cursor [2] y en el centro están cerca de `688473` y `4801954`. En el mapa, las montañas del occidente de Asturias: la carretera AS-364 y las cumbres Pico Agudo y Pico Mancebón.
 
-![La ventana de QGIS después del paso 7: mapa base, escala 1:50000 y, abajo a la derecha, EPSG:32629](../../images/ch01-01-qgis-slope-1-50000.jpg)
+![La ventana de QGIS después del paso 7: mapa base, escala 1:50000 y, abajo a la derecha, EPSG:32629. Mapa base © colaboradores de OpenStreetMap.](../../images/ch01-01-qgis-slope-1-50000.jpg)
 
 ## Paso 8. Guardamos el proyecto
 
