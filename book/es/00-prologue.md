@@ -40,7 +40,7 @@ Normalmente estas comparaciones son difíciles: un incendio fue con calor y otro
 
 ## Cuatro preguntas
 
-1. **¿Cuánto se quemó en abril de 2026 y hasta qué punto se puede confiar en el mapa?** Haremos el mapa de la zona quemada de tres maneras, comprobaremos cada uno con imágenes independientes y daremos la superficie con su intervalo de confianza, es decir, no un número solo, sino un número con un margen de error honesto.
+1. **¿Cuánto se quemó en abril de 2026 y hasta qué punto se puede confiar en el mapa?** Haremos el mapa de la zona quemada de cuatro maneras, comprobaremos cada uno con imágenes independientes y daremos la superficie con su intervalo de confianza, es decir, no un número solo, sino un número con un margen de error honesto.
 2. **¿Qué parte de esta zona quemada ya había ardido antes, y cuándo?** El resultado es el mapa «cuántos años han pasado desde el incendio anterior».
 3. **¿En cuántos años se recuperó el brezal tras el incendio de 2017**, hasta el punto de que el satélite dejó de distinguirlo del vecino que no ardió?
 4. **¿Arde de otra manera lo que ya había ardido?** Compararemos la huella del incendio de 2026 en parcelas de distinta «edad», y solo en laderas con la misma iluminación, para no confundir el efecto del fuego con el juego de luces y sombras.
@@ -76,11 +76,11 @@ Seguimos unas reglas con las que una persona ajena puede comprobar el trabajo.
 - Los datos son solo abiertos y oficiales: imágenes Sentinel-2 del programa Copernicus, perímetros de EFFIS, puntos de fuego por satélite de la NASA, y mapas y modelo del relieve del centro nacional español CNIG.
 - Un resultado que no se confirma se publica igual que uno que se confirma.
 
-Las herramientas son gratuitas: Copernicus Browser, para buscar y ver imágenes; QGIS, para todo el trabajo con mapas, relieve y superficies; SNAP, para un solo paso, la clasificación de la imagen. En este libro no hace falta programar.
+Las herramientas son gratuitas: Copernicus Browser, para buscar y ver imágenes; QGIS, para todo el trabajo con mapas, relieve y superficies; SNAP, para la clasificación de la imagen. En este libro no hace falta programar.
 
 ## Cómo está organizado el libro
 
-El libro es el diario de este proyecto. Tiene 28 lecciones en siete partes: el incendio y la pregunta; qué mide el satélite; las imágenes; el mapa de la zona quemada; si se puede confiar en el mapa; la misma ladera vuelve a arder; el balance. Cada lección trata un tema y termina con una parte del proyecto hecha: un fichero, un mapa o un número.
+El libro es el diario de este proyecto. Tiene 29 lecciones en siete partes: el incendio y la pregunta; qué mide el satélite; las imágenes; el mapa de la zona quemada; si se puede confiar en el mapa; la misma ladera vuelve a arder; el balance. Cada lección trata un tema y termina con una parte del proyecto hecha: un fichero, un mapa o un número.
 
 Está escrito para un ingeniero que sabe trabajar en el campo o en la oficina, pero que nunca ha abierto una imagen de satélite. La física, los términos, los programas: todo se explica desde cero en el momento en que hace falta. Los errores y los callejones sin salida se quedan en el texto: es con ellos con lo que más rápido se aprende.
 

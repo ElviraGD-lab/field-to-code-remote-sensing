@@ -34,7 +34,7 @@ Experience with maps is useful but not required. We explain physics, terms and p
 | A computer with Windows, macOS or Linux | all the work | — |
 | About 20 GB of free space | one image takes roughly 1 GB, and the project will collect about fifteen of them; this is an estimate | — |
 | QGIS 4.4 or newer | maps, terrain, indices, areas, the sample | free |
-| SNAP | one step: classification of an image | free |
+| SNAP | classification of an image | free |
 | A browser and a Copernicus Data Space account | to search for, view and download images | free |
 
 The book was written on a MacBook with an Intel processor. Where a step looks different on Windows or Linux, the lesson says so directly, in a line marked "Windows / Linux".

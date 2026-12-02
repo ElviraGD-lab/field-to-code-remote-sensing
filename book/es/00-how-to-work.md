@@ -34,7 +34,7 @@ La experiencia con mapas ayuda, pero no es obligatoria. La física, los término
 | Un ordenador con Windows, macOS o Linux | todo el trabajo | — |
 | Unos 20 GB de espacio libre | una imagen ocupa aproximadamente 1 GB y a lo largo del proyecto se juntan unas quince; es una estimación | — |
 | QGIS 4.4 o posterior | mapas, relieve, índices, superficies, muestra | gratis |
-| SNAP | un solo paso: la clasificación de la imagen | gratis |
+| SNAP | la clasificación de la imagen | gratis |
 | Un navegador y una cuenta de Copernicus Data Space | buscar, ver y descargar imágenes | gratis |
 
 El libro está escrito en un MacBook con procesador Intel. Donde un paso es distinto en Windows o Linux, se dice en la propia lección, en una línea «Windows / Linux».

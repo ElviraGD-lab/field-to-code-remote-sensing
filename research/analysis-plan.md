@@ -62,6 +62,13 @@ No field severity data straight after the fire (we study the spectral trace, not
 
 ## Changes
 
+**2 December 2026 — fourth map for Q1; outline-based fuel-age classes (before any burn-area, illumination or time-series computation).**
+
+1. *Q1, fourth map.* A supervised classification (random forest) is added to the three maps of Q1. Its training points are collected separately from the accuracy sample of `validation-protocol.md` and never overlap it; the fourth map is assessed with the same sample and the same criteria as the other three.
+2. *Q2, outlines intersected.* The 2026 burn (EFFIS 294223) was split by the most recent earlier EFFIS outline (outlines from the EFFIS burnt areas API, 2 December 2026): last fire 2022–2023, 31.8 ha (4.5%); 2017, 320.1 ha (45.7%); 2012, 262.6 ha (37.5%); no EFFIS record since 2000, 85.6 ha (12.2%). The 2005 outline lies entirely under later fires. "No record" is not "never burned": EFFIS maps fires from about 30 ha and only since 2000.
+3. *Q2, own maps.* The January 2022 fire (EFFIS 201504, 29 ha, at the lower size limit of EFFIS) is mapped with our own Sentinel-2 method, as is the April 2017 fire. The 2012 class relies on the EFFIS outline only, with this limit stated: Sentinel-2 images start in 2015.
+4. *Q4, consequence.* The existing rule stays: a class with fewer than 500 pixels of 20 m (20 ha) inside one illumination class is reported but not compared. If the 3–4 year class stays below this size, Q4 is answered across the classes of about 9 and 14 years and longer, and the 3–4 year class is reported as a separate case.
+
 **1 December 2026 — questions redefined (before any burn-area, illumination or time-series computation).** Reasons and details are in `decisions.md`.
 
 *Why.* The attributes of the EFFIS burnt areas of Asturias (file listed in `data-register.md`) show that the bounding boxes of eleven earlier burnt areas, from 2005 to 2023, intersect the bounding box of the 2026 burn. Among them are the burnt areas of March 2012 (1,106 ha), April 2017 (758 ha) and January 2022 (29 ha). Two outlines have been intersected so far: the 2017 burn covers 44.4% of the 2026 burn, the 2023 burn 1%. The slope therefore holds patches with a different time since the last fire, inside one fire and one pair of images. The project now asks whether, and for how long, an earlier fire changes the trace of the next one.
