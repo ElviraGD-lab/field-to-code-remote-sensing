@@ -14,7 +14,7 @@ Book 2 of the *From Field to Code* series. Written in Spanish and English.
 
 ## The question
 
-On 6 April 2026 a wildfire burned the hills near Bustantigo, between Allande and Tineo (Asturias, Spain). It was not the first fire on this slope: parts of it burned in 2012, 2017 and 2022. In Asturias most fires on these mountains are set on purpose to renew pasture, and repeated spring fires on steep slopes are blamed for soil loss. So the book asks: **what do repeated fires do to a mountain slope — does the shrub come back, does pasture stay, or does bare ground open up, and how many years does it take?**
+On 6 April 2026 a wildfire burned the hills near Bustantigo, between Allande and Tineo (Asturias, Spain). It was not the first fire on this slope: parts of it burned in 2012, 2017 and 2022. In Asturias most of the burnt area comes from fires set on purpose, many of them to renew pasture, and repeated spring fires on steep slopes are blamed for soil loss. So the book asks: **what do repeated fires do to a mountain slope — does the shrub come back, does pasture stay, or does bare ground open up, and how many years does it take?**
 
 We map the 2026 burn and check how far the map can be trusted, then follow every patch of the slope through national aerial photographs (2006–2026) and Sentinel-2 images. No previous knowledge of remote sensing, physics or programming is needed: everything is explained when it is first used.
 
