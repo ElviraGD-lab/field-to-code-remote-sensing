@@ -2,7 +2,7 @@
 
 **Del campo al código: teledetección desde cero**
 
-Learn remote sensing the way an engineer works: start with a real question about a real wildfire, make a plan, choose the data and the method, check every result, and finish with an answer you can defend.
+Learn remote sensing the way an engineer works: start with a real question about real fires, make a plan, choose the data and the method, check every result, and finish with an answer you can defend.
 
 Book 2 of the *From Field to Code* series. Written in Spanish and English.
 
@@ -14,9 +14,9 @@ Book 2 of the *From Field to Code* series. Written in Spanish and English.
 
 ## The question
 
-On 6 April 2026 a wildfire burned the hills near Bustantigo, between Allande and Tineo (Asturias, Spain). It was not the first fire on this slope: almost half of the burn had already burned in April 2017, and public records list more fires here since 2005. How much burned this time, how far can the map be trusted, how many years does the heath take to recover, and does ground that burned a few years ago burn differently?
+On 6 April 2026 a wildfire burned the hills near Bustantigo, between Allande and Tineo (Asturias, Spain). It was not the first fire on this slope: parts of it burned in 2012, 2017 and 2022. In Asturias most fires on these mountains are set on purpose to renew pasture, and repeated spring fires on steep slopes are blamed for soil loss. So the book asks: **what do repeated fires do to a mountain slope — does the shrub come back, does pasture stay, or does bare ground open up, and how many years does it take?**
 
-We answer it step by step with Sentinel-2 images and free tools. No previous knowledge of remote sensing, physics or programming is needed: everything is explained when it is first used, including the dead ends.
+We map the 2026 burn and check how far the map can be trusted, then follow every patch of the slope through national aerial photographs (2006–2026) and Sentinel-2 images. No previous knowledge of remote sensing, physics or programming is needed: everything is explained when it is first used.
 
 ## The series
 
