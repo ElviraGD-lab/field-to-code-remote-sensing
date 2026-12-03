@@ -2,6 +2,18 @@
 
 Dated record of the decisions and findings of the project, newest first. Each entry says what was decided, why, and where it is written down. A finding marked *screening* or *sketch* is not a result.
 
+## 3 December 2026 — research question redefined; tools by step; formats
+
+**Question.** The project now asks what repeated fires do to the mountain slope: whether shrub returns, grassland stays or bare ground opens, and how fast (`analysis-plan.md`, *Changes*, 3 December 2026). Reasons: in Asturias most fires are set to renew pasture (official prevention plan 2025–2026; regional prosecutor) and burn mostly shrubland in winter and spring; the regional law no longer bans grazing on burnt land since 2017 (Ley del Principado de Asturias 2/2017); recurrent fires on steep slopes are named as a main cause of soil loss in western Asturias. The question comes from that problem, not from a method.
+
+**Withdrawn as main questions.** (1) RBR of the 2026 fire by time since the last fire (Q4 of 1 December): each class is one or two contiguous patches (computed on 3 December from EFFIS outlines and the MDT02 terrain model: 2012 one patch of 262.6 ha; 2017 two patches, 283.1 and 37.1 ha; 2022–2023 two patches, 27.9 and 3.8 ha; no record since 2000 five patches, mean aspect about 112° against 290–322° for the other classes), so class differences are confounded with place; and without field data a lower RBR cannot be told from less fuel. (2) A proposal of the same day on how much burnt area standard maps lose was considered and not adopted.
+
+**Orthophotos over the burn.** The IGN historical PNOA service returns imagery over the burn for 2006, 2009, 2011, 2014, 2017, 2020 and 2023, for SIGPAC (1997–2003) and for the 1956–57 flight; no imagery for 2004–2005, 2007–2008, 2010, 2012–2013, 2015–2016, 2018–2019, 2021–2022 and 2024 (requests of 128 × 128 pixels around 43.3468° N, 6.6746° W, 3 December 2026). The 2026 flight over Asturias took place from 5 July to 19 September 2026; its products are pending.
+
+**Tools by step.** Image processing in SNAP 14.0.0, where it is made for the product (checked operators: `Resample` with nearest-neighbour upsampling by default, `Subset` with a vector file, `Collocate`, `BandMaths`, `KMeansClusterAnalysis`, `Random-Forest-Classifier`, `Land-Sea-Mask` with a geometry); vectors, terrain, interpretation, sample and areas in QGIS 4.4.0 (its built-in k-means works on vector points only); search and animation in Copernicus Browser. This replaces the tools entry of 1 December 2026.
+
+**Formats.** SNAP products are kept in BEAM-DIMAP (`.dim` with its `.data` folder); the three final burnt-area maps are exported to GeoTIFF; vectors are GeoPackage, with Shapefile copies where SNAP reads them. This replaces the formats entry of 29 November 2026.
+
 ## 1 December 2026 — QGIS version
 
 The work continues in QGIS 4.4.0 (released 20 November 2026, https://qgis.org/download/). Checked on our installation: like 4.2.2, it has k-means only for vector points, so the unsupervised classification stays in SNAP.
