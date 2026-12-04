@@ -15,7 +15,7 @@ Please include:
 1. **The page:** the link to the lesson, and the language (Spanish or English).
 2. **What is wrong:** quote the sentence, the number or the line of code.
 3. **What it should be,** if you know.
-4. **For a step that does not work:** what you did, the full error message, your operating system, and the program and its version (for example SNAP 14, QGIS 4.2, or Copernicus Browser).
+4. **For a step that does not work:** what you did, the full error message, your operating system, and the program and its version (for example SNAP 14, QGIS 4.4, or Copernicus Browser).
 
 **Corrections go through issues, not pull requests.** Both language versions of the book are kept in step from one source text. If we change the source, the Spanish and the English pages stay the same. A pull request to one page would make them drift apart.
 
@@ -36,7 +36,7 @@ Indica, por favor:
 1. **La página:** el enlace a la lección y el idioma (español o inglés).
 2. **Qué está mal:** copia la frase, el número o la línea de código.
 3. **Cómo debería ser,** si lo sabes.
-4. **Si un paso no funciona:** qué hiciste, el mensaje de error completo, tu sistema operativo y el programa con su versión (por ejemplo, SNAP 14, QGIS 4.2 o Copernicus Browser).
+4. **Si un paso no funciona:** qué hiciste, el mensaje de error completo, tu sistema operativo y el programa con su versión (por ejemplo, SNAP 14, QGIS 4.4 o Copernicus Browser).
 
 **Las correcciones se hacen con incidencias, no con *pull requests*.** Las dos versiones del libro salen de un mismo texto de origen. Si corregimos el origen, las páginas en español y en inglés siguen siendo iguales; un *pull request* a una sola página haría que se separaran.
 
