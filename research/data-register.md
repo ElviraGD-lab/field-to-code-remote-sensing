@@ -1,8 +1,8 @@
 # Data register
 
-Every input file of the project. Large files are not stored in this repository; with the name and the checksum below anyone can download the same file and confirm it is identical.
+Every input file of the project. Large files are not stored in this repository; with the name and the checksum anyone can download the same file and confirm that it is identical. Data still to be obtained are listed at the end with their source and use.
 
-Last update: 30 November 2026.
+Last update: 4 December 2026.
 
 ## Sentinel-2 products
 
@@ -22,35 +22,44 @@ Read from the product metadata:
 
 | Sensing date | Sun zenith angle | Sun azimuth | Cloud cover of the whole tile | Role |
 |---|---|---|---|---|
-| 3 April 2026 | 40.71° | 155.79° | 0.02% | pre-fire image (Q1, Q3) |
+| 3 April 2026 | 40.71° | 155.79° | 0.02% | pre-fire image of the burn map (Q1) |
 | 8 April 2026 | — | — | 52.87% | alternative post-fire image (two small clouds over the area of interest) |
-| 10 April 2026 | 38.02° | 155.41° | 43.18% | post-fire image (Q1, Q3); no cloud over the area of interest |
-| 20 April 2026 | — | — | 77.89% | second post-fire date |
+| 10 April 2026 | 38.02° | 155.41° | 43.18% | post-fire image of the burn map (Q1); no cloud over the area of interest |
+| 20 April 2026 | — | — | 77.89% | second post-fire date, for reference labels |
 
 The terrain model named in the L2A metadata (`DEM_TYPE`) is `CopernicusDEM30`.
 
-Still to download: the L1C product of 10 April 2026 (same acquisition as the L2A product above).
+The L1C product of 3 April 2026 is kept to show what atmospheric correction does (lesson on processing levels); it does not enter the analysis.
 
 ## Fire outlines
 
-Source: EFFIS burnt areas API, https://api.effis.emergency.copernicus.eu/rest/2/burntareas/current/ , retrieved 19 November 2026.
+**EFFIS burnt areas, full database** (shapefile `modis.ba.poly`, inside `effis_layer.zip`). Source: https://forest-fire.emergency.copernicus.eu/applications/data-and-services ; downloaded 2 December 2026. Licence: CC BY 4.0.
+
+| File | SHA-256 |
+|---|---|
+| `modis.ba.poly.shp` | `284e6ee20de9a5c8f1997bd82b6646fdc5292cb3bb9eb96daa9c1d6cc5f47713` |
+| `modis.ba.poly.dbf` | `2df21b659bf78d87fff0ad9bc95b5108967941565a333dc6f563084cf07e7217` |
+
+**EFFIS burnt areas API**, https://api.effis.emergency.copernicus.eu/rest/2/burntareas/current/ , retrieved 19 November 2026:
 
 | File | Content | SHA-256 |
 |---|---|---|
-| `effis_asturias_2026-02_04_min200ha.geojson` | the 7 burnt areas of Asturias that started between 1 February and 30 April 2026 with at least 200 ha (Q2) | `2eaef7ab4ff0017d91aa0b322ebb6ef48a10b5d8e87dfeaf09111bcb8d5b234e` |
-| `effis_allande_2017_2023.geojson` | earlier burnt areas at Bustantigo (2017, 2023) | `b45188152e2674ed2a7480ee0b8032f6c5f26f34298639caab580a2dda2297de` |
-| `effis_asturias_all_years_attributes.json` | attributes of all 2693 EFFIS burnt areas of Asturias, without geometry | `c86222fdccb9d8dda1b73fe81c5865187be7bcf7a21b48ff20c963d06496adfe` |
+| `effis_asturias_all_years_attributes.json` | attributes of all 2693 EFFIS burnt areas of Asturias, without geometry (monthly shares of burnt area) | `c86222fdccb9d8dda1b73fe81c5865187be7bcf7a21b48ff20c963d06496adfe` |
+| `effis_allande_2017_2023.geojson` | outlines of the earlier burns at Bustantigo (2017, 2023) | `b45188152e2674ed2a7480ee0b8032f6c5f26f34298639caab580a2dda2297de` |
 
-## Our own files
+The outline of record 8736 (30 March 2012) is not in the downloaded shapefile; it was read from the same API on 3 December 2026 for a screening only. It is saved and registered here when the fire history is built.
 
-| File | Content | Made | SHA-256 of the `.shp` |
-|---|---|---|---|
-| `quick_perimeter_Polygon.shp` (+ `.shx`, `.dbf`, `.prj`) | quick outline of the burn scar drawn by hand in SNAP on the image of 10 April 2026, WGS 84; a working sketch, not a result | 29 Nov 2026 | `6edc9dc3a0c2725576a29d87e7459dfad32a680d98d9583a1790949155de038f` |
+## To be obtained
 
-## Not yet obtained
-
-| Data | Source | For |
+| Data | Source | Use |
 |---|---|---|
-| Terrain model Copernicus DEM 30 m and PNOA MDT05 | Copernicus Data Space; CNIG download centre | slope illumination (Q1–Q3) |
-| Orthophoto of the 2026 national flight (PNOA; flight 5 July – 19 September 2026, production pending on 30 November 2026) | CNIG download centre, when published | reference data (validation protocol) |
-| Sentinel-2 series February–November 2026 and 2023–2025 over the seven fires | Google Earth Engine, collection `COPERNICUS/S2_SR_HARMONIZED` | Q2 |
+| PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023; SIGPAC 1997–2003; 1956–57 flight | IGN, historical PNOA service (https://www.ign.es/wms/pnoa-historico) and CNIG download centre | reference cover at the sample points |
+| PNOA orthophoto 2026 (flown 5 July – 19 September 2026; pending) | CNIG download centre | reference for the burn map; cover after the 2026 fire |
+| Landsat bi-monthly mosaics 1997–2024 | Copernicus Data Space Ecosystem | trajectories between orthophoto dates; outline of the 2012 fire |
+| Sentinel-2 L2A series 2017–2026 over the study area | Copernicus Data Space Ecosystem | outlines 2017 and 2022–2023; cover maps |
+| VIIRS active fires 2012–2026 | NASA FIRMS | date of the 2026 fire; fires missing from EFFIS |
+| MDT02 terrain model, 2nd coverage | CNIG download centre | slope, aspect, elevation mask |
+| Spanish Forest Map MFE25, Asturias | MITECO | vegetation before 2026; study-area mask |
+| Municipal boundaries (concejos) | IDEAS, Principado de Asturias, WFS service | location of the burn |
+| Station records | AEMET OpenData | weather of the first years after each fire |
+| PlanetScope images of April 2026 (requested) | Planet, Education and Research programme | reference for the burn map |
