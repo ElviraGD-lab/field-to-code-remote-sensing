@@ -101,9 +101,9 @@ Desmontamos la expresión por partes, porque en QGIS todo se escribe así:
 
 **Comprobación.** Nuestro perímetro se ha vuelto amarillo en el mapa: está seleccionado. En la parte inferior de la ventana de QGIS pone que hay 1 objeto seleccionado.
 
-![La zona quemada 294223 seleccionada en amarillo entre otros perímetros de la base de EFFIS; por el suroeste entra en ella el perímetro de un incendio anterior. Perímetros © European Union, EFFIS; mapa base © colaboradores de OpenStreetMap.](../../images/ch01-02-selected-294223.jpg)
+![La zona quemada 294223 seleccionada en amarillo entre otros perímetros de la base de EFFIS; solo se ve una parte: el resto lo tapan perímetros de incendios anteriores, sobre todo el gran perímetro del incendio del 20 de abril de 2017, al suroeste. Perímetros © European Union, EFFIS; mapa base © colaboradores de OpenStreetMap.](../../images/ch01-02-selected-294223.jpg)
 
-Mira el mapa con más atención. Nuestro perímetro no es el único de la ladera: por el suroeste entra en él otro, verde oscuro. Es la zona quemada de algún año anterior. De momento solo lo apuntamos: a la historia de la ladera volveremos en la lección 1.5.
+Mira el mapa con más atención: lo amarillo es solo una parte de nuestra zona quemada. En la base de EFFIS los perímetros se superponen, y QGIS los dibuja en el orden en que están escritos en el fichero. Nuestro perímetro está escrito antes que sus vecinos, así que estos quedan por encima y lo tapan. El gran perímetro verde oscuro del suroeste es el incendio del 20 de abril de 2017: tapa unas 311 ha, casi la mitad de nuestra zona quemada. Veremos nuestro perímetro entero en el paso 6, cuando lo guardemos en un fichero aparte. Por ahora, quedémonos con lo principal: esta parte de la ladera también ardió en 2017. A la historia de la ladera volveremos en la lección 1.5.
 
 ## Paso 6. Lo guardamos en un fichero aparte
 
