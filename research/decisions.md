@@ -2,6 +2,14 @@
 
 Dated record of the decisions and findings of the project, newest first. Each entry says what was decided, why, and where it is written down. A finding marked *screening* or *sketch* is not a result.
 
+## 4 December 2026 — the project is a research project for Asturias
+
+**Scope.** Every step of the book and of the project is chosen only by what the research question needs and by current good practice. No course requirement sets lessons, order, tools or formats.
+
+**Methods of Q1.** Two burn maps (dNBR and RBR, each with a threshold); k-means only as exploration of cover groups; no clipping by rectangle or municipality; results in GeoTIFF (COG) and GeoPackage (`analysis-plan.md`, *Changes*, 4 December 2026).
+
+**Lesson plan.** 38 lessons in eight parts: vectors, raster on the terrain model, physics, images, burn map, map accuracy, what grows back after fire (orthophoto interpretation and supervised classification), answers.
+
 ## 3 December 2026 — research question redefined; tools by step; formats
 
 **Question.** The project now asks what repeated fires do to the mountain slope: whether shrub returns, grassland stays or bare ground opens, and how fast (`analysis-plan.md`, *Changes*, 3 December 2026). Reasons: in Asturias most of the burnt area comes from fires set on purpose, with pasture renewal one of the two main motives (official prevention plan 2025–2026, 2024 data: 79% of the investigated burnt area intentional, 29% of that for pasture) and burn mostly shrubland in winter and spring; the regional law no longer bans grazing on burnt land since 2017 (Ley del Principado de Asturias 2/2017); recurrent fires on steep slopes are named as a main cause of soil loss in western Asturias. The question comes from that problem, not from a method.
