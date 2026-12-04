@@ -4,7 +4,7 @@ title: "1.1 El puesto de trabajo"
 
 ## Dónde estamos
 
-Tenemos una pregunta: la ladera de Bustantigo arde una y otra vez; ¿cambia el incendio anterior al siguiente? Tenemos cuatro pasos hacia la respuesta. Lo que todavía no tenemos es con qué trabajar: ni programa, ni carpetas, ni proyecto. Por ahí empezamos, y la pregunta de la lección es esta: ¿dónde y en qué coordenadas trabajar para que los metros sean metros?
+Tenemos una pregunta: la ladera de Bustantigo arde una y otra vez; ¿qué le hace el fuego: vuelve el matorral, se queda el pasto o se abre el suelo desnudo? Tenemos cuatro pasos hacia la respuesta. Lo que todavía no tenemos es con qué trabajar: ni programa, ni carpetas, ni proyecto. Por ahí empezamos, y la pregunta de la lección es esta: ¿dónde y en qué coordenadas trabajar para que los metros sean metros?
 
 ## Qué tendremos al final
 

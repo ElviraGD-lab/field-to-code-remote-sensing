@@ -6,18 +6,18 @@ title: "How to work with this book"
 
 By the last lesson you will have three things.
 
-**Understanding.** What a satellite image really is: not a picture but a table of measurements of reflected light. What each band measures, where the numbers in the file come from, what the atmosphere does to them and why the same slope looks different in two images.
+**Understanding.** What a satellite image really is: not a picture but a table of measurements of reflected light. What each band measures, where the numbers in the file come from, what the atmosphere does to them and why the same slope looks different in two images. Why burnt ground, grass, shrubs and bare ground look different to the satellite – and where it confuses them.
 
-**Skill.** To find the right image and explain why this one was chosen. To calculate an index, build a map, check it against independent data and state the area together with its margin of error. To compare several years and separate real change from noise.
+**Skill.** To find the right image and explain why this one was chosen. To calculate an index, build a map, check it against independent data and state the area together with its margin of error. To read an aerial photograph and label the land cover on it. To teach a program to tell land cover types apart in satellite images and to check how often it is right. To compare many years and separate real change from noise.
 
-**A finished project.** The map of the 2026 burn scar near Bustantigo, the map of the slope's past fires and the answer to the question of the prologue. All of it can be shown: files, maps, numbers and the path by which they were obtained.
+**A finished study.** The map of the 2026 burn scar near Bustantigo with a checked area, the fire history of the slope, the history of land cover at points from twenty years of aerial photographs, land cover maps from satellite images – and the answers to the questions of the prologue: do the shrubs come back, does the pasture stay, is bare ground exposed, and over how many years. All of it can be shown: files, maps, numbers and the path by which they were obtained.
 
 And one more thing that does not show in the table of contents: the habit of working so that the result can be defended. The question first, then the data; the criterion first, then the calculation; every number with its source.
 
 ## What the book does not give
 
-- **Programming.** Here everything is done by hand in ready-made programs. This is deliberate: first we need to understand what happens to the image, and only then hand it over to code. The same path in code is in the book *Cloud Native*.
-- **The whole of remote sensing.** Radar images, thermal bands, hyperspectral imaging, neural networks – these are outside the book. We take a solid foundation and what the project needs.
+- **Programming.** Here everything is done by hand in ready-made programs. This is deliberate: first we need to understand what happens to the image, and only then hand it over to code. The same skills in code are in the book *Cloud Native*.
+- **The whole of remote sensing.** Radar images, thermal imaging of the surface, hyperspectral imaging, neural networks – these are outside the book; from thermal data we take only ready-made active fire points. We take a solid foundation and what the project needs.
 - **A statistics course.** We apply the sample and the confidence interval and explain them just enough to understand every step. The detail is in the book *Spatial Statistics*.
 - **A "click here" recipe.** If you need a burn scar map in ten minutes, there are ready-made instructions online. This book is for those who want to understand why the map came out as it did and whether it can be trusted.
 
@@ -32,9 +32,9 @@ Experience with maps is useful but not required. We explain physics, terms and p
 | What | What for | Price |
 |---|---|---|
 | A computer with Windows, macOS or Linux | all the work | — |
-| About 20 GB of free space | one image takes roughly 1 GB, and the project will collect about fifteen of them; this is an estimate | — |
-| QGIS 4.4 or newer | maps, terrain, indices, areas, the sample | free |
-| SNAP | classification of an image | free |
+| About 40 GB of free space | one Sentinel-2 image takes roughly 1 GB; the burn scar map needs only a few, the land cover maps by year need several per year; this is an estimate, which we will refine in part 4 | — |
+| QGIS 4.4 or newer | maps, terrain, areas, point sampling, labelling aerial photographs | free |
+| SNAP | processing satellite images: one grid, masks, indices, classification | free |
 | A browser and a Copernicus Data Space account | to search for, view and download images | free |
 
 The book was written on a MacBook with an Intel processor. Where a step looks different on Windows or Linux, the lesson says so directly, in a line marked "Windows / Linux".
@@ -57,6 +57,8 @@ Every lesson has the same parts:
 - **Try it on your own data** – where in this lesson to put in your own fire and your own image.
 - **Three questions** – to think over, about the most important things in the lesson.
 - **Three exercises** – one on the topic of the lesson and two on earlier ones, so that nothing is forgotten.
+- **What we can do now** – a few lines: what you can do after the lesson.
+- **What we saved** – the lesson's files: name and folder.
 - **Sources** – everything we used, with links.
 
 The answers to the questions and exercises are hidden under a button. Try on your own first.
@@ -71,7 +73,7 @@ The answers to the questions and exercises are hidden under a button. Try on you
 
 **Then take your own fire.** The best way to check that you have understood is to walk the same path in another place. Every lesson says what to change for that.
 
-**Do not be afraid of mistakes.** Our own are left in the book. A mistake whose cause you found yourself teaches more than three successful steps.
+**Do not be afraid of mistakes.** Where a step is easy to get wrong, we say so in "Possible mistakes" and show how to notice it. A mistake whose cause you found yourself teaches more than three successful steps.
 
 ## What you can take from the repository
 
@@ -79,8 +81,8 @@ The book and all the project materials are openly available: <https://github.com
 
 | Folder | What is in it |
 |---|---|
-| `research/analysis-plan.md` | the project's questions, methods and criteria, written down before the calculations; all changes with date and reason |
-| `research/decisions.md` | the log of decisions and findings |
+| `research/analysis-plan.md` | the research plan: problem, questions, area, data, methods and criteria, written down before the calculations; changes with date and reason |
+| `research/decisions.md` | why the project is set up the way it is |
 | `research/data-register.md` | the list of all source files with checksums: with it you can download exactly the same images |
 | `research/validation-protocol.md` | how the map is checked |
 | `research/code/`, `research/results/` | calculations and tables behind the published numbers; added to as the book goes on |

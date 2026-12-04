@@ -6,14 +6,17 @@ project:
   subtitle: "Del campo al código: teledetección desde cero"
   description: >-
     An open book that teaches remote sensing from scratch through one real
-    project: mapping and studying a 2026 wildfire in Asturias (Spain) with
-    Sentinel-2. Spanish and English.
+    study: what repeated fires do to a mountain slope in Asturias (Spain) -
+    whether shrubs come back, pasture stays or bare ground opens up - with
+    Sentinel-2, Landsat and aerial photographs. Spanish and English.
   keywords:
     - remote sensing
     - teledetección
     - Sentinel-2
     - wildfire
     - burnt area
+    - land cover
+    - Landsat
     - Asturias
   authors:
     - name: Elvira Gayanova
@@ -33,6 +36,7 @@ project:
           children:
             - file: es/01-fire-and-question/01-workplace.md
             - file: es/01-fire-and-question/02-one-fire-in-open-sources.md
+            - file: es/01-fire-and-question/03-whose-land.md
     - title: English
       children:
         - file: en/index.md
@@ -42,7 +46,9 @@ project:
           children:
             - file: en/01-fire-and-question/01-workplace.md
             - file: en/01-fire-and-question/02-one-fire-in-open-sources.md
+            - file: en/01-fire-and-question/03-whose-land.md
 site:
   template: book-theme
   options:
     logo_text: From Field to Code
+    folders: true
