@@ -4,7 +4,7 @@ title: "1.1 Workplace"
 
 ## Where we are
 
-We have a question: the slope near Bustantigo burns again and again – does a past fire change the next one? We have four steps towards the answer. So far we have nothing to work with: no program, no folders, no project. That is where we start, and the question of the lesson is this: where, and in which coordinates, do we work so that metres are metres?
+We have a question: the slope near Bustantigo burns again and again – what does fire do to it: do the shrubs come back, does the pasture stay, or is bare ground exposed? We have four steps towards the answer. So far we have nothing to work with: no program, no folders, no project. That is where we start, and the question of the lesson is this: where, and in which coordinates, do we work so that metres are metres?
 
 ## What we will have at the end
 

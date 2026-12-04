@@ -220,9 +220,9 @@ band_ha = perimeter_m × shift_m / 10000
 
 `perimeter_m` is the perimeter in metres, `shift_m` the shift of the edge in metres. We substitute: `16286 × 20 / 10000 = 32.6` hectares. That is almost 5% of 700.
 
-This is not an EFFIS error but the scale of uncertainty of any outline of this size and shape. And it is a top-down estimate, not the real error: we will measure the real one in part 5 of the book, from a sample of points.
+This is not an EFFIS error but the scale of uncertainty of any outline of this size and shape. And it is a top-down estimate, not the real error: we will measure the real one in part 6 of the book, from a sample of points.
 
-And one more thing that can be seen by eye. Go back to the SWIR figure in the prologue: inside the burn scar there are green islands. But the EFFIS outline has not a single hole – we saw this in step 8. So the 700 hectares include the unburnt islands too. EFFIS says directly that it does not cut out small islands. Our own map in part 4 will take them into account.
+And one more thing that can be seen by eye. Go back to the SWIR figure in the prologue: inside the burn scar there are green islands. But the EFFIS outline has not a single hole – we saw this in step 8. So the 700 hectares include the unburnt islands too. EFFIS says directly that it does not cut out small islands. Our own map in part 5 will take them into account.
 
 ## Step 10. We write it down
 

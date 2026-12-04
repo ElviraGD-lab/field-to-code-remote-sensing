@@ -39,7 +39,7 @@ Hoy nos va a servir cada una de estas advertencias.
 **Data**
 
 - Página de EFFIS «Data and services»: <https://forest-fire.emergency.copernicus.eu/applications/data-and-services> [2]
-- Fichero `effis_layer.zip`: la base de zonas quemadas en formato shapefile; se actualiza a diario [2]. Nuestra copia del 2 de diciembre de 2026 contiene incendios de 2016 a 2026.
+- Fichero `effis_layer.zip`: la base de zonas quemadas en formato shapefile; se actualiza a diario [2]. En nuestra copia del 2 de diciembre de 2026 hay incendios de 2016 a 2026.
 - Licencia: CC BY 4.0, es decir, se puede usar citando la fuente e indicando los cambios [3].
 
 1. Abrimos la página «Data and services» y buscamos el enlace al shapefile en el apartado de zonas quemadas (burnt areas). Dirección directa del fichero: <https://forest-fire.emergency.copernicus.eu/downloads/data.request.form/effis_layer.zip>
@@ -220,9 +220,9 @@ band_ha = perimeter_m × shift_m / 10000
 
 `perimeter_m` es el perímetro en metros, y `shift_m`, el desplazamiento del borde en metros. Sustituimos: `16286 × 20 / 10000 = 32.6` hectáreas. Es casi el 5 % de 700.
 
-No es un error de EFFIS, sino el orden de magnitud de la incertidumbre de cualquier perímetro de este tamaño y esta forma. Y es una estimación «de arriba abajo», no el error real: el error real lo mediremos en la parte 5 del libro con una muestra de puntos.
+No es un error de EFFIS, sino el orden de magnitud de la incertidumbre de cualquier perímetro de este tamaño y esta forma. Y es una estimación «de arriba abajo», no el error real: el error real lo mediremos en la parte 6 del libro con una muestra de puntos.
 
-Y otra cosa que se ve a simple vista. Vuelve a la figura SWIR del prólogo: dentro de la zona quemada hay islas verdes. Pero el perímetro de EFFIS no tiene ni un hueco; lo vimos en el paso 8. Es decir, las 700 hectáreas incluyen también las islas sin quemar. EFFIS dice claramente que no recorta las islas pequeñas. Nuestro propio mapa de la parte 4 las tendrá en cuenta.
+Y otra cosa que se ve a simple vista. Vuelve a la figura SWIR del prólogo: dentro de la zona quemada hay islas verdes. Pero el perímetro de EFFIS no tiene ni un hueco; lo vimos en el paso 8. Es decir, las 700 hectáreas incluyen también las islas sin quemar. EFFIS dice claramente que no recorta las islas pequeñas. Nuestro propio mapa de la parte 5 las tendrá en cuenta.
 
 ## Paso 10. Lo anotamos
 

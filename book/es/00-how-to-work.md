@@ -6,18 +6,18 @@ title: "Cómo trabajar con este libro"
 
 Al llegar a la última lección tendrás tres cosas.
 
-**Comprensión.** Qué es de verdad una imagen de satélite: no una foto, sino una tabla de mediciones de luz reflejada. Qué mide cada banda, de dónde salen los números del fichero, qué les hace la atmósfera y por qué una misma ladera se ve distinta en dos imágenes.
+**Comprensión.** Qué es de verdad una imagen de satélite: no una foto, sino una tabla de mediciones de luz reflejada. Qué mide cada banda, de dónde salen los números del fichero, qué les hace la atmósfera y por qué una misma ladera se ve distinta en dos imágenes. Por qué el satélite ve de forma distinta la zona quemada, la hierba, el matorral y el suelo desnudo, y dónde los confunde.
 
-**Práctica.** Encontrar la imagen que hace falta y explicar por qué se ha elegido esa. Calcular un índice, hacer un mapa, comprobarlo con datos independientes y dar la superficie junto con su margen de error. Comparar varios años y separar el cambio real del ruido.
+**Práctica.** Encontrar la imagen que hace falta y explicar por qué se ha elegido esa. Calcular un índice, hacer un mapa, comprobarlo con datos independientes y dar la superficie junto con su margen de error. Leer una fotografía aérea y marcar en ella la cubierta. Enseñar a un programa a distinguir la cubierta en imágenes de satélite y comprobar hasta qué punto acierta. Comparar muchos años y separar el cambio real del ruido.
 
-**Un proyecto terminado.** El mapa de la zona quemada de 2026 junto a Bustantigo, el mapa de los incendios anteriores de la ladera y la respuesta a la pregunta del prólogo. Todo eso se puede enseñar: ficheros, mapas, números y el camino por el que se han obtenido.
+**Una investigación terminada.** El mapa de la zona quemada de 2026 junto a Bustantigo con la superficie comprobada, la historia de incendios de la ladera, la historia de la cubierta en puntos a partir de fotografías aéreas de veinte años, los mapas de cubierta a partir de imágenes de satélite y las respuestas a las preguntas del prólogo: si vuelve el matorral, si se queda el pasto, si se abre el suelo desnudo y en cuántos años. Todo eso se puede enseñar: ficheros, mapas, números y el camino por el que se han obtenido.
 
 Y una cosa más, que no se ve en el índice: la costumbre de trabajar de forma que el resultado se pueda defender. Primero la pregunta, después los datos; primero el criterio, después el cálculo; cada número, con su fuente.
 
 ## Qué no te da el libro
 
-- **Programación.** Aquí todo se hace a mano en programas ya hechos. Es a propósito: primero hay que entender qué le pasa a la imagen, y solo después encargárselo al código. El mismo camino con código está en el libro *Cloud Native*.
-- **Toda la teledetección.** Las imágenes de radar, las bandas térmicas, las imágenes hiperespectrales y las redes neuronales quedan fuera del libro. Nos quedamos con una base sólida y con lo que necesita el proyecto.
+- **Programación.** Aquí todo se hace a mano en programas ya hechos. Es a propósito: primero hay que entender qué le pasa a la imagen, y solo después encargárselo al código. Las mismas habilidades con código están en el libro *Cloud Native*.
+- **Toda la teledetección.** Las imágenes de radar, la teledetección térmica de la superficie, las imágenes hiperespectrales y las redes neuronales quedan fuera del libro; de los datos térmicos solo usamos los puntos de fuego activo ya elaborados. Nos quedamos con una base sólida y con lo que necesita el proyecto.
 - **Un curso de estadística.** La muestra y el intervalo de confianza los aplicamos y los explicamos lo justo para entender cada paso. Con detalle, en el libro *Spatial Statistics*.
 - **Una receta de «pulsa aquí».** Si necesitas un mapa de zona quemada en diez minutos, en la red hay instrucciones ya hechas. Este libro es para quien quiere entender por qué el mapa ha salido así y si se puede confiar en él.
 
@@ -32,9 +32,9 @@ La experiencia con mapas ayuda, pero no es obligatoria. La física, los término
 | Qué | Para qué | Precio |
 |---|---|---|
 | Un ordenador con Windows, macOS o Linux | todo el trabajo | — |
-| Unos 20 GB de espacio libre | una imagen ocupa aproximadamente 1 GB y a lo largo del proyecto se juntan unas quince; es una estimación | — |
-| QGIS 4.4 o posterior | mapas, relieve, índices, superficies, muestra | gratis |
-| SNAP | la clasificación de la imagen | gratis |
+| Unos 40 GB de espacio libre | una imagen Sentinel-2 ocupa aproximadamente 1 GB; para el mapa de la zona quemada hacen falta pocas, para los mapas de cubierta por años, varias por año; es una estimación, la afinaremos en la parte 4 | — |
+| QGIS 4.4 o posterior | mapas, relieve, superficies, muestra de puntos, marcado de fotografías aéreas | gratis |
+| SNAP | procesado de imágenes de satélite: una misma malla, máscaras, índices, clasificación | gratis |
 | Un navegador y una cuenta de Copernicus Data Space | buscar, ver y descargar imágenes | gratis |
 
 El libro está escrito en un MacBook con procesador Intel. Donde un paso es distinto en Windows o Linux, se dice en la propia lección, en una línea «Windows / Linux».
@@ -57,6 +57,8 @@ Todas las lecciones tienen las mismas partes:
 - **Pruébalo con tus datos**: dónde poner en esa lección tu incendio y tu imagen.
 - **Tres preguntas**: para pensar, sobre lo más importante de la lección.
 - **Tres ejercicios**: uno sobre el tema de la lección y dos sobre las anteriores, para que no se olviden.
+- **Lo que ya sabemos hacer**: unas líneas sobre lo que sabes hacer después de la lección.
+- **Qué hemos guardado**: los ficheros de la lección: nombre y carpeta.
 - **Fuentes**: todo lo que hemos usado, con enlaces.
 
 Las respuestas a las preguntas y a los ejercicios están ocultas bajo un botón. Primero inténtalo tú.
@@ -71,7 +73,7 @@ Las respuestas a las preguntas y a los ejercicios están ocultas bajo un botón.
 
 **Después, coge tu propio incendio.** La mejor forma de comprobar que lo has entendido es recorrer el mismo camino en otro lugar. En cada lección se dice qué hay que cambiar para ello.
 
-**No tengas miedo a los errores.** En el libro hemos dejado los nuestros. Un error cuya causa encuentras tú enseña más que tres pasos que salen bien.
+**No tengas miedo a los errores.** Donde un paso es fácil de hacer mal, lo decimos en «Errores posibles» y mostramos cómo darse cuenta. Un error cuya causa encuentras tú enseña más que tres pasos que salen bien.
 
 ## Qué puedes coger del repositorio
 
@@ -79,8 +81,8 @@ El libro y todos los materiales del proyecto están en abierto: <https://github.
 
 | Carpeta | Qué contiene |
 |---|---|
-| `research/analysis-plan.md` | las preguntas del proyecto, los métodos y los criterios, escritos antes de los cálculos; todos los cambios con fecha y motivo |
-| `research/decisions.md` | el registro de decisiones y hallazgos |
+| `research/analysis-plan.md` | el plan de la investigación: problema, preguntas, área, datos, métodos y criterios, escritos antes de los cálculos; los cambios, con fecha y motivo |
+| `research/decisions.md` | por qué el proyecto está organizado así |
 | `research/data-register.md` | la lista de todos los ficheros de partida con sus sumas de comprobación: con ella se pueden descargar exactamente las mismas imágenes |
 | `research/validation-protocol.md` | cómo se comprueba el mapa |
 | `research/code/`, `research/results/` | los cálculos y las tablas de los números publicados; se van completando a lo largo del libro |
