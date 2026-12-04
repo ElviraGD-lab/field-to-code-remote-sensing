@@ -1,5 +1,7 @@
 ---
 title: "1.3 De quién es esta tierra"
+site:
+  hide_footer_links: true
 ---
 
 ## Dónde estamos
