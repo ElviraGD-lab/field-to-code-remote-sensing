@@ -59,7 +59,7 @@ The outline of record 8736 (30 March 2012) is not in the downloaded shapefile; i
 | Sentinel-2 L2A series 2017–2026 over the study area | Copernicus Data Space Ecosystem | outlines 2017 and 2022–2023; cover maps |
 | VIIRS active fires 2012–2026 | NASA FIRMS | date of the 2026 fire; fires missing from EFFIS |
 | MDT02 terrain model, 2nd coverage | CNIG download centre | slope, aspect, elevation mask |
-| Spanish Forest Map MFE25, Asturias | MITECO | vegetation before 2026; study-area mask |
+| Spanish Forest Map MFE25, Asturias (`mfe_principadodeasturias.zip`; orthophotos PNOA 2006–2007, published 2012) | MITECO, https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_asturias.html | vegetation in 2006–2007; study-area mask |
 | Municipal boundaries (concejos) | IDEAS, Principado de Asturias, WFS service | location of the burn |
 | Station records | AEMET OpenData | weather of the first years after each fire |
 | PlanetScope images of April 2026 (requested) | Planet, Education and Research programme | reference for the burn map |

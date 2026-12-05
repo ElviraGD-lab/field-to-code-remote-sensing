@@ -37,7 +37,7 @@ A square of 10 km × 10 km centred on the centroid of the EFFIS burnt area 29422
 | EFFIS burnt areas 2000–2026 | European Forest Fire Information System | fire history (first version) |
 | VIIRS active fires (375 m), 2012–2026 | NASA FIRMS | date of the 2026 fire; fires missing from EFFIS |
 | MDT02 terrain model (2nd coverage) | CNIG | slope, aspect, elevation mask |
-| Spanish Forest Map 1:25,000 (MFE25) | MITECO | vegetation before 2026; study-area mask |
+| Spanish Forest Map 1:25,000 (MFE25) | MITECO | vegetation in 2006–2007 (PNOA 2006–2007 orthophotos; published 2012); study-area mask |
 | Municipal boundaries (concejos) | IDEAS, Principado de Asturias | location of the burn |
 | Station records | AEMET | weather of the first years after each fire |
 
@@ -129,4 +129,4 @@ References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs a
 
 ## Changes
 
-None after 4 December 2026.
+**5 December 2026 (data description, no change of method).** The Spanish Forest Map for Asturias describes 2006–2007, not the years just before 2026: it was interpreted on PNOA 2006–2007 orthophotos and published in 2012 (IDEE metadata record ac11b891-6c6c-4458-b89c-2b73f593d019; MITECO data dictionary). The whole 2026 burn lies in one map unit (tesela 260372, shrubland, 17,627 ha). The map is therefore used as the study-area mask and as a coarse description of the slope before the fire series, not as a measurement of the slope; cover at the sample points comes from the orthophotos (5.3), as planned.
