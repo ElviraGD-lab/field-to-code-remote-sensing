@@ -12,3 +12,4 @@ Scripts:
 - `area_effis_294223.py` - area (ellipsoid WGS 84 and plane UTM 29N), perimeter, parts and vertices of the EFFIS burnt area 294223; book page "One fire in open sources".
 - `area_by_concejo_294223.py` - areas of the EFFIS burnt area 294223 cut by the IDEAS concejo boundaries (ellipsoid WGS 84 and plane UTM 29N), sum check, and areas of the two whole concejos; book page "Whose land".
 - `border_allande_tineo.py` - length of the Allande-Tineo border inside the burn, hectares moved by one metre of border shift, and comparison of the IDEAS border with the IGN national register (legal status, distance between the lines); book page "Whose land".
+- `area_by_mfe25_294223.py` - the MFE25 forest map under the EFFIS burnt area 294223: invalid geometries, areas of the pieces by tesela (ellipsoid WGS 84), sum check, size of the tesela that holds the burn; book page "What grew before the fires".

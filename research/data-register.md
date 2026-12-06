@@ -61,6 +61,15 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 |---|---|
 | `ign_au_boundaries_bbox_2026-12-07.xml` | `96a7d0347e2c37c365bdb3211683bfb307a912910c212a52533be41432833fe8` |
 
+## Vegetation map
+
+**Spanish Forest Map 1:25,000 (MFE25), Principado de Asturias** (`mfe_principadodeasturias.zip`, layer `MFE_12`, 33,726 polygons, EPSG:25830; data dictionary `MaximaActualidadMFE25_50_Dic2021_dd.xlsx` in the same archive). Source: MITECO, https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_asturias.html ; downloaded 5 December 2026. Photo-interpreted on PNOA orthophotos 2006-2007, published 2012, file compiled December 2021. Licence: CC BY 4.0 (IDEE metadata); attribution "© Ministerio para la Transición Ecológica y el Reto Demográfico".
+
+| File | SHA-256 |
+|---|---|
+| `MFE_12.shp` | `79130930ec84166b2781a840574c46ea78ce9494158ee82964dcf1f457753875` |
+| `MFE_12.dbf` | `62346c1a4f10d46e25e243fadf7c360b1164148cedf4717df0a7b9ae4731dc7f` |
+
 ## To be obtained
 
 | Data | Source | Use |
@@ -77,6 +86,5 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 | EGIF forest fire statistics: records of Allande and Tineo, all years available | MITECO, https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-datos.html | check of the fire history; causes |
 | Authorised burns, fire investigations, clearing (optional; the project does not depend on them) | Principado de Asturias, on request | to explain single fires in the history |
 | MDT02 terrain model, 2nd coverage | CNIG download centre | slope, aspect, elevation mask |
-| Spanish Forest Map MFE25, Asturias (`mfe_principadodeasturias.zip`; orthophotos PNOA 2006–2007, published 2012) | MITECO, https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_asturias.html | vegetation in 2006–2007; study-area mask |
 | Station records | AEMET OpenData | weather of the first years after each fire |
 | PlanetScope images of April 2026 (requested) | Planet, Education and Research programme | reference for the burn map |
