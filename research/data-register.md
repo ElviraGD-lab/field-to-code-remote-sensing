@@ -55,7 +55,7 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 |---|---|
 | `ideas_concejos.gpkg` | `0585509af36d32f4438292fcc71612bc97d1c9ee17bc3488764d089fbe5b1ef4` |
 
-**Administrative boundaries of the National Geographic Institute (IGN)**, national register of municipal boundaries (BDLJE), WFS INSPIRE service https://www.ign.es/wfs-inspire/unidades-administrativas , feature type `au:AdministrativeBoundary`, bounding box 43.3253 N, 6.7059 W - 43.3691 N, 6.6426 W (around the burn). Request: `service=WFS&version=2.0.0&request=GetFeature&typeNames=au:AdministrativeBoundary&srsName=urn:ogc:def:crs:EPSG::4258&bbox=43.3253,-6.7059,43.3691,-6.6426,urn:ogc:def:crs:EPSG::4258`. Retrieved 7 December 2026 and saved as `ign_au_boundaries_bbox_2026-12-07.xml`. Used only as a check of the IDEAS border Allande-Tineo (`../results/border_allande_tineo.csv`). Licence: CC BY 4.0, scne.es.
+**Administrative boundaries of the National Geographic Institute (IGN)**, national register of municipal boundaries (BDLJE), WFS INSPIRE service https://www.ign.es/wfs-inspire/unidades-administrativas , feature type `au:AdministrativeBoundary`, bounding box 43.3253 N, 6.7059 W - 43.3691 N, 6.6426 W (around the burn). Request: `service=WFS&version=2.0.0&request=GetFeature&typeNames=au:AdministrativeBoundary&srsName=urn:ogc:def:crs:EPSG::4258&bbox=43.3253,-6.7059,43.3691,-6.6426,urn:ogc:def:crs:EPSG::4258`. Retrieved 7 December 2026 and saved as `ign_au_boundaries_bbox_2026-12-07.xml`. Used only as a check of the IDEAS border Allande-Tineo (`../results/border_allande_tineo.csv`). Licence: CC BY 4.0; attribution "BDLJE CC-BY 4.0 ign.es".
 
 | File | SHA-256 |
 |---|---|
