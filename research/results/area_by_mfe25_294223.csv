@@ -1,0 +1,10 @@
+Poligon,DesTipEstr,Superficie,FCCARB,FCCMAT,FCCHER,FCCTOT,HMMAT,piece_area_ellipsoid_ha,share_of_burn_pct
+260372,Arbustedos,17651.0803454,0,65,20,85,12,691.98,98.8
+271236,Bosque,584.814157016,80,10,5,95,12,8.06,1.2
+261898,Prados con setos,3.58350334311,0,0,0,0,0,0.07,0.0
+266859,Bosque,670.418168173,65,25,10,100,7,0.05,0.0
+261836,Prados,7.07894423624,0,0,0,0,0,0.01,0.0
+261894,Prados,3.61532278176,0,0,0,0,0,0.01,0.0
+# teselas=33726 invalid=15 invalid_touching_burn=0
+# sum_of_pieces_ha=700.18 whole_burn_ha=700.18
+# tesela 260372: rows=1 area_ellipsoid_ha=17627 bbox_km=22.2x28.5 burn_share_of_tesela_pct=3.9
