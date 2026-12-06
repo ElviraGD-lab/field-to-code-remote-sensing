@@ -9,6 +9,7 @@ One file per published result (CSV or Markdown table). Each file starts with:
 Results:
 
 - `area_effis_294223.csv` - area and perimeter of the EFFIS burnt area 294223 (`../code/area_effis_294223.py`).
+- `area_by_concejo_294223.csv` - areas of the EFFIS burnt area 294223 by concejo, their sum and the areas of Allande and Tineo (`../code/area_by_concejo_294223.py`).
 
 Screening tables (not results; used only for design decisions):
 
