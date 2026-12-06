@@ -69,7 +69,7 @@ What matters most for us in it:
 2. Menu `Layer` → `Add Layer` → `Add Vector Layer…`
 3. In the `Source` field we click `…` and choose the file `modis.ba.poly.shp`. We click `Add`, then `Close`.
 
-The layer is called `modis.ba.poly`. These are all the burn scars in the database, from Portugal to Turkey: our copy has 109,545 of them, 9,540 of them in Spain. Wait a few seconds – QGIS draws them all.
+The layer is called `modis.ba.poly`. These are all the burn scars in the database, from Portugal to Turkey: our copy has 109,555 of them, 9,541 of them in Spain. Wait a few seconds – QGIS draws them all.
 
 Note that QGIS did not ask which coordinate reference system the layer is in. It read it from the `.prj` file: WGS 84, coordinates in degrees. The project stayed in EPSG:32629, and QGIS recalculates the outlines on the fly so that they lie on the basemap.
 

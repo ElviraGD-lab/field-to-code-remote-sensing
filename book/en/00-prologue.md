@@ -12,7 +12,7 @@ The forest was hardly affected. According to the EFFIS record, broadleaved fores
 
 ## Not the first time
 
-We laid the outlines of past fires from the same EFFIS database over the 2026 burn scar. The slope burnt in 2012, twice in 2017, and in 2022 and 2023. Inside the 2026 burn scar, almost half of the area (46%) last burnt in 2017, more than a third (38%) in 2012, and about 5% in 2022–2023. Only 12% had not burnt since 2000 [2]. This is a quick calculation from the EFFIS outlines; in the first part of the book we will repeat and check it.
+We laid the outlines of past fires from the same EFFIS database over the 2026 burn scar. The slope burnt in 2012, twice in 2017, and in 2022 and 2023. Inside the 2026 burn scar, almost half of the area (46%) last burnt in 2017, more than a third (38%) in 2012, and about 5% in 2022–2023. Only 12% had not burnt since 2000 [2]. This is a quick calculation from the EFFIS outlines. In lesson 1.5 we repeat it with the downloadable EFFIS database, which starts in 2016, and in lesson 7.1 we map the 2012 fire ourselves from satellite images.
 
 And this is not a peculiarity of one place. The EFFIS database for Asturias holds 2,693 burn scars from 2000 to October 2026. Almost two thirds of their area – 64% – burnt in February, March and April, not in summer. Allande and Tineo alone have 290 records [1].
 

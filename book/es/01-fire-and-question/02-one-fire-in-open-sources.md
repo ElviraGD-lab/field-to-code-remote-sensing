@@ -69,7 +69,7 @@ Lo principal para nosotros:
 2. Menú `Layer` → `Add Layer` → `Add Vector Layer…`
 3. En el campo `Source` pulsamos `…` y elegimos el fichero `modis.ba.poly.shp`. Pulsamos `Add` y después `Close`.
 
-La capa se llama `modis.ba.poly`. Son todas las zonas quemadas de la base, de Portugal a Turquía: en nuestra copia hay 109 545, de ellas 9540 en España. Espera unos segundos: QGIS las dibuja todas.
+La capa se llama `modis.ba.poly`. Son todas las zonas quemadas de la base, de Portugal a Turquía: en nuestra copia hay 109 555, de ellas 9541 en España. Espera unos segundos: QGIS las dibuja todas.
 
 Fíjate: QGIS no ha preguntado en qué sistema de coordenadas está la capa. Lo ha leído del fichero `.prj`: es WGS 84, con coordenadas en grados. El proyecto sigue en EPSG:32629, y QGIS recalcula los perímetros al vuelo para que encajen sobre el mapa base.
 
