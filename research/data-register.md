@@ -2,7 +2,7 @@
 
 Every input file of the project. Large files are not stored in this repository; with the name and the checksum anyone can download the same file and confirm that it is identical. Data still to be obtained are listed at the end with their source and use.
 
-Last update: 4 December 2026.
+Last update: 7 December 2026.
 
 ## Sentinel-2 products
 
@@ -47,6 +47,14 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 | `effis_asturias_all_years_attributes.json` | attributes of all 2693 EFFIS burnt areas of Asturias, without geometry (monthly shares of burnt area) | `c86222fdccb9d8dda1b73fe81c5865187be7bcf7a21b48ff20c963d06496adfe` |
 | `effis_allande_2017_2023.geojson` | outlines of the earlier burns at Bustantigo (2017, 2023) | `b45188152e2674ed2a7480ee0b8032f6c5f26f34298639caab580a2dda2297de` |
 
+## Administrative boundaries
+
+**Concejos of Asturias** (78 municipalities). Source: IDEAS, Principado de Asturias, WFS service `UnidadesAdministrativas`, layer `Concejos`, https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer ; retrieved 4 December 2026 and saved without changes as `ideas_concejos.gpkg`, layer `concejos`, EPSG:25830. Licence: CC BY 4.0; attribution "Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias". A copy saved from the service on another day may differ in its bytes even if the boundaries are the same; the number of features (78) and the areas in `../results/area_by_concejo_294223.csv` identify the version used.
+
+| File | SHA-256 |
+|---|---|
+| `ideas_concejos.gpkg` | `0585509af36d32f4438292fcc71612bc97d1c9ee17bc3488764d089fbe5b1ef4` |
+
 ## To be obtained
 
 | Data | Source | Use |
@@ -64,6 +72,5 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 | Authorised burns, fire investigations, clearing (optional; the project does not depend on them) | Principado de Asturias, on request | to explain single fires in the history |
 | MDT02 terrain model, 2nd coverage | CNIG download centre | slope, aspect, elevation mask |
 | Spanish Forest Map MFE25, Asturias (`mfe_principadodeasturias.zip`; orthophotos PNOA 2006–2007, published 2012) | MITECO, https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_asturias.html | vegetation in 2006–2007; study-area mask |
-| Municipal boundaries (concejos) | IDEAS, Principado de Asturias, WFS service | search area; location of the burn |
 | Station records | AEMET OpenData | weather of the first years after each fire |
 | PlanetScope images of April 2026 (requested) | Planet, Education and Research programme | reference for the burn map |
