@@ -12,7 +12,7 @@ El bosque casi no sufrió. Según el registro de EFFIS, el bosque de frondosas e
 
 ## No es la primera vez
 
-Superpusimos a la zona quemada de 2026 los perímetros de incendios anteriores de la misma base de datos de EFFIS. La ladera ardió en 2012, dos veces en 2017, en 2022 y en 2023. Dentro de la zona quemada de 2026, casi la mitad de la superficie (46 %) había ardido por última vez en 2017; más de un tercio (38 %), en 2012; alrededor del 5 %, en 2022–2023. Solo el 12 % no había ardido desde 2000 [2]. Es un cálculo rápido con los perímetros de EFFIS; en la primera parte del libro lo repetiremos y lo comprobaremos.
+Superpusimos a la zona quemada de 2026 los perímetros de incendios anteriores de la misma base de datos de EFFIS. La ladera ardió en 2012, dos veces en 2017, en 2022 y en 2023. Dentro de la zona quemada de 2026, casi la mitad de la superficie (46 %) había ardido por última vez en 2017; más de un tercio (38 %), en 2012; alrededor del 5 %, en 2022–2023. Solo el 12 % no había ardido desde 2000 [2]. Es un cálculo rápido con los perímetros de EFFIS. En la lección 1.5 lo repetiremos con la base descargable de EFFIS, que empieza en 2016, y en la lección 7.1 cartografiaremos nosotros mismos el incendio de 2012 con imágenes de satélite.
 
 Y no es una particularidad de un solo lugar. En la base de datos de EFFIS hay 2693 zonas quemadas en Asturias entre 2000 y octubre de 2026. Casi dos tercios de su superficie, el 64 %, ardieron en febrero, marzo y abril, no en verano. Solo en Allande y Tineo hay 290 registros [1].
 
