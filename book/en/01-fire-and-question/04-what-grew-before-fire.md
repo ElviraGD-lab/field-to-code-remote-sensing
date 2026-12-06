@@ -36,7 +36,7 @@ The plan:
 
 The **Mapa Forestal de España** (MFE) is the forest map of Spain. It is maintained by the Ministry for the Ecological Transition (MITECO), and it is the basis of the National Forest Inventory (Inventario Forestal Nacional, IFN). The current generation of the map is **MFE25**, at a scale of 1:25,000 [1].
 
-How it is made. A specialist photo interpreter looks at PNOA orthophotos – the same aerial photographs we saw in the prologue – and divides the land into units with uniform vegetation. Then some of the units are checked in the field [1]. Such a unit is called a **tesela**. The smallest tesela is 1 hectare [2]. There is no largest: if the interpreter sees the same vegetation type over tens of square kilometres, it can be a single tesela.
+How it is made. A specialist photo interpreter looks at PNOA orthophotos – the same aerial photographs we saw in the prologue – and divides the land into units with uniform vegetation. Then some of the units are checked in the field [1]. Such a unit is called a **tesela**. As a rule, the smallest tesela is 1 hectare; there are exceptions for some cover types [2]. There is no largest: if the interpreter sees the same vegetation type over tens of square kilometres, it can be a single tesela.
 
 For each tesela the interpreter records in the table:
 
@@ -283,7 +283,7 @@ Every tesela in MFE25 has one more field – `ModeloComb`, the **fuel model**: h
 |---|---|
 | MFE, MFE25 | Mapa Forestal de España – the official forest map of Spain; MFE25 is its generation at a scale of 1:25,000 |
 | IFN | Inventario Forestal Nacional – the National Forest Inventory of Spain; the MFE is its basis |
-| Tesela | a map unit with uniform vegetation; the smallest is 1 ha |
+| Tesela | a map unit with uniform vegetation; the smallest is, as a rule, 1 ha |
 | Photo interpretation | drawing a map from aerial photographs by a specialist's eye, with sample checks in the field |
 | Tipo estructural (`DesTipEstr`) | the vegetation type of a tesela: forest, shrubland, meadow, pasture, rock… |
 | Fracción de cabida cubierta (FCC) | the share of ground covered by vegetation when seen from above, in per cent |

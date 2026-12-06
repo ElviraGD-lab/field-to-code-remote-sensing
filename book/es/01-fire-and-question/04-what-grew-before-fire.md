@@ -38,7 +38,7 @@ El plan:
 
 El **Mapa Forestal de España** (MFE) es el mapa forestal de España. Lo mantiene el Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO); es la base del Inventario Forestal Nacional (IFN). La generación actual del mapa es el **MFE25**, a escala 1:25 000 [1].
 
-Cómo se hace. Un fotointérprete mira la ortofoto del PNOA (las mismas fotografías aéreas que vimos en el prólogo) y divide el terreno en zonas de vegetación homogénea. Después, parte de esas zonas se comprueban en campo [1]. Cada zona se llama **tesela**. La tesela más pequeña es de 1 hectárea [2]. No hay tesela más grande: si en decenas de kilómetros cuadrados el intérprete ve el mismo tipo de vegetación, puede ser una sola tesela.
+Cómo se hace. Un fotointérprete mira la ortofoto del PNOA (las mismas fotografías aéreas que vimos en el prólogo) y divide el terreno en zonas de vegetación homogénea. Después, parte de esas zonas se comprueban en campo [1]. Cada zona se llama **tesela**. La tesela más pequeña es, por lo general, de 1 hectárea; para algunos tipos de cubierta hay excepciones [2]. No hay tesela más grande: si en decenas de kilómetros cuadrados el intérprete ve el mismo tipo de vegetación, puede ser una sola tesela.
 
 Para cada tesela, el intérprete anota en la tabla:
 
@@ -285,7 +285,7 @@ Cada tesela del MFE25 tiene un campo más, `ModeloComb`, el **modelo de combusti
 |---|---|
 | MFE, MFE25 | Mapa Forestal de España: el mapa forestal oficial de España; el MFE25 es su generación a escala 1:25 000 |
 | IFN | Inventario Forestal Nacional de España; el MFE es su base |
-| Tesela | zona del mapa con vegetación homogénea; la más pequeña es de 1 ha |
+| Tesela | zona del mapa con vegetación homogénea; la más pequeña es, por lo general, de 1 ha |
 | Fotointerpretación | dibujo de un mapa a partir de fotografías aéreas a ojo de un especialista, con comprobación en campo de una muestra |
 | Tipo estructural (`DesTipEstr`) | tipo de vegetación de la tesela: bosque, matorral, prado, pastizal, roquedo… |
 | Fracción de cabida cubierta (FCC) | proporción del suelo cubierta por la vegetación vista desde arriba, en porcentaje |
