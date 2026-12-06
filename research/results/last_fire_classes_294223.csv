@@ -1,0 +1,8 @@
+class,earlier_fire_id,earlier_fire_date,earlier_fire_area_ha_effis,piece_area_ellipsoid_ha,piece_area_utm29n_ha
+last_2022_2023,201504,2022-01-02,29,27.9,27.9
+last_2022_2023,214237,2023-03-29,1178,3.95,3.95
+last_2017,10242,2017-04-20,758,283.05,283.07
+last_2017,11461,2017-10-15,46,37.07,37.07
+no_fire_since_2016,,,,348.21,348.23
+# features_in_file=109555 first_firedate=2016-02-07 00:00:00 fires_touching_burn=4
+# sum_of_pieces_ellipsoid_ha=700.18 whole_burn_ellipsoid_ha=700.18
