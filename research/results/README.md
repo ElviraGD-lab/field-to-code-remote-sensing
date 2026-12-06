@@ -10,6 +10,7 @@ Results:
 
 - `area_effis_294223.csv` - area and perimeter of the EFFIS burnt area 294223 (`../code/area_effis_294223.py`).
 - `area_by_concejo_294223.csv` - areas of the EFFIS burnt area 294223 by concejo, their sum and the areas of Allande and Tineo (`../code/area_by_concejo_294223.py`).
+- `border_allande_tineo.csv` - the Allande-Tineo border inside the burn: length, sensitivity of the split, legal status and distance to the IGN line (`../code/border_allande_tineo.py`).
 
 Screening tables (not results; used only for design decisions):
 
