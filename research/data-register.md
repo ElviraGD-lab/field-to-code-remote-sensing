@@ -47,12 +47,6 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 | `effis_asturias_all_years_attributes.json` | attributes of all 2693 EFFIS burnt areas of Asturias, without geometry (monthly shares of burnt area) | `c86222fdccb9d8dda1b73fe81c5865187be7bcf7a21b48ff20c963d06496adfe` |
 | `effis_allande_2017_2023.geojson` | outlines of the earlier burns at Bustantigo (2017, 2023) | `b45188152e2674ed2a7480ee0b8032f6c5f26f34298639caab580a2dda2297de` |
 
-The EFFIS shapefile and the EFFIS WFS start in 2016. Burnt areas of 2000-2015 are only served by the API; the 278 of Asturias were read on 6 December 2026 with `code/effis_api_to_gpkg.py` and saved as a GeoPackage (record 8736, 30 March 2012, and record 248890, 9 August 2005, touch the 2026 burn):
-
-| File | Content | SHA-256 |
-|---|---|---|
-| `data/effis_api_asturias_2000_2015.gpkg` | EFFIS burnt areas of Asturias 2000-2015, 278 outlines, layer `effis_api_2000_2015`, EPSG:4326 | `3f21389a3ff4075241a33aca260c8ad7699e17635e449d1863441ac832eb544f` |
-
 ## To be obtained
 
 | Data | Source | Use |
