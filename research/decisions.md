@@ -2,6 +2,22 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 6 December 2026 — design revised before any computation (research plan, version 2)
+
+An internal review read the plan as a referee, a remote-sensing engineer, a scientist and a regional environmental administrator would. Its findings and the changes are listed in `analysis-plan.md` (*Changes*, 6 December). The main ones:
+
+**The fire history must come from one method.** EFFIS holds 7 records for 2000–2015 and 48 for 2016–2026 in the 10 km square around the 2026 burn (*screening*, `code/screening_effis_study_square.py`, `results/screening_effis_study_square.csv`). Its detection changed (MODIS, then Sentinel-2 from 2018), so a fire count from EFFIS would mix fire with the year of mapping. The history is now built from Landsat for all years with one threshold and a 5 ha minimum; EFFIS and VIIRS only check it.
+
+**The study area is set by the number of fire patches, not fixed in advance.** In the same square, land burnt three or more times (2026 included) covers about 122 ha (*screening*). With the fire patch as the unit of inference, that is too few patches. The area now grows by a written rule within Allande and Tineo; if a stratum stays below 8 patches, strata are merged and Q4 becomes a comparison.
+
+**Confounding by place is addressed by design.** Every plot is compared with itself before and after each fire, against unburnt plots over the same dates (before–after with control), with terrain and access covariates.
+
+**Labels by one interpreter are checked twice.** By a blind repeat of 15% of plot-years and by vegetation height from PNOA-LiDAR. The recovery threshold is tied to the measured labelling error.
+
+**Q1 is a method check.** The 2026 burn map validates the mapping method used for the history; it is not presented as a finding.
+
+**Superseded.** The shares of "last fire" inside the 2026 burn in the entry of 4 December (46%, 38%, 5%, 12%) and the list of EFFIS candidates below were screening from EFFIS outlines; the fire history now comes from section 8.2 of the plan.
+
 ## 4 December 2026 — design of the project
 
 **Start from the problem.** The project starts from a problem of Asturias — fires set to renew pasture, and the fear that repeated fires leave bare, eroding slopes — and asks what actually grows back (`analysis-plan.md`, section 1). Methods are chosen for that question and by current good practice, nothing else.

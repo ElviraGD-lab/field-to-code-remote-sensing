@@ -5,3 +5,7 @@ Scripts that recompute the numbers published in the book and in `../results/`.
 - One script per result. The script name, its inputs (as listed in `../data-register.md`) and its output file are written at the top of the script.
 - A script reads the original files and writes only to `../results/`.
 - Work done by hand in SNAP or QGIS in the lessons is repeated here by a script, as an independent second computation. If the two disagree, the difference is explained in `../decisions.md` before anything is published.
+
+Scripts:
+
+- `screening_effis_study_square.py` - screening for the design revision of 6 December 2026: EFFIS records 2000-2026 in the 10 km square and land area by number of fires (not a result).

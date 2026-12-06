@@ -53,11 +53,16 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 |---|---|---|
 | PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023; SIGPAC 1997–2003; 1956–57 flight | IGN, historical PNOA service (https://www.ign.es/wms/pnoa-historico) and CNIG download centre | reference cover at the sample points |
 | PNOA orthophoto 2026 (flown 5 July – 19 September 2026; pending) | CNIG download centre | reference for the burn map; cover after the 2026 fire |
-| Landsat bi-monthly mosaics 1997–2024 | Copernicus Data Space Ecosystem | trajectories between orthophoto dates; outline of the 2012 fire |
-| Sentinel-2 L2A series 2017–2026 over the study area | Copernicus Data Space Ecosystem | outlines 2017 and 2022–2023; cover maps |
-| VIIRS active fires 2012–2026 | NASA FIRMS | date of the 2026 fire; fires missing from EFFIS |
+| Landsat bi-monthly mosaics 1997–2024 | Copernicus Data Space Ecosystem | fire history 2000–2024; trajectories between orthophoto dates |
+| Landsat 8–9 surface reflectance 2025–2026 | Copernicus Data Space Ecosystem | fire history 2025–2026 |
+| Sentinel-2 L2A series 2017–2026 over the study area | Copernicus Data Space Ecosystem | check of the fire history; cover maps |
+| PNOA-LiDAR point clouds, all coverages over the study area | CNIG download centre | check of the cover labels (vegetation height) |
+| VIIRS active fires 2012–2026 | NASA FIRMS | date of the 2026 fire; fires missing from the history |
+| Settlements and roads (official national topographic data) | IGN / CNIG | covariates: distance to settlement and road |
+| Livestock by concejo; grazing status of land parcels | to be checked for open access | context for Q3 |
+| Authorised burns, fire investigations, clearing | Principado de Asturias, on request | to explain fires in the history |
 | MDT02 terrain model, 2nd coverage | CNIG download centre | slope, aspect, elevation mask |
 | Spanish Forest Map MFE25, Asturias (`mfe_principadodeasturias.zip`; orthophotos PNOA 2006–2007, published 2012) | MITECO, https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_asturias.html | vegetation in 2006–2007; study-area mask |
-| Municipal boundaries (concejos) | IDEAS, Principado de Asturias, WFS service | location of the burn |
+| Municipal boundaries (concejos) | IDEAS, Principado de Asturias, WFS service | search area; location of the burn |
 | Station records | AEMET OpenData | weather of the first years after each fire |
 | PlanetScope images of April 2026 (requested) | Planet, Education and Research programme | reference for the burn map |
