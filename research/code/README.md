@@ -6,4 +6,6 @@ Scripts that recompute the numbers published in the book and in `../results/`.
 - A script reads the original files and writes only to `../results/`.
 - Work done by hand in SNAP or QGIS in the lessons is repeated here by a script, as an independent second computation. If the two disagree, the difference is explained in `../decisions.md` before anything is published.
 
-No script yet: the first ones come with the burn map of 2026.
+Scripts:
+
+- `effis_api_to_gpkg.py` - EFFIS burnt areas of Asturias 2000-2015 from the EFFIS API to `../data/effis_api_asturias_2000_2015.gpkg` (data preparation, not a result).
