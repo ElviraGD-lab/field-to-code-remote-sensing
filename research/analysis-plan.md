@@ -83,7 +83,9 @@ Any outcome is a result: lasting grassland, no lasting grassland, or "cannot be 
 | Settlements and roads | to be chosen (official national topographic data preferred) | covariates: distance to settlement and road |
 | Grazing: livestock by concejo, pasture eligibility of land parcels | to be checked for open access | context for Q3; reported as a limit if not available |
 | Station records | AEMET | weather of the first years after each fire |
-| Records of the administration: authorised burns, fire investigations, clearing | Principado de Asturias, on request | to explain fires in the history; used only if obtained |
+| Spanish forest fire statistics (EGIF): one record per fire, with date, municipality, cause and, where recorded, the point of origin; all sizes | MITECO, public search and download (Excel, XML) [19] | check of the fire history (fires per concejo and year, small fires); causes of the fires in the study area |
+| Published reports of the administration: annual fire plans and the fire strategy 2026–2030 (causes, investigations) | Principado de Asturias [1] | context on causes; no dependence on unpublished data |
+| Records of the administration: authorised burns, fire investigations, clearing | Principado de Asturias, on request | to explain single fires in the history; the project does not depend on them and uses them only if obtained |
 
 Every file used is listed in `data-register.md` with its source, date and checksum.
 
@@ -102,7 +104,7 @@ EFFIS is not used to build the history, because its detection changed over time:
 1. **Index.** NBR from the Landsat bi-monthly mosaics (clear-sky values only); 2025–2026 from Landsat 8–9 scenes processed the same way.
 2. **Detection.** A burn is a drop of NBR between two consecutive bi-monthly periods larger than a threshold. The threshold is calibrated on fires of known outline — the 2026 burn mapped in 8.1 and the EFFIS outlines of 2017 and 2022–2023 — and fixed before the other years are mapped.
 3. **Minimum area: 5 ha** (about 55 Landsat pixels): well above single-pixel noise and well below the size EFFIS records reliably, so that small pasture burns are kept.
-4. **Check.** Every detected burn is looked at on the images; VIIRS active-fire points from 2012 outside any detected burn are inspected to find missed fires; EFFIS outlines from 2016 are compared with ours and differences are reported.
+4. **Check.** Every detected burn is looked at on the images; VIIRS active-fire points from 2012 outside any detected burn are inspected to find missed fires; EFFIS outlines from 2016 are compared with ours; fires per concejo and year are compared with the national fire statistics (EGIF), which also record small fires and their causes. Differences are reported.
 5. **Known weakness.** Landsat 5 stopped imaging in November 2011 and Landsat 8 started in 2013; in 2012 the mosaics rest on Landsat 7, whose images have had gaps since 2003 [18]. The completeness of the 2012 mosaics over the study area is checked before 2012 is mapped; where they fail, Sentinel-2 cannot help (it starts in 2015) and the gap is reported.
 
 Fires before 2000 are not known and are reported as a limit.
@@ -187,6 +189,7 @@ Image processing in SNAP 14 (one grid, two dates in one product, spectra, indice
 16. Bayle, A. et al. (2019). Improved mapping of mountain shrublands using the Sentinel-2 red-edge band. *Remote Sensing*.
 17. Instituto Geográfico Nacional. PNOA-LiDAR: first coverage 2008–2015, second 2015–2021, third 2022–2026. https://pnoa.ign.es/
 18. U.S. Geological Survey. Landsat missions: Landsat 5 (imaging ended November 2011), Landsat 7 (scan line corrector failure, 31 May 2003), Landsat 8 (launched February 2013). https://www.usgs.gov/landsat-missions
+19. Ministerio para la Transición Ecológica y el Reto Demográfico. Estadística General de Incendios Forestales (EGIF): national database of forest fires since 1968, filled from the standard fire report (more than 150 fields per fire); public search and download. https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-datos.html
 
 References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs are checked before any result is written up.
 
@@ -199,7 +202,8 @@ References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs a
 3. *Design named and confounding addressed* (5). Before–after with control at every plot; covariates for where people burn.
 4. *Labels checked by repeat and by LiDAR* (8.3); *plot of 30 m* to match Landsat; *recovery threshold* tied to the measured labelling error (8.6).
 5. *Q1 framed as a method check* (3), because one burnt area is not a research finding; it validates the mapping used for the fire history.
-6. *Conceptual model, expectations and users* added (2, 4); *terrain illumination* check (8.4); *statistics* chosen from the patch inventory (8.6); *systematic literature search* before any claim of a gap (1, 9); *OSF registration* before labelling.
+6. *Independent fire records*: the national fire statistics (EGIF, one record per fire with cause) check the history, so the project does not depend on unpublished data of the administration.
+7. *Conceptual model, expectations and users* added (2, 4); *terrain illumination* check (8.4); *statistics* chosen from the patch inventory (8.6); *systematic literature search* before any claim of a gap (1, 9); *OSF registration* before labelling.
 
 Screening numbers used for these changes: `code/` and `results/` (EFFIS records in the 10 km square, 6 December 2026).
 
