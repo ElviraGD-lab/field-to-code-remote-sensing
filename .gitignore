@@ -7,6 +7,8 @@ node_modules/
 
 # Satellite data and large rasters: never in git, they are downloaded again
 data/
+# except small converted files the book needs (listed in research/data-register.md)
+!research/data/
 *.SAFE/
 *.zip
 *.tif
