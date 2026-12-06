@@ -9,3 +9,4 @@ Scripts that recompute the numbers published in the book and in `../results/`.
 Scripts:
 
 - `screening_effis_study_square.py` - screening for the design revision of 6 December 2026: EFFIS records 2000-2026 in the 10 km square and land area by number of fires (not a result).
+- `area_effis_294223.py` - area (ellipsoid WGS 84 and plane UTM 29N), perimeter, parts and vertices of the EFFIS burnt area 294223; book page "One fire in open sources".
