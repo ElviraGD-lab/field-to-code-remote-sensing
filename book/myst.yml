@@ -32,23 +32,27 @@ project:
         - file: es/index.md
         - file: es/00-prologue.md
         - file: es/00-how-to-work.md
+        - file: es/00-project-specification.md
         - title: "1. El incendio y la pregunta"
           children:
             - file: es/01-fire-and-question/01-workplace.md
             - file: es/01-fire-and-question/02-one-fire-in-open-sources.md
             - file: es/01-fire-and-question/03-whose-land.md
             - file: es/01-fire-and-question/04-what-grew-before-fire.md
+            - file: es/01-fire-and-question/05-the-slope-has-burnt-before.md
     - title: English
       children:
         - file: en/index.md
         - file: en/00-prologue.md
         - file: en/00-how-to-work.md
+        - file: en/00-project-specification.md
         - title: "1. The fire and the question"
           children:
             - file: en/01-fire-and-question/01-workplace.md
             - file: en/01-fire-and-question/02-one-fire-in-open-sources.md
             - file: en/01-fire-and-question/03-whose-land.md
             - file: en/01-fire-and-question/04-what-grew-before-fire.md
+            - file: en/01-fire-and-question/05-the-slope-has-burnt-before.md
 site:
   template: book-theme
   options:

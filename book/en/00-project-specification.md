@@ -1,0 +1,111 @@
+---
+title: "Project specification"
+---
+
+## What this page is
+
+Before any engineering project, a specification is written: what we are doing, for whom, from which data, by which route, and how we will know that the result is right. This is our specification. We wrote it before starting the work, after studying how others have carried out similar studies: scientific papers on fires and on what grows after them, guides to checking maps, descriptions of open data. We have not calculated anything yet. Many of the methods mentioned here we ourselves know only by name so far – we will take each one apart from scratch when we get to it.
+
+The specification was written in advance on purpose. If it is said beforehand what each result will mean, the conclusion cannot later be quietly adjusted to fit what we would like. So we have put the full version of this plan in the project's open repository [1], and before we start labelling images we will register it in OSF, an open registry of research plans, where the date and the text are fixed for good. If the plan has to change, we write the change next to it – with the date and the reason.
+
+## Why this study
+
+In Asturias, slopes are set on fire deliberately, most often at the end of winter and in spring. According to the services of Asturias, in 2024 almost four fifths of the investigated burnt area came from deliberate fires, and about a third of those were set by shepherds and livestock farmers to bring fresh grass to the slope [2]. Some see such burning as a cheap way to keep pasture open. Others see it as the reason why the slopes are growing poorer: after a fire the ground stands bare, and rain washes the soil off the steep slope.
+
+Nobody has really measured who is right on our slopes. Scientists have studied what grows after fire in neighbouring mountains – in Galicia, León and the Pyrenees – usually on small plots and after a single fire [3–5]. In a short search we did not find measurements for the mountain heath of Asturias over a whole slope, over twenty years and after several fires in a row. This is not yet a claim: before writing a scientific paper we will carry out a full literature search.
+
+Our answer is needed by those who decide what to do with the mountains of Asturias and by those who work on them. It will help with three questions. First: does the slope manage to grow over before the next fire? If it does, burning keeps it in an endless cycle of "shrubs – fire – shrubs". Second: does fire give the pasture people burn for? If not, it is worth thinking about clearing without fire. Third: where does the slope begin to break down, and where is protection from erosion needed first?
+
+## What exactly we want to know
+
+The main question of the book:
+
+> **What do repeated fires do to a mountain slope in Asturias: do the shrubs come back, does the pasture stay or is bare ground exposed – and over how many years?**
+
+It splits into three parts. Do the shrubs come back after a fire – and in how many years? Does grass take the place of the shrubs for long? Does bare ground increase with each new fire?
+
+But before answering, we have to make sure that we can find burnt ground in images. All the answers will rest on where and when it burnt, and we will learn that from images. So the first thing we do is test the method on the 2026 fire, which is well documented: we map it from satellite images, check it against independent images and calculate its area together with how far we may be wrong. That area is not a discovery in itself. It will tell us whether we can trust the method with which we will later find all the past fires.
+
+## What is known – and what we expect
+
+Fire burns the shrubs above ground. After a fire, gorse and heather grow back from surviving roots and from seeds in the soil, so after a single fire the shrubs should come back within a few years. Three things can prevent this. Livestock eat the young shoots straight after the fire – and grass is left. Fires come more often than the shrubs can grow – and the plants have nothing left to grow back from. Rain washes away the soil while the slope is bare – and there is nothing left to grow in. If the first is stronger, we will see pasture. If the second and third are, there will be more bare ground with every fire.
+
+What others have seen: in a heathland in Galicia the shrubs came back in four years [3]; in the Pyrenees in about fifteen years, and fire did not turn the shrubland into meadow [4], while clearing restored the meadow better than fire [6]. On bare ground the studies disagree: in one park in Galicia there was more of it where fires had been repeated [7], while in other shrublands of north-west Spain a second fire changed nothing [8]. So we write down in advance: we expect the shrubs to come back in four to fifteen years and fire not to leave pasture for long; about bare ground we expect nothing. Any outcome will be a result, including an honest "these data cannot tell".
+
+## How to compare fairly
+
+We cannot look at a slope after a fire and say "it got worse": the slope changes without fire too. In the mountains of northern Spain shrubs are spreading on their own, because there are fewer people and fewer livestock [9]. So we look at each place **before and after the fire**, and beside it at similar land that **did not burn** in the same years. The effect of fire is what changed on the burnt place over and above what changed on the unburnt one. This is how such comparisons are set up in science: "before and after, with a control".
+
+There is another trap. People do not set fires just anywhere, but where it suits them: closer to villages and roads, on particular slopes. Places that have burnt many times may differ from the rest even without fire – in steepness, aspect, elevation. So we compare like with like, and for each place we record its terrain and its distance to a village and a road.
+
+And finally: a hundred points inside one fire are not a hundred independent observations but one fire looked at in detail. So we count how many separate burnt patches we have, not how many points.
+
+## Where
+
+We search inside two municipalities – Allande and Tineo – only on open mountain land (shrubland, heath, meadow, rock) and at the same elevation as our slope. How large an area to take is decided by a rule written down now. We start with a 10 × 10 km square around the 2026 fire and enlarge it until, among places that burnt once, twice, three times or more, each group has at least eight separate burnt patches: with fewer, we cannot tell whether a difference is due to chance. If there are not enough places that burnt three times, we merge them with those that burnt twice. How many such places there really are we will learn when we map the fire history ourselves.
+
+## What we will learn it from
+
+**Aerial photographs are our main ground truth.** Spain photographs itself from the air every few years; over our slope there are photographs from 2006, 2009, 2011, 2014, 2017, 2020 and 2023, and the 2026 photograph is awaiting release. The detail is 25–50 cm: in such photographs shrubs, grass and bare ground can be told apart by eye. From them we will learn what grew at each place in each year of survey.
+
+**Satellites – to see every year and the whole area.** The aircraft comes once every three years, the satellite every few days. The satellite sees less detail (10–30 m), but it sees light invisible to the eye, and in that light burnt ground, grass and shrubs differ most. For the 2026 fire we take the European Sentinel-2 satellites: they have the most detailed free imagery. For the fire history since 2000 we take the American Landsat satellites. Sentinel-2 has only been flying since 2015, while Landsat has imaged continuously since the 1980s. A history built with one and the same instrument is equally accurate in 2003 and in 2023 – so the whole fire history will be from Landsat only.
+
+**An airborne laser – to check ourselves.** Spain has also measured its surface with a laser: an instrument on an aircraft measures the height of the ground and of everything that grows on it [10]. Grass, shrubs and bare ground differ in height. This is a way to check our labelling of the aerial photographs not by eye but with an instrument.
+
+**Ready-made fire databases – for checking only.** There is the European database of fire outlines, EFFIS; the Spanish fire statistics, in which a report with the date and cause is filled in for every fire (EGIF); and a satellite that detects the heat of active fire (VIIRS). We cannot build the history on them: EFFIS has seen things differently in different years – since 2018 it has also searched for fires in more detailed images and has started to find small ones [11] – and EGIF has no outlines. But checking our history against them is very useful: if we have missed a fire or found an extra one, it will show.
+
+**Terrain, maps, weather.** An elevation model with a 2 m grid will give the steepness of the slope and its aspect. The official forest map will show where the open mountain land is. Municipal boundaries, villages and roads, livestock and weather data come from open official sources.
+
+All of this is free, and we download everything ourselves as the work goes on. We will ask the administration of Asturias for data on authorised burns and fire investigations, but the project does not depend on them.
+
+## The route
+
+The work will go like this.
+
+**First we learn to find a burn scar.** We take a satellite image from before the 2026 fire and one from after it. For each point we calculate a number that shows how the surface has changed; such a number is called an index. Where the change is above a threshold, it has burnt. We will calculate two versions of such an index, one of which was designed precisely for places where fires repeat [12], and keep the one that proves more accurate. We will check the accuracy at random places on independent images, using the method accepted in the profession [13].
+
+**Then we use the same skill to build the fire history.** We go through the Landsat images from 2000 to 2026 and look for moments when the vegetation at a place suddenly disappeared. We tune the rule for "what counts as a fire" on fires we already know, and only then apply it to all the years. Very small fires, under 5 ha, we do not map: they cannot be told apart from random fluctuations in the image. We look at each burn scar we find by eye and check it against the ready-made databases. The weak point is known in advance: in 2012 only one Landsat satellite was working, and its images have stripes of missing data [14]; we will check whether these images are enough for us.
+
+**Then we choose places and look at them through the years.** We lay out random 30 × 30 m plots over the study area – the same size as a Landsat pixel, so that the photograph and the satellite describe the same piece of land. On each aerial photograph we estimate what share of the plot is taken up by shrubs, grass, bare ground and rock. So as not to see what we want to see, we label blind: we do not know whether a plot has burnt, and the years come in random order. The list of plots is fixed before labelling begins.
+
+**We check our labelling.** One person does the labelling, so we check it in two ways: we label some plots again a week later without looking at the first attempt, and we compare the labelling with the vegetation height from the laser survey. This way we will learn how far the labelling can be trusted.
+
+**We fill the gaps between flights.** From Landsat and Sentinel-2 images we follow how the vegetation on each plot changed year by year. On steep slopes the image also depends on how the sun lights the slope; we will check this and correct for it if necessary.
+
+**We make maps of the whole area.** We teach a program, using our plots, to tell shrubs, grass and bare ground apart in an image. But first we will check whether the satellite can tell grass from shrubs on our slope at all [15]. If it cannot, the maps will be simpler, and the answers will rest on the plots.
+
+**And we answer – by rules written down now.** We consider the shrubs to have come back when their share has reached the pre-fire level, with a tolerance of no less than 10% and no less than the error of our labelling: a difference smaller than the error cannot be told apart from it. We consider the pasture to have stayed if, six years after the fire and later, grass occurs in place of the shrubs noticeably more often than on unburnt land in the same years. Six years is one and a half times longer than the shrubs took to come back in Galicia: grass that holds on that long is no longer the usual start of regrowth. We consider bare ground to have increased if its share grows with the number of fires on similar slopes, with the same time since the last fire. And each time we check whether the difference is due to chance: how this is done we will work out on the spot.
+
+## How we will know the result can be trusted
+
+We accept the map of the 2026 fire if it is right in at least 85% of the places checked; if not, we work out why and write about it, adjusting nothing. We check every burn scar in our history against the ready-made databases and explain the discrepancies. For the labelling we publish how well it agreed with itself and with the laser survey; if some classes get confused, we merge them and say so. For every vegetation map we publish its accuracy. Next to every result for burnt places we show the same for unburnt ones. Every published number is recalculated a second time by a separate program in the project repository – an independent check of our manual work.
+
+## What we will not be able to do
+
+We do not know how much livestock grazed at each place – this is the main limitation of the answer about pasture. Clearing without fire can be confused with a fire; we mark it where we see it in the aerial photographs. Fires before 2000 and fires under 5 ha will remain unknown. The aerial photographs were taken every few years and in different months, and grass looks different in spring and at the end of summer. And most importantly: one study area is a case, not a law for the whole of Asturias. The effect of climate cannot be separated with one study area: for us climate is a condition, not a conclusion.
+
+## What we will have at the end
+
+A checked map of the 2026 fire. The fire history of the study area since 2000: how many times and when each place burnt. The history of vegetation on the plots over twenty years, and maps by year. Answers to the three main questions – or an honest "these data cannot tell". A short note in Spanish for the administration of Asturias: what we have learnt and for which decisions it matters. All the data and calculations openly available, so that the work can be repeated on any slope. And a scientific paper, if there is a result.
+
+## In what order we will learn it
+
+The book follows the work. First, what an engineer can already do: find a fire in open sources and lay boundaries and the official vegetation map over it. Then, what a raster is, using an elevation model as a clear example. Then, what a satellite can measure at all: light, reflectance, instruments. Then, images: how to choose suitable ones and make them comparable. Next, the map of the 2026 fire and its check. With a checked method: the fire history, the choice of study area, labelling the aerial photographs, image time series and vegetation maps. And at the end: the answers, their limits and a note for those who make decisions.
+
+## Sources
+
+1. Project repository: the research plan (`research/analysis-plan.md`, version 2 of 6 December 2026) and decisions (`research/decisions.md`). <https://github.com/ElviraGD-lab/field-to-code-remote-sensing/tree/main/research>
+2. Principado de Asturias. Plan anual de prevención, vigilancia y extinción de incendios forestales, campaña 2025–2026 (data for 2024). <https://www.asturias.es/documents/4911212/4919383/Plan+anual+de+prevencion+vigilancia+extincion+25-26.pdf/d9f28045-072d-ddcb-17c7-6be7e2c17519>
+3. Fernández C. et al. 2016. Effect of fuel treatments and backfiring on the recovery of an obligate seeder-dominated heathland. *Forest Systems*.
+4. Mora J. L. et al. 2022. Fire does not transform shrublands of *Echinospartum horridum* into grasslands in the Pyrenees. *Journal of Environmental Management*.
+5. Huerta S. et al. 2022. Resilience of Mediterranean communities to fire depends on burn severity and type of ecosystem. *Fire Ecology*.
+6. Alados C. L. et al. 2019. Clearing vs. burning for restoring Pyrenean grasslands after shrub encroachment. *Cuadernos de Investigación Geográfica*.
+7. García-Redondo C. et al. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science*.
+8. Fernández C. 2022. Soil fire severity is more relevant than fire frequency in shrublands of NW Spain. *Journal of Environmental Management*.
+9. González Díaz J. A. et al. 2018. Dynamics of rural landscapes in marginal areas of northern Spain. *Land Degradation and Development*.
+10. Instituto Geográfico Nacional. PNOA-LiDAR. <https://pnoa.ign.es/>
+11. EFFIS. Data and services: how the burnt areas database is compiled. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services>
+12. Parks S. A., Dillon G. K., Miller C. 2014. A new metric for quantifying burn severity: the relativized burn ratio. *Remote Sensing* 6(3): 1827–1844.
+13. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57.
+14. U.S. Geological Survey. Landsat missions. <https://www.usgs.gov/landsat-missions>
+15. Bayle A. et al. 2019. Improved mapping of mountain shrublands using the Sentinel-2 red-edge band. *Remote Sensing*.

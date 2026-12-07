@@ -14,9 +14,9 @@ Book 2 of the *From Field to Code* series. Written in Spanish and English.
 
 ## The question
 
-On 6 April 2026 a wildfire burned the hills near Bustantigo, between Allande and Tineo (Asturias, Spain). It was not the first fire on this slope: parts of it burned in 2012, 2017 and 2022–2023. In Asturias most of the burnt area comes from fires set on purpose, many of them to renew pasture, and repeated spring fires on steep slopes are blamed for soil loss. So the book asks: **what do repeated fires do to a mountain slope — does the shrub come back, does pasture stay, or does bare ground open up, and how many years does it take?**
+On 6 April 2026 a wildfire burned the hills near Bustantigo, between Allande and Tineo (Asturias, Spain). It was not the first fire on this slope: the EFFIS database already shows fires there in 2017 and 2022–2023, and the full fire history since 2000 is rebuilt in the book from Landsat images. In Asturias most of the burnt area comes from fires set on purpose, many of them to renew pasture, and repeated spring fires on steep slopes are blamed for soil loss. So the book asks: **what do repeated fires do to a mountain slope — does the shrub come back, does pasture stay, or does bare ground open up, and how many years does it take?**
 
-We map the 2026 burn and check how far the map can be trusted, rebuild the fire history of the slope, then follow random points through national aerial photographs (2006–2026), Landsat mosaics (1997–2024) and Sentinel-2 images (2017–2026). Burnt points are always compared with unburnt points of the same years. No previous knowledge of remote sensing, physics or programming is needed: everything is explained when it is first used.
+We map the 2026 burn and check how far the map can be trusted, rebuild the fire history of the area since 2000 with one method (Landsat), then follow random 30 × 30 m plots through national aerial photographs (2006–2026) and Landsat and Sentinel-2 image series. Plots that burned are compared with plots of the same kind of land that did not burn, before and after each fire. No previous knowledge of remote sensing, physics or programming is needed: everything is explained when it is first used.
 
 ## The series
 

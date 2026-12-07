@@ -10,7 +10,7 @@ Al llegar a la última lección tendrás tres cosas.
 
 **Práctica.** Encontrar la imagen que hace falta y explicar por qué se ha elegido esa. Calcular un índice, hacer un mapa, comprobarlo con datos independientes y dar la superficie junto con su margen de error. Leer una fotografía aérea y marcar en ella la cubierta. Enseñar a un programa a distinguir la cubierta en imágenes de satélite y comprobar hasta qué punto acierta. Comparar muchos años y separar el cambio real del ruido.
 
-**Una investigación terminada.** El mapa de la zona quemada de 2026 junto a Bustantigo con la superficie comprobada, la historia de incendios de la ladera, la historia de la cubierta en puntos a partir de fotografías aéreas de veinte años, los mapas de cubierta a partir de imágenes de satélite y las respuestas a las preguntas del prólogo: si vuelve el matorral, si se queda el pasto, si se abre el suelo desnudo y en cuántos años. Todo eso se puede enseñar: ficheros, mapas, números y el camino por el que se han obtenido.
+**Una investigación terminada.** El mapa comprobado del incendio de 2026 junto a Bustantigo, la historia de incendios del área de estudio desde 2000, la historia de la vegetación en parcelas a partir de fotografías aéreas de veinte años, los mapas de vegetación a partir de imágenes de satélite y las respuestas a las preguntas del prólogo: si vuelve el matorral, si se queda el pasto, si se abre el suelo desnudo y en cuántos años. Todo eso se puede enseñar: ficheros, mapas, números y el camino por el que se han obtenido.
 
 Y una cosa más, que no se ve en el índice: la costumbre de trabajar de forma que el resultado se pueda defender. Primero la pregunta, después los datos; primero el criterio, después el cálculo; cada número, con su fuente.
 
@@ -32,7 +32,7 @@ La experiencia con mapas ayuda, pero no es obligatoria. La física, los término
 | Qué | Para qué | Precio |
 |---|---|---|
 | Un ordenador con Windows, macOS o Linux | todo el trabajo | — |
-| Unos 40 GB de espacio libre | una imagen Sentinel-2 ocupa aproximadamente 1 GB; para el mapa de la zona quemada hacen falta pocas, para los mapas de cubierta por años, varias por año; es una estimación, la afinaremos en la parte 4 | — |
+| Unos 40 GB de espacio libre | una imagen Sentinel-2 ocupa aproximadamente 1 GB; para el mapa de la zona quemada hacen falta pocas, para los mapas de cubierta por años, varias por año; es una estimación, la afinaremos cuando elijamos las imágenes | — |
 | QGIS 4.4 o posterior | mapas, relieve, superficies, muestra de puntos, marcado de fotografías aéreas | gratis |
 | SNAP | procesado de imágenes de satélite: una misma malla, máscaras, índices, clasificación | gratis |
 | Un navegador y una cuenta de Copernicus Data Space | buscar, ver y descargar imágenes | gratis |
@@ -45,23 +45,26 @@ De momento no hay que instalar nada. La instalación de los programas, las carpe
 
 Una lección, un tema, tratado entero. Cada lección se puede leer por separado: todo lo que hace falta para sus pasos se explica en ella, aunque ya haya salido antes. Repetimos a propósito: así se recuerda.
 
-Todas las lecciones tienen las mismas partes:
+Cada lección es un trozo de la investigación, no el manual de un programa. Por eso primero viene el razonamiento, después el trabajo con las manos y al final la conclusión:
 
-- **Dónde estamos**: qué hay ya en el proyecto y qué hacemos ahora.
-- **Qué tendremos al final**: un resultado: un fichero, un mapa, una tabla o un número.
-- **Parte principal**: paso a paso. Antes de cada cálculo se anotan los datos que entran en él. Después del paso, una comprobación: qué tiene que salir.
+- **Dónde estamos**: qué hay ya en el proyecto y qué pregunta resolvemos ahora.
+- **Qué tendremos al final**: el resultado: un fichero, un mapa, una tabla o un número.
+- **Investigación**: para qué necesita el proyecto este paso, qué se sabe ya de él, qué formas hay de hacerlo, cuál elegimos y por qué, y qué nos puede engañar.
+- **Cómo se hace**: instrucciones detalladas, paso a paso, sin saltos. Antes de cada cálculo se anotan los datos que entran en él. Después de cada paso, una comprobación: qué tiene que salir.
+- **Qué ha salido y qué significa**: el resultado, qué dice de nuestra pregunta y dónde están sus límites.
+- **Por qué podemos fiarnos**: de dónde salen los datos, con qué hemos comprobado el resultado y qué falta por comprobar.
 - **Dato curioso**: una historia o un hecho sobre el tema.
 - **Trucos de programador**: recursos que ahorran tiempo y evitan perder el trabajo.
 - **Términos nuevos**: cada palabra con una explicación sencilla.
 - **Errores posibles**: qué suele fallar y cómo arreglarlo.
 - **Pruébalo con tus datos**: dónde poner en esa lección tu incendio y tu imagen.
-- **Tres preguntas**: para pensar, sobre lo más importante de la lección.
+- **Tres preguntas**: para pensar por qué lo hemos hecho así y qué habría pasado de otra manera.
 - **Tres ejercicios**: uno sobre el tema de la lección y dos sobre las anteriores, para que no se olviden.
-- **Lo que ya sabemos hacer**: unas líneas sobre lo que sabes hacer después de la lección.
-- **Qué hemos guardado**: los ficheros de la lección: nombre y carpeta.
-- **Fuentes**: todo lo que hemos usado, con enlaces.
+- **Lo que ya sabemos hacer**, **Qué hemos guardado**, **Fuentes**.
 
 Las respuestas a las preguntas y a los ejercicios están ocultas bajo un botón. Primero inténtalo tú.
+
+Merece la pena volver a la especificación técnica del proyecto: con cada lección se entiende mejor.
 
 ## Cómo estudiar para que salga
 

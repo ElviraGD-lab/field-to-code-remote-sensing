@@ -10,7 +10,7 @@ By the last lesson you will have three things.
 
 **Skill.** To find the right image and explain why this one was chosen. To calculate an index, build a map, check it against independent data and state the area together with its margin of error. To read an aerial photograph and label the land cover on it. To teach a program to tell land cover types apart in satellite images and to check how often it is right. To compare many years and separate real change from noise.
 
-**A finished study.** The map of the 2026 burn scar near Bustantigo with a checked area, the fire history of the slope, the history of land cover at points from twenty years of aerial photographs, land cover maps from satellite images – and the answers to the questions of the prologue: do the shrubs come back, does the pasture stay, is bare ground exposed, and over how many years. All of it can be shown: files, maps, numbers and the path by which they were obtained.
+**A finished study.** A checked map of the 2026 fire near Bustantigo, the fire history of the study area since 2000, the history of vegetation on plots from twenty years of aerial photographs, vegetation maps from satellite images – and the answers to the questions of the prologue: do the shrubs come back, does the pasture stay, is bare ground exposed, and over how many years. All of it can be shown: files, maps, numbers and the path by which they were obtained.
 
 And one more thing that does not show in the table of contents: the habit of working so that the result can be defended. The question first, then the data; the criterion first, then the calculation; every number with its source.
 
@@ -32,7 +32,7 @@ Experience with maps is useful but not required. We explain physics, terms and p
 | What | What for | Price |
 |---|---|---|
 | A computer with Windows, macOS or Linux | all the work | — |
-| About 40 GB of free space | one Sentinel-2 image takes roughly 1 GB; the burn scar map needs only a few, the land cover maps by year need several per year; this is an estimate, which we will refine in part 4 | — |
+| About 40 GB of free space | one Sentinel-2 image takes roughly 1 GB; the burn scar map needs only a few, the land cover maps by year need several per year; this is an estimate, which we will refine when we choose the images | — |
 | QGIS 4.4 or newer | maps, terrain, areas, point sampling, labelling aerial photographs | free |
 | SNAP | processing satellite images: one grid, masks, indices, classification | free |
 | A browser and a Copernicus Data Space account | to search for, view and download images | free |
@@ -45,23 +45,26 @@ Nothing needs to be installed yet. Installing the programs, the project folders 
 
 One lesson is one topic, covered in full. A lesson can be read on its own: everything its steps need is explained in the lesson itself, even if it came up before. We repeat on purpose – that is how things are remembered.
 
-Every lesson has the same parts:
+Each lesson is a piece of the study, not a manual for a program. So it starts with reasoning, then comes the hands-on work, then the conclusion:
 
-- **Where we are** – what the project already has and what we do now.
-- **What we will have at the end** – one result: a file, a map, a table or a number.
-- **The main part** – step by step. Before a calculation, the data that go into it are written out. After a step comes a check: what the result should be.
+- **Where we are** – what the project already has and which question we are tackling now.
+- **What we will have at the end** – the result: a file, a map, a table or a number.
+- **Research** – why the project needs this step, what is already known about it, what ways there are to do it, which one we choose and why, and what could mislead us.
+- **How to do it** – detailed instructions, step by step, with nothing skipped. Before a calculation, the data that go into it are written out. After every step comes a check: what the result should be.
+- **What we got and what it means** – the result, what it tells us about our question and where its limits are.
+- **Why we can trust it** – where the data come from, how we checked the result and what has not been checked yet.
 - **Worth knowing** – a story or a fact on the topic.
 - **Programmer's tips** – techniques that save time and protect against losing work.
 - **New terms** – every word with a simple explanation.
 - **Possible mistakes** – what usually goes wrong and how to fix it.
 - **Try it on your own data** – where in this lesson to put in your own fire and your own image.
-- **Three questions** – to think over, about the most important things in the lesson.
+- **Three questions** – to think over: why we did it this way and what would happen otherwise.
 - **Three exercises** – one on the topic of the lesson and two on earlier ones, so that nothing is forgotten.
-- **What we can do now** – a few lines: what you can do after the lesson.
-- **What we saved** – the lesson's files: name and folder.
-- **Sources** – everything we used, with links.
+- **What we can do now**, **What we saved**, **Sources**.
 
 The answers to the questions and exercises are hidden under a button. Try on your own first.
+
+The project specification is worth coming back to: with every lesson, more of it will make sense.
 
 ## How to learn so that it works
 

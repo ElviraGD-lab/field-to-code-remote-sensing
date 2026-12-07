@@ -4,129 +4,94 @@ title: "Prólogo. La ladera que vuelve a arder"
 
 ## Una noche de abril
 
-El 6 de abril de 2026, en las montañas del occidente de Asturias, junto al pueblo de Bustantigo, entre los municipios de Allande y Tineo, empezó un incendio. El sistema europeo EFFIS lo registró con el número 294223: inicio a las 01:30, superficie de 700 hectáreas [1]. En la base de datos de EFFIS es la mayor zona quemada de Asturias en 2026.
+En la madrugada del 6 de abril de 2026, en las montañas del occidente de Asturias, junto al pueblo de Bustantigo, entre los municipios de Allande y Tineo, se prendió una ladera. El servicio europeo de seguimiento de incendios forestales, EFFIS, registró el incendio con el número 294223: inicio a las 01:30, unas 700 hectáreas [1]. Casi no ardió bosque. Según el registro de EFFIS, el fuego recorrió tierras de montaña cubiertas de matorral y hierba: brezo, tojo, pastos [1].
 
 ![La zona quemada de Bustantigo en la imagen Sentinel-2 del 10 de abril de 2026, vista SWIR: lo quemado, marrón oscuro; la vegetación viva, verde. La mancha oscura de la derecha, junto a La Cebedal, es otra zona quemada, anterior. Contiene datos modificados de Copernicus Sentinel (2026); nombres de lugares © colaboradores de OpenStreetMap.](../images/ch00-prologue-swir-2026-04-10.jpg)
 
-El bosque casi no sufrió. Según el registro de EFFIS, el bosque de frondosas es alrededor del 1 % de la superficie quemada; el 99 % restante está asignado a la clase «otras tierras naturales»: no es bosque ni son cultivos [1]. En Asturias así son las laderas de montaña cubiertas de matorral y hierba: brezo, tojo, pasto. Qué crecía exactamente bajo el fuego lo determinaremos en la primera parte del libro.
-
-## No es la primera vez
-
-Superpusimos a la zona quemada de 2026 los perímetros de incendios anteriores de la misma base de datos de EFFIS. La ladera ardió en 2012, dos veces en 2017, en 2022 y en 2023. Dentro de la zona quemada de 2026, casi la mitad de la superficie (46 %) había ardido por última vez en 2017; más de un tercio (38 %), en 2012; alrededor del 5 %, en 2022–2023. Solo el 12 % no había ardido desde 2000 [2]. Es un cálculo rápido con los perímetros de EFFIS. En la lección 1.5 lo repetiremos con la base descargable de EFFIS, que empieza en 2016, y en la lección 7.1 cartografiaremos nosotros mismos el incendio de 2012 con imágenes de satélite.
-
-Y no es una particularidad de un solo lugar. En la base de datos de EFFIS hay 2693 zonas quemadas en Asturias entre 2000 y octubre de 2026. Casi dos tercios de su superficie, el 64 %, ardieron en febrero, marzo y abril, no en verano. Solo en Allande y Tineo hay 290 registros [1].
+Y no era la primera vez que ardía esta ladera. En el mapa de EFFIS se ve que el fuego ya había pasado por los mismos sitios en años anteriores. Cuántas veces y dónde exactamente lo averiguaremos nosotros: es parte del trabajo.
 
 ## Por qué arden las laderas
 
-En primavera, en Asturias no arde por el calor. Aquí el fuego es, sobre todo, obra de las personas. En 2024, las brigadas que investigan los incendios en Asturias elaboraron 86 informes; según el plan anual de prevención, el 79 % de la superficie investigada ardió por incendios intencionados. Entre los intencionados, la mayor superficie la dieron las quemas agrícolas que se dejaron arder sin control (34 %) y las quemas de pastores y ganaderos para que en la ladera saliera hierba nueva (29 %) [3]. En 2019, la prensa, citando los informes de esas mismas brigadas, escribía que alrededor del 70 % de los incendios intencionados se provocan para regenerar los pastos [4].
+En primavera, en Asturias no arde por el calor. Aquí el fuego es, sobre todo, obra de las personas. Las brigadas que investigan los incendios en Asturias analizaron 86 casos en 2024. Según sus datos, el 79 % de la superficie quemada investigada correspondió a incendios intencionados. Casi un tercio de esa superficie (29 %) la quemaron pastores y ganaderos para que en la ladera saliera hierba nueva para el ganado, y otro tercio (34 %), quemas agrícolas que se dejaron arder sin control [2]. La época principal de incendios es el final del invierno y el comienzo de la primavera: febrero, marzo y la primera quincena de abril, cuando llueve poco y el viento es seco [2].
 
-Es una práctica muy antigua. En los sedimentos de los lagos de montaña de la Cordillera Cantábrica se ve que hace unos mil años el fuego, junto con el pastoreo, acabó con los pinares de alta montaña, y las laderas sin árboles de hoy son en gran parte herencia de aquello [5]. Aquí el fuego no es un accidente, sino una forma de explotar el monte.
+Es una práctica muy antigua: el fuego y el pastoreo llevan unos mil años dando forma a las montañas del norte de España [3]. En 2017, la ley de Asturias dejó de exigir que se cerraran al pastoreo las laderas quemadas: la prohibición se mantuvo solo para los montes arbolados [4].
 
-Desde 2017, la ley de Asturias ya no obliga a cerrar al pastoreo una ladera quemada: la prohibición obligatoria se ha mantenido solo para los montes arbolados [6]. Sobre esto hay debate: unos ven la quema como una forma barata de mantener abierto el pasto; otros, como la causa de que las laderas se empobrezcan y se degraden.
+En torno a las quemas hay debate. Unos ven el fuego como una forma barata y de toda la vida de mantener abierto el pasto para que el matorral no se coma la ladera. Otros, como la causa de que las laderas se empobrezcan: después de cada incendio el suelo se queda desnudo una temporada y la lluvia arrastra la tierra pendiente abajo. Los científicos que lo han estudiado en las montañas vecinas tampoco han llegado a una sola respuesta [5–7].
 
-## Qué le hace el fuego a la ladera
+## Qué queremos saber
 
-Aquí la ciencia da respuestas que no forman una sola imagen.
+> **¿Qué hacen los incendios recurrentes con una ladera de montaña de Asturias: vuelve el matorral, se queda el pasto o se abre el suelo desnudo, y en cuántos años?**
 
-**Si vuelve el matorral.** En Galicia, un brezal recuperó su cobertura de matorral anterior cuatro años después del incendio [7]. En los Pirineos, el matorral espinoso volvió tras la quema en unos 15 años [8]. Los plazos dependen de la especie de matorral, de la severidad del fuego y del pastoreo.
+Dicho de forma sencilla, son tres preguntas:
 
-**Si el fuego da pasto.** En los Pirineos, una quema no convirtió el matorral en pradera: el matorral volvió, y los brotes jóvenes enseguida dejaron de ser comestibles para el ganado [8]. Un experimento en el mismo lugar mostró que el desbroce recupera la pradera mejor que el fuego, y que después del fuego el suelo se empobrece más [9].
+1. **¿Vuelve el matorral, y en cuántos años?** Es el tiempo que tarda la ladera en cerrarse de nuevo y en estar otra vez lista para arder.
+2. **¿Da el fuego pasto para mucho tiempo?** Para eso se quema. Queremos comprobar si de verdad, donde había matorral, se queda la hierba.
+3. **¿Hay más suelo desnudo con cada incendio?** El suelo desnudo en una ladera empinada es erosión.
 
-**Si se abre el suelo desnudo.** Aquí los trabajos se contradicen directamente. En un parque natural del sur de Galicia, según imágenes de 2010–2020, las zonas pedregosas con vegetación escasa aumentaron donde los incendios se repetían [10]. En cambio, en los matorrales del noroeste de España, dos incendios en diez años no cambiaron ni la pérdida de suelo ni el rebrote respecto a uno solo: resultó más importante la severidad del fuego [11]. Por qué importa: una ladera pierde más suelo cuanto más suelo desnudo tiene [12].
+Y antes de ellas, una cuarta pregunta, de trabajo: **¿con qué precisión sabemos encontrar lo quemado en las imágenes?** Sin eso no podemos fiarnos de nada más. Lo comprobaremos con el incendio de 2026.
 
-Y una cosa más. El matorral se extiende por las montañas del norte de España también sin fuego: la gente se va, hay menos ganado y los pastos se cierran [13]. Así que no basta con comparar la ladera antes y después del incendio: hay que compararla con una ladera vecina que no ardió esos mismos años.
+## Por qué no basta con subir a mirar
 
-Lo que no hemos encontrado: una medición para el brezal de montaña de Asturias, donde se quema para tener pasto, en una ladera entera y a lo largo de veinte años. Hemos buscado poco tiempo y no afirmamos que ese trabajo no exista. Afirmamos que nuestra ladera permite hacerlo.
+Podemos subir hoy a la ladera y ver qué crece hoy. Pero necesitamos otra cosa: qué crecía aquí antes de cada incendio a lo largo de veinte años, qué salió después y cómo fue cambiando año a año. Al pasado no se puede ir. Y la ladera es grande: recorrer y describir cientos de hectáreas, y además las laderas vecinas para comparar, es trabajo de años.
 
-## Qué ha cambiado
+Aquí es donde hace falta la **teledetección** (en inglés, remote sensing): medir la Tierra a distancia, sin tocarla. Sobre nuestra ladera vuelan, desde hace tiempo y con regularidad:
 
-Según las series de las estaciones meteorológicas de AEMET de 1970–2022, la temperatura media de Asturias ha subido unos 1,5 °C, más en primavera, invierno y otoño que en verano [14]. La primavera cálida es la temporada de las quemas. Si las laderas se han vuelto más secas, todavía no lo hemos comprobado con datos; es una pregunta para las lecciones sobre el tiempo. Una sola ladera no puede separar el efecto del clima del efecto del fuego, así que en el libro el clima es una condición, no una conclusión.
+- **aviones** que fotografían toda España cada pocos años. En esas fotografías se ve cada mata; están archivadas desde los años cincuenta;
+- **satélites** que toman imágenes de la misma ladera cada pocos días. No ven solo lo que ve el ojo: con una luz invisible para nosotros, las hojas vivas, la hierba seca, la zona quemada y el suelo desnudo se ven completamente distintos. Así es como el satélite detecta la zona quemada;
+- **aviones con láser**, que miden la altura del terreno y de todo lo que crece en él.
 
-## La pregunta
+Todo esto es un archivo abierto, gratuito para cualquiera. En el fondo, es una máquina del tiempo: podemos mirar nuestra ladera en 2006, en 2011, en 2017, y compararla.
 
-> **¿Qué hacen los incendios repetidos con una ladera de montaña de Asturias: vuelve el matorral, se queda el pasto o se abre el suelo desnudo, y en cuántos años?**
+## Sí, ahora parece difícil
 
-La dividimos en cuatro preguntas.
+Índices, sensores, clasificación, muestra, margen de error: ahora mismo, seguramente, estas palabras no te dicen nada. A nosotros tampoco nos decían mucho cuando empezamos. Es normal.
 
-1. **¿Qué y cuánto se quemó el 6 de abril de 2026?** Un mapa de la zona quemada hecho de dos maneras y comprobado con datos independientes, la superficie con un margen de error honesto y la respuesta a qué ardió: matorral o hierba. Es el primer paso: sin él no hay nada que comparar.
-2. **¿En cuántos años vuelve el matorral?** Es decir, cuándo está la ladera lista para arder otra vez.
-3. **¿Da el fuego pasto para mucho tiempo?** Dónde antes del incendio había matorral y a los cinco o diez años hay hierba, y en qué se diferencia de las laderas que no ardieron.
-4. **¿Hay más suelo desnudo con cada incendio?** Comparamos parcelas que ardieron una, dos y tres veces, con el mismo tiempo desde el último incendio y teniendo en cuenta hacia dónde mira la ladera.
-
-Cómo vamos a responder y qué diferencias consideraremos reales está escrito antes de los cálculos, con fecha, en el repositorio abierto del proyecto [2]. Cualquier desenlace es un resultado: «el fuego da pasto», «no lo da» y también «con estos datos no se distingue».
-
-## Dos ojos
-
-¿Cómo saber qué crecía en la ladera en 2006? La fotografiaban desde un avión. El programa español de fotografía aérea PNOA fotografía cada parte del país cada pocos años; sobre nuestra zona quemada hay fotografías de 2006, 2009, 2011, 2014, 2017, 2020 y 2023, la de 2026 ya está tomada y pendiente de publicarse, y las hay también más antiguas, de 1997–2003 y de 1956–1957 [15]. En una fotografía con píxel de 25 cm, el matorral, la hierba y el suelo desnudo se distinguen a simple vista.
-
-Es el **primer ojo**: la verdad sobre la cubierta en puntos concretos. Repartiremos por la ladera puntos al azar, en cada fotografía anotaremos qué crece en cada punto y obtendremos la historia de cada punto: antes del incendio, después, a los tres años, a los seis…
-
-El **segundo ojo** son los satélites Sentinel-2. Fotografían toda la ladera cada pocos días desde 2015, pero con un píxel de 10–20 m. Con los puntos de las fotografías aéreas enseñaremos a un programa a distinguir matorral, hierba y suelo desnudo en las imágenes Sentinel-2, lo comprobaremos con otros puntos y obtendremos mapas de cubierta por años. Los años anteriores a Sentinel-2 y los huecos entre vuelos los cubrirá la serie Landsat: mosaicos bimestrales desde 1997 con píxel de 30 m [19].
-
-Así se estudia la cubierta también en otras montañas de Europa [16, 17]. Hay también un riesgo honesto: con el índice de verdor habitual, la hierba y el matorral de montaña apenas se distinguen; ayudan más la banda red-edge y las imágenes de otoño [18]. Esto lo comprobaremos lo primero, antes de los mapas de cubierta. Si los distingue mal, la respuesta se apoyará en los puntos de las fotografías aéreas, y el satélite solo dará «vegetación o suelo desnudo».
+No vamos a aprenderlo todo de golpe ni separado del trabajo. Hacemos **un proyecto real** y estudiamos cada método cuando hace falta: qué es, por qué funciona, cómo hacerlo con nuestras propias manos y cómo comprobar que el resultado es correcto. Cada paso se apoya solo en lo que ya hemos visto. Al final del libro, esos pasos formarán una investigación completa, y sabrás repetirla en cualquier otra ladera.
 
 ## Para qué sirve y a quién
 
-**A quienes responden de los incendios y de las laderas.** Cuántos años sigue siendo pasto una ladera después de una quema y cuándo vuelve a ser combustible: números para decidir sobre desbroces, quemas y si cerrar al pastoreo una zona quemada.
-
-**A los ganaderos.** Un argumento con números: qué dio el fuego en esta ladera y qué quedaba a los diez años.
-
-**A quienes luchan contra la erosión.** Dónde se ha abierto suelo desnudo después de incendios repetidos y, por tanto, dónde se pierde suelo.
-
-**A quienes estudian el fuego.** Una medición para el brezal atlántico de montaña que se puede poner al lado de los trabajos de Galicia y de los Pirineos. Todos los datos son abiertos, cada paso está anotado y el cálculo se puede repetir.
-
-**A quienes están aprendiendo.** Una investigación completa, de la pregunta a la respuesta comprobada, que se puede repetir en una ladera propia.
+- **A quienes responden de los incendios y de los montes de Asturias**: números para decidir: cuántos años tarda una ladera, después de una quema, en volver a ser combustible, si el fuego da pasto, dónde empieza a degradarse la ladera y dónde hace falta protegerla de la erosión.
+- **A los ganaderos**: un argumento con hechos: qué dio el fuego en esta ladera y qué quedaba a los diez años.
+- **A los científicos**: una medición para el brezal de montaña de Asturias que se puede poner al lado de los trabajos de las regiones vecinas.
+- **A quienes están aprendiendo**: una investigación completa, de la pregunta a la respuesta comprobada, que se puede repetir por cuenta propia.
 
 ## Qué no hacemos
 
 - No buscamos quién prendió el fuego. Medimos qué le hizo el fuego a la ladera.
-- No medimos el suelo ni el pastoreo: no hay parcelas de campo, y no sabemos cuánto ganado había en cada parcela. Es el principal límite de la respuesta a la tercera pregunta.
-- No sacamos una ley de un solo caso. Una ladera es una ladera. La fuerza de este trabajo es una serie larga de años y una comprobación honesta; extender la respuesta a toda la región es el paso siguiente.
+- No medimos el suelo ni el pastoreo: en la ladera no hay parcelas de campo, y no sabemos cuánto ganado pastaba en cada zona. Es el principal límite de la respuesta sobre el pasto.
+- No sacamos una ley para toda Asturias de una sola ladera. Una ladera es un caso. Pero el método se puede repetir en cualquier sitio.
 
 ## Cómo trabajamos
 
-Seguimos unas reglas con las que una persona ajena puede comprobar el trabajo.
+Seguimos unas reglas con las que cualquier persona ajena puede comprobar nuestro trabajo:
 
-- La pregunta, la forma de comprobarla y el umbral se anotan **antes** del cálculo, con fecha, en un repositorio abierto. Si el plan cambia, el cambio también se anota, con su motivo.
-- Cada número del libro tiene una fuente o un cálculo que se puede repetir.
-- Los datos son solo abiertos y oficiales: imágenes Sentinel-2 del programa Copernicus, fotografías aéreas y modelo del relieve del Instituto Geográfico Nacional (IGN, CNIG), perímetros de incendios de EFFIS y puntos de fuego por satélite de la NASA.
-- Un resultado que no se confirma se publica igual que uno que se confirma.
-- Las conclusiones las sacan los datos, no nuestros deseos.
+- qué vamos a comparar, cómo, y qué significará cada resultado lo anotamos **antes** de los cálculos, con fecha, en el repositorio abierto del proyecto;
+- cada número tiene una fuente o un cálculo que se puede repetir;
+- los datos son solo abiertos y oficiales;
+- un resultado que no confirma lo que esperábamos se publica igual que uno que lo confirma;
+- las conclusiones las sacan los datos, no nuestros deseos.
 
-Las herramientas son gratuitas, y para cada paso cogemos la que lo hace mejor: Copernicus Browser, para buscar y ver imágenes; QGIS, para mapas, relieve, superficies, muestra de puntos y marcado de fotografías aéreas; SNAP, para el procesado de imágenes de satélite y la clasificación. En este libro no hace falta programar.
+Todos los programas son gratuitos, y no hace falta programar.
 
-Este trabajo es una investigación científica para Asturias. Si da resultado, lo publicaremos en una revista científica.
+## Primero, la especificación técnica
 
-## Cómo está organizado el libro
+Todo proyecto de ingeniería empieza no por el trabajo, sino por la especificación técnica: qué hacemos exactamente, para quién, con qué datos, con qué métodos y cómo sabremos que el resultado es correcto.
 
-El libro es el diario de esta investigación. Tiene 39 lecciones en ocho partes: qué pasó en la ladera y qué queremos saber; el ráster sobre el modelo del relieve; qué mide el satélite; las imágenes y cómo hacerlas comparables; el mapa de la zona quemada; si se puede confiar en el mapa; qué crece después del fuego; las respuestas. Cada lección trata un tema y termina con una parte de la investigación hecha: un fichero, un mapa, un número o una decisión.
+La redactamos de antemano, después de estudiar cómo hacen otros este tipo de investigaciones: artículos científicos sobre incendios y recuperación de la vegetación, guías para comprobar mapas de satélite, descripciones de datos abiertos. Lo decimos con honestidad: muchos de los métodos de esta especificación los conocemos, de momento, solo de nombre; cómo funcionan y cómo nos ayudarán a responder a nuestra pregunta es algo que todavía tenemos que descubrir. La especificación es el mapa de la ruta. La seguiremos paso a paso, y cada método lo estudiaremos sobre el terreno, cuando lleguemos a él.
 
-Está escrito para un ingeniero que sabe trabajar en el campo o en la oficina, pero que nunca ha abierto una imagen de satélite. La física, los términos, los programas: todo se explica desde cero en el momento en que hace falta, y se apoya solo en lo que ya se ha visto.
+Después de la página sobre cómo trabajar con el libro viene la especificación completa. No hace falta entenderla de entrada. Merece la pena volver a ella: con cada paso que demos se entenderá mejor.
 
 ## De la autora
 
-Quiero a Asturias, y estoy en contra de estas quemas. Yo misma veo que aquí el clima se ha vuelto más seco y más cálido, y sé que el fuego en una ladera empinada es erosión. Pero en este libro las conclusiones no las saco yo, sino los datos. Si resulta que el fuego da pasto para mucho tiempo, así lo escribiremos.
-
-Empezamos por donde empieza cualquier trabajo de ingeniería: abrimos la fuente y comprobamos qué dice.
+Quiero a Asturias, y estoy en contra de estas quemas. Yo misma veo que aquí el clima se ha vuelto más seco y más cálido: según las series de las estaciones meteorológicas, la temperatura media de Asturias subió unos 1,5 °C entre 1970 y 2022 [8]. Y sé que el fuego en una ladera empinada es erosión. Pero en este libro las conclusiones no las saco yo, sino los datos. Si resulta que el fuego da pasto para mucho tiempo, así lo escribiremos.
 
 ## Fuentes
 
-1. European Forest Fire Information System (EFFIS). Burnt areas database, Asturias, 2000–2026. <https://forest-fire.emergency.copernicus.eu> — descarga del 19 de noviembre de 2026; cálculos sobre ella, 1 de diciembre de 2026.
-2. Repositorio del proyecto: plan de la investigación, versión 1 del 4 de diciembre de 2026. <https://github.com/ElviraGD-lab/field-to-code-remote-sensing/blob/main/research/analysis-plan.md>. Proporciones del «último incendio» dentro de la zona quemada de 2026: cálculo preliminar con los perímetros de EFFIS del 3 de diciembre de 2026; se repetirá en la primera parte del libro.
-3. Principado de Asturias. Plan anual de prevención, vigilancia y extinción de incendios forestales, campaña 2025–2026 (datos de 2024). <https://www.asturias.es/documents/4911212/4919383/Plan+anual+de+prevencion+vigilancia+extincion+25-26.pdf/d9f28045-072d-ddcb-17c7-6be7e2c17519>
-4. Público, 6 de marzo de 2019: «Sorprenden a un pirómano provocando un incendio en Asturias, donde tres incendios continúan activos» (datos de las BRIPA). <https://www.publico.es/sociedad/sorprenden-piromano-provocando-incendio-asturias.html>
-5. Morales-Molino C. et al. (2022). Millennial land use explains modern high-elevation vegetation in the submediterranean mountains of Southern Europe. *Journal of Biogeography*. doi:10.1111/jbi.14472.
-6. Tribunal Constitucional. Sentencia 147/2017, de 14 de diciembre (sobre la Ley del Principado de Asturias 2/2017, de 24 de marzo). <https://hj.tribunalconstitucional.es/HJ/fr/Resolucion/GetDocumentResolucion/25534> ; texto vigente: Ley 3/2004, de 23 de noviembre, de montes y ordenación forestal, art. 66.2, texto consolidado BOE-A-2005-393: <https://www.boe.es/buscar/act.php?id=BOE-A-2005-393> (consultado el 5 de diciembre de 2026).
-7. Fernández C. et al. (2016). Effect of fuel treatments and backfiring on the recovery of an obligate seeder-dominated heathland. *Forest Systems*. doi:10.5424/fs/2016253-09119.
-8. Mora J. L. et al. (2022). Fire does not transform shrublands of *Echinospartum horridum* into grasslands in the Pyrenees: development of community structure and nutritive value after single prescribed burns. *Journal of Environmental Management*. doi:10.1016/j.jenvman.2022.115125.
-9. Alados C. L. et al. (2019). Clearing vs. burning for restoring Pyrenean grasslands after shrub encroachment. *Cuadernos de Investigación Geográfica*. doi:10.18172/cig.3589.
-10. García-Redondo C. et al. (2024). Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science*. doi:10.3389/sjss.2024.13103.
-11. Fernández C. (2022). Soil fire severity is more relevant than fire frequency in explaining soil, carbon and nitrogen losses and vegetation recovery after wildfire in NW Spain. *Journal of Environmental Management*. doi:10.1016/j.jenvman.2022.116876.
-12. Vega J. A. et al. (2005). Throughfall, runoff and soil erosion after prescribed burning in gorse shrubland in Galicia (NW Spain). *Land Degradation and Development*. doi:10.1002/ldr.643.
-13. González Díaz J. A. et al. (2018). Dynamics of rural landscapes in marginal areas of northern Spain: past, present, and future. *Land Degradation and Development*. doi:10.1002/ldr.3201.
-14. Cátedra de Cambio Climático, Universidad de Oviedo: artículo de sus autores publicado en El Debate el 21 de mayo de 2025. <https://www.eldebate.com/sociedad/sociedad-medio-ambiente/20250521/asturias-dirige-hacia-escenario-climatico-precedentes_299375.html>
-15. Instituto Geográfico Nacional. PNOA, ortofotos por años (WMS «PNOA histórico»), <https://www.ign.es/wms/pnoa-historico> — consultado sobre la zona quemada el 3 de diciembre de 2026.
-16. Viana-Soto A. et al. (2022). Quantifying post-fire shifts in woody-vegetation cover composition in Mediterranean pine forests using Landsat time series and regression-based unmixing. *Remote Sensing of Environment*. doi:10.1016/j.rse.2022.113239.
-17. Turtureanu P. D. et al. (2025). Landscape-scale analysis of shrub encroachment unveils the complexity of greening in the Carpathian Mountains. *Environmental Research Letters* 20: 104056. doi:10.1088/1748-9326/ae05b2.
-18. Bayle A. et al. (2019). Improved mapping of mountain shrublands using the Sentinel-2 red-edge band. *Remote Sensing* 11: 2807. doi:10.3390/rs11232807.
-19. Consoli D. et al. (2024). A computational framework for processing time-series of earth observation data based on discrete convolution: global-scale historical Landsat cloud-free aggregates at 30 m spatial resolution. *PeerJ* 12: e18585. doi:10.7717/peerj.18585; mosaicos Landsat en Copernicus Data Space Ecosystem: <https://documentation.dataspace.copernicus.eu/Data/ComplementaryData/Landsat_Bi_monthly_Mosaics.html> (consultado el 4 de diciembre de 2026).
+1. EFFIS — European Forest Fire Information System. Registro de la zona quemada 294223. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services>
+2. Principado de Asturias. Plan anual de prevención, vigilancia y extinción de incendios forestales, campaña 2025–2026 (datos de 2024). <https://www.asturias.es/documents/4911212/4919383/Plan+anual+de+prevencion+vigilancia+extincion+25-26.pdf/d9f28045-072d-ddcb-17c7-6be7e2c17519>
+3. Morales-Molino C. et al. 2022. Millennial land use explains modern high-elevation vegetation in the submediterranean mountains of Southern Europe. *Journal of Biogeography*.
+4. Tribunal Constitucional, Sentencia 147/2017 sobre la Ley del Principado de Asturias 2/2017. <https://hj.tribunalconstitucional.es/HJ/fr/Resolucion/GetDocumentResolucion/25534>
+5. Mora J. L. et al. 2022. Fire does not transform shrublands of *Echinospartum horridum* into grasslands in the Pyrenees. *Journal of Environmental Management*.
+6. García-Redondo C. et al. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science*.
+7. Fernández C. 2022. Soil fire severity is more relevant than fire frequency in shrublands of NW Spain. *Journal of Environmental Management*.
+8. Cátedra de Cambio Climático, Universidad de Oviedo; artículo de sus autores en El Debate, 21 de mayo de 2025. <https://www.eldebate.com/sociedad/sociedad-medio-ambiente/20250521/asturias-dirige-hacia-escenario-climatico-precedentes_299375.html>
