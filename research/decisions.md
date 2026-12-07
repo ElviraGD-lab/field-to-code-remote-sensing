@@ -2,6 +2,10 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 7 December 2026 — definitions added before registration (research plan, version 2.1)
+
+The plan was read as a reviewer reads a registration: everything that decides how a result is computed must be fixed before the data are seen. Version 2 named classes of aspect and slope, mixed models and the handling of unusable plots without defining them. Version 2.1 defines them (aspect in four 90° classes and "flat" below 5°; slope below 15°, 15°–30°, above 30°; bootstrap of patches for every interval; the three mixed models with their effects; rules for plots not visible, plots that change land use and plots with clearing; no imputation; the list of exploratory analyses). The registration is made in two steps because OSF does not allow files to be added to a submitted registration: the plan now, the plot sample with the patch inventory as a linked second registration before labelling. No computation was made between versions 2 and 2.1.
+
 ## 6 December 2026 — design revised before any computation (research plan, version 2)
 
 An internal review read the plan as a referee, a remote-sensing engineer, a scientist and a regional environmental administrator would. Its findings and the changes are listed in `analysis-plan.md` (*Changes*, 6 December). The main ones:
