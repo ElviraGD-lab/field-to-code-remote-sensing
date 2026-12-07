@@ -6,6 +6,9 @@ Version 2.1, 7 December 2026. Version 1 (4 December 2026) was revised after an i
 
 **Registration in two steps.** (1) This plan is registered on the Open Science Framework (OSF) now, before the fire history is built and before any plot is drawn. (2) The plot sample (coordinates and stratum, no labels), the patch inventory and the resulting sample sizes are registered as a separate registration linked to the first, before any plot is labelled; OSF does not allow files to be added to a registration after it is submitted. The links are added here.
 
+- First registration (this plan, version 2.1): submitted on OSF on 7 December 2026, https://doi.org/10.17605/OSF.IO/7MDUA
+- Second registration (plot sample, patch inventory, sample sizes): to be added before labelling.
+
 ## 1. The problem
 
 **Fire as a way to make pasture.** In Asturias most of the burnt area comes from fires set on purpose. In 2024 the regional fire investigation teams wrote 86 reports; 79% of the investigated burnt area came from intentional fires, and of that area 29% was burnt by shepherds and livestock farmers to renew pasture and 33.7% by agricultural burns left to spread [1]. Fire is used in winter and spring: of the 2,693 burnt areas of Asturias in the EFFIS database (2000 to October 2026), 64% of the burnt area burned in February, March and April [2]. Pastoral fire has shaped these mountains for about a thousand years [3].
