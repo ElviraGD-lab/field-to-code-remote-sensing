@@ -149,6 +149,21 @@ Whether Sentinel-2 separates grass from shrub on this slope is checked first, fr
 - **Missing data.** No imputation. The number of plot-years not visible is reported for every stratum and year. Satellite trajectories use clear-sky observations only.
 - **Exploratory.** Everything not fixed in this section — cover maps, trajectories between orthophoto dates, the effect of terrain illumination, the effects of the covariates, the comparison of the fire history with the causes in EGIF — is exploratory and reported as such.
 
+### 8.7 Specifications fixed while writing the registration
+
+- **Dominant class ties.** If two classes have the same largest cover, the plot-year is recorded as "mixed" and keeps its cover values.
+- **Recovery time and censoring.** Recovery time of a patch = years from the fire to the first orthophoto on which the median shrub cover of its plots is at least the pre-fire median minus the recovery threshold; the pre-fire median is taken on the last orthophoto before the fire. Patches not recovered by the last orthophoto are censored ("not recovered by year X"), not dropped. The median recovery time over patches is estimated with the Kaplan–Meier estimator, with a 95% interval by bootstrap of patches.
+- **Bootstrap.** 2,000 resamples of patches with replacement within strata; percentile intervals; seed recorded.
+- **Models.** Q2: shrub_cover ~ years_since_last_fire (factor of orthophoto intervals) + aspect_class + slope_class + elevation + distance_to_settlement + distance_to_road + (1 | patch), on burnt plot-years; the same model without the fire term on unburnt plots gives the background. Q3: change (0/1) ~ burnt + the same covariates + (1 | patch), logistic. Q4: bare_cover ~ number_of_fires + years_since_last_fire + the same covariates + (1 | patch), with number_of_fires as a numeric trend (1, 2, 3) or, under rule 6.4, a two-level factor. No interactions and no subgroup analyses are planned; any are exploratory.
+- **Coding.** Treatment coding; reference levels: aspect north, slope below 15°, the first orthophoto interval after the fire, 1 fire (Q4), unburnt (Q3). Continuous covariates are centred and scaled (z-scores). Cover is used as percent without transformation.
+- **Model failure.** If a model does not converge or the fit is singular, covariates are removed in this order until it converges: distance to road, distance to settlement, elevation; if it still fails, only the bootstrap result is reported.
+- **Outliers.** No observation is removed as an outlier; unusual values are checked against the orthophoto, and any correction is logged with its reason.
+- **Fire history.** Detected burns not confirmed on the images are not used.
+- **Start and stop.** Labelling of the sample starts only after Q1 passes, the fire history is built and the sample is registered. The interpretation key is built on example plots outside the sample. All plots of the registered sample are labelled on all years in which they are visible. If the 2026 orthophoto is not yet published when the other years are done, results are reported without it and updated when it is added.
+- **Terrain illumination.** cos(i) = cos(solar zenith) · cos(slope) + sin(solar zenith) · sin(slope) · cos(solar azimuth − aspect), for the date and time of each image.
+- **Inference.** All intervals 95%, two-sided; no p-value thresholds.
+- **Software.** Software and versions are recorded with the results.
+
 ## 9. Checks
 
 | Check | Pass if |
@@ -203,6 +218,8 @@ Image processing in SNAP 14 (one grid, two dates in one product, spectra, indice
 References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs are checked before any result is written up.
 
 ## Changes
+
+**7 December 2026, evening (version 2.1 completed while writing the OSF registration; no computation).** The OSF Preregistration form asks for exact formulas and model specifications. Those it required and the plan did not yet state are added in 8.7: handling of ties in the dominant class; censoring of patches not recovered and the Kaplan–Meier median; bootstrap details; the three model formulas; coding and scaling; the order of covariate removal if a model fails; no outlier removal; start and stop rules; the illumination formula. None changes a question, a stratum, a threshold or an inference criterion.
 
 **7 December 2026 (version 2.1; before registration, no computation since version 2).** Reading version 2 as a reviewer of the registration showed definitions that were missing; they are fixed now so that they cannot be chosen after seeing results:
 
