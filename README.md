@@ -26,7 +26,7 @@ This is book 2. All books of the series are listed at https://elviragd-lab.githu
 
 ## Research
 
-The problem, the questions, the data, the methods and the pass criteria are written down before any computation; any later change is listed with its date and reason. Everything is in [`research/`](research/):
+The problem, the questions, the data, the methods and the pass criteria are written down before any computation; any later change is listed with its date and reason. The plan was registered on the Open Science Framework on 7 December 2026, before the fire history was built and before any plot was drawn: https://doi.org/10.17605/OSF.IO/7MDUA. Everything is in [`research/`](research/):
 
 - [`analysis-plan.md`](research/analysis-plan.md) — the research plan: problem, questions, study area, data, methods, criteria;
 - [`image-selection-criteria.md`](research/image-selection-criteria.md) — rules for choosing the images of the burn map;
