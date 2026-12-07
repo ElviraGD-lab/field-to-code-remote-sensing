@@ -2,7 +2,9 @@
 
 **What repeated fires do to a mountain slope in Asturias: does the shrub come back, does pasture stay, or does bare ground open up, and how many years does it take?**
 
-Version 2, 6 December 2026. Version 1 (4 December 2026) was revised after an internal review of the design, before any burn-area, land-cover or time-series computation; only screening counts of EFFIS records had been made. What changed and why is listed under *Changes* at the end. Any later change is added there with its date and reason, and results are then reported under both versions. Before the first reference label is made, this version is registered on the Open Science Framework (OSF) and the registration link is added here.
+Version 2.1, 7 December 2026. Version 1 (4 December 2026) was revised after an internal review of the design, before any burn-area, land-cover or time-series computation; only screening counts of EFFIS records had been made. Version 2.1 adds the definitions an analysis plan needs before registration (classes, exclusions, missing data, models); no computation was made between versions 2 and 2.1. What changed and why is listed under *Changes* at the end. Any later change is added there with its date and reason, and results are then reported under both versions.
+
+**Registration in two steps.** (1) This plan is registered on the Open Science Framework (OSF) now, before the fire history is built and before any plot is drawn. (2) The plot sample (coordinates and stratum, no labels), the patch inventory and the resulting sample sizes are registered as a separate registration linked to the first, before any plot is labelled; OSF does not allow files to be added to a registration after it is submitted. The links are added here.
 
 ## 1. The problem
 
@@ -40,7 +42,7 @@ Deliverables for these users: the maps and tables of the study area, all data an
 **Expectations stated before the computation.** In Galician heathland, shrub cover reached its pre-fire value four years after a fire [10]; in the Pyrenees, shrub returned about 15 years after a single burn and fire did not turn shrubland into grassland [12]; clearing restored Pyrenean grassland better than burning [13]. For bare ground the evidence disagrees [6, 7]. From these:
 
 - **E2:** shrub returns to its pre-fire cover within about 4 to 15 years after a fire. A recovery time outside this range is a finding to explain.
-- **E3:** fire does not leave lasting grassland where shrub was. Lasting grassland on burnt points, beyond the change on unburnt points (5.7), contradicts E3.
+- **E3:** fire does not leave lasting grassland where shrub was. Lasting grassland on burnt points, beyond the change on unburnt points (5, 8.6), contradicts E3.
 - **E4:** no expectation of direction; both outcomes are reported with the same weight.
 
 Any outcome is a result: lasting grassland, no lasting grassland, or "cannot be told with these data".
@@ -49,7 +51,9 @@ Any outcome is a result: lasting grassland, no lasting grassland, or "cannot be 
 
 **Before–after with control (BACI).** Every sample point is seen on orthophotos before and after each fire, so each point is its own control in time. Unburnt points of the same kind of land, seen on the same dates, give the background change (shrub spreading without fire, flight dates, interpreter drift). A fire effect is the change on burnt points beyond the change on unburnt points.
 
-**Fire is not placed at random.** People burn where it suits them: near villages and tracks, on certain slopes and aspects. A screening of the 2026 burn (3 December 2026) found a mean aspect of about 112° on its unburnt patches against 290–322° on the patches burnt before. Burnt and unburnt points are therefore compared within classes of aspect and slope, and elevation, slope, aspect, illumination and distance to the nearest settlement and road are recorded at every point and used as covariates (5.7).
+**Fire is not placed at random.** People burn where it suits them: near villages and tracks, on certain slopes and aspects. A screening of the 2026 burn (3 December 2026) found a mean aspect of about 112° on its unburnt patches against 290–322° on the patches burnt before. Burnt and unburnt points are therefore compared within classes of aspect and slope, and elevation, slope, aspect, illumination and distance to the nearest settlement and road are recorded at every point and used as covariates (8.6).
+
+**Classes, fixed now.** Aspect: north (315°–45°), east (45°–135°), south (135°–225°), west (225°–315°); land with slope below 5° forms a separate class "flat". Slope: below 15°, 15°–30°, above 30°. Both are computed from the MDT02 terrain model at the plot centre.
 
 **Unit of inference.** The fire patch: a connected area with the same sequence of fires since 2000. Points inside one patch are not independent; the number of patches, not the number of points, is the sample size.
 
@@ -111,7 +115,7 @@ Fires before 2000 are not known and are reported as a limit.
 
 ### 8.3 Reference cover from orthophotos (Q1–Q4)
 
-**Sample.** Points drawn at random in the study area, stratified by the number of fires since 2000 (0, 1, 2, 3 or more, or merged by rule 6.4) and, for burnt strata, by years since the last fire; at least 100 m apart; spread over as many patches as possible. Sample size per stratum is computed from the patch inventory (6) and recorded with the sample. The sample file (coordinates and stratum, no labels) is committed and registered before any point is labelled.
+**Sample.** Points drawn at random in the study area, stratified by the number of fires since 2000 (0, 1, 2, 3 or more, or merged by rule 6.4) and, for burnt strata, by years since the last fire; at least 100 m apart; spread over as many patches as possible; random seed recorded. Sample size per stratum is computed from the patch inventory (6) and recorded with the sample. The sample file (coordinates and stratum, no labels) is committed and registered on OSF as the second registration (see the start of this plan) before any point is labelled. Plot-years are shown for labelling in random order of place and year.
 
 **Plot.** A square of 30 m × 30 m centred on the point, aligned with the Landsat grid, so that labels and satellite values describe the same ground.
 
@@ -138,7 +142,12 @@ Whether Sentinel-2 separates grass from shrub on this slope is checked first, fr
 - **Q2.** Shrub cover against years since the last fire. Recovery time of a patch: years until the median shrub cover of its plots reaches the pre-fire median minus the recovery threshold. Unburnt plots over the same years give the background trend.
 - **Q3.** Share of plots that were shrub-dominant before a fire and are herbaceous-dominant 6 years or more after it, against the share of unburnt plots that turned from shrub to herbaceous over the same years. Six years is beyond the 4-year recovery seen in Galician heathland [10]: a grassland still there after twice that time is not the normal first stage of regrowth. Lasting grassland is reported if the burnt share exceeds the unburnt share and the 95% interval of the difference excludes zero.
 - **Q4.** Bare soil and rock cover against the number of fires, at the same time since the last fire (± 2 years) and the same aspect class. An increase is reported if the trend (or, under rule 6.4, the difference between 1 and 2 or more fires) is positive and its 95% interval excludes zero.
-- **Statistics.** Plots nested in patches. Mixed-effects models with the patch as a random effect, and the covariates of section 5, are used where every compared stratum has at least 8 patches; otherwise the result is described with the patch values and no interval is reported. The choice is recorded with the patch inventory, before labelling.
+- **Statistics.** Plots nested in patches. Intervals are computed by bootstrap resampling of patches within strata (2,000 resamples, random seed recorded), because plots of one patch are not independent. Where every compared stratum has at least 8 patches, mixed-effects models are added, with the patch as a random effect and aspect class, slope class, elevation, distance to settlement and distance to road as fixed effects: Q2 — linear model of shrub cover on years since the last fire (as a factor of orthophoto intervals); Q3 — logistic model of the change from shrub-dominant to herbaceous-dominant (0/1) on burnt against unburnt; Q4 — linear model of bare cover (bare soil + rock) on the number of fires, with years since the last fire as a further fixed effect. Where a stratum has fewer than 8 patches, the result is described with the patch values and no interval is reported. The choice is recorded with the patch inventory, before labelling. If model residuals depart strongly from the assumptions, the bootstrap result is the main result and the model is secondary.
+- **Q2 summary.** Recovery times of patches are reported as their median and range, with a 95% interval for the median by bootstrap of patches.
+- **Multiple comparisons.** The three questions are separate, and each is answered by one comparison fixed here; no correction is applied.
+- **Data exclusion.** A plot-year is excluded when the plot is not visible on that orthophoto (cloud, shadow, no coverage) and is recorded as "not visible". A plot is excluded from Q2–Q4 from the year it becomes built land, cropland or a forest plantation; these plots are counted and reported. Plots where clearing without fire is seen are kept and flagged, and results are reported with and without them. Classes with agreement below 80% in the repeat labelling are merged (section 9).
+- **Missing data.** No imputation. The number of plot-years not visible is reported for every stratum and year. Satellite trajectories use clear-sky observations only.
+- **Exploratory.** Everything not fixed in this section — cover maps, trajectories between orthophoto dates, the effect of terrain illumination, the effects of the covariates, the comparison of the fire history with the causes in EGIF — is exploratory and reported as such.
 
 ## 9. Checks
 
@@ -194,6 +203,14 @@ Image processing in SNAP 14 (one grid, two dates in one product, spectra, indice
 References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs are checked before any result is written up.
 
 ## Changes
+
+**7 December 2026 (version 2.1; before registration, no computation since version 2).** Reading version 2 as a reviewer of the registration showed definitions that were missing; they are fixed now so that they cannot be chosen after seeing results:
+
+1. *Aspect and slope classes* defined (5): four 90° aspect classes and "flat" below 5°; slope below 15°, 15°–30°, above 30°.
+2. *Statistics specified* (8.6): bootstrap of patches for intervals; the three mixed models named with their fixed and random effects; summary of recovery times; no correction for multiple comparisons, with the reason.
+3. *Data exclusion and missing data* (8.6): rules for plots not visible, plots that change land use, plots with clearing; no imputation.
+4. *Exploratory analyses* listed (8.6).
+5. *Registration in two steps* (start of the plan; 8.3): the plan now; the sample, patch inventory and sample sizes as a linked second registration before labelling, because files cannot be added to a submitted OSF registration.
 
 **6 December 2026 (version 2; design revised before any computation).** An internal review of version 1 found weaknesses that a referee would raise. Changes and reasons:
 
