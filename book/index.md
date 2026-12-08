@@ -6,8 +6,11 @@ title: "From Field to Code: Remote Sensing from Scratch"
 
 **From Field to Code: Remote Sensing from Scratch** – work with real satellite images and learn to think like an engineer.
 
+**От поля к коду: дистанционное зондирование с нуля** — работаем с настоящими спутниковыми снимками и учимся думать как инженер.
+
 - [Leer en español](es/index.md)
 - [Read in English](en/index.md)
+- [Читать по-русски](ru/index.md)
 
 Libro 2 de la serie *From Field to Code* · Book 2 of the *From Field to Code* series.
 
