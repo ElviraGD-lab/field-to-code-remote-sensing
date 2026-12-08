@@ -34,6 +34,9 @@ jobs:
       - name: Build HTML
         working-directory: book
         run: myst build --html
+      # Pages moved on 5 December 2026: the old addresses lead to the new ones.
+      - name: Old addresses
+        run: python3 tools/write_redirects.py book/_build/html tools/redirects.json
       - uses: actions/upload-pages-artifact@v5
         with:
           path: book/_build/html

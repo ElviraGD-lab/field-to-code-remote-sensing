@@ -1,0 +1,24 @@
+{
+  "_about": "Addresses the book had before 5 December 2026, when pages lived at the site root and the English page carried the suffix -1. 'moved': the page lives on at a new address. 'withdrawn': the page was removed when the book was restarted in November 2026; the reader is taken to the contents of the same language.",
+  "moved": {
+    "index-1": "es",
+    "index-2": "en",
+    "prologue": "es/prologue",
+    "prologue-1": "en/prologue",
+    "how-to-work": "es/how-to-work",
+    "how-to-work-1": "en/how-to-work",
+    "how-to-read": "es/how-to-work",
+    "how-to-read-1": "en/how-to-work",
+    "workplace": "es/fire-and-question/workplace",
+    "workplace-1": "en/fire-and-question/workplace",
+    "one-fire-in-open-sources": "es/fire-and-question/one-fire-in-open-sources",
+    "one-fire-in-open-sources-1": "en/fire-and-question/one-fire-in-open-sources"
+  },
+  "withdrawn": [
+    "three-figures", "thinking-like-an-engineer", "what-a-satellite-sees",
+    "finding-the-image", "searching", "choosing",
+    "inside-the-file", "downloading", "opening-in-snap", "atmosphere",
+    "other-eyes", "stretch", "earlier-burn", "quick-perimeter",
+    "where-the-figures-come-from", "solutions"
+  ]
+}
