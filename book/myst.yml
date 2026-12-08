@@ -53,6 +53,19 @@ project:
             - file: en/01-fire-and-question/03-whose-land.md
             - file: en/01-fire-and-question/04-what-grew-before-fire.md
             - file: en/01-fire-and-question/05-the-slope-has-burnt-before.md
+    - title: Русский
+      children:
+        - file: ru/index.md
+        - file: ru/00-prologue.md
+        - file: ru/00-how-to-work.md
+        - file: ru/00-project-specification.md
+        - title: "1. Пожар и вопрос"
+          children:
+            - file: ru/01-fire-and-question/01-workplace.md
+            - file: ru/01-fire-and-question/02-one-fire-in-open-sources.md
+            - file: ru/01-fire-and-question/03-whose-land.md
+            - file: ru/01-fire-and-question/04-what-grew-before-fire.md
+            - file: ru/01-fire-and-question/05-the-slope-has-burnt-before.md
 site:
   template: book-theme
   options:

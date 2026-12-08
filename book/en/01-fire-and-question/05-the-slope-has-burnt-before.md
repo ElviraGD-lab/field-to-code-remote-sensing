@@ -1,5 +1,7 @@
 ---
 title: "1.5 The slope has burnt before"
+site:
+  hide_footer_links: true
 ---
 
 ## Where we are
