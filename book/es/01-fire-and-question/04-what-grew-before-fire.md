@@ -283,7 +283,6 @@ Y la capa `MFE_12` todavía nos servirá: según la especificación técnica, mo
 - **Los datos.** El mapa es oficial, de la fuente original; la copia con fecha está en nuestra carpeta `data/` sin cambios. Qué significan los campos y qué momento muestra el mapa lo hemos sacado de su ficha y del catálogo de metadatos, no lo hemos adivinado.
 - **La suma.** Los trozos suman exactamente la superficie de la zona quemada entera.
 - **La geometría.** Las teselas no válidas están reparadas, y hay las mismas que había; ninguna de las 15 no válidas toca la zona quemada.
-- **El recálculo.** El número de geometrías no válidas, el corte, las superficies de los trozos y la superficie de la tesela sobre el elipsoide los ha vuelto a calcular un programa aparte, que está en el repositorio del proyecto y ha dado los mismos números.
 - **Qué no está comprobado.** No sabemos hasta qué punto acertó el intérprete al estimar las fracciones de cabida cubierta de nuestra ladera: el mapa no da la precisión de cada tesela. Y es una estimación con imágenes de 2006, no una observación de la ladera hoy. Estos números los comprobaremos con nuestros propios ojos, en las fotografías aéreas.
 
 ## Dato curioso

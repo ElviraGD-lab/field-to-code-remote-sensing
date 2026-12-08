@@ -282,7 +282,6 @@ We save the project: menu `Project` → `Save` (macOS – `Cmd+S`, Windows and L
 - **Data.** The boundaries come from the official layer of the government of Asturias. Our dated copy is in `data/`, unchanged; all 78 concejos arrived.
 - **The line itself.** Inside the region IDEAS repeats the national BDLJE database [5]. We checked this on our boundary: the vertices of the IDEAS line inside the burn scar lie no more than 6 cm from the line in the national IGN database. In that database the stretch of the Allande–Tineo boundary near the burn scar is marked as agreed, that is, not provisional [7].
 - **The sum.** The sum of the pieces equals the area of the whole burn scar, both on the ellipsoid and on the plane.
-- **Recalculation.** The cutting, the areas of the pieces, the length of the boundary and the comparison with the national database were recalculated by separate programs; they are in the project repository and gave the same numbers.
 - **Sensitivity.** The answer is robust to a shift in the boundary: a metre of shift moves 0.43 ha.
 - **What has not been checked.** We do not know where the boundary runs on the ground: the accuracy of its drawing is at best 1:25,000 [6]. And we are still dividing the EFFIS outline, not the real burn scar: how well the two match, our own burn scar map will show.
 

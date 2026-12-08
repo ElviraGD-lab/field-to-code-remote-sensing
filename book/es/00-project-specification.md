@@ -78,7 +78,7 @@ El trabajo irá así.
 
 ## Cómo sabremos que podemos fiarnos del resultado
 
-El mapa del incendio de 2026 lo aceptamos si acierta al menos en el 85 % de los sitios comprobados; si no, analizamos por qué y lo escribimos, sin ajustar nada. Cada zona quemada de nuestra historia la cotejamos con las bases ya hechas y explicamos las discrepancias. Del etiquetado publicamos hasta qué punto coincidió consigo mismo y con el escaneo láser; si algunas clases se confunden, las juntamos y lo decimos. De cada mapa de vegetación publicamos su precisión. Al lado de cada resultado de los sitios quemados mostramos lo mismo para los no quemados. Cada número publicado lo vuelve a calcular un programa aparte en el repositorio del proyecto: es una comprobación independiente de nuestro trabajo a mano.
+El mapa del incendio de 2026 lo aceptamos si acierta al menos en el 85 % de los sitios comprobados; si no, analizamos por qué y lo escribimos, sin ajustar nada. Cada zona quemada de nuestra historia la cotejamos con las bases ya hechas y explicamos las discrepancias. Del etiquetado publicamos hasta qué punto coincidió consigo mismo y con el escaneo láser; si algunas clases se confunden, las juntamos y lo decimos. De cada mapa de vegetación publicamos su precisión. Al lado de cada resultado de los sitios quemados mostramos lo mismo para los no quemados.
 
 ## Qué no podremos hacer
 

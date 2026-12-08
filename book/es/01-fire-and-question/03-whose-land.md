@@ -282,7 +282,6 @@ Guardamos el proyecto: menú `Project` → `Save` (macOS, `Cmd+S`; Windows y Lin
 - **Los datos.** Los límites vienen de la capa oficial del Gobierno de Asturias. La copia con fecha está en nuestra carpeta `data/` sin cambios; han llegado los 78 concejos.
 - **La propia línea.** Dentro de la región, IDEAS reproduce la base nacional BDLJE [5]. Lo hemos comprobado en nuestro límite: los vértices de la línea de IDEAS dentro de la zona quemada están a no más de 6 cm de la línea de la base nacional del IGN. En esa base, el tramo del límite Allande–Tineo junto a la zona quemada está marcado como línea acordada, es decir, no provisional [7].
 - **La suma.** La suma de los trozos es igual a la superficie de la zona quemada entera, tanto sobre el elipsoide como en el plano.
-- **El recálculo.** El corte, las superficies de los trozos, la longitud del límite y la comparación con la base nacional los han vuelto a calcular programas aparte; están en el repositorio del proyecto y han dado los mismos números.
 - **La sensibilidad.** La respuesta aguanta un desplazamiento del límite: un metro de desplazamiento, 0,43 ha.
 - **Qué no está comprobado.** No sabemos por dónde pasa el límite sobre el terreno: la precisión de su dibujo es, en el mejor de los casos, de escala 1:25 000 [6]. Y seguimos repartiendo el perímetro de EFFIS, no la zona quemada real: hasta qué punto coinciden lo mostrará nuestro propio mapa de la zona quemada.
 

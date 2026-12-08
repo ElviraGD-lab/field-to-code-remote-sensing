@@ -88,7 +88,6 @@ The book and all the project materials are openly available: <https://github.com
 | `research/decisions.md` | why the project is set up the way it is |
 | `research/data-register.md` | the list of all source files with checksums: with it you can download exactly the same images |
 | `research/validation-protocol.md` | how the map is checked |
-| `research/code/`, `research/results/` | calculations and tables behind the published numbers; added to as the book goes on |
 
 The images themselves are not in the repository: they are too large. The lessons show how to download them from the original source.
 

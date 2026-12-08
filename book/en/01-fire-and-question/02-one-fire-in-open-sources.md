@@ -272,7 +272,6 @@ band_ha = perimeter_m × shift_m / 10000
 
 - **Data.** The outline comes from the official EFFIS database; our dated copy is in `data/`, unchanged, and we have read its description.
 - **Measurement.** The area was measured in two independent ways – on the ellipsoid and on the plane – and they agree to within 0.05 ha. Both match the EFFIS whole-number figure.
-- **Recalculation.** The same numbers were recalculated by a separate program; it is in the project repository.
 - **What has not been checked.** We do not know how well the EFFIS outline matches the real burn scar. That is the main question we have yet to answer with our own map and its check.
 
 ## Worth knowing

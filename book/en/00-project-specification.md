@@ -78,7 +78,7 @@ The work will go like this.
 
 ## How we will know the result can be trusted
 
-We accept the map of the 2026 fire if it is right in at least 85% of the places checked; if not, we work out why and write about it, adjusting nothing. We check every burn scar in our history against the ready-made databases and explain the discrepancies. For the labelling we publish how well it agreed with itself and with the laser survey; if some classes get confused, we merge them and say so. For every vegetation map we publish its accuracy. Next to every result for burnt places we show the same for unburnt ones. Every published number is recalculated a second time by a separate program in the project repository – an independent check of our manual work.
+We accept the map of the 2026 fire if it is right in at least 85% of the places checked; if not, we work out why and write about it, adjusting nothing. We check every burn scar in our history against the ready-made databases and explain the discrepancies. For the labelling we publish how well it agreed with itself and with the laser survey; if some classes get confused, we merge them and say so. For every vegetation map we publish its accuracy. Next to every result for burnt places we show the same for unburnt ones.
 
 ## What we will not be able to do
 

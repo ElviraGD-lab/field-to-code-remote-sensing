@@ -88,7 +88,6 @@ El libro y todos los materiales del proyecto están en abierto: <https://github.
 | `research/decisions.md` | por qué el proyecto está organizado así |
 | `research/data-register.md` | la lista de todos los ficheros de partida con sus sumas de comprobación: con ella se pueden descargar exactamente las mismas imágenes |
 | `research/validation-protocol.md` | cómo se comprueba el mapa |
-| `research/code/`, `research/results/` | los cálculos y las tablas de los números publicados; se van completando a lo largo del libro |
 
 Las imágenes no están en el repositorio: son demasiado grandes. En las lecciones se muestra cómo descargarlas de la fuente original.
 

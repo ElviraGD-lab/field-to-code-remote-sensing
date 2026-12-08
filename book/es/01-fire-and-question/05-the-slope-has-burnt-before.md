@@ -278,7 +278,6 @@ Por eso los grupos de comparación los construiremos con nuestra propia historia
 
 - **Los datos.** Los perímetros vienen de la base oficial de EFFIS; la copia con fecha está en nuestra carpeta `data/` sin cambios. En qué año empieza lo hemos comprobado nosotros, en la tabla.
 - **La suma.** Las clases suman exactamente la superficie de la zona quemada entera: cada sitio ha caído exactamente en una clase, y por tanto la cadena ha ido en el orden correcto.
-- **El recálculo.** La selección de incendios que tocan la zona quemada, la cadena de clases y sus superficies las ha vuelto a calcular un programa aparte, que está en el repositorio del proyecto y ha dado las mismas cinco zonas quemadas y las mismas superficies.
 - **Qué no está comprobado.** Por dónde pasaban de verdad los límites de los incendios anteriores, y si hubo incendios antes de 2016 o incendios pequeños después, no se puede saber con estos datos. Precisamente por eso este mapa es un primer vistazo, y no la base de las conclusiones.
 
 ## Dato curioso
