@@ -272,7 +272,6 @@ band_ha = perimeter_m × shift_m / 10000
 
 - **Los datos.** El perímetro viene de la base oficial de EFFIS; la copia con fecha está en nuestra carpeta `data/` sin cambios, y hemos leído su ficha.
 - **La medición.** La superficie se ha medido de dos maneras independientes, sobre el elipsoide y en el plano, y coinciden con una diferencia de 0,05 ha. Las dos coinciden con el número entero de EFFIS.
-- **El recálculo.** Los mismos números los ha vuelto a calcular un programa aparte, que está en el repositorio del proyecto.
 - **Qué no está comprobado.** No sabemos hasta qué punto el perímetro de EFFIS coincide con la zona quemada real. Es la pregunta principal que tendremos que resolver con nuestro propio mapa y su comprobación.
 
 ## Dato curioso

@@ -283,7 +283,6 @@ And the layer `MFE_12` will be useful again: according to the project specificat
 - **Data.** The map is official, from the original source; our dated copy is in `data/`, unchanged. What the fields mean and what time the map shows, we took from its description and from the metadata catalogue, not from guesswork.
 - **The sum.** The pieces add up to exactly the area of the whole burn scar.
 - **Geometry.** The invalid teselas have been repaired, and there are as many as before; none of the 15 invalid ones touches the burn scar.
-- **Recalculation.** The number of invalid geometries, the cutting, the areas of the pieces and the ellipsoidal area of the tesela were recalculated by a separate program; it is in the project repository and gave the same numbers.
 - **What has not been checked.** We do not know how accurately the interpreter estimated the cover fractions on our slope: the map does not give an accuracy for individual teselas. And this is an estimate from 2006 images, not an observation of the slope today. We will check such numbers with our own eyes, in the aerial photographs.
 
 ## Worth knowing

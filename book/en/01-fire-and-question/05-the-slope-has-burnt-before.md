@@ -278,7 +278,6 @@ So we will build the groups of places to compare from our own fire history – s
 
 - **Data.** The outlines come from the official EFFIS database; our dated copy is in `data/`, unchanged. We checked for ourselves, from the table, which year it starts in.
 - **The sum.** The classes add up to exactly the area of the whole burn scar: every place has fallen into exactly one class, so the chain went in the right order.
-- **Recalculation.** The selection of fires touching the burn scar, the chain of classes and their areas were recalculated by a separate program; it is in the project repository and gave the same five burn scars and the same areas.
 - **What has not been checked.** Where the boundaries of past fires really ran, and whether there were fires before 2016 or small fires after, these data cannot tell us. That is exactly why this map is a first look and not a basis for conclusions.
 
 ## Worth knowing
