@@ -241,8 +241,6 @@ The sheet's metadata contain the line `AREA_OR_POINT=Point`. It is a small but h
 
 **At a join, the two sheets give different heights.** The map is shown small, and QGIS read the numbers from the reduced copies of the sheets. Set `1:2000` in the `Scale` field and click again.
 
-**The file is called `dem_2m_window.tiff.tif`.** The name was typed with the extension `.tiff`, and QGIS added its own `.tif`. QGIS reads the file anyway; for the name to match the lesson, clip the window again with the name `dem_2m_window.tif`.
-
 ## Try it on your own data
 
 Open the metadata of your own sheet and check it with arithmetic: the origin plus the number of cells times the cell size should give the opposite corner. Find a point in the overlap strip between two of your sheets and compare the heights. Build a virtual raster and cut a window around your site with its edges on cell borders.
