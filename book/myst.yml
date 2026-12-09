@@ -40,6 +40,10 @@ project:
             - file: es/01-fire-and-question/03-whose-land.md
             - file: es/01-fire-and-question/04-what-grew-before-fire.md
             - file: es/01-fire-and-question/05-the-slope-has-burnt-before.md
+        - title: "2. El ráster: el modelo del relieve"
+          children:
+            - file: es/02-raster-elevation-model/01-raster-and-terrain-model.md
+            - file: es/02-raster-elevation-model/02-raster-inside.md
     - title: English
       children:
         - file: en/index.md
@@ -53,6 +57,10 @@ project:
             - file: en/01-fire-and-question/03-whose-land.md
             - file: en/01-fire-and-question/04-what-grew-before-fire.md
             - file: en/01-fire-and-question/05-the-slope-has-burnt-before.md
+        - title: "2. Rasters: the elevation model"
+          children:
+            - file: en/02-raster-elevation-model/01-raster-and-terrain-model.md
+            - file: en/02-raster-elevation-model/02-raster-inside.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -66,6 +74,10 @@ project:
             - file: ru/01-fire-and-question/03-whose-land.md
             - file: ru/01-fire-and-question/04-what-grew-before-fire.md
             - file: ru/01-fire-and-question/05-the-slope-has-burnt-before.md
+        - title: "2. Растр: модель рельефа"
+          children:
+            - file: ru/02-raster-elevation-model/01-raster-and-terrain-model.md
+            - file: ru/02-raster-elevation-model/02-raster-inside.md
 site:
   template: book-theme
   options:

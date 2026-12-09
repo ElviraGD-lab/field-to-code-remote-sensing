@@ -1,7 +1,5 @@
 ---
 title: "1.5 Esta ladera ya había ardido"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde estamos
