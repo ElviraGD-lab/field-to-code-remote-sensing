@@ -241,8 +241,6 @@ En la ficha de la hoja está la línea `AREA_OR_POINT=Point`. Es una pequeña pe
 
 **En la junta, las dos hojas dan altitudes distintas.** El mapa se muestra en pequeño, y QGIS ha leído los números de las copias reducidas de las hojas. Pon `1:2000` en el campo `Scale` y vuelve a hacer clic.
 
-**El fichero se llama `dem_2m_window.tiff.tif`.** Se escribió el nombre con la extensión `.tiff`, y QGIS añadió la suya, `.tif`. QGIS lee el fichero igual; para que el nombre coincida con la lección, vuelve a recortar la ventana con el nombre `dem_2m_window.tif`.
-
 ## Pruébalo con tus datos
 
 Abre la ficha de tu hoja y compruébala con aritmética: el origen más el número de celdas por el paso tiene que dar la esquina opuesta. Busca un punto en la franja de solape de dos de tus hojas y compara las altitudes. Construye un ráster virtual y recorta una ventana alrededor de tu zona con los bordes sobre límites de celda.
