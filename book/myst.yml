@@ -44,6 +44,8 @@ project:
           children:
             - file: es/02-raster-elevation-model/01-raster-and-terrain-model.md
             - file: es/02-raster-elevation-model/02-raster-inside.md
+            - file: es/02-raster-elevation-model/03-slope-and-aspect.md
+            - file: es/02-raster-elevation-model/04-terrain-under-burn.md
     - title: English
       children:
         - file: en/index.md
@@ -61,6 +63,8 @@ project:
           children:
             - file: en/02-raster-elevation-model/01-raster-and-terrain-model.md
             - file: en/02-raster-elevation-model/02-raster-inside.md
+            - file: en/02-raster-elevation-model/03-slope-and-aspect.md
+            - file: en/02-raster-elevation-model/04-terrain-under-burn.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -78,6 +82,8 @@ project:
           children:
             - file: ru/02-raster-elevation-model/01-raster-and-terrain-model.md
             - file: ru/02-raster-elevation-model/02-raster-inside.md
+            - file: ru/02-raster-elevation-model/03-slope-and-aspect.md
+            - file: ru/02-raster-elevation-model/04-terrain-under-burn.md
 site:
   template: book-theme
   options:

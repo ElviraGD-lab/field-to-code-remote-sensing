@@ -1,7 +1,5 @@
 ---
 title: "2.2 Inside the raster"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we are
@@ -150,6 +148,8 @@ It matches. The file `work/mdt02_bustantigo.vrt` weighs about 3 KB. Open it in a
 6. `Clipped (extent)`: we click `…` → `Save to File…` → folder `bustantigo/work/`, name `dem_2m_window.tif` → `Save`.
 7. The box `Open output file after running algorithm` is ticked. We leave it.
 8. `Run`, then `Close`.
+
+On macOS, QGIS may save the file as `dem_2m_window.tiff.tif`. This is a quirk of saving in QGIS on macOS. The file is fine, and the layer in the `Layers` panel is called `dem_2m_window`, like ours. In the book we write file names with a single `.tif`.
 
 ![The working window: the 2026 burn scar, the rectangle around it and the 5 × 6 km window with a margin of 1,008 to 1,098 m on each side; the edges of the window run along cell borders – along odd metres](../../images/ch02-02-window.svg)
 

@@ -1,7 +1,5 @@
 ---
 title: "2.2 El ráster por dentro"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde estamos
@@ -150,6 +148,8 @@ Cuadra. El fichero `work/mdt02_bustantigo.vrt` pesa unos 3 KB. Ábrelo con cualq
 6. `Clipped (extent)`: pulsamos `…` → `Save to File…` → carpeta `bustantigo/work/`, nombre `dem_2m_window.tif` → `Save`.
 7. La casilla `Open output file after running algorithm` está marcada. La dejamos.
 8. `Run` y después `Close`.
+
+En macOS, QGIS puede guardar el fichero con el nombre `dem_2m_window.tiff.tif`. Es una particularidad del guardado de QGIS en macOS. El fichero está bien, y la capa del panel `Layers` se llama `dem_2m_window`, como la nuestra. En el libro escribimos los nombres de fichero con un solo `.tif`.
 
 ![La ventana de trabajo: la zona quemada de 2026, el rectángulo que la rodea y la ventana de 5 × 6 km con un margen de entre 1008 y 1098 m por cada lado; los bordes de la ventana van por límites de celda, por metros impares](../../images/ch02-02-window.svg)
 
