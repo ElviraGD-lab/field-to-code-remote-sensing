@@ -46,6 +46,10 @@ project:
             - file: es/02-raster-elevation-model/02-raster-inside.md
             - file: es/02-raster-elevation-model/03-slope-and-aspect.md
             - file: es/02-raster-elevation-model/04-terrain-under-burn.md
+        - title: "3. Qué mide el satélite"
+          children:
+            - file: es/03-what-the-satellite-measures/01-light-and-reflectance.md
+            - file: es/03-what-the-satellite-measures/02-which-sensor.md
     - title: English
       children:
         - file: en/index.md
@@ -65,6 +69,10 @@ project:
             - file: en/02-raster-elevation-model/02-raster-inside.md
             - file: en/02-raster-elevation-model/03-slope-and-aspect.md
             - file: en/02-raster-elevation-model/04-terrain-under-burn.md
+        - title: "3. What the satellite measures"
+          children:
+            - file: en/03-what-the-satellite-measures/01-light-and-reflectance.md
+            - file: en/03-what-the-satellite-measures/02-which-sensor.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -84,6 +92,10 @@ project:
             - file: ru/02-raster-elevation-model/02-raster-inside.md
             - file: ru/02-raster-elevation-model/03-slope-and-aspect.md
             - file: ru/02-raster-elevation-model/04-terrain-under-burn.md
+        - title: "3. Что измеряет спутник"
+          children:
+            - file: ru/03-what-the-satellite-measures/01-light-and-reflectance.md
+            - file: ru/03-what-the-satellite-measures/02-which-sensor.md
 site:
   template: book-theme
   options:

@@ -1,7 +1,5 @@
 ---
 title: "2.4 El relieve bajo la zona quemada"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde estamos
