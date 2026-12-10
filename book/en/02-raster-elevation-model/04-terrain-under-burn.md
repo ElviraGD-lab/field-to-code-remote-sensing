@@ -1,7 +1,5 @@
 ---
 title: "2.4 The terrain under the burn scar"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we are
