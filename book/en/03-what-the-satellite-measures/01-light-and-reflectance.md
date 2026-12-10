@@ -312,7 +312,7 @@ And the main thing for the whole book: all of this is reflected sunlight. These 
 
 ## Worth knowing
 
-The gaps in the field curves – around 1.4 and 1.9 µm – are where the water vapour in the air absorbs almost all the sunlight [1]. The satellite cannot see the ground there. The designers of Sentinel-2 put this to use: one of the satellite's bands is placed precisely in such a gap, at 1.375 µm. Light reflected by the ground does not reach it, so if something reflects strongly in this band, it must be a high cloud above the water vapour – a cirrus cloud [10].
+The gaps in the field curves – around 1.4 and 1.9 µm – are where the water vapour in the air absorbs almost all the sunlight [1]. The satellite cannot see the ground there. The designers of Sentinel-2 put this to use: one of the satellite's bands is placed precisely in such a gap, at about 1.374 µm. Light reflected by the ground does not reach it, so if something reflects strongly in this band, it must be a high cloud above the water vapour – a cirrus cloud [10].
 
 ## Programmer's tips
 
@@ -430,5 +430,5 @@ Background reading [CC]: Natural Resources Canada, Canada Centre for Mapping and
 6. Prša, A. et al. (2016). Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3. *The Astronomical Journal* 152(2): 41. https://doi.org/10.3847/0004-6256/152/2/41
 7. EUMeTrain. Forest Fires, print version, section 5 (fig. 5.5: the Sun, the Earth's surface and forest fires, 600–1000 K). <https://resources.eumetrain.org/data/3/30/print_5.htm> – accessed 10 December 2026.
 8. Meerdink, S. K., Hook, S. J., Roberts, D. A., Abbott, E. A. (2019). The ECOSTRESS spectral library version 1.0. *Remote Sensing of Environment* 230: 111196. https://doi.org/10.1016/j.rse.2019.05.015 – library: <https://speclib.jpl.nasa.gov> – accessed 10 December 2026.
-9. ESA. Sentinel-2 MSI: spectral resolution (central wavelengths of the bands). <https://sentinel.esa.int/web/sentinel/user-guides/sentinel-2-msi/resolutions/spectral> – accessed 10 December 2026. The values 0.665, 0.833 and 2.203 µm are the centres of bands B4, B8 and B12 according to the USGS library's Sentinel-2 wavelength file [2].
-10. ESA. Sentinel-2 MSI Level-1C: cloud masks (band B10, 1375 nm, for cirrus clouds). <https://sentinel.esa.int/web/SENTINEL/technical-guides/SENTINEL-2-msi/level-1c/cloud-masks> – accessed 10 December 2026.
+9. ESA, Copernicus SentiWiki. Sentinel-2 Mission: MSI band specifications (central wavelengths of the bands). <https://sentiwiki.copernicus.eu/web/s2-mission> – accessed 10 December 2026. The values 0.665, 0.833 and 2.203 µm are the centres of bands B4, B8 and B12 according to the USGS library's Sentinel-2 wavelength file [2].
+10. ESA, Copernicus SentiWiki. Sentinel-2 Mission (the 60 m bands are for clouds and the atmosphere; B10, about 1374 nm, for cirrus clouds). <https://sentiwiki.copernicus.eu/web/s2-mission> – accessed 10 December 2026.

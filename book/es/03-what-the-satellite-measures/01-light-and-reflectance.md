@@ -312,7 +312,7 @@ Y lo principal para todo el libro: todo esto es luz solar reflejada. Estas curva
 
 ## Dato curioso
 
-Los huecos de las curvas de campo, hacia 1,4 y 1,9 µm, están donde el vapor de agua del aire absorbe casi toda la luz solar [1]. Ahí el satélite no ve el suelo. Los diseñadores de Sentinel-2 lo aprovecharon: una de las bandas del satélite está justo en una de esas franjas, en 1,375 µm. La luz reflejada por el suelo no llega hasta allí, así que, si en esa banda algo refleja mucho, es una nube alta, por encima del vapor de agua: un cirro (cirrus) [10].
+Los huecos de las curvas de campo, hacia 1,4 y 1,9 µm, están donde el vapor de agua del aire absorbe casi toda la luz solar [1]. Ahí el satélite no ve el suelo. Los diseñadores de Sentinel-2 lo aprovecharon: una de las bandas del satélite está justo en una de esas franjas, hacia 1,374 µm. La luz reflejada por el suelo no llega hasta allí, así que, si en esa banda algo refleja mucho, es una nube alta, por encima del vapor de agua: un cirro (cirrus) [10].
 
 ## Trucos de programador
 
@@ -430,5 +430,5 @@ Lectura de apoyo [CC]: Natural Resources Canada, Canada Centre for Mapping and E
 6. Prša, A. et al. (2016). Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3. *The Astronomical Journal* 152(2): 41. https://doi.org/10.3847/0004-6256/152/2/41
 7. EUMeTrain. Forest Fires, print version, sección 5 (fig. 5.5: el Sol, la superficie terrestre y los incendios forestales, 600–1000 K). <https://resources.eumetrain.org/data/3/30/print_5.htm> — consultado el 10 de diciembre de 2026.
 8. Meerdink, S. K., Hook, S. J., Roberts, D. A., Abbott, E. A. (2019). The ECOSTRESS spectral library version 1.0. *Remote Sensing of Environment* 230: 111196. https://doi.org/10.1016/j.rse.2019.05.015 — biblioteca: <https://speclib.jpl.nasa.gov> — consultado el 10 de diciembre de 2026.
-9. ESA. Sentinel-2 MSI: spectral resolution (longitudes de onda centrales de las bandas). <https://sentinel.esa.int/web/sentinel/user-guides/sentinel-2-msi/resolutions/spectral> — consultado el 10 de diciembre de 2026. Los valores 0,665, 0,833 y 2,203 µm son los centros de las bandas B4, B8 y B12 según el archivo de longitudes de onda de Sentinel-2 de la biblioteca del USGS [2].
-10. ESA. Sentinel-2 MSI Level-1C: cloud masks (banda B10, 1375 nm, para los cirros). <https://sentinel.esa.int/web/SENTINEL/technical-guides/SENTINEL-2-msi/level-1c/cloud-masks> — consultado el 10 de diciembre de 2026.
+9. ESA, Copernicus SentiWiki. Sentinel-2 Mission: MSI band specifications (longitudes de onda centrales de las bandas). <https://sentiwiki.copernicus.eu/web/s2-mission> — consultado el 10 de diciembre de 2026. Los valores 0,665, 0,833 y 2,203 µm son los centros de las bandas B4, B8 y B12 según el archivo de longitudes de onda de Sentinel-2 de la biblioteca del USGS [2].
+10. ESA, Copernicus SentiWiki. Sentinel-2 Mission (las bandas de 60 m sirven para nubes y atmósfera; B10, hacia 1374 nm, para los cirros). <https://sentiwiki.copernicus.eu/web/s2-mission> — consultado el 10 de diciembre de 2026.

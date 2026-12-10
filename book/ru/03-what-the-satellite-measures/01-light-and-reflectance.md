@@ -312,7 +312,7 @@ title: "3.1 Свет, длина волны, отражение"
 
 ## Это интересно
 
-Разрывы в полевых кривых — около 1,4 и 1,9 мкм — там, где водяной пар воздуха поглощает почти весь солнечный свет [1]. Спутник там землю не видит. Создатели Sentinel-2 этим воспользовались: один канал спутника поставлен как раз в такую полосу, на 1,375 мкм. Свет, отражённый землёй, туда не доходит, и если в этом канале что-то отражает много, значит, это высокое облако над водяным паром — перистое облако, cirrus [10].
+Разрывы в полевых кривых — около 1,4 и 1,9 мкм — там, где водяной пар воздуха поглощает почти весь солнечный свет [1]. Спутник там землю не видит. Создатели Sentinel-2 этим воспользовались: один канал спутника поставлен как раз в такую полосу, около 1,374 мкм. Свет, отражённый землёй, туда не доходит, и если в этом канале что-то отражает много, значит, это высокое облако над водяным паром — перистое облако, cirrus [10].
 
 ## Секреты программиста
 
@@ -430,5 +430,5 @@ title: "3.1 Свет, длина волны, отражение"
 6. Prša, A. и др. (2016). Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3. *The Astronomical Journal* 152(2): 41. https://doi.org/10.3847/0004-6256/152/2/41
 7. EUMeTrain. Forest Fires, print version, раздел 5 (рис. 5.5: Солнце, поверхность Земли и лесные пожары, 600–1000 K). <https://resources.eumetrain.org/data/3/30/print_5.htm> — проверено 10.12.2026.
 8. Meerdink, S. K., Hook, S. J., Roberts, D. A., Abbott, E. A. (2019). The ECOSTRESS spectral library version 1.0. *Remote Sensing of Environment* 230: 111196. https://doi.org/10.1016/j.rse.2019.05.015 — библиотека: <https://speclib.jpl.nasa.gov> — проверено 10.12.2026.
-9. ESA. Sentinel-2 MSI: spectral resolution (центральные длины волн каналов). <https://sentinel.esa.int/web/sentinel/user-guides/sentinel-2-msi/resolutions/spectral> — проверено 10.12.2026. Значения 0,665, 0,833 и 2,203 мкм — центры каналов B4, B8 и B12 по файлу длин волн Sentinel-2 библиотеки USGS [2].
-10. ESA. Sentinel-2 MSI Level-1C: cloud masks (канал B10, 1375 нм, для перистых облаков). <https://sentinel.esa.int/web/SENTINEL/technical-guides/SENTINEL-2-msi/level-1c/cloud-masks> — проверено 10.12.2026.
+9. ESA, Copernicus SentiWiki. Sentinel-2 Mission: MSI band specifications (центральные длины волн каналов). <https://sentiwiki.copernicus.eu/web/s2-mission> — проверено 10.12.2026. Значения 0,665, 0,833 и 2,203 мкм — центры каналов B4, B8 и B12 по файлу длин волн Sentinel-2 библиотеки USGS [2].
+10. ESA, Copernicus SentiWiki. Sentinel-2 Mission (каналы 60 м — для облаков и атмосферы; B10, около 1374 нм, — для перистых облаков). <https://sentiwiki.copernicus.eu/web/s2-mission> — проверено 10.12.2026.
