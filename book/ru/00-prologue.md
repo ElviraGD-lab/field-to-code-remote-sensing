@@ -12,7 +12,7 @@ title: "Пролог. Склон, который горит снова"
 
 ## Почему горят склоны
 
-Весной в Asturias горит не от жары. Огонь здесь — в основном дело рук человека. Бригады, которые расследуют пожары в Asturias, в 2024 году разобрали 86 случаев. По их данным, 79 % расследованной сгоревшей площади дали умышленные пожары. Почти треть этой площади (29 %) сожгли пастухи и скотоводы, чтобы на склоне выросла свежая трава для скота, и ещё треть (34 %) — сельскохозяйственные палы, которые бросили гореть [2]. Главное время пожаров — конец зимы и начало весны: февраль, март и первая половина апреля, когда дождей мало, а ветер сухой [2].
+Весной в Asturias горит не от жары. Огонь здесь — в основном дело рук человека. Бригады, которые расследуют пожары в Asturias, в 2024 году разобрали 86 случаев. По их данным, 79 % расследованной сгоревшей площади дали умышленные пожары. Почти треть этой площади (29 %) сожгли пастухи и скотоводы, чтобы на склоне выросла свежая трава для скота, и ещё треть (34 %) — сельскохозяйственные палы, которые бросили гореть [2]. Главное время пожаров — с января до середины апреля, когда дождей мало, а ветер сухой; второй, меньший пик — с июля по октябрь [2].
 
 Это очень старая практика: огонь и выпас формируют горы севера Испании уже около тысячи лет [3]. В 2017 году закон Asturias перестал требовать закрывать сгоревшие склоны для выпаса — запрет остался только для лесов с деревьями [4].
 
@@ -83,15 +83,15 @@ title: "Пролог. Склон, который горит снова"
 
 ## От автора
 
-Я люблю Asturias, и я против этих палов. Я сама вижу, что климат здесь стал суше и жарче: по рядам метеостанций средняя температура в Asturias с 1970 по 2022 год выросла примерно на 1,5 °C [8]. И я знаю, что огонь на крутом склоне — это эрозия. Но в этой книге выводы делаю не я, а данные. Если окажется, что огонь даёт пастбище надолго, мы так и напишем.
+Я люблю Asturias, и я против этих палов. Мне самой кажется, что климат здесь стал суше и жарче. Ряды метеостанций подтверждают жару: средняя температура в Asturias за последние 50 лет выросла примерно на 1,5 °C; явного тренда в осадках по ним пока нет [8]. И я знаю, что огонь на крутом склоне — это эрозия. Но в этой книге выводы делаю не я, а данные. Если окажется, что огонь даёт пастбище надолго, мы так и напишем.
 
 ## Источники
 
 1. EFFIS — European Forest Fire Information System. Запись о гари 294223. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services>
 2. Principado de Asturias. Plan anual de prevención, vigilancia y extinción de incendios forestales, campaña 2025–2026 (данные 2024 года). <https://www.asturias.es/documents/4911212/4919383/Plan+anual+de+prevencion+vigilancia+extincion+25-26.pdf/d9f28045-072d-ddcb-17c7-6be7e2c17519>
-3. Morales-Molino C. et al. 2022. Millennial land use explains modern high-elevation vegetation in the submediterranean mountains of Southern Europe. *Journal of Biogeography*.
+3. Morales-Molino C. et al. 2022. Millennial land use explains modern high-elevation vegetation in the submediterranean mountains of Southern Europe. *Journal of Biogeography* 49(10): 1779–1792. https://doi.org/10.1111/jbi.14472
 4. Tribunal Constitucional, Sentencia 147/2017 о Ley del Principado de Asturias 2/2017. <https://hj.tribunalconstitucional.es/HJ/fr/Resolucion/GetDocumentResolucion/25534>
-5. Mora J. L. et al. 2022. Fire does not transform shrublands of *Echinospartum horridum* into grasslands in the Pyrenees. *Journal of Environmental Management*.
-6. García-Redondo C. et al. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science*.
-7. Fernández C. 2022. Soil fire severity is more relevant than fire frequency in shrublands of NW Spain. *Journal of Environmental Management*.
+5. Mora J. L., Badía-Villas D., Gómez D. 2022. Fire does not transform shrublands of *Echinospartum horridum* (Vahl) Rothm. into grasslands in the Pyrenees: development of community structure and nutritive value after single prescribed burns. *Journal of Environmental Management* 315: 115125. https://doi.org/10.1016/j.jenvman.2022.115125
+6. García-Redondo C., Díaz-Raviña M., Regos A. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science* 14: 13103. https://doi.org/10.3389/sjss.2024.13103
+7. Fernández C. 2023. Soil fire severity is more relevant than fire frequency in explaining soil, carbon and nitrogen losses and vegetation recovery after wildfire in NW Spain. *Journal of Environmental Management* 327: 116876. https://doi.org/10.1016/j.jenvman.2022.116876
 8. Cátedra de Cambio Climático, Universidad de Oviedo; статья авторов в El Debate, 21 мая 2025 года. <https://www.eldebate.com/sociedad/sociedad-medio-ambiente/20250521/asturias-dirige-hacia-escenario-climatico-precedentes_299375.html>

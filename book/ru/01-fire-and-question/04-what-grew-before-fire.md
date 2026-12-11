@@ -107,7 +107,7 @@ title: "1.4 Что росло на склоне до огня"
 
 **Проверка.** Правой кнопкой по слою `MFE_12` → `Show Feature Count` — 33 726 tesel на весь Asturias.
 
-Теселы закрывают всё цветными заливками. Перетаскиваем мышью слой `effis_294223` в панели `Layers` выше слоя `MFE_12`, чтобы видеть гарь.
+Teselas закрывают всё цветными заливками. Перетаскиваем мышью слой `effis_294223` в панели `Layers` выше слоя `MFE_12`, чтобы видеть гарь.
 
 1. В панели `Layers` выделяем слой `MFE_12`.
 2. Включаем инструмент `Identify Features` и щёлкаем в середину гари.
@@ -149,7 +149,7 @@ title: "1.4 Что росло на склоне до огня"
 
 ![Выделенная tesela 260372 (жёлтая) целиком и гарь 294223 (зелёная) внутри неё. Данные © Ministerio para la Transición Ecológica y el Reto Demográfico; контур © European Union, EFFIS.](../../images/ch01-04-tesela-selected.jpg)
 
-**Проверка.** Выделена одна tesela. Она укладывается в прямоугольник 22 км с запада на восток и 28 км с севера на юг, а наша гарь — маленькое пятно внутри неё.
+**Проверка.** Выделена одна tesela. Она укладывается в прямоугольник 22,2 км с запада на восток и 28,5 км с севера на юг, а наша гарь — маленькое пятно внутри неё.
 
 Теперь меряем её так же, как всё остальное, — на эллипсоиде. Включаем `Identify Features`, щёлкаем по выделенной tesele и раскрываем в `Identify Results` раздел `(Derived)`. В строке `Area (Ellipsoidal)` у нас — 17 627 ha. Делим: `17627 / 700.18 = 25.2`. Tesela в двадцать пять раз больше гари.
 
@@ -249,7 +249,7 @@ $area
 В `log.txt` добавляем:
 
 ```
-## 1.4 What grew before the fires — <today's date>
+## What grew before the fires — <today's date>
 - MFE25 Asturias (MITECO), mfe_principadodeasturias.zip downloaded <date>, data/mfe25_<date>/
 - layer MFE_12: 33726 teselas, EPSG:25830; orthophotos PNOA 2006-2007 (over the slope: 2006), published 2012, file Dec 2021
 - 15 invalid geometries in MFE_12 -> Fix geometries (Structure), temporary layer
