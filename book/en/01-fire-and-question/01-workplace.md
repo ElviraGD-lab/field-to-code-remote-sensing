@@ -62,7 +62,7 @@ We download it from the page <https://qgis.org/download/> [5]:
 
 **Why.** So that what we downloaded is kept separate from what we calculated, and everything that belongs to the project is in one folder.
 
-We create the folder `bustantigo` where you keep your work projects – not on the desktop and not in the downloads folder. The path to it must have no spaces and no letters with diacritics.
+We create the folder `bustantigo` where the work projects are kept – not on the desktop and not in the downloads folder. The path to it must have no spaces and no letters with diacritics.
 
 Inside go four folders and one text file:
 
@@ -130,7 +130,7 @@ Now we do it:
 5. In the list below we click the line `EPSG:32629 - WGS 84 / UTM zone 29N`.
 6. We click `OK`.
 
-**Check.** In the bottom right corner of the QGIS window there is a button labelled `EPSG:32629`. This button always shows the project's coordinate reference system [6]; get used to glancing at it.
+**Check.** In the bottom right corner of the QGIS window there is a button labelled `EPSG:32629`. This button always shows the project's coordinate reference system [6]; it is worth glancing at it every time.
 
 ![The Project Properties window, CRS tab: EPSG:32629 selected](../../images/ch01-01-project-crs-32629.jpg)
 
@@ -196,7 +196,7 @@ Hence an important setting:
 
 **Why.** The diary is the trail of the work: what we did, where the data came from, which numbers we got.
 
-We open `log.txt` and write four lines. Put in your own date and version; ours came out like this:
+We open `log.txt` and write four lines. We put in our own date and version; ours came out like this:
 
 ```
 ## Workplace — 2026-12-01

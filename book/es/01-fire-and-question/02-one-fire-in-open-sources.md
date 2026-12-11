@@ -53,7 +53,7 @@ Y EFFIS hace, con honestidad, tres advertencias sobre sus propios datos [1]:
 2. El fichero es grande: el 2 de diciembre de 2026 a nosotros nos pesaba 263 MB (262 684 120 bytes), y descomprimido, 524 MB.
 3. Dentro de la carpeta `bustantigo/data/` creamos la carpeta `effis_2026-12-02`, con la fecha de descarga en el nombre. Dejamos ahí el archivo descargado y lo descomprimimos en el mismo sitio: en macOS, doble clic en el archivo en Finder. Windows: botón derecho en el archivo → `Extract All…`. Linux: botón derecho → `Extract Here`.
 
-Por qué la fecha en el nombre de la carpeta. La base se actualiza cada día: mañana puede aparecer en ella un incendio nuevo o cambiar el perímetro de uno antiguo. Si dentro de un mes te sale otro número, lo primero es comprobar de qué día es tu copia.
+Por qué la fecha en el nombre de la carpeta. La base se actualiza cada día: mañana puede aparecer en ella un incendio nuevo o cambiar el perímetro de uno antiguo. Si dentro de un mes sale otro número, lo primero que miramos es de qué día es nuestra copia.
 
 **Comprobación.** En la carpeta `effis_2026-12-02/effis_layer/` hay seis ficheros: `modis.ba.poly` con las extensiones `.shp`, `.shx`, `.dbf`, `.prj`, `.cpg`, y `readme.txt`.
 
@@ -82,11 +82,11 @@ Lo principal para nosotros:
 2. Menú `Layer` → `Add Layer` → `Add Vector Layer…`
 3. En el campo `Source` pulsamos `…` y elegimos el fichero `modis.ba.poly.shp`. Pulsamos `Add` y después `Close`.
 
-La capa se llama `modis.ba.poly`. Son todas las zonas quemadas de la base, de Portugal a Turquía: en nuestra copia hay 109 555, de ellas 9541 en España. Espera unos segundos: QGIS las dibuja todas.
+La capa se llama `modis.ba.poly`. Son todas las zonas quemadas de la base, de Portugal a Turquía: en nuestra copia hay 109 555, de ellas 9541 en España. Esperamos unos segundos: QGIS las dibuja todas.
 
-Fíjate: QGIS no ha preguntado en qué sistema de coordenadas está la capa. Lo ha leído del fichero `.prj`: es WGS 84, con coordenadas en grados. El proyecto sigue en EPSG:32629, y QGIS recalcula los perímetros al vuelo para que encajen sobre el mapa base.
+Fijémonos: QGIS no ha preguntado en qué sistema de coordenadas está la capa. Lo ha leído del fichero `.prj`: es WGS 84, con coordenadas en grados. El proyecto sigue en EPSG:32629, y QGIS recalcula los perímetros al vuelo para que encajen sobre el mapa base.
 
-**Comprobación.** Sobre el mapa base, en nuestra ladera, ha aparecido un perímetro. Si no se ve, haz clic con el botón derecho en la capa → `Zoom to Layer(s)` y después vuelve a la ladera: escribe `688473,4801954` en el campo `Coordinate` de la parte inferior de la ventana y pulsa Enter.
+**Comprobación.** Sobre el mapa base, en nuestra ladera, ha aparecido un perímetro. Si no se ve, hacemos clic con el botón derecho en la capa → `Zoom to Layer(s)` y después volvemos a la ladera: escribimos `688473,4801954` en el campo `Coordinate` de la parte inferior de la ventana y pulsamos Enter.
 
 ### Paso 4. Localizamos nuestro incendio
 
@@ -110,13 +110,13 @@ Desmontamos la expresión por partes, porque en QGIS todo se escribe así:
 - `=`: «igual a»;
 - `'294223'` entre comillas **simples**: el valor, un texto.
 
-¿Por qué el número va entre comillas, como texto? Porque en esta base todos los campos se guardan como texto, incluso el número y la superficie. Compruébalo tú: botón derecho en la capa → `Properties…` → pestaña `Fields`. En la columna `Type` todos los campos tienen `String`. Si el campo es de tipo texto, el valor con el que lo comparamos también se escribe como texto.
+¿Por qué el número va entre comillas, como texto? Porque en esta base todos los campos se guardan como texto, incluso el número y la superficie. Lo comprobamos: botón derecho en la capa → `Properties…` → pestaña `Fields`. En la columna `Type` todos los campos tienen `String`. Si el campo es de tipo texto, el valor con el que lo comparamos también se escribe como texto.
 
 **Comprobación.** Nuestro perímetro se ha vuelto amarillo en el mapa: está seleccionado. En la parte inferior de la ventana de QGIS pone que hay 1 objeto seleccionado.
 
 ![La zona quemada 294223 seleccionada en amarillo entre otros perímetros de la base de EFFIS; solo se ve una parte: el resto lo tapan los perímetros de incendios anteriores, sobre todo el gran perímetro del incendio del 20 de abril de 2017, al suroeste. Perímetros © European Union, EFFIS; mapa base © colaboradores de OpenStreetMap.](../../images/ch01-02-selected-294223.jpg)
 
-Mira el mapa con más atención: lo amarillo es solo una parte de nuestra zona quemada. En la base de EFFIS los perímetros se superponen, y QGIS los dibuja en el orden en que están escritos en el fichero. Nuestro perímetro está escrito antes que sus vecinos, así que los vecinos quedan encima y lo tapan. El gran perímetro verde oscuro del suroeste es el incendio del 20 de abril de 2017: tapa unas 311 ha, casi la mitad de nuestra zona quemada. Veremos nuestro perímetro entero cuando lo guardemos en un fichero aparte. De momento nos quedamos con lo principal: esta parte de la ladera ardió también en 2017. Es la primera prueba de que la ladera no arde por primera vez.
+Miramos el mapa con más atención: lo amarillo es solo una parte de nuestra zona quemada. En la base de EFFIS los perímetros se superponen, y QGIS los dibuja en el orden en que están escritos en el fichero. Nuestro perímetro está escrito antes que sus vecinos, así que los vecinos quedan encima y lo tapan. El gran perímetro verde oscuro del suroeste es el incendio del 20 de abril de 2017: tapa unas 311 ha, casi la mitad de nuestra zona quemada. Veremos nuestro perímetro entero cuando lo guardemos en un fichero aparte. De momento nos quedamos con lo principal: esta parte de la ladera ardió también en 2017. Es la primera prueba de que la ladera no arde por primera vez.
 
 ### Paso 5. Lo guardamos en un fichero aparte
 
@@ -136,7 +136,7 @@ En el proyecto ha aparecido la capa `effis_294223`. La capa grande `modis.ba.pol
 
 GeoPackage es un solo fichero que contiene la geometría, la tabla y el sistema de coordenadas. El shapefile que hemos descargado son cinco ficheros que solo funcionan juntos: si se pierde el `.prj`, el programa no sabrá en qué coordenadas está el perímetro. Por eso nuestros resultados los guardamos en GeoPackage. Es un estándar abierto del OGC [4].
 
-**Comprobación.** Haz clic con el botón derecho en la capa `effis_294223` → `Properties…` → pestaña `Information`. En el apartado `Coordinate Reference System (CRS)` tiene que poner `EPSG:32629 - WGS 84 / UTM zone 29N`, y en la línea `Feature count`, `1`. En la línea `Geometry type` pone `Polygon (MultiPolygon)`: el «multipolígono» es un tipo que puede guardar varias partes separadas; nuestro incendio tiene una sola.
+**Comprobación.** Hacemos clic con el botón derecho en la capa `effis_294223` → `Properties…` → pestaña `Information`. En el apartado `Coordinate Reference System (CRS)` tiene que poner `EPSG:32629 - WGS 84 / UTM zone 29N`, y en la línea `Feature count`, `1`. En la línea `Geometry type` pone `Polygon (MultiPolygon)`: el «multipolígono» es un tipo que puede guardar varias partes separadas; nuestro incendio tiene una sola.
 
 ### Paso 6. Leemos el registro
 
@@ -184,7 +184,7 @@ Primero, un ajuste:
 
 **Un vistazo rápido.** Activamos la herramienta `Identify Features`: el botón con la flecha y la letra «i» de la barra superior. Hacemos clic con ella en nuestro perímetro. A la derecha se abre el panel `Identify Results`. Desplegamos en él el apartado `(Derived)`: son valores que QGIS calcula él mismo, no los toma de la tabla.
 
-Las etiquetas de la columna izquierda están cortadas. Arrastra con el ratón hacia la derecha el borde entre las columnas `Feature` y `Value`, y aparecen los nombres completos. Hay dos superficies y dos perímetros:
+Las etiquetas de la columna izquierda están cortadas. Arrastramos con el ratón hacia la derecha el borde entre las columnas `Feature` y `Value`, y aparecen los nombres completos. Hay dos superficies y dos perímetros:
 
 - **Area (Ellipsoidal)**: la superficie sobre el elipsoide WGS 84, es decir, sobre el modelo de toda la Tierra;
 - **Area (Cartesian)**: la superficie en el plano, en el sistema de coordenadas de la capa; en nuestro caso, en metros UTM 29N.
@@ -193,7 +193,7 @@ Ahí mismo se ve que el perímetro tiene una sola parte (`Parts`: 1) y 1213 vér
 
 ![Panel Identify Results de la zona quemada 294223: apartado (Derived) con las superficies, los perímetros y el número de vértices. Mapa base © colaboradores de OpenStreetMap.](../../images/ch01-02-identify.jpg)
 
-Fíjate: el panel muestra «700 ha» y «16 km», sin décimas. Redondea los números al mostrarlos, y las dos superficies parecen iguales. Para ver en qué se diferencian hacen falta los valores exactos. Nos los da una expresión.
+Fijémonos: el panel muestra «700 ha» y «16 km», sin décimas. Redondea los números al mostrarlos, y las dos superficies parecen iguales. Para ver en qué se diferencian hacen falta los valores exactos. Nos los da una expresión.
 
 **El cálculo exacto.**
 

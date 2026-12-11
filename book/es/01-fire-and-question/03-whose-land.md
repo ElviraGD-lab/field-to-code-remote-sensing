@@ -153,7 +153,7 @@ Nuestras capas están en sistemas de coordenadas distintos: la zona quemada, en 
 
 **Comprobación.** En el proyecto ha aparecido la capa `effis_294223_by_concejo`. `Show Feature Count`: `[2]`. `Properties…` → `Information`: `EPSG:32629`. En la tabla de atributos hay dos filas: `ALLANDE` con el código `33001` y `TINEO` con el código `33073`; las dos con `id` `294223`.
 
-Haz clic con la herramienta `Identify Features` en el trozo occidental, el de Allande, y despliega el apartado `(Derived)`. En la línea `Parts` pone 2. La segunda parte es una astilla diminuta, de unos 11 metros cuadrados: en un sitio, el límite de los concejos pasa casi por el borde de la zona quemada, y entre las dos líneas ha quedado una franja estrecha. Los límites de IDEAS y el perímetro de EFFIS los han dibujado personas distintas con datos distintos, así que estas astillas en la junta son normales. No afecta a la superficie: 0,001 ha.
+Hacemos clic con la herramienta `Identify Features` en el trozo occidental, el de Allande, y desplegamos el apartado `(Derived)`. En la línea `Parts` pone 2. La segunda parte es una astilla diminuta, de unos 11 metros cuadrados: en un sitio, el límite de los concejos pasa casi por el borde de la zona quemada, y entre las dos líneas ha quedado una franja estrecha. Los límites de IDEAS y el perímetro de EFFIS los han dibujado personas distintas con datos distintos, así que estas astillas en la junta son normales. No afecta a la superficie: 0,001 ha.
 
 ![La zona quemada cortada en dos trozos por el límite de concejos: Allande al oeste, Tineo al este. Límites: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias; perímetro © European Union, EFFIS.](../../images/ch01-03-by-concejo.jpg)
 
@@ -161,7 +161,7 @@ Haz clic con la herramienta `Identify Features` en el trozo occidental, el de Al
 
 **Para qué.** Tener la respuesta en hectáreas y asegurarnos de que al cortar no se ha perdido nada ni se ha contado nada dos veces.
 
-Calculamos la superficie igual que la de la zona quemada entera, de dos maneras: sobre el elipsoide (la principal) y en el plano UTM (la comprobación). Primero revisa los ajustes del proyecto: menú `Project` → `Properties…` → pestaña `General` → apartado `Measurements`. Tiene que poner `Ellipsoid`: `WGS 84`; `Units for area measurement`: `Hectares`. `OK`.
+Calculamos la superficie igual que la de la zona quemada entera, de dos maneras: sobre el elipsoide (la principal) y en el plano UTM (la comprobación). Primero revisamos los ajustes del proyecto: menú `Project` → `Properties…` → pestaña `General` → apartado `Measurements`. Tiene que poner `Ellipsoid`: `WGS 84`; `Units for area measurement`: `Hectares`. `OK`.
 
 1. Botón derecho en la capa `effis_294223_by_concejo` → `Open Attribute Table`.
 2. Activamos la edición: menú `Layer` → `Toggle Editing`.
@@ -202,7 +202,7 @@ area($geometry) / 10000
 
 La proporción es la superficie del trozo dividida entre la superficie de toda la zona quemada: `402.89 / 700.18 = 0.575`, es decir, el 57,5 %.
 
-La suma de los trozos es 700,18 ha sobre el elipsoide y 700,23 en el plano, exactamente lo mismo que la zona quemada entera. Es decir, no hay huecos ni solapes. Compara métodos iguales: elipsoide con elipsoide, plano con plano. (Si sumas las superficies planas redondeadas a centésimas, sale 700,22: esa centésima es el redondeo, no una pérdida.)
+La suma de los trozos es 700,18 ha sobre el elipsoide y 700,23 en el plano, exactamente lo mismo que la zona quemada entera. Es decir, no hay huecos ni solapes. Comparamos métodos iguales: elipsoide con elipsoide, plano con plano. (Si sumas las superficies planas redondeadas a centésimas, sale 700,22: esa centésima es el redondeo, no una pérdida.)
 
 ### Paso 6. Medimos cuánto límite pasa por la zona quemada
 

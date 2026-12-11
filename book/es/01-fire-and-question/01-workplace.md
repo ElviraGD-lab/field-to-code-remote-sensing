@@ -62,7 +62,7 @@ Lo descargamos de la página <https://qgis.org/download/> [5]:
 
 **Para qué.** Para que lo descargado esté separado de lo calculado, y todo lo que tiene que ver con el proyecto, en una sola carpeta.
 
-Creamos la carpeta `bustantigo` donde guardes tus proyectos de trabajo; no en el escritorio ni en descargas. En la ruta hasta ella no debe haber espacios ni letras con signos diacríticos.
+Creamos la carpeta `bustantigo` donde están los proyectos de trabajo; no en el escritorio ni en descargas. En la ruta hasta ella no debe haber espacios ni letras con signos diacríticos.
 
 Dentro, cuatro carpetas y un fichero de texto:
 
@@ -130,7 +130,7 @@ Ahora lo hacemos:
 5. En la lista de abajo hacemos clic en la línea `EPSG:32629 - WGS 84 / UTM zone 29N`.
 6. Pulsamos `OK`.
 
-**Comprobación.** En la esquina inferior derecha de la ventana de QGIS hay un botón con el texto `EPSG:32629`. Ese botón muestra siempre el sistema de coordenadas del proyecto [6]; acostúmbrate a echarle un vistazo.
+**Comprobación.** En la esquina inferior derecha de la ventana de QGIS hay un botón con el texto `EPSG:32629`. Ese botón muestra siempre el sistema de coordenadas del proyecto [6]; conviene echarle un vistazo siempre.
 
 ![Ventana Project Properties, pestaña CRS: seleccionado el sistema EPSG:32629](../../images/ch01-01-project-crs-32629.jpg)
 

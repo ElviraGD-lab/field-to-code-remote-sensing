@@ -145,7 +145,7 @@ La última fila es la principal. Toda nuestra zona quemada son 700 hectáreas, y
 3. Pulsamos `Select Features` y después `Close`.
 4. Menú `View` → `Zoom to Selection`. Con teclas: macOS, `Cmd+J`; Windows y Linux, `Ctrl+J`.
 
-Fíjate: el número de la zona quemada en la base de EFFIS lo escribimos entre comillas simples, `'294223'`, porque allí todos los campos eran texto. Aquí `260372` va sin comillas: el campo `Poligon` es un número. Compruébalo: botón derecho en la capa → `Properties…` → pestaña `Fields`; en la columna `Type`, `Poligon` tiene `Integer64`, un número entero.
+Fijémonos: el número de la zona quemada en la base de EFFIS lo escribimos entre comillas simples, `'294223'`, porque allí todos los campos eran texto. Aquí `260372` va sin comillas: el campo `Poligon` es un número. Lo comprobamos: botón derecho en la capa → `Properties…` → pestaña `Fields`; en la columna `Type`, `Poligon` tiene `Integer64`, un número entero.
 
 ![La tesela 260372 seleccionada (amarilla) entera y la zona quemada 294223 (verde) dentro de ella. Datos © Ministerio para la Transición Ecológica y el Reto Demográfico; perímetro © European Union, EFFIS.](../../images/ch01-04-tesela-selected.jpg)
 
@@ -159,7 +159,7 @@ Quitamos la selección: menú `Edit` → `Select` → `Deselect Features from Al
 
 **Para qué.** Preparar el mapa para la intersección: si no, `Intersection` se detendrá con un error.
 
-Qué es una **geometría no válida**. Un polígono tiene reglas: el borde no se cruza consigo mismo, un hueco está dentro del borde exterior, etc. Imagina un perímetro dibujado como un ocho: ¿dónde está el «dentro» de esa figura? Su superficie no está definida, y no hay nada con lo que intersecarla. En la capa `MFE_12` hay 15 teselas así entre 33 726. Ninguna toca nuestra zona quemada (lo hemos comprobado), pero `Intersection` revisa por defecto toda la capa y se detiene en el primer error.
+Qué es una **geometría no válida**. Un polígono tiene reglas: el borde no se cruza consigo mismo, un hueco está dentro del borde exterior, etc. Imaginemos un perímetro dibujado como un ocho: ¿dónde está el «dentro» de esa figura? Su superficie no está definida, y no hay nada con lo que intersecarla. En la capa `MFE_12` hay 15 teselas así entre 33 726. Ninguna toca nuestra zona quemada (lo hemos comprobado), pero `Intersection` revisa por defecto toda la capa y se detiene en el primer error.
 
 El orden correcto de trabajo: primero reparar la geometría, después intersecar. Para eso QGIS tiene la herramienta `Fix geometries` [6].
 
@@ -202,7 +202,7 @@ El campo `Superficie` lo cogemos a propósito. Es la superficie de **la tesela e
 
 **Para qué.** Tener la respuesta en hectáreas y asegurarnos de que al cortar no se ha perdido nada.
 
-Primero revisa los ajustes del proyecto: menú `Project` → `Properties…` → pestaña `General` → apartado `Measurements`. Tiene que poner `Ellipsoid`: `WGS 84`; `Units for area measurement`: `Hectares`. `OK`.
+Primero revisamos los ajustes del proyecto: menú `Project` → `Properties…` → pestaña `General` → apartado `Measurements`. Tiene que poner `Ellipsoid`: `WGS 84`; `Units for area measurement`: `Hectares`. `OK`.
 
 1. Botón derecho en la capa `effis_294223_by_mfe25` → `Open Attribute Table`.
 2. Activamos la edición: menú `Layer` → `Toggle Editing`.
@@ -240,7 +240,7 @@ $area
 
 Sumamos a mano: `691.98 + 8.06 + 0.07 + 0.05 + 0.01 + 0.01 = 700.18`. Exactamente la superficie de la zona quemada entera: al cortar no se ha perdido nada.
 
-Mira los trozos `Prados` de la tabla: tienen ceros en todos los campos FCC, y en `UsoIFN`, `Agrícola`. No es suelo desnudo: en las teselas agrícolas, sencillamente, no se anotaron las fracciones de cabida cubierta.
+Miramos los trozos `Prados` de la tabla: tienen ceros en todos los campos FCC, y en `UsoIFN`, `Agrícola`. No es suelo desnudo: en las teselas agrícolas, sencillamente, no se anotaron las fracciones de cabida cubierta.
 
 ### Paso 7. Lo anotamos
 
