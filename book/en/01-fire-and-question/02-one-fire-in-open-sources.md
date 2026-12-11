@@ -53,7 +53,7 @@ And EFFIS is honest about three caveats regarding its own data [1]:
 2. The file is large: on 2 December 2026 ours was 263 MB (262,684,120 bytes), and 524 MB unpacked.
 3. In the folder `bustantigo/data/` we create the folder `effis_2026-12-02` – with the download date in its name. We put the downloaded archive there and unpack it in the same place: on macOS, a double click on the archive in Finder. Windows: right-click the archive → `Extract All…`. Linux: right-click → `Extract Here`.
 
-Why the date in the folder name. The database is updated every day: tomorrow a new fire may appear in it, or the outline of an old one may change. If in a month you get a different number, first check which day your copy is from.
+Why the date in the folder name. The database is updated every day: tomorrow a new fire may appear in it, or the outline of an old one may change. If in a month we get a different number, the first thing we check is which day our copy is from.
 
 **Check.** The folder `effis_2026-12-02/effis_layer/` contains six files: `modis.ba.poly` with the extensions `.shp`, `.shx`, `.dbf`, `.prj`, `.cpg`, and `readme.txt`.
 
@@ -82,11 +82,11 @@ What matters most for us in it:
 2. Menu `Layer` → `Add Layer` → `Add Vector Layer…`
 3. In the `Source` field we click `…` and choose the file `modis.ba.poly.shp`. We click `Add`, then `Close`.
 
-The layer is called `modis.ba.poly`. These are all the burn scars in the database, from Portugal to Turkey: our copy has 109,555 of them, 9,541 of them in Spain. Wait a few seconds – QGIS draws them all.
+The layer is called `modis.ba.poly`. These are all the burn scars in the database, from Portugal to Turkey: our copy has 109,555 of them, 9,541 of them in Spain. We wait a few seconds – QGIS draws them all.
 
-Note that QGIS did not ask which coordinate reference system the layer is in. It read it from the `.prj` file: WGS 84, coordinates in degrees. The project stayed in EPSG:32629, and QGIS recalculates the outlines on the fly so that they lie on the basemap.
+We notice that QGIS did not ask which coordinate reference system the layer is in. It read it from the `.prj` file: WGS 84, coordinates in degrees. The project stayed in EPSG:32629, and QGIS recalculates the outlines on the fly so that they lie on the basemap.
 
-**Check.** An outline has appeared over the basemap on our slope. If it is not visible, right-click the layer → `Zoom to Layer(s)`, then go back to the slope: type `688473,4801954` in the `Coordinate` field at the bottom of the window and press Enter.
+**Check.** An outline has appeared over the basemap on our slope. If it is not visible, we right-click the layer → `Zoom to Layer(s)`, then go back to the slope: we type `688473,4801954` in the `Coordinate` field at the bottom of the window and press Enter.
 
 ### Step 4. We find our fire
 
@@ -110,13 +110,13 @@ We take the expression apart, because this is how everything is written in QGIS:
 - `=` – "equals";
 - `'294223'` in **single** quotes – a value, text.
 
-Why is the number in quotes, as text? Because in this database all fields are stored as text, even the number and the area. Check for yourself: right-click the layer → `Properties…` → `Fields` tab. In the `Type` column every field says `String`. If a field is of text type, the value we compare it with is also written as text.
+Why is the number in quotes, as text? Because in this database all fields are stored as text, even the number and the area. We check it ourselves: we right-click the layer → `Properties…` → `Fields` tab. In the `Type` column every field says `String`. If a field is of text type, the value we compare it with is also written as text.
 
 **Check.** Our outline on the map has turned yellow: it is selected. At the bottom of the QGIS window it says that 1 feature is selected.
 
 ![Burn scar 294223 selected in yellow among other outlines of the EFFIS database; only part of it is visible, because the rest is covered by the outlines of past fires, above all the large outline of the fire of 20 April 2017 in the south-west. Outlines © European Union, EFFIS; basemap © OpenStreetMap contributors.](../../images/ch01-02-selected-294223.jpg)
 
-Look at the map more closely: only part of our burn scar is yellow. Outlines in the EFFIS database overlap, and QGIS draws them in the order in which they are stored in the file. Our outline is stored before its neighbours, so the neighbours are drawn on top and cover it. The large dark green outline in the south-west is the fire of 20 April 2017: it covers about 311 ha, almost half of our burn scar. We will see our outline in full once we save it as a separate file. For now we note the main thing: this part of the slope also burnt in 2017. This is the first evidence that the slope is not burning for the first time.
+We look at the map more closely: only part of our burn scar is yellow. Outlines in the EFFIS database overlap, and QGIS draws them in the order in which they are stored in the file. Our outline is stored before its neighbours, so the neighbours are drawn on top and cover it. The large dark green outline in the south-west is the fire of 20 April 2017: it covers about 311 ha, almost half of our burn scar. We will see our outline in full once we save it as a separate file. For now we note the main thing: this part of the slope also burnt in 2017. This is the first evidence that the slope is not burning for the first time.
 
 ### Step 5. We save it as a separate file
 
@@ -136,7 +136,7 @@ The layer `effis_294223` has appeared in the project. The large layer `modis.ba.
 
 GeoPackage is one file that holds the geometry, the table and the coordinate reference system. The shapefile we downloaded is five files that work only together: lose the `.prj` and the program will not know which coordinates the outline is in. So we keep our results in GeoPackage. It is an open OGC standard [4].
 
-**Check.** Right-click the layer `effis_294223` → `Properties…` → `Information` tab. The `Coordinate Reference System (CRS)` section should say `EPSG:32629 - WGS 84 / UTM zone 29N`, and the `Feature count` line `1`. The `Geometry type` line says `Polygon (MultiPolygon)`: a "multipolygon" is a type that can store several separate parts; our fire has one part.
+**Check.** We right-click the layer `effis_294223` → `Properties…` → `Information` tab. The `Coordinate Reference System (CRS)` section should say `EPSG:32629 - WGS 84 / UTM zone 29N`, and the `Feature count` line `1`. The `Geometry type` line says `Polygon (MultiPolygon)`: a "multipolygon" is a type that can store several separate parts; our fire has one part.
 
 ### Step 6. We read the record
 
@@ -184,7 +184,7 @@ First, one setting:
 
 **A quick look.** We switch on the `Identify Features` tool – the button with an arrow and the letter "i" on the top toolbar. We click our outline with it. The `Identify Results` panel opens on the right. In it we expand the `(Derived)` section: these are values that QGIS calculates itself rather than taking them from the table.
 
-The labels in the left column are cut off. Drag the border between the `Feature` and `Value` columns to the right with the mouse, and the full names appear. There are two areas and two perimeters:
+The labels in the left column are cut off. We drag the border between the `Feature` and `Value` columns to the right with the mouse, and the full names appear. There are two areas and two perimeters:
 
 - **Area (Ellipsoidal)** – the area on the surface of the WGS 84 ellipsoid, that is, on a model of the whole Earth;
 - **Area (Cartesian)** – the area on a plane, in the layer's coordinate reference system; for us, in UTM 29N metres.
@@ -193,7 +193,7 @@ Here we also see that the outline has one part (`Parts`: 1) and 1,213 vertices (
 
 ![The Identify Results panel for burn scar 294223: the (Derived) section with areas, perimeters and number of vertices. Basemap © OpenStreetMap contributors.](../../images/ch01-02-identify.jpg)
 
-Note that the panel shows "700 ha" and "16 km", with no decimals. It rounds the numbers for display, and both areas look the same. To see how they differ we need the exact values. An expression gives them.
+We notice that the panel shows "700 ha" and "16 km", with no decimals. It rounds the numbers for display, and both areas look the same. To see how they differ we need the exact values. An expression gives them.
 
 **The exact calculation.**
 

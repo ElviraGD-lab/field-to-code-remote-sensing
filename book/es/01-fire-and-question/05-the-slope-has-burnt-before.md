@@ -97,7 +97,7 @@ La superficie de `AREA_HA` es la de toda la zona quemada, no la de su parte en n
 
 **Para qué.** Separar los sitios cuyo último incendio antes de 2026 fue en 2022–2023 y obtener el resto para la siguiente vuelta.
 
-Imagina que las zonas quemadas son capas de pintura y que cada incendio nuevo se pone encima de los viejos. Lo que se ve desde arriba en cada sitio es el último incendio. Por eso vamos de los incendios nuevos a los viejos. Cada vuelta son dos operaciones sobre el mismo «resto»:
+Imaginemos que las zonas quemadas son capas de pintura y que cada incendio nuevo se pone encima de los viejos. Lo que se ve desde arriba en cada sitio es el último incendio. Por eso vamos de los incendios nuevos a los viejos. Cada vuelta son dos operaciones sobre el mismo «resto»:
 
 - la **intersección** (`Intersection`): la parte del resto que ardió en ese periodo; es la clase;
 - la **diferencia** (`Difference`, herramienta nueva): el resto menos lo que ardió en ese periodo; es el nuevo resto.
@@ -198,7 +198,7 @@ Las capas las renombramos enseguida: si no, en cinco minutos no sabremos cuál e
 
 Abrimos la tabla de `effis_294223_last_fire`. Hay muchas columnas: cada capa ha traído sus campos. La capa `no_fire_since_2016` ha salido de una diferencia, y la diferencia conserva todos los campos de la zona quemada de 2026. Por eso en su fila están `area_ell_ha` 700,18 y `area_utm_ha`: las superficies de la zona quemada **entera**. En las demás filas, esos campos están vacíos. Esos números no tienen nada que ver con los trozos. Volvemos a calcular los dos campos para todos los trozos.
 
-Primero revisa los ajustes del proyecto: menú `Project` → `Properties…` → pestaña `General` → apartado `Measurements`. Tiene que poner `Ellipsoid`: `WGS 84`; `Units for area measurement`: `Hectares`. `OK`.
+Primero revisamos los ajustes del proyecto: menú `Project` → `Properties…` → pestaña `General` → apartado `Measurements`. Tiene que poner `Ellipsoid`: `WGS 84`; `Units for area measurement`: `Hectares`. `OK`.
 
 1. Botón derecho en la capa `effis_294223_last_fire` → `Open Attribute Table`.
 2. Activamos la edición: menú `Layer` → `Toggle Editing`.

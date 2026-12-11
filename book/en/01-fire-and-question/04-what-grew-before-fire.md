@@ -145,7 +145,7 @@ The last row is the main one. Our whole burn scar is 700 hectares, and the tesel
 3. We click `Select Features`, then `Close`.
 4. Menu `View` → `Zoom to Selection`. With keys: macOS – `Cmd+J`; Windows and Linux – `Ctrl+J`.
 
-Note that we wrote the burn scar number in the EFFIS database in single quotes, `'294223'`, because all the fields there were text. Here `260372` has no quotes: the `Poligon` field is a number. Check: right-click the layer → `Properties…` → `Fields` tab; in the `Type` column `Poligon` has `Integer64` – a whole number.
+We wrote the burn scar number in the EFFIS database in single quotes, `'294223'`, because all the fields there were text. Here `260372` has no quotes: the `Poligon` field is a number. We check it: we right-click the layer → `Properties…` → `Fields` tab; in the `Type` column `Poligon` has `Integer64` – a whole number.
 
 ![Tesela 260372 selected (yellow) in full, with burn scar 294223 (green) inside it. Data © Ministerio para la Transición Ecológica y el Reto Demográfico; outline © European Union, EFFIS.](../../images/ch01-04-tesela-selected.jpg)
 
@@ -159,7 +159,7 @@ We clear the selection: menu `Edit` → `Select` → `Deselect Features from All
 
 **Why.** To prepare the map for the intersection: otherwise `Intersection` will stop with an error.
 
-What **invalid geometry** is. A polygon has rules: its boundary does not cross itself, a hole lies inside the outer boundary, and so on. Imagine an outline drawn as a figure of eight: where is the "inside" of such a shape? Its area is undefined, and there is nothing to intersect it with. The layer `MFE_12` has 15 such teselas out of 33,726. None touches our burn scar – we checked – but by default `Intersection` checks the whole layer and stops at the first error.
+What **invalid geometry** is. A polygon has rules: its boundary does not cross itself, a hole lies inside the outer boundary, and so on. Let us imagine an outline drawn as a figure of eight: where is the "inside" of such a shape? Its area is undefined, and there is nothing to intersect it with. The layer `MFE_12` has 15 such teselas out of 33,726. None touches our burn scar – we checked – but by default `Intersection` checks the whole layer and stops at the first error.
 
 The right order of work: first repair the geometry, then intersect. QGIS has the tool `Fix geometries` for this [6].
 
@@ -194,7 +194,7 @@ This is the same tool we used to cut the burn scar along the concejo boundaries,
 
 ![The Intersection window: Input layer – effis_294223, Overlay layer – Fixed geometries; from the burn scar the field id, from the map the tesela fields; output – work/effis_294223_by_mfe25.gpkg](../../images/ch01-04-intersection.jpg)
 
-We take the `Superficie` field on purpose. It is the area of the **whole tesela**, not of the piece. After the intersection it will stand next to the area of the piece, and we will see at once what part of the tesela the burn scar takes up. Remember: it is an old value copied into the piece as it is – it does not become the area of the piece.
+We take the `Superficie` field on purpose. It is the area of the **whole tesela**, not of the piece. After the intersection it will stand next to the area of the piece, and we will see at once what part of the tesela the burn scar takes up. We keep in mind: it is an old value copied into the piece as it is – it does not become the area of the piece.
 
 **Check.** The layer `effis_294223_by_mfe25` has appeared in the project. `Show Feature Count` gives `[6]`. `Properties…` → `Information`: `EPSG:32629` – the result is in the burn scar's system, because the burn scar was the input layer.
 
@@ -202,7 +202,7 @@ We take the `Superficie` field on purpose. It is the area of the **whole tesela*
 
 **Why.** To get the answer in hectares and make sure that nothing was lost in the cutting.
 
-First check the project settings: menu `Project` → `Properties…` → `General` tab → `Measurements` section. It should say `Ellipsoid`: `WGS 84`, `Units for area measurement`: `Hectares`. `OK`.
+First we check the project settings: menu `Project` → `Properties…` → `General` tab → `Measurements` section. It should say `Ellipsoid`: `WGS 84`, `Units for area measurement`: `Hectares`. `OK`.
 
 1. Right-click the layer `effis_294223_by_mfe25` → `Open Attribute Table`.
 2. We switch on editing: menu `Layer` → `Toggle Editing`.
@@ -240,7 +240,7 @@ $area
 
 We add up by hand: `691.98 + 8.06 + 0.07 + 0.05 + 0.01 + 0.01 = 700.18`. Exactly the area of the whole burn scar: nothing was lost in the cutting.
 
-Look at the `Prados` pieces in the table: all their FCC fields are zero, and `UsoIFN` says `Agrícola`. This is not bare ground: cover fractions simply were not recorded for agricultural units.
+We look at the `Prados` pieces in the table: all their FCC fields are zero, and `UsoIFN` says `Agrícola`. This is not bare ground: cover fractions simply were not recorded for agricultural units.
 
 ### Step 7. We write it down
 

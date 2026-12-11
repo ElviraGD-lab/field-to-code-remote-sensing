@@ -132,7 +132,7 @@ A layer from the file has appeared in the project. In the `Layers` panel it is c
 
 **Why.** To get pieces of the burn scar, each of which knows which concejo it lies in.
 
-Imagine it on paper. We lay tracing paper with the burn scar outline over the map of municipalities and trace the burn scar again, and where a boundary runs through it, we trace the boundary too. We get two pieces, and on each we write: "burn scar 294223, Allande" and "burn scar 294223, Tineo". This is exactly what `Intersection` does.
+Let us imagine it on paper. We lay tracing paper with the burn scar outline over the map of municipalities and trace the burn scar again, and where a boundary runs through it, we trace the boundary too. We get two pieces, and on each we write: "burn scar 294223, Allande" and "burn scar 294223, Tineo". This is exactly what `Intersection` does.
 
 Intersection is one of the QGIS processing tools. They are all collected in one panel, `Processing Toolbox`.
 
@@ -153,7 +153,7 @@ Our layers are in different coordinate reference systems: the burn scar in zone 
 
 **Check.** The layer `effis_294223_by_concejo` has appeared in the project. `Show Feature Count` gives `[2]`. `Properties…` → `Information`: `EPSG:32629`. The attribute table has two rows: `ALLANDE` with code `33001` and `TINEO` with code `33073`; both have the `id` `294223`.
 
-Click the western piece, Allande, with the `Identify Features` tool and expand the `(Derived)` section. The `Parts` line says 2. The second part is a tiny sliver, about 11 square metres: in one place the concejo boundary runs almost along the edge of the burn scar, and a narrow scrap is left between the two lines. The IDEAS boundaries and the EFFIS outline were drawn by different people from different data, so such slivers where they meet are normal. It does not affect the area: 0.001 ha.
+We click the western piece, Allande, with the `Identify Features` tool and expand the `(Derived)` section. The `Parts` line says 2. The second part is a tiny sliver, about 11 square metres: in one place the concejo boundary runs almost along the edge of the burn scar, and a narrow scrap is left between the two lines. The IDEAS boundaries and the EFFIS outline were drawn by different people from different data, so such slivers where they meet are normal. It does not affect the area: 0.001 ha.
 
 ![The burn scar cut by the concejo boundary into two pieces: Allande in the west, Tineo in the east. Boundaries: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias; outline © European Union, EFFIS.](../../images/ch01-03-by-concejo.jpg)
 
@@ -161,7 +161,7 @@ Click the western piece, Allande, with the `Identify Features` tool and expand t
 
 **Why.** To get the answer in hectares and make sure that nothing was lost in the cutting and nothing was counted twice.
 
-We calculate the area in the same way as the area of the whole burn scar, in two ways: on the ellipsoid (the main one) and on the UTM plane (the check). First check the project settings: menu `Project` → `Properties…` → `General` tab → `Measurements` section. It should say `Ellipsoid`: `WGS 84`, `Units for area measurement`: `Hectares`. `OK`.
+We calculate the area in the same way as the area of the whole burn scar, in two ways: on the ellipsoid (the main one) and on the UTM plane (the check). First we check the project settings: menu `Project` → `Properties…` → `General` tab → `Measurements` section. It should say `Ellipsoid`: `WGS 84`, `Units for area measurement`: `Hectares`. `OK`.
 
 1. Right-click the layer `effis_294223_by_concejo` → `Open Attribute Table`.
 2. We switch on editing: menu `Layer` → `Toggle Editing`.
@@ -202,7 +202,7 @@ area($geometry) / 10000
 
 The share is the area of a piece divided by the area of the whole burn scar: `402.89 / 700.18 = 0.575`, that is, 57.5%.
 
-The pieces add up to 700.18 ha on the ellipsoid and 700.23 on the plane – exactly the area of the whole burn scar. So there are no gaps and no overlaps. Compare like with like: ellipsoid with ellipsoid, plane with plane. (If you add up the plane areas rounded to hundredths, you get 700.22: the missing hundredth is rounding, not a loss.)
+The pieces add up to 700.18 ha on the ellipsoid and 700.23 on the plane – exactly the area of the whole burn scar. So there are no gaps and no overlaps. We compare like with like: ellipsoid with ellipsoid, plane with plane. (If you add up the plane areas rounded to hundredths, you get 700.22: the missing hundredth is rounding, not a loss.)
 
 ### Step 6. We measure how much of the boundary runs through the burn scar
 

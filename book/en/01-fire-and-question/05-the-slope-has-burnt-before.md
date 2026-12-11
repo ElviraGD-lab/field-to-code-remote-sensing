@@ -97,7 +97,7 @@ The area in `AREA_HA` is the whole burn scar, not its part on our slope. The 202
 
 **Why.** To separate the places where the last fire before 2026 was in 2022–2023, and to get the remainder for the next round.
 
-Imagine that the burn scars are layers of paint, and each new fire is painted over the older ones. Whatever is visible from above at each place is the last fire. So we go from newer fires to older ones. Each round is two operations on the same "remainder":
+Let us imagine that the burn scars are layers of paint, and each new fire is painted over the older ones. Whatever is visible from above at each place is the last fire. So we go from newer fires to older ones. Each round is two operations on the same "remainder":
 
 - **intersection** (`Intersection`) – the part of the remainder that burnt in this period; this is a class;
 - **difference** (`Difference`, a new tool) – the remainder minus what burnt in this period; this is the new remainder.
@@ -198,7 +198,7 @@ We rename the layers straight away: otherwise, five minutes later, we cannot tel
 
 We open the table of `effis_294223_last_fire`. There are many columns: each layer brought its own fields. The layer `no_fire_since_2016` came from a difference, and a difference keeps all the fields of the 2026 burn scar. So its row has `area_ell_ha` 700.18 and `area_utm_ha` – the areas of the **whole** burn scar. In the other rows these fields are empty. These numbers have nothing to do with the pieces. We recalculate both fields for all the pieces.
 
-First check the project settings: menu `Project` → `Properties…` → `General` tab → `Measurements` section. It should say `Ellipsoid`: `WGS 84`, `Units for area measurement`: `Hectares`. `OK`.
+First we check the project settings: menu `Project` → `Properties…` → `General` tab → `Measurements` section. It should say `Ellipsoid`: `WGS 84`, `Units for area measurement`: `Hectares`. `OK`.
 
 1. Right-click the layer `effis_294223_last_fire` → `Open Attribute Table`.
 2. We switch on editing: menu `Layer` → `Toggle Editing`.
