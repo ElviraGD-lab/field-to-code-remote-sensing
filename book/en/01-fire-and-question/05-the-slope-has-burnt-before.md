@@ -247,7 +247,7 @@ The temporary layers `last_2022_2023`, `rest_1`, `last_2017` and `no_fire_since_
 In `log.txt` we add:
 
 ```
-## 1.5 The slope has burnt before — <today's date>
+## The slope has burnt before — <today's date>
 - EFFIS burnt areas, data/effis_<date>/effis_layer/modis.ba.poly.shp: 109555 features, first FIREDATE 2016-02-07
 - fires touching the 2026 burn: 10242 (2017-04-20), 11461 (2017-10-15), 201504 (2022-01-02), 214237 (2023-03-29)
 - last fire classes (Intersection / Difference, newest first): work/effis_294223_last_fire.gpkg, 5 pieces
@@ -280,7 +280,7 @@ So we will build the groups of places to compare from our own fire history – s
 
 ## Worth knowing
 
-Look at the months in the table of fires: April, October, January, March – and April 2026. Four of the five fires came in January–April, when the new grass has not yet grown and last year's stands dry. Our slope lives by the same calendar as the whole of Asturias: the main fire season here is the end of winter and the beginning of spring – February, March and the first half of April, when there is little rain and the wind is dry [5].
+We look at the months in the table of fires: April, October, January, March – and April 2026. Four of the five fires came in January–April, when the new grass has not yet grown and last year's stands dry. Our slope lives by the same calendar as the whole of Asturias: the main fire season here runs from January to mid-April, when there is little rain and the wind is dry; a second, smaller peak runs from July to October [5].
 
 ## Programmer's tips
 

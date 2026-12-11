@@ -149,7 +149,7 @@ Note that we wrote the burn scar number in the EFFIS database in single quotes, 
 
 ![Tesela 260372 selected (yellow) in full, with burn scar 294223 (green) inside it. Data © Ministerio para la Transición Ecológica y el Reto Demográfico; outline © European Union, EFFIS.](../../images/ch01-04-tesela-selected.jpg)
 
-**Check.** One tesela is selected. It fits into a rectangle 22 km from west to east and 28 km from north to south, and our burn scar is a small patch inside it.
+**Check.** One tesela is selected. It fits into a rectangle 22.2 km from west to east and 28.5 km from north to south, and our burn scar is a small patch inside it.
 
 Now we measure it in the same way as everything else – on the ellipsoid. We switch on `Identify Features`, click the selected tesela and expand the `(Derived)` section in `Identify Results`. The `Area (Ellipsoidal)` line gives us 17,627 ha. We divide: `17627 / 700.18 = 25.2`. The tesela is twenty-five times larger than the burn scar.
 
@@ -249,7 +249,7 @@ Look at the `Prados` pieces in the table: all their FCC fields are zero, and `Us
 In `log.txt` we add:
 
 ```
-## 1.4 What grew before the fires — <today's date>
+## What grew before the fires — <today's date>
 - MFE25 Asturias (MITECO), mfe_principadodeasturias.zip downloaded <date>, data/mfe25_<date>/
 - layer MFE_12: 33726 teselas, EPSG:25830; orthophotos PNOA 2006-2007 (over the slope: 2006), published 2012, file Dec 2021
 - 15 invalid geometries in MFE_12 -> Fix geometries (Structure), temporary layer

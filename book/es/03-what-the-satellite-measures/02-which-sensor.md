@@ -95,7 +95,7 @@ Los años del PNOA sobre la ladera los hemos comprobado nosotros en el servicio 
 
 **Comprobación.** En el mapa, la ortofoto de la ladera en color natural: el verde oscuro del matorral, las manchas claras de roca y de suelo desnudo, las sendas. Encima, el perímetro de la zona quemada.
 
-![Ortofoto PNOA 2023 y perímetro de la zona quemada de 2026, 1:40 000. PNOA 2023 CC-BY 4.0 scne.es](../../images/ch03-02-pnoa-burn.jpg)
+![Ortofoto PNOA 2023 y perímetro de la zona quemada de 2026, 1:40 000. PNOA 2023 CC-BY 4.0 scne.es; perímetro © European Union, EFFIS](../../images/ch03-02-pnoa-burn.jpg)
 
 ### Paso 2. Malla de 10 m: los píxeles de Sentinel-2
 
@@ -144,7 +144,7 @@ A mano: 300 / 30 = 10 por fila, 10 filas, 10 × 10 = **100** cuadrados.
 
 **Comprobación.** En la lista de capas ha aparecido `grid_30m`. Las dos mallas forman un mismo cuadrado dentro del perímetro de la zona quemada.
 
-![Las mallas en su sitio: un cuadrado de 300 × 300 m dentro de la zona quemada, 1:20 000. PNOA 2023 CC-BY 4.0 scne.es](../../images/ch03-02-window-on-burn.jpg)
+![Las mallas en su sitio: un cuadrado de 300 × 300 m dentro de la zona quemada, 1:20 000. PNOA 2023 CC-BY 4.0 scne.es; perímetro © European Union, EFFIS](../../images/ch03-02-window-on-burn.jpg)
 
 ### Paso 4. Dibujamos las mallas solo con el contorno
 
@@ -213,7 +213,7 @@ Miramos el cuadrado azul en la pantalla. Dentro hay arbusto, hierba, una mancha 
 
 En Landsat todas estas bandas son de 30 m. Además, Landsat tiene la banda pancromática B8 (0,50–0,68 µm, 15 m) y dos bandas en el `TIR`, B10 (10,6–11,19 µm) y B11 (11,50–12,51 µm), que se toman a 100 m [3]. Sentinel-2 no tiene bandas en el `TIR`.
 
-![Dónde miden Sentinel-2 (arriba) y Landsat 8–9 (abajo) sobre las curvas de la hoja fresca de roble y de la superficie quemada. El color de cada franja indica el tamaño de píxel de la banda](../../images/ch03-02-bands.svg)
+![Dónde miden Sentinel-2 (arriba) y Landsat 8–9 (abajo) sobre las curvas de la hoja fresca de roble y de la superficie quemada. El color de cada franja indica el tamaño de píxel de la banda. Curvas: USGS Spectral Library v7 (Kokaly et al. 2017)](../../images/ch03-02-bands.svg)
 
 1. Buscamos en la tabla los tres puntos del espectro donde comparamos las superficies: `red`, 0,665 µm; `NIR`, 0,833 µm; `SWIR`, 2,203 µm.
 2. En el esquema miramos en cuál de estas tres bandas están más separadas la curva de la hoja y la de la zona quemada.
@@ -238,7 +238,7 @@ En Landsat todas estas bandas son de 30 m. Además, Landsat tiene la banda pancr
 Abrimos `bustantigo/log.txt` y añadimos al final:
 
 ```
-## 3.2 Which sensor for which question — <today's date>
+## Which sensor for which question — <today's date>
 - PNOA 2023 (WMS https://www.ign.es/wms/pnoa-historico, layer PNOA2023), 25 cm, EPSG:32629
 - PNOA years over the burn: 2006, 2009, 2011, 2014, 2017, 2020, 2023
 - window 688600-688900, 4801800-4802100 (EPSG:32629), 300 x 300 m, inside the 2026 burn

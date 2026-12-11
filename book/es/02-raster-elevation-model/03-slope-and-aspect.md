@@ -65,7 +65,7 @@ west = 844.19 + 2 * 843.44 + 842.90 = 3373.97
 east - west = 6.02 m
 ```
 
-¿Por qué dividimos entre 16? En cada suma hay «cuatro altitudes» (1 + 2 + 1), y entre las columnas este y oeste hay 4 m: dos pasos de 2 m. Por tanto, por cada metro hacia el este el terreno sube 6,02 / (4 · 4) = 0,376 m.
+Para obtener la subida por metro, dividimos la diferencia entre 16. ¿Por qué entre 16? En cada suma hay «cuatro altitudes» (1 + 2 + 1), y entre las columnas este y oeste hay 4 m: dos pasos de 2 m. Por tanto, por cada metro hacia el este el terreno sube 6,02 / (4 · 4) = 0,376 m.
 
 **2. Cuánto sube el terreno hacia el norte.** Lo mismo con las filas norte y sur:
 
@@ -77,7 +77,7 @@ north - south = 4.96 m
 
 Por cada metro hacia el norte, el terreno sube 4,96 / 16 = 0,310 m.
 
-![Nueve celdas alrededor de una: a la izquierda, la diferencia entre las columnas este y oeste; a la derecha, entre las filas norte y sur; las celdas del medio pesan el doble que las de los extremos, y la celda central no entra en el cálculo](../../images/ch02-03-nine-cells.svg)
+![Nueve celdas alrededor de una: a la izquierda, la diferencia entre las columnas este y oeste; a la derecha, entre las filas norte y sur; las celdas del medio pesan el doble que las de los extremos, y la celda central no entra en el cálculo. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-03-nine-cells.svg)
 
 **3. La pendiente.** La subida más empinada no va exactamente hacia el este ni exactamente hacia el norte, sino entre los dos. Su inclinación la da el teorema de Pitágoras:
 
@@ -90,9 +90,9 @@ Es la pendiente que conoce cualquier topógrafo: 0,488 es el desnivel por metro 
 
 **4. La orientación.** La subida va hacia el este y hacia el norte, es decir, hacia el noreste. Su acimut es arctan(0,376 / 0,310) = 50,5° desde el norte, en el sentido de las agujas del reloj. La ladera mira hacia el lado contrario, hacia donde baja: 50,5° + 180° = 230,5°, suroeste.
 
-![A la izquierda, la pendiente: un desnivel de 0,488 m por 1 m de distancia reducida, ángulo de 26,0°; a la derecha, la orientación en planta: la subida hacia el acimut 50,5°, la bajada y la orientación, 230,5°, suroeste; el acimut se cuenta desde el norte en el sentido de las agujas del reloj](../../images/ch02-03-slope-aspect.svg)
+![A la izquierda, la pendiente: un desnivel de 0,488 m por 1 m de distancia reducida, ángulo de 26,0°; a la derecha, la orientación en planta: la subida hacia el acimut 50,5°, la bajada y la orientación, 230,5°, suroeste; el acimut se cuenta desde el norte en el sentido de las agujas del reloj. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-03-slope-aspect.svg)
 
-**Comprobación.** Recuerda lo que notamos la primera vez que miramos esta tabla: la altitud sube hacia el este y hacia el norte, y la ladera mira al suroeste. El cálculo dice lo mismo, solo que con un número.
+**Comprobación.** Recordemos lo que notamos la primera vez que miramos esta tabla: la altitud sube hacia el este y hacia el norte, y la ladera mira al suroeste. El cálculo dice lo mismo, solo que con un número.
 
 ### Paso 2. La capa de pendiente
 
@@ -140,7 +140,7 @@ En el panel `Layers` ha aparecido la capa `slope_2m_window`. Es gris: cuanto má
 6. `Aspect`: `…` → `Save to File…` → `bustantigo/work/`, nombre `aspect_2m_window.tif` → `Save`.
 7. `Open output file after running algorithm`: marcada. `Run` y después `Close`.
 
-Ha aparecido la capa `aspect_2m_window`. Mira las laderas orientadas al norte: están moteadas, en blanco y negro. No es un error: 359° se dibuja en blanco, y 1°, en negro, aunque las dos direcciones son el norte.
+Ha aparecido la capa `aspect_2m_window`. Miramos las laderas orientadas al norte: están moteadas, en blanco y negro. No es un error: 359° se dibuja en blanco, y 1°, en negro, aunque las dos direcciones son el norte.
 
 ### Paso 4. Comprobamos las herramientas con nuestro cálculo
 
@@ -162,7 +162,7 @@ Ha aparecido la capa `aspect_2m_window`. Mira las laderas orientadas al norte: e
 | `slope_2m_window` | 25.998… | 26,0° |
 | `aspect_2m_window` | 230.438… | 230,5° |
 
-La herramienta y el papel coinciden hasta las centésimas de grado. La pequeña diferencia en la orientación viene de que calculamos con altitudes redondeadas al centímetro.
+En la pendiente, la herramienta y el papel coinciden hasta las centésimas de grado; en la orientación, hasta las décimas. La pequeña diferencia en la orientación viene de que calculamos con altitudes redondeadas al centímetro.
 
 ### Paso 5. El sombreado del relieve
 
@@ -194,20 +194,20 @@ cos(i) = sin(45) * cos(26.0) + cos(45) * sin(26.0) * cos(315 - 230.4)
 hillshade = 1 + 254 * 0.6647 = 169.8, rounded to 170
 ```
 
-Haz clic con `Identify Features` en el mismo punto, a escala `1:2000`: la capa `hillshade_2m_window` tiene `170` en `Band 1`.
+Hacemos clic con `Identify Features` en el mismo punto, a escala `1:2000`: la capa `hillshade_2m_window` tiene `170` en `Band 1`.
 
-**Leemos el sombreado.** Desmarca las capas `slope_2m_window`, `aspect_2m_window` y `dem_2m_window`: solo se ven el sombreado y el perímetro de la zona quemada. Arrastra `effis_294223` al principio del panel `Layers`, si no está ahí. Haz clic con el botón derecho en `effis_294223` → `Zoom to Layer(s)`.
+**Leemos el sombreado.** Desmarcamos las capas `slope_2m_window`, `aspect_2m_window` y `dem_2m_window`: solo se ven el sombreado y el perímetro de la zona quemada. Arrastramos `effis_294223` al principio del panel `Layers`, si no está ahí. Hacemos clic con el botón derecho en `effis_294223` → `Zoom to Layer(s)`.
 
 Ahora la ladera se lee como una maqueta. La zona quemada está sobre una cuerda que va de sur a norte y baja hacia el norte. Por el oeste y por el este la rodean dos valles que van hacia el norte. La ladera oeste de la cuerda es clara: mira hacia la luz. La este es oscura: le da la espalda a la luz. El fuego pasó por las dos laderas de la cuerda, no por un solo lado. Esa es precisamente la razón por la que comparamos lo quemado con lo no quemado dentro de las clases de orientación: en esta ladera hay, unos junto a otros, sitios iluminados de formas muy distintas.
 
-![QGIS: el sombreado del relieve bajo el perímetro de la zona quemada de 2026: una cuerda de sur a norte, con valles al oeste y al este](../../images/ch02-03-hillshade-burn.jpg)
+![QGIS: el sombreado del relieve bajo el perímetro de la zona quemada de 2026: una cuerda de sur a norte, con valles al oeste y al este. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; perímetro © European Union, EFFIS](../../images/ch02-03-hillshade-burn.jpg)
 
 ### Paso 6. Lo anotamos
 
 Abrimos `bustantigo/log.txt` y añadimos al final:
 
 ```
-## 2.3 Slope and aspect — <today's date>
+## Slope and aspect — <today's date>
 - by hand, 9 cells around 688474, 4801954 (Horn): east-west 6.02 m, north-south 4.96 m -> 0.376 and 0.310 m per m
 - slope 26.0 deg, aspect 230.5 deg (south-west)
 - GDAL Slope (Horn, degrees): work/slope_2m_window.tif; at 688474, 4801954: 26.00

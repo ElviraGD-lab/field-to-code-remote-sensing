@@ -149,7 +149,7 @@ Fíjate: el número de la zona quemada en la base de EFFIS lo escribimos entre c
 
 ![La tesela 260372 seleccionada (amarilla) entera y la zona quemada 294223 (verde) dentro de ella. Datos © Ministerio para la Transición Ecológica y el Reto Demográfico; perímetro © European Union, EFFIS.](../../images/ch01-04-tesela-selected.jpg)
 
-**Comprobación.** Hay una tesela seleccionada. Cabe en un rectángulo de 22 km de oeste a este y 28 km de norte a sur, y nuestra zona quemada es una mancha pequeña dentro de ella.
+**Comprobación.** Hay una tesela seleccionada. Cabe en un rectángulo de 22,2 km de oeste a este y 28,5 km de norte a sur, y nuestra zona quemada es una mancha pequeña dentro de ella.
 
 Ahora la medimos igual que todo lo demás: sobre el elipsoide. Activamos `Identify Features`, hacemos clic en la tesela seleccionada y desplegamos en `Identify Results` el apartado `(Derived)`. En la línea `Area (Ellipsoidal)` a nosotros nos sale 17 627 ha. Dividimos: `17627 / 700.18 = 25.2`. La tesela es veinticinco veces mayor que la zona quemada.
 
@@ -249,7 +249,7 @@ Mira los trozos `Prados` de la tabla: tienen ceros en todos los campos FCC, y en
 En `log.txt` añadimos:
 
 ```
-## 1.4 What grew before the fires — <today's date>
+## What grew before the fires — <today's date>
 - MFE25 Asturias (MITECO), mfe_principadodeasturias.zip downloaded <date>, data/mfe25_<date>/
 - layer MFE_12: 33726 teselas, EPSG:25830; orthophotos PNOA 2006-2007 (over the slope: 2006), published 2012, file Dec 2021
 - 15 invalid geometries in MFE_12 -> Fix geometries (Structure), temporary layer

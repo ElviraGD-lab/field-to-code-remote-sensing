@@ -12,7 +12,7 @@ And this was not the first time the slope had burnt. The EFFIS map shows that fi
 
 ## Why the slopes burn
 
-In Asturias, spring fires are not caused by heat. Fire here is mainly the work of people. In 2024 the teams that investigate fires in Asturias looked into 86 cases. According to their data, 79% of the investigated burnt area came from deliberate fires. Almost a third of that area (29%) was burnt by shepherds and livestock farmers to bring fresh grass to the slope for their animals, and about another third (34%) by agricultural burns that were left to burn unattended [2]. The main fire season is the end of winter and the beginning of spring: February, March and the first half of April, when there is little rain and the wind is dry [2].
+In Asturias, spring fires are not caused by heat. Fire here is mainly the work of people. In 2024 the teams that investigate fires in Asturias looked into 86 cases. According to their data, 79% of the investigated burnt area came from deliberate fires. Almost a third of that area (29%) was burnt by shepherds and livestock farmers to bring fresh grass to the slope for their animals, and about another third (34%) by agricultural burns that were left to burn unattended [2]. The main fire season runs from January to mid-April, when there is little rain and the wind is dry; a second, smaller peak runs from July to October [2].
 
 This is a very old practice: fire and grazing have been shaping the mountains of northern Spain for about a thousand years [3]. In 2017 the law of Asturias stopped requiring burnt slopes to be closed to grazing – the ban remained only for forests with trees [4].
 
@@ -83,15 +83,15 @@ The full specification comes after the page on how to work with this book. You d
 
 ## From the author
 
-I love Asturias, and I am against these burns. I see for myself that the climate here has become drier and hotter: according to weather station records, the mean temperature in Asturias rose by about 1.5 °C between 1970 and 2022 [8]. And I know that fire on a steep slope means erosion. But in this book it is not I who draw the conclusions – it is the data. If it turns out that fire gives pasture for a long time, we will say so.
+I love Asturias, and I am against these burns. It seems to me that the climate here has become drier and hotter. Weather station records confirm the heat: the mean temperature in Asturias has risen by about 1.5 °C over the last 50 years; for rainfall they show no clear trend so far [8]. And I know that fire on a steep slope means erosion. But in this book it is not I who draw the conclusions – it is the data. If it turns out that fire gives pasture for a long time, we will say so.
 
 ## Sources
 
 1. EFFIS – European Forest Fire Information System. Record of burn scar 294223. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services>
 2. Principado de Asturias. Plan anual de prevención, vigilancia y extinción de incendios forestales, campaña 2025–2026 (data for 2024). <https://www.asturias.es/documents/4911212/4919383/Plan+anual+de+prevencion+vigilancia+extincion+25-26.pdf/d9f28045-072d-ddcb-17c7-6be7e2c17519>
-3. Morales-Molino C. et al. 2022. Millennial land use explains modern high-elevation vegetation in the submediterranean mountains of Southern Europe. *Journal of Biogeography*.
+3. Morales-Molino C. et al. 2022. Millennial land use explains modern high-elevation vegetation in the submediterranean mountains of Southern Europe. *Journal of Biogeography* 49(10): 1779–1792. https://doi.org/10.1111/jbi.14472
 4. Tribunal Constitucional, Sentencia 147/2017 on Ley del Principado de Asturias 2/2017. <https://hj.tribunalconstitucional.es/HJ/fr/Resolucion/GetDocumentResolucion/25534>
-5. Mora J. L. et al. 2022. Fire does not transform shrublands of *Echinospartum horridum* into grasslands in the Pyrenees. *Journal of Environmental Management*.
-6. García-Redondo C. et al. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science*.
-7. Fernández C. 2022. Soil fire severity is more relevant than fire frequency in shrublands of NW Spain. *Journal of Environmental Management*.
+5. Mora J. L., Badía-Villas D., Gómez D. 2022. Fire does not transform shrublands of *Echinospartum horridum* (Vahl) Rothm. into grasslands in the Pyrenees: development of community structure and nutritive value after single prescribed burns. *Journal of Environmental Management* 315: 115125. https://doi.org/10.1016/j.jenvman.2022.115125
+6. García-Redondo C., Díaz-Raviña M., Regos A. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science* 14: 13103. https://doi.org/10.3389/sjss.2024.13103
+7. Fernández C. 2023. Soil fire severity is more relevant than fire frequency in explaining soil, carbon and nitrogen losses and vegetation recovery after wildfire in NW Spain. *Journal of Environmental Management* 327: 116876. https://doi.org/10.1016/j.jenvman.2022.116876
 8. Cátedra de Cambio Climático, Universidad de Oviedo; article by its authors in El Debate, 21 May 2025. <https://www.eldebate.com/sociedad/sociedad-medio-ambiente/20250521/asturias-dirige-hacia-escenario-climatico-precedentes_299375.html>

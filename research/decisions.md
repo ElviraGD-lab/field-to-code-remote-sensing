@@ -2,6 +2,10 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 11 December 2026 — two wording corrections in the plan
+
+A review of the book found two wording errors in `analysis-plan.md`: "twice" for 6 years against 4 years (it is one and a half times) and the third PNOA-LiDAR coverage given as 2022–2026 (it is 2022–2025). Both are corrected and recorded under *Changes* in the plan. Nothing in the method changes; the OSF registration of 7 December 2026 keeps the old wording.
+
 ## 9 December 2026 — a question for the discussion, outside this study
 
 **Why fires in western Asturias grow large.** While reading the terrain under the 2026 burn, a hypothesis came up: fires in the west of Asturias grow large because the winds there are strong, and because the area is far from the centre, thinly populated and hard to reach, so the first crews arrive later. Official figures agree that the western forest districts have the largest fires: the largest mean fire size (Pola de Allande 37.9 ha) and the largest share of large fires (Principado de Asturias, Estrategia integral de prevención y lucha contra los incendios forestales 2026–2030, environmental study, annex 2). Other likely parts of the answer: continuous shrub with few fields or woods to break a fire; many fires on the same day (28 days with more than 100 fires since 1983, same source); the wind on the day of the fire rather than the mean wind (the fire seasons come with dry land winds from the north-east or the south: Plan anual de prevención, vigilancia y extinción 2025–2026). A state reinforcement brigade (BRIF-A and the winter BRIF-i) has its base in Tineo (MITECO).

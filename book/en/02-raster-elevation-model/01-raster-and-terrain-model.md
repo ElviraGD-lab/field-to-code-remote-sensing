@@ -16,7 +16,7 @@ So far we have worked only with outlines: the burn scar of 6 April 2026 with an 
 
 **Why the project needs this.** A slope turned towards the sun is brighter in an image than the same slope in shade. A steep slope loses soil faster than a gentle one. And people do not burn just anywhere, but on particular slopes. So everything we compare – burnt and unburnt, burnt once and burnt many times – we compare on similar terrain. For this we need three numbers at every point: elevation, steepness, and the direction the slope faces. Steepness and direction are calculated from heights. So today we need the heights of the ground over the whole slope.
 
-**What is known.** A raster is a grid of identical square cells, and each cell holds one number that describes its own small piece of land [background reading]. So that a GIS can put the grid in the right place, the coordinates of the top left corner and the size of a cell are stored together with the numbers [background reading]. If the cells hold height above sea level, the raster is called an elevation model.
+**What is known.** A raster is a grid of identical square cells, and each cell holds one number that describes its own small piece of land [GI]. So that a GIS can put the grid in the right place, the coordinates of the top left corner and the size of a cell are stored together with the numbers [GI]. If the cells hold height above sea level, the raster is called an elevation model.
 
 In Spain, elevation models are made by the Instituto Geográfico Nacional from the airborne laser survey PNOA-LiDAR. The laser is reflected by everything it meets – tree crowns, roofs, the ground – and the points are then divided into classes. From the points of the "ground" class, a model of the bare ground is built: the MDT (modelo digital del terreno). From the ground together with vegetation and buildings, a surface model is built: the MDS (modelo digital de superficies) [2]. The country has been surveyed by laser three times: the first coverage in 2008–2015, the second in 2015–2021, the third in 2022–2025 [2].
 
@@ -37,7 +37,7 @@ Each MDT02 sheet comes in two versions: in the UTM projection of its own zone, w
 
 **How to find the sheets.** CNIG distributes the model in pieces – by the sheets of the MTN25 map [1]. The catalogue can search for a sheet by number, by municipality, by point and by a file with an outline [3]. Our burn scar lies on the corner where four sheets meet: a search by point would find one of them, a search by municipality would also return all the unnecessary sheets of the two concejos. So we will query the catalogue with our own outline: it will return all the sheets the burn scar touches, and only those. This method works for any site.
 
-![Four MDT02 sheets and the 2026 burn scar in real coordinates: the burn scar lies where sheets 0026-3, 0026-4, 0050-1 and 0050-2 meet; neighbouring sheets overlap slightly.](../../images/ch02-01-sheets-burn.svg)
+![Four MDT02 sheets and the 2026 burn scar in real coordinates: the burn scar lies where sheets 0026-3, 0026-4, 0050-1 and 0050-2 meet; neighbouring sheets overlap slightly. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; burn outline © European Union, EFFIS](../../images/ch02-01-sheets-burn.svg)
 
 **What could mislead us, and how we will notice.**
 
@@ -67,7 +67,7 @@ Each MDT02 sheet comes in two versions: in the UTM projection of its own zone, w
 | row 3 | 842.90 | 843.70 | 844.43 | 845.17 |
 | row 4 | 842.30 | 843.20 | 843.84 | 844.63 |
 
-![The same table as a grid: the origin is the top left corner (x0, y0), the cell size is 2 m, columns run east, rows run south; the blue dot is the centre of the cell in row 2, column 1. The higher the ground, the lighter the cell.](../../images/ch02-01-raster-grid.svg)
+![The same table as a grid: the origin is the top left corner (x0, y0), the cell size is 2 m, columns run east, rows run south; the blue dot is the centre of the cell in row 2, column 1. The higher the ground, the lighter the cell. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-01-raster-grid.svg)
 
 We read the table piece by piece.
 
@@ -84,9 +84,9 @@ We read the table piece by piece.
 - **Coordinate reference system** – what these x and y are written in. Without it the numbers 688471 and 4801957 mean nothing. With it they are metres in zone 29 of the UTM projection – the same zone as our project.
 - **NoData** – a special number put in a cell where there is no measurement. In MDT02 it is −32767. Our four sheets have no such cells: every cell has a height.
 
-Now look at the table with a surveyor's eye. To the right, to the east, the height rises by 0.6–0.9 m from cell to cell. Upwards, to the north, by 0.5–0.8 m. The ground rises to the north-east, so the slope here faces south-west. How steep it is we will calculate from these same numbers when we get to slope and aspect.
+Now we look at the table with a surveyor's eye. To the right, to the east, the height rises by 0.6–0.9 m from cell to cell. Upwards, to the north, by 0.4–0.8 m. The ground rises to the north-east, so the slope here faces south-west. How steep it is we will calculate from these same numbers when we get to slope and aspect.
 
-**Check.** Calculate for yourself the centre of the cell in row 4, column 4, and find its height in the table. The answer is in the first exercise at the end of the lesson.
+**Check.** We calculate the centre of the cell in row 4, column 4 ourselves and find its height in the table. The answer is in the first exercise at the end of the lesson.
 
 An elevation model file is the same kind of table, only large. Sheet 0026-4 has 4,875 rows and 6,937 columns: almost 34 million heights. The file comes with its metadata – origin, cell size, coordinate reference system, NoData code. We will read the metadata when we assemble the sheets into one working layer.
 
@@ -142,7 +142,7 @@ The site shows a list: `MDT02 - 2ª cobertura : 8 ficheros`.
 
 ![The catalogue's answer: eight MDT02 files – four sheets in two versions, ETRS89-HU29 and WGS84, all dated 2020](../../images/ch02-01-cnig-results.jpg)
 
-We read the file name part by part: `MDT02` – a ground model with a 2 m grid; `ETRS89-HU29` – the version in the UTM projection, zone 29, or `WGS84` – the version in degrees; `0026-3` – the sheet number: sheet 26 of the larger MTN50 map and its quarter, an MTN25 sheet; `COB2` – second coverage. The quarters are numbered like lines of text: 1 – north-west, 2 – north-east, 3 – south-west, 4 – south-east. Our burn scar lies where the southern quarters of sheet 26 meet the northern quarters of sheet 50. The `Fecha` column is the year of the sheet's data: 2020.
+We read the file name part by part: `MDT02` – a ground model with a 2 m grid; `ETRS89-HU29` – the version in the UTM projection, zone 29, or `WGS84` – the version in degrees; `0026-3` – the sheet number: sheet 26 of the MTN50 map (four times the size of an MTN25 sheet) and its quarter, an MTN25 sheet; `COB2` – second coverage. The quarters are numbered like lines of text: 1 – north-west, 2 – north-east, 3 – south-west, 4 – south-east. Our burn scar lies where the southern quarters of sheet 26 meet the northern quarters of sheet 50. The `Fecha` column is the year of the sheet's data: 2020.
 
 **Check.** The list has eight files: four sheets, each in two versions.
 
@@ -202,7 +202,7 @@ In the catalogue list the extension is written in capitals, `.TIF`. On our disk 
 3. In the `Raster dataset(s)` field we click `…`, open the folder `bustantigo/data/mdt02_<date>/` and select all four files: macOS – `Cmd+A`; Windows and Linux – `Ctrl+A`. We click `Open`.
 4. We click `Add`, then `Close`.
 
-Four layers named after the files have appeared in the `Layers` panel, for example `MDT02-ETRS89-HU29-0026-4-COB2`. Each is drawn in shades of grey: the higher the ground, the lighter. Drag the layer `effis_294223` to the very top of the `Layers` panel so that the burn scar outline is visible over the sheets.
+Four layers named after the files have appeared in the `Layers` panel, for example `MDT02-ETRS89-HU29-0026-4-COB2`. Each is drawn in shades of grey: the higher the ground, the lighter. We drag the layer `effis_294223` to the very top of the `Layers` panel so that the burn scar outline is visible over the sheets.
 
 The sheets will come out in different shades, and the joins between them will be visible. This is not an error in the data: QGIS stretches each sheet's grey scale over the heights of that same sheet. Colour is only display. The data are the numbers in the cells.
 
@@ -210,7 +210,7 @@ Now we read a number. We switch on the `Identify Features` tool – the button w
 
 Our click landed at the point x = 688790, y = 4801894: height 988.55 m, column 815, row 4115 of sheet 0026-4. We check with the same rule as on paper: the cell number is the distance from the corner of the sheet divided by the cell size. The top left corner of sheet 0026-4 is x = 687159, y = 4810125. Column: (688790 − 687159) / 2 = 815.5, cell 815; row: (4810125 − 4801894) / 2 = 4115.5, cell 4115. The half means that the point lies in the middle of the cell. The rule is the same as on paper.
 
-![QGIS: four MDT02 sheets under the burn scar outline; each sheet is coloured by its own heights, so stripes show at the joins](../../images/ch02-01-qgis-sheets.jpg)
+![QGIS: four MDT02 sheets under the burn scar outline; each sheet is coloured by its own heights, so stripes show at the joins. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; burn outline © European Union, EFFIS](../../images/ch02-01-qgis-sheets.jpg)
 
 **Check.**
 
@@ -227,7 +227,7 @@ If you click near the join between two sheets, both show a height: the sheets ov
 We open `bustantigo/log.txt` and add at the end:
 
 ```
-## 2.1 Raster and terrain model — <today's date>
+## Raster and terrain model — <today's date>
 - MDT02 2nd coverage (CNIG): ground model, 2 m grid, LiDAR data 2020, ETRS89 / UTM zone 29N, heights in metres above sea level
 - search by outline: work/effis_294223_wgs84.geojson (EPSG:4326) -> 8 files = 4 sheets x 2 variants
 - downloaded to data/mdt02_<date>/: 0026-3, 0026-4, 0050-1, 0050-2 (variant ETRS89-HU29)
@@ -367,7 +367,7 @@ Outside Spain, an elevation model comes from the national mapping agency. If the
 
 ## Sources
 
-Background reading: QGIS Documentation. A Gentle Introduction to GIS, 6. Raster Data (6.1 Overview, 6.3 Georeferencing, 6.5 Spatial Resolution). <https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/raster_data.html> – accessed 8 December 2026.
+Background reading [GI]: QGIS Documentation. A Gentle Introduction to GIS, 6. Raster Data (6.1 Overview, 6.3 Georeferencing, 6.5 Spatial Resolution). <https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/raster_data.html> – accessed 8 December 2026.
 
 1. CNIG. Centro de Descargas. MDT02 – 2ª cobertura: description, coordinate reference system, unit of distribution, licence and attribution. <https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-terreno-mdt02-segunda-cobertura> – accessed 8 December 2026.
 2. CNIG. Centro de Descargas. Modelos Digitales de Elevaciones: LiDAR point clouds of the three coverages, ground and surface models, derived products. <https://centrodedescargas.cnig.es/CentroDescargas/modelos-digitales-elevaciones> – accessed 8 December 2026.

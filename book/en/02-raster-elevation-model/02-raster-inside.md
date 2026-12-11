@@ -16,7 +16,7 @@ On disk we have four sheets of the MDT02 elevation model – the heights of the 
 
 **Why the project needs this.** From the terrain we will calculate slope and aspect, and then sort them into the classes of the research plan under the burn scar and around it. For this we need one surface in which every cell has neighbours, and one frame that holds the whole burn scar and its surroundings.
 
-**What is known.** So that a GIS can put the grid on the ground, the file stores metadata together with the numbers: the coordinates of the top left corner and the size of a cell [background reading]. In the open GDAL library, on which QGIS's raster tools run, the origin of the grid is the top left corner of the top left cell, and the cell size in the vertical direction is written with a minus sign: rows run downwards [1]. For joining files, GDAL has the virtual raster: a small text file in XML format that describes a raster assembled from other files [2].
+**What is known.** So that a GIS can put the grid on the ground, the file stores metadata together with the numbers: the coordinates of the top left corner and the size of a cell [GI]. In the open GDAL library, on which QGIS's raster tools run, the origin of the grid is the top left corner of the top left cell, and the cell size in the vertical direction is written with a minus sign: rows run downwards [1]. For joining files, GDAL has the virtual raster: a small text file in XML format that describes a raster assembled from other files [2].
 
 **The options.**
 
@@ -59,7 +59,7 @@ We read the `Information from provider` section:
 | `Origin` | 687159…, 4810125… | the origin of the grid: the top left corner |
 | `Pixel Size` | `2,-2` | 2 m to the right, 2 m down: rows run from top to bottom |
 
-Tails like `687159.0000030335` are how the number is stored in the file: three millionths of a millimetre, with no effect on the work. Below, in the `Coordinate Reference System (CRS)` section, it says `EPSG:3041 - ETRS89 / UTM zone 29N (N-E)`. This is the same projection as `EPSG:25829`, the one commonly used in Spain; in the EPSG registry they differ in the order of the axes – north first, then east. The sheets lay exactly in place in the project, so QGIS read them correctly.
+Tails like `687159.0000030335` are how the number is stored in the file: three thousandths of a millimetre, with no effect on the work. Below, in the `Coordinate Reference System (CRS)` section, it says `EPSG:3041 - ETRS89 / UTM zone 29N (N-E)`. This is the same projection as `EPSG:25829`, the one commonly used in Spain; in the EPSG registry they differ in the order of the axes – north first, then east. The sheets lay exactly in place in the project, so QGIS read them correctly.
 
 The `More information` section has the line `AREA_OR_POINT=Point`. It means that the height in a cell is the height of the point at the centre of the cell, not the average over its area [1]. The same section gives the sizes of reduced copies of the grid, 3468 × 2437 and smaller: QGIS draws these when we look at the sheet from far away.
 
@@ -67,7 +67,7 @@ If the `Band 1` section has `STATISTICS_…` lines, they were calculated by a pr
 
 QGIS shows the NoData code on the `Transparency` tab: in the `NoData Value` section, next to the `Use original source NoData value` box, it says −32767.
 
-![The metadata of sheet 0026-4 in a diagram: the origin is the top left corner (687159, 4810125), 6,937 columns and 4,875 rows of 2 m, the bottom right corner (701033, 4800375)](../../images/ch02-02-passport.svg)
+![The metadata of sheet 0026-4 in a diagram: the origin is the top left corner (687159, 4810125), 6,937 columns and 4,875 rows of 2 m, the bottom right corner (701033, 4800375). Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-02-passport.svg)
 
 **Check with arithmetic.** An engineer does not trust numbers until they agree with each other.
 
@@ -92,7 +92,7 @@ Both numbers match `Extent`. The origin, the cell size and the number of cells d
 
 **Check.** The `Identify Results` panel has two sheet blocks: `MDT02-ETRS89-HU29-0026-3-COB2` and `MDT02-ETRS89-HU29-0026-4-COB2`. Both have the same `Band 1`. Ours is 571.73 m. If your click landed in a neighbouring cell, the number will be slightly different, but it will be the same on the two sheets. The sheets were cut from one elevation model, and the seam is only in the colouring.
 
-The scale matters here. Remember the reduced copies of the grid we saw on the `Information` tab? If the map is shown small, `Identify Features` reads the number from them, and each sheet has its own copies. Then the two sheets will show different heights, even though the grids themselves are the same. At the scale `1:2000` a cell is larger than a point on the screen, and QGIS reads the number from the grid itself.
+The scale matters here. Let us recall the reduced copies of the grid we saw on the `Information` tab. If the map is shown small, `Identify Features` reads the number from them, and each sheet has its own copies. Then the two sheets will show different heights, even though the grids themselves are the same. At the scale `1:2000` a cell is larger than a point on the screen, and QGIS reads the number from the grid itself.
 
 ### Step 3. We join the sheets with a virtual raster
 
@@ -103,7 +103,7 @@ The scale matters here. Remember the reduced copies of the grid we saw on the `I
 - The four sheet layers: `MDT02-ETRS89-HU29-0026-3-COB2`, `MDT02-ETRS89-HU29-0026-4-COB2`, `MDT02-ETRS89-HU29-0050-1-COB2`, `MDT02-ETRS89-HU29-0050-2-COB2`.
 
 1. Menu `Processing` → `Toolbox`. With keys: macOS – `Cmd+Alt+T`; Windows and Linux – `Ctrl+Alt+T`.
-2. In the search field at the top of the `Processing Toolbox` panel we type `virtual`. In the group `GDAL` → `Raster miscellaneous` we open `Build virtual raster` with a double click. The window `Raster Miscellaneous - Build Virtual Raster` opens.
+2. In the search field at the top of the `Processing Toolbox` panel we type `virtual`. In the group `GDAL` → `Raster miscellaneous` we open `Build virtual raster` with a double click [4]. The window `Raster Miscellaneous - Build Virtual Raster` opens.
 3. `Input layers`: we click `…` to the right of the field. In the list of layers we tick the four layers `MDT02-ETRS89-HU29-…-COB2`, and only those. We click `OK`. The field now says `4 input(s) selected`.
 4. `Resolution`: we leave `Average`. All the sheets have the same cell, 2 m, so the average cell size is the same 2 m.
 5. `Place each input file into a separate band`: not ticked. If you tick it, you get not one surface but four layers of numbers stacked on top of each other.
@@ -127,7 +127,7 @@ Width  = (701309 - 673663) / 2 = 13823
 Height = (4810125 - 4790759) / 2 = 9683
 ```
 
-It matches. The file `work/mdt02_bustantigo.vrt` weighs about 3 KB. Open it in any text editor: inside are four `<SourceFilename>` lines with the paths to the sheets.
+It matches. The file `work/mdt02_bustantigo.vrt` weighs about 3 KB. We open it in any text editor: inside are four `<SourceFilename>` lines with the paths to the sheets.
 
 ### Step 4. We cut the working window along the grid
 
@@ -140,7 +140,7 @@ It matches. The file `work/mdt02_bustantigo.vrt` weighs about 3 KB. Open it in a
 - Cell borders: the origin of the grid is 687159, 4810125, the cell size 2 m. So the cell borders run along odd metres: …, 685997, 685999, 686001, …
 - Window: x from 685999 to 690999, y from 4798899 to 4804899. This is the burn scar rectangle pushed out by about a kilometre on each side, with its edges on cell borders: 5,000 m = 2,500 cells, 6,000 m = 3,000 cells.
 
-1. In the `Processing Toolbox` search field we type `clip raster`. In the group `GDAL` → `Raster extraction` we open `Clip raster by extent` with a double click. The window `Raster Extraction - Clip Raster by Extent` opens.
+1. In the `Processing Toolbox` search field we type `clip raster`. In the group `GDAL` → `Raster extraction` we open `Clip raster by extent` with a double click [5]. The window `Raster Extraction - Clip Raster by Extent` opens.
 2. `Input layer`: we choose `mdt02_bustantigo [EPSG:3041]` in the list.
 3. `Clipping extent`: we click in the field, delete what is written there and type exactly `685999,690999,4798899,4804899 [EPSG:32629]`. The order of the numbers: x left, x right, y bottom, y top. In square brackets is the system in which the numbers are written: our project's system.
 4. `Override the projection for the output file`: not ticked.
@@ -151,7 +151,7 @@ It matches. The file `work/mdt02_bustantigo.vrt` weighs about 3 KB. Open it in a
 
 On macOS, QGIS may save the file as `dem_2m_window.tiff.tif`. This is a quirk of saving in QGIS on macOS. The file is fine, and the layer in the `Layers` panel is called `dem_2m_window`, like ours. In the book we write file names with a single `.tif`.
 
-![The working window: the 2026 burn scar, the rectangle around it and the 5 × 6 km window with a margin of 1,008 to 1,098 m on each side; the edges of the window run along cell borders – along odd metres](../../images/ch02-02-window.svg)
+![The working window: the 2026 burn scar, the rectangle around it and the 5 × 6 km window with a margin of 1,008 to 1,098 m on each side; the edges of the window run along cell borders – along odd metres. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; burn outline © European Union, EFFIS](../../images/ch02-02-window.svg)
 
 **Check.** Right-click the layer `dem_2m_window` → `Properties…` → `Information` tab:
 
@@ -163,14 +163,14 @@ On macOS, QGIS may save the file as `dem_2m_window.tiff.tif`. This is a quirk of
 
 On the map the burn scar outline lies entirely inside the window, with a strip of slope around it.
 
-![QGIS: the working terrain window dem_2m_window under the outline of the 2026 burn scar – one grey scale, no seams; the sheets and the virtual raster are hidden](../../images/ch02-02-window-map.jpg)
+![QGIS: the working terrain window dem_2m_window under the outline of the 2026 burn scar – one grey scale, no seams; the sheets and the virtual raster are hidden. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; burn outline © European Union, EFFIS](../../images/ch02-02-window-map.jpg)
 
 ### Step 5. We write it down
 
 We untick the layer `mdt02_bustantigo`: from now on we work with the window. We open `bustantigo/log.txt` and add at the end:
 
 ```
-## 2.2 Raster inside — <today's date>
+## Raster inside — <today's date>
 - passport of sheet 0026-4: 6937 x 4875 cells, pixel 2 m, Float32, NoData -32767, EPSG:3041 (ETRS89 / UTM 29N, N-E), AREA_OR_POINT=Point
 - check: 687159 + 6937 * 2 = 701033; 4810125 - 4875 * 2 = 4800375
 - overlap 0026-3 / 0026-4 at 687340, 4802000: same height on both sheets
@@ -270,7 +270,7 @@ Open the metadata of your own sheet and check it with arithmetic: the origin plu
 1. Check the metadata of sheet 0050-2: the origin of the grid is 687415, 4800869; `Width` is 6947, `Height` is 4875. What are the right and bottom edges of the sheet?
 
    :::{dropdown} Answer
-   X right = 687415 + 6947 · 2 = 701309; y bottom = 4800869 − 4875 · 2 = 4791119. These are also the right and bottom edges of the virtual raster: sheet 0050-2 is the south-eastern one.
+   X right = 687415 + 6947 · 2 = 701309; y bottom = 4800869 − 4875 · 2 = 4791119. 701309 is the right edge of the virtual raster: sheet 0050-2 is the easternmost. Its bottom edge, 4791119, lies above the bottom edge of the raster, 4790759: that one comes from sheet 0050-1, which reaches 360 m further south.
    :::
 
 2. (On areas in hectares.) What is the area of the working window, and how many times larger is it than the 700.18 ha burn scar?
@@ -303,7 +303,7 @@ Open the metadata of your own sheet and check it with arithmetic: the origin plu
 
 ## Sources
 
-Background reading: QGIS Documentation. A Gentle Introduction to GIS, 6. Raster Data (6.3 Georeferencing). <https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/raster_data.html> – accessed 8 December 2026.
+Background reading [GI]: QGIS Documentation. A Gentle Introduction to GIS, 6. Raster Data (6.3 Georeferencing). <https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/raster_data.html> – accessed 8 December 2026.
 
 1. GDAL. Raster Data Model: geotransform (grid origin, cell size), `AREA_OR_POINT`. <https://gdal.org/en/stable/user/raster_data_model.html> – accessed 8 December 2026.
 2. GDAL. VRT – GDAL Virtual Format. <https://gdal.org/en/stable/drivers/raster/vrt.html> – accessed 8 December 2026.

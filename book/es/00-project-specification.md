@@ -6,7 +6,7 @@ title: "Especificación técnica del proyecto"
 
 Antes de cualquier proyecto de ingeniería se escribe una especificación técnica: qué hacemos, para quién, con qué datos, por qué camino y cómo sabremos que el resultado es correcto. Esta es la nuestra. La redactamos antes de empezar el trabajo, después de estudiar cómo hicieron otros investigaciones parecidas: artículos científicos sobre los incendios y sobre lo que crece después, guías para comprobar mapas, descripciones de datos abiertos. Todavía no hemos calculado nada. Muchos de los métodos que aparecen aquí los conocemos, de momento, solo de nombre; cada uno lo veremos desde cero cuando lleguemos a él.
 
-La especificación está escrita de antemano a propósito. Si se dice de antemano qué significará cada resultado, después no se puede ajustar en silencio la conclusión a lo que uno querría. Por eso la versión completa de este plan está en el repositorio abierto del proyecto [1], y antes de empezar a etiquetar las imágenes la registraremos en el registro abierto de planes científicos OSF, donde la fecha y el texto quedan fijados para siempre. Si hay que cambiar el plan, el cambio se anota al lado, con fecha y motivo.
+La especificación está escrita de antemano a propósito. Si se dice de antemano qué significará cada resultado, después no se puede ajustar en silencio la conclusión a lo que uno querría. Por eso la versión completa de este plan está en el repositorio abierto del proyecto [1], y el 7 de diciembre de 2026, antes de empezar a etiquetar las imágenes, la registramos en el registro abierto de planes científicos OSF: https://doi.org/10.17605/OSF.IO/7MDUA. Allí la fecha y el texto quedan fijados para siempre. Si hay que cambiar el plan, el cambio se anota al lado, con fecha y motivo.
 
 ## Para qué esta investigación
 
@@ -30,7 +30,7 @@ Pero antes de responder tenemos que asegurarnos de que sabemos encontrar lo quem
 
 El fuego quema la parte aérea del matorral. El tojo y el brezo rebrotan después del incendio desde las raíces que sobreviven y a partir de las semillas del suelo, así que después de un solo incendio el matorral debería volver en pocos años. Tres cosas pueden impedirlo. El ganado se come los brotes jóvenes justo después del incendio, y se queda la hierba. Los incendios llegan más a menudo de lo que tarda en crecer el matorral, y a la planta ya no le quedan fuerzas para rebrotar. La lluvia lava el suelo mientras la ladera está desnuda, y después no queda de dónde crecer. Si pesa más lo primero, veremos pasto. Si pesan más lo segundo y lo tercero, habrá más suelo desnudo con cada incendio.
 
-Lo que han visto otros: en un brezal de Galicia, el matorral volvió en cuatro años [3]; en los Pirineos, en unos quince años, y el fuego no convirtió el matorral en pradera [4], mientras que el desbroce recuperó la pradera mejor que el fuego [6]. Sobre el suelo desnudo los trabajos no se ponen de acuerdo: en un parque de Galicia aumentó donde los incendios se repetían [7]; en otros matorrales del noroeste de España, un segundo incendio no cambió nada [8]. Por eso anotamos de antemano: esperamos que el matorral vuelva en entre cuatro y quince años y que el fuego no deje pasto para mucho tiempo; sobre el suelo desnudo no esperamos nada. Cualquier desenlace será un resultado, también un honesto «con estos datos no se distingue».
+Lo que han visto otros: en un brezal de Galicia, el matorral volvió en cuatro años [3]; en los Pirineos, en unos quince años, y el fuego no convirtió el matorral en pradera [4], mientras que el desbroce recuperó la pradera mejor que el fuego [6]. Sobre el suelo desnudo los trabajos no se ponen de acuerdo: en un parque de Galicia aumentó donde los incendios se repetían [7]; en otros matorrales del noroeste de España, la frecuencia de los incendios explicaba las pérdidas de suelo peor que la severidad del fuego en el suelo [8]. Por eso anotamos de antemano: esperamos que el matorral vuelva en entre cuatro y quince años y que el fuego no deje pasto para mucho tiempo; sobre el suelo desnudo no esperamos nada. Cualquier desenlace será un resultado, también un honesto «con estos datos no se distingue».
 
 ## Cómo comparar con honestidad
 
@@ -94,18 +94,18 @@ El libro sigue al trabajo. Primero, lo que un ingeniero ya sabe hacer: encontrar
 
 ## Fuentes
 
-1. Repositorio del proyecto: plan de la investigación (`research/analysis-plan.md`, versión 2 del 6 de diciembre de 2026) y decisiones (`research/decisions.md`). <https://github.com/ElviraGD-lab/field-to-code-remote-sensing/tree/main/research>
+1. Repositorio del proyecto: plan de la investigación (`research/analysis-plan.md`, versión 2.1 del 7 de diciembre de 2026, registrada en OSF: https://doi.org/10.17605/OSF.IO/7MDUA) y decisiones (`research/decisions.md`). <https://github.com/ElviraGD-lab/field-to-code-remote-sensing/tree/main/research>
 2. Principado de Asturias. Plan anual de prevención, vigilancia y extinción de incendios forestales, campaña 2025–2026 (datos de 2024). <https://www.asturias.es/documents/4911212/4919383/Plan+anual+de+prevencion+vigilancia+extincion+25-26.pdf/d9f28045-072d-ddcb-17c7-6be7e2c17519>
-3. Fernández C. et al. 2016. Effect of fuel treatments and backfiring on the recovery of an obligate seeder-dominated heathland. *Forest Systems*.
-4. Mora J. L. et al. 2022. Fire does not transform shrublands of *Echinospartum horridum* into grasslands in the Pyrenees. *Journal of Environmental Management*.
-5. Huerta S. et al. 2022. Resilience of Mediterranean communities to fire depends on burn severity and type of ecosystem. *Fire Ecology*.
-6. Alados C. L. et al. 2019. Clearing vs. burning for restoring Pyrenean grasslands after shrub encroachment. *Cuadernos de Investigación Geográfica*.
-7. García-Redondo C. et al. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science*.
-8. Fernández C. 2022. Soil fire severity is more relevant than fire frequency in shrublands of NW Spain. *Journal of Environmental Management*.
-9. González Díaz J. A. et al. 2018. Dynamics of rural landscapes in marginal areas of northern Spain. *Land Degradation and Development*.
+3. Fernández C., Vega J. A. 2016. Effect of fuel treatments and backfiring on the recovery of an obligate seeder-dominated heathland. *Forest Systems* 25(3): eSC12. https://doi.org/10.5424/fs/2016253-09119
+4. Mora J. L., Badía-Villas D., Gómez D. 2022. Fire does not transform shrublands of *Echinospartum horridum* (Vahl) Rothm. into grasslands in the Pyrenees: development of community structure and nutritive value after single prescribed burns. *Journal of Environmental Management* 315: 115125. https://doi.org/10.1016/j.jenvman.2022.115125
+5. Huerta S., Marcos E., Fernández-García V., Calvo L. 2022. Resilience of Mediterranean communities to fire depends on burn severity and type of ecosystem. *Fire Ecology* 18: 28. https://doi.org/10.1186/s42408-022-00156-1
+6. Alados C. L. et al. 2019. Clearing vs. burning for restoring Pyrenean grasslands after shrub encroachment. *Cuadernos de Investigación Geográfica* 45(2): 441–468. https://doi.org/10.18172/cig.3589
+7. García-Redondo C., Díaz-Raviña M., Regos A. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science* 14: 13103. https://doi.org/10.3389/sjss.2024.13103
+8. Fernández C. 2023. Soil fire severity is more relevant than fire frequency in explaining soil, carbon and nitrogen losses and vegetation recovery after wildfire in NW Spain. *Journal of Environmental Management* 327: 116876. https://doi.org/10.1016/j.jenvman.2022.116876
+9. González Díaz J. A. et al. 2019. Dynamics of rural landscapes in marginal areas of northern Spain: past, present, and future. *Land Degradation & Development* 30(2): 141–150. https://doi.org/10.1002/ldr.3201
 10. Instituto Geográfico Nacional. PNOA-LiDAR. <https://pnoa.ign.es/>
 11. EFFIS. Data and services: cómo se elabora la base de zonas quemadas. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services>
-12. Parks S. A., Dillon G. K., Miller C. 2014. A new metric for quantifying burn severity: the relativized burn ratio. *Remote Sensing* 6(3): 1827–1844.
+12. Parks S. A., Dillon G. K., Miller C. 2014. A new metric for quantifying burn severity: the relativized burn ratio. *Remote Sensing* 6(3): 1827–1844. https://doi.org/10.3390/rs6031827
 13. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57.
 14. U.S. Geological Survey. Landsat missions. <https://www.usgs.gov/landsat-missions>
 15. Bayle A. et al. 2019. Improved mapping of mountain shrublands using the Sentinel-2 red-edge band. *Remote Sensing*.

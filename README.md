@@ -4,7 +4,7 @@
 
 Learn remote sensing the way an engineer works: start with a real question about real fires, make a plan, choose the data and the method, check every result, and finish with an answer you can defend.
 
-Book 2 of the *From Field to Code* series. Written in Spanish and English.
+Book 2 of the *From Field to Code* series. Written in Spanish and English, with a Russian edition.
 
 **Read the book:** https://elviragd-lab.github.io/field-to-code-remote-sensing/
 

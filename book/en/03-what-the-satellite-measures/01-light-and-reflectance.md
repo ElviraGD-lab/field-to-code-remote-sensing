@@ -177,7 +177,7 @@ In LibreOffice: `View` → `Freeze Cells` → `Freeze First Row`.
 
 ![The table of six curves: wavelength in µm and the reflectance of six surfaces, three decimal places](../../images/ch03-01-table.jpg)
 
-**Check.** Scroll down the table: row 1 with the column names stays at the top.
+**Check.** We scroll down the table: row 1 with the column names stays at the top.
 
 ### Step 7. The chart
 
@@ -199,7 +199,7 @@ In Excel for Windows: the `Insert` tab → the icon `Insert Scatter (X, Y) or Bu
 
 ![Our chart in Excel: six curves from the USGS library from 0.35 to 2.5 µm. The gaps are the deleted channels of the field curves](../../images/ch03-01-chart.jpg)
 
-**Check.** The X axis shows wavelength in µm, the Y axis reflectance, the share of incoming light from 0 to 1 (0.85 means the surface reflects 85% of the light). Six lines, with names in the legend below the chart. The `oak_leaf_fresh` line rises sharply around 0.7 µm. `chamise_bush`, `burned_surface` and `marsh_water` have gaps around 1.4 and 1.9 µm. The colours of the lines in your Excel may differ: the program chooses them.
+**Check.** The X axis shows wavelength in µm, the Y axis reflectance, the share of incoming light from 0 to 1 (0.85 means the surface reflects 85% of the light). Six lines, with names in the legend below the chart. The `oak_leaf_fresh` line rises sharply around 0.7 µm. `chamise_bush`, `burned_surface` and `marsh_water` have their widest gaps around 1.4 and 1.9 µm; there are narrow ones too, for example around 0.76 µm in the bush and the water, and a cut after 2.4 µm. The colours of the lines in your Excel may differ: the program chooses them.
 
 ### Step 8. We save
 
@@ -228,9 +228,9 @@ On the sheet `Sheet1` we type the address in the `Name Box` and press `Return`, 
 
 ![Row 485 of our table: 0.833 µm (NIR). The leaf reflects 0.847, the bush 0.254, dry grass 0.308, dry mud 0.533, the burn scar 0.039, water 0.025](../../images/ch03-01-row-485.jpg)
 
-![How to read the curve of a leaf: 1 – the green peak (0.18), 2 – the dip in red (0.10), 3 – the red edge, 4 – the plateau in NIR (0.85), 5 and 6 – the dips in SWIR where the water in the leaf absorbs (0.24 and 0.11)](../../images/ch03-01-read-a-curve.svg)
+![How to read the curve of a leaf: 1 – the green peak (0.18), 2 – the dip in red (0.10), 3 – the red edge, 4 – the plateau in NIR (0.85), 5 and 6 – the dips in SWIR where the water in the leaf absorbs (0.24 and 0.11). Curves: USGS Spectral Library v7 (Kokaly et al. 2017)](../../images/ch03-01-read-a-curve.svg)
 
-**Check.** Find the same places on your own chart: the rise around 0.7 µm, the plateau around 0.85, the dips at 1.45 and 1.94 µm.
+**Check.** We find the same places on our own chart: the rise around 0.7 µm, the plateau around 0.85, the dips at 1.45 and 1.94 µm.
 
 ### Step 10. Three places in the spectrum for all six
 
@@ -275,7 +275,7 @@ We round to hundredths:
 We open `bustantigo/log.txt` and add at the end:
 
 ```
-## 3.1 Light, wavelength, reflectance — <today's date>
+## Light, wavelength, reflectance — <today's date>
 - USGS Spectral Library v7 ASCIIdata_splib07a.zip (CC0) -> data/usgs_splib07_<date>/
 - work/spectra_usgs.xlsx: Sheet1 = wavelength_um + 6 curves (2151 rows, 0.350-2.500 um); spectra_chart = chart
 - deleted channels -1.23E+34 cleared: 980 replacements
@@ -312,7 +312,7 @@ And the main thing for the whole book: all of this is reflected sunlight. These 
 
 ## Worth knowing
 
-The gaps in the field curves – around 1.4 and 1.9 µm – are where the water vapour in the air absorbs almost all the sunlight [1]. The satellite cannot see the ground there. The designers of Sentinel-2 put this to use: one of the satellite's bands is placed precisely in such a gap, at about 1.374 µm. Light reflected by the ground does not reach it, so if something reflects strongly in this band, it must be a high cloud above the water vapour – a cirrus cloud [10].
+The widest gaps in the field curves – around 1.4 and 1.9 µm – are where the water vapour in the air absorbs almost all the sunlight [1]. The satellite cannot see the ground there. The designers of Sentinel-2 put this to use: one of the satellite's bands is placed precisely in such a gap, at about 1.374 µm. Light reflected by the ground does not reach it, so if something reflects strongly in this band, it must be a high cloud above the water vapour – a cirrus cloud [10].
 
 ## Programmer's tips
 
