@@ -199,7 +199,7 @@ Y = 4801954 m
 Открываем `log.txt` и пишем четыре строки. Дату и версию ставим свои; у нас получилось так:
 
 ```
-## 1.1 Workplace — 2026-12-01
+## Workplace — 2026-12-01
 - QGIS version: 4.4.0
 - Project: project_qgis/bustantigo.qgz, CRS EPSG:32629
 - Centre of the 2026 burn: X = 688473, Y = 4801954
