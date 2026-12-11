@@ -239,7 +239,7 @@ area($geometry) / 10000
 In `log.txt` we add:
 
 ```
-## 1.2 One fire in open sources — <today's date>
+## One fire in open sources — <today's date>
 - EFFIS burnt areas, effis_layer.zip downloaded <date>, data/effis_<date>/
 - Fire 294223: work/effis_294223.gpkg, EPSG:32629, 1 polygon, no holes
 - 700 ha   | EFFIS | MODIS + Sentinel-2, band thresholds + visual check, whole hectares | record updated 2026-04-09
@@ -284,7 +284,7 @@ The takeaway is simple: even with the most reliable source it is worth reading b
 
 - **The description first, then the data.** `readme.txt`, metadata, the description of the fields. Five minutes of reading, and you know what the data cannot do before you have built conclusions on them.
 - **The field type decides everything.** In EFFIS even the area is stored as text. Adding the two texts "700" and "86" is not the same as adding two numbers. Before a calculation, look at the field type: `Properties…` → `Fields`. In an expression, text can be turned into a number with the function `to_real("AREA_HA")`.
-- **Double quotes for a field, single quotes for a value.** Mix them up and QGIS will look for a field named `294223`, find nothing and not report an error.
+- **Double quotes for a field, single quotes for a value.** Put the value in double quotes, `"294223"`, and QGIS will look for a field with that name and report an error: `Field '294223' not found`. Put the field in single quotes, `'id'`, and QGIS will compare the word id with the number, select nothing and say nothing.
 - **A large layer is only for selecting.** We selected what we needed, saved it separately and removed the large layer from the project. The map stays fast and the project light.
 - **A file's fingerprint.** To prove in a month that you have the same file, write down its checksum. Terminal on macOS: `shasum -a 256 effis_layer.zip`. Windows, PowerShell: `Get-FileHash effis_layer.zip`. Linux: `sha256sum effis_layer.zip`. Your copy will have a different checksum from ours: the database is updated every day.
 

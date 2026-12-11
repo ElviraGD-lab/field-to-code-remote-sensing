@@ -37,6 +37,7 @@ Abre el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el panel `Layers`,
 - **Un valor justo en el límite.** ¿Dónde va una pendiente de exactamente 15°, en la primera clase o en la segunda? Cogemos una sola regla para todas las tablas: el límite inferior entra en la clase, y el superior, no. 15° ya es la segunda clase. Comprobación: la regla se elige en la ventana de la herramienta, la misma para las dos tablas.
 - **El norte, a los dos lados del cero.** La clase norte va de 315° a 360° y de 0° a 45°. En la tabla son dos filas con el mismo código. Comprobación: la tabla de orientación tiene cinco filas, no cuatro.
 - **El «llano» lo decide la pendiente, no la orientación.** Un sitio suave tiene orientación, pero para el plan no importa: una ladera de menos de 5° es de la clase «llano», mire hacia donde mire. Comprobación: un paso aparte con la calculadora.
+- **Terreno totalmente llano.** Donde la pendiente es exactamente 0°, la celda no tiene dirección y GDAL pone en la orientación «sin datos» (−9999). La calculadora, si una entrada es «sin datos», da «sin datos» y no la clase 5. Comprobación: las sumas de celdas por pendiente y por orientación bajo la zona quemada deben coincidir; a nosotros nos coinciden, no hay celdas así.
 - **El código «sin datos».** Si «sin datos» coincide con el código de una clase, la clase desaparece. Las clases van de 1 a 5; «sin datos» es 0.
 - **Una celda en el borde del perímetro.** Una celda entra entera en el recuento o no entra. Por eso la superficie por celdas es cercana a la del perímetro, pero no tiene por qué coincidir hasta las centésimas. Comprobación: compararemos la suma de las celdas bajo la zona quemada con la superficie del perímetro.
 - **Los perímetros groseros de EFFIS.** Los trozos por último incendio están hechos con los perímetros de EFFIS. Es un primer vistazo, no las clases de la investigación: la verdadera historia de incendios de la ladera la construiremos más adelante con imágenes Landsat. Comprobación: así lo escribimos en las conclusiones.
@@ -132,7 +133,7 @@ Cómo se lee la fórmula. `(B>=5)` vale 1 donde la pendiente es de 5° o más, y
 
 Ha aparecido la capa `aspect_class_2m_window`: las clases de orientación. Bajo la zona quemada se ve lo que leímos en el sombreado: una cuerda de sur a norte y laderas orientadas al oeste y al este.
 
-![QGIS: las clases de orientación en tonos de gris bajo el perímetro de la zona quemada de 2026](../../images/ch02-04-aspect-classes.jpg)
+![QGIS: las clases de orientación en tonos de gris bajo el perímetro de la zona quemada de 2026. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; perímetro © European Union, EFFIS](../../images/ch02-04-aspect-classes.jpg)
 
 **Comprobación.** Volvemos a nuestra celda, aquella con la que calculamos a mano la pendiente y la orientación: pendiente de 26,0°, orientación de 230,4°. En el campo `Coordinate` escribimos `688474,4801954`, Enter; en el campo `Scale`, `1:2000`, Enter. `Identify Features` → clic en el centro del mapa. `slope_class_2m_window` tiene `2` en `Band 1` (de 15° a 30°), y `aspect_class_2m_window`, `4` (oeste, de 225° a 315°). Así tiene que ser.
 
@@ -210,16 +211,16 @@ Después dividimos cada número entre la suma de su fila y obtenemos las proporc
 | sin incendios de EFFIS desde 2016 | 24,5 % | 25,4 % | 23,3 % | 26,3 % | 0,4 % |
 | toda la zona quemada | 25,4 % | 20,9 % | 18,3 % | 34,7 % | 0,7 % |
 
-![El relieve bajo la zona quemada de 2026 según su último incendio anterior: proporciones de las clases de pendiente y de orientación para 2017, 2022–2023, «sin incendios de EFFIS desde 2016» y toda la zona quemada](../../images/ch02-04-terrain-by-class.svg)
+![El relieve bajo la zona quemada de 2026 según su último incendio anterior: proporciones de las clases de pendiente y de orientación para 2017, 2022–2023, «sin incendios de EFFIS desde 2016» y toda la zona quemada. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; perímetro © European Union, EFFIS](../../images/ch02-04-terrain-by-class.svg)
 
-**Comprobación.** Suma todas las celdas de un mismo relieve, por ejemplo `slope_1` + `slope_2` + `slope_3` de las cinco filas. A nosotros nos salen 1750560 celdas × 4 m² = 7002240 m² = 700,22 ha. En la misma tabla, en el campo `area_utm_ha`, están las superficies de los trozos según sus perímetros; su suma es 700,23 ha. La diferencia de una centésima de hectárea son las celdas del borde del perímetro, que entran en el recuento enteras o no entran.
+**Comprobación.** Sumamos todas las celdas de un mismo relieve, por ejemplo `slope_1` + `slope_2` + `slope_3` de las cinco filas. A nosotros nos salen 1750560 celdas × 4 m² = 7002240 m² = 700,22 ha. En la misma tabla, en el campo `area_utm_ha`, están las superficies de los trozos según sus perímetros; su suma es 700,23 ha. La diferencia de una centésima de hectárea son las celdas del borde del perímetro, que entran en el recuento enteras o no entran.
 
 ### Paso 6. Lo anotamos
 
 Abrimos `bustantigo/log.txt` y añadimos al final:
 
 ```
-## 2.4 Terrain under the burn — <today's date>
+## Terrain under the burn — <today's date>
 - classes from the research plan; rule min <= value < max; no data = 0; Byte
 - work/slope_class_2m_window.tif: 1 = below 15, 2 = 15-30, 3 = above 30 deg
 - work/aspect_class_2m_window.tif: 1 N, 2 E, 3 S, 4 W, 5 flat (slope below 5 deg); GDAL calc A*(B>=5)+5*(B<5)

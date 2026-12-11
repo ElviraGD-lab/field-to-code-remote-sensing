@@ -199,7 +199,7 @@ De ahí sale un ajuste importante:
 Abrimos `log.txt` y escribimos cuatro líneas. La fecha y la versión son las tuyas; a nosotros nos ha quedado así:
 
 ```
-## 1.1 Workplace — 2026-12-01
+## Workplace — 2026-12-01
 - QGIS version: 4.4.0
 - Project: project_qgis/bustantigo.qgz, CRS EPSG:32629
 - Centre of the 2026 burn: X = 688473, Y = 4801954

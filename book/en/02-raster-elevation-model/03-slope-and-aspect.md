@@ -65,7 +65,7 @@ west = 844.19 + 2 * 843.44 + 842.90 = 3373.97
 east - west = 6.02 m
 ```
 
-Why do we divide by 16? Each sum contains "four heights" (1 + 2 + 1), and between the eastern and western columns there are 4 m: two steps of 2 m. So for every metre to the east the ground rises by 6.02 / (4 · 4) = 0.376 m.
+To get the rise per metre, we divide the difference by 16. Why by 16? Each sum contains "four heights" (1 + 2 + 1), and between the eastern and western columns there are 4 m: two steps of 2 m. So for every metre to the east the ground rises by 6.02 / (4 · 4) = 0.376 m.
 
 **2. How much the ground rises to the north.** The same for the northern and southern rows:
 
@@ -77,7 +77,7 @@ north - south = 4.96 m
 
 For every metre to the north the ground rises by 4.96 / 16 = 0.310 m.
 
-![Nine cells around one: on the left, the difference between the eastern and western columns; on the right, between the northern and southern rows; the middle cells are weighted twice as much as the corner ones, and the central cell does not enter the calculation](../../images/ch02-03-nine-cells.svg)
+![Nine cells around one: on the left, the difference between the eastern and western columns; on the right, between the northern and southern rows; the middle cells are weighted twice as much as the corner ones, and the central cell does not enter the calculation. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-03-nine-cells.svg)
 
 **3. Slope.** The steepest rise runs neither exactly east nor exactly north, but between them. Its steepness is given by Pythagoras' theorem:
 
@@ -90,9 +90,9 @@ This is the slope a surveyor knows: 0.488 is the rise per metre of horizontal di
 
 **4. Aspect.** The rise runs east and north, that is, north-east. Its azimuth is arctan(0.376 / 0.310) = 50.5° from north, clockwise. The slope faces the opposite way – where the ground falls: 50.5° + 180° = 230.5°, south-west.
 
-![On the left, slope: a rise of 0.488 m per 1 m of horizontal distance, an angle of 26.0°; on the right, aspect in plan: the rise towards azimuth 50.5°, the fall and the aspect at 230.5°, south-west; azimuth is measured from north, clockwise](../../images/ch02-03-slope-aspect.svg)
+![On the left, slope: a rise of 0.488 m per 1 m of horizontal distance, an angle of 26.0°; on the right, aspect in plan: the rise towards azimuth 50.5°, the fall and the aspect at 230.5°, south-west; azimuth is measured from north, clockwise. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-03-slope-aspect.svg)
 
-**Check.** Remember what we noticed when we first looked at this table: the height rises to the east and north, and the slope faces south-west. The calculation says the same, only as a number.
+**Check.** Let us recall what we noticed when we first looked at this table: the height rises to the east and north, and the slope faces south-west. The calculation says the same, only as a number.
 
 ### Step 2. The slope layer
 
@@ -140,7 +140,7 @@ The layer `slope_2m_window` has appeared in the `Layers` panel. It is grey: the 
 6. `Aspect`: `…` → `Save to File…` → `bustantigo/work/`, name `aspect_2m_window.tif` → `Save`.
 7. `Open output file after running algorithm` is ticked. `Run`, then `Close`.
 
-The layer `aspect_2m_window` has appeared. Look at the slopes that face north: they are speckled black and white. This is not an error: 359° is drawn white and 1° black, although both directions are north.
+The layer `aspect_2m_window` has appeared. We look at the slopes that face north: they are speckled black and white. This is not an error: 359° is drawn white and 1° black, although both directions are north.
 
 ### Step 4. We check the tools against our calculation
 
@@ -162,7 +162,7 @@ The layer `aspect_2m_window` has appeared. Look at the slopes that face north: t
 | `slope_2m_window` | 25.998… | 26.0° |
 | `aspect_2m_window` | 230.438… | 230.5° |
 
-The tool and the paper agree to within hundredths of a degree. The small difference in aspect comes from our calculating with heights rounded to the centimetre.
+For slope the tool and the paper agree to within hundredths of a degree, for aspect to within tenths. The small difference in aspect comes from our calculating with heights rounded to the centimetre.
 
 ### Step 5. The hillshade
 
@@ -194,20 +194,20 @@ cos(i) = sin(45) * cos(26.0) + cos(45) * sin(26.0) * cos(315 - 230.4)
 hillshade = 1 + 254 * 0.6647 = 169.8, rounded to 170
 ```
 
-Click with `Identify Features` at the same point at a scale of `1:2000`: the layer `hillshade_2m_window` shows `170` in `Band 1`.
+We click with `Identify Features` at the same point at a scale of `1:2000`: the layer `hillshade_2m_window` shows `170` in `Band 1`.
 
-**Reading the hillshade.** Untick the layers `slope_2m_window`, `aspect_2m_window` and `dem_2m_window`: only the hillshade and the burn scar outline are visible. Drag `effis_294223` to the very top of the `Layers` panel if it is not there already. Right-click `effis_294223` → `Zoom to Layer(s)`.
+**Reading the hillshade.** We untick the layers `slope_2m_window`, `aspect_2m_window` and `dem_2m_window`: only the hillshade and the burn scar outline are visible. We drag `effis_294223` to the very top of the `Layers` panel if it is not there already. We right-click `effis_294223` → `Zoom to Layer(s)`.
 
 Now the slope reads like a relief model. The burn scar lies on a ridge that runs from south to north and descends towards the north. To the west and east it is flanked by two valleys that run off to the north. The western side of the ridge is light – it faces the light. The eastern side is dark – it is turned away from the light. The fire swept over both sides of the ridge, not just one. This is exactly why we compare burnt and unburnt within aspect classes: on this slope, places lit in completely different ways lie side by side.
 
-![QGIS: the hillshade under the outline of the 2026 burn scar – a ridge running from south to north, valleys to the west and east](../../images/ch02-03-hillshade-burn.jpg)
+![QGIS: the hillshade under the outline of the 2026 burn scar – a ridge running from south to north, valleys to the west and east. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; burn outline © European Union, EFFIS](../../images/ch02-03-hillshade-burn.jpg)
 
 ### Step 6. We write it down
 
 We open `bustantigo/log.txt` and add at the end:
 
 ```
-## 2.3 Slope and aspect — <today's date>
+## Slope and aspect — <today's date>
 - by hand, 9 cells around 688474, 4801954 (Horn): east-west 6.02 m, north-south 4.96 m -> 0.376 and 0.310 m per m
 - slope 26.0 deg, aspect 230.5 deg (south-west)
 - GDAL Slope (Horn, degrees): work/slope_2m_window.tif; at 688474, 4801954: 26.00

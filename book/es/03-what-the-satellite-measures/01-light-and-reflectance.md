@@ -177,7 +177,7 @@ En LibreOffice: `View` → `Freeze Cells` → `Freeze First Row`.
 
 ![La tabla de las seis curvas: longitud de onda en µm y reflectancia de seis superficies, con tres decimales](../../images/ch03-01-table.jpg)
 
-**Comprobación.** Desplázate hacia abajo por la tabla: la fila 1, con los nombres de las columnas, se queda arriba.
+**Comprobación.** Nos desplazamos hacia abajo por la tabla: la fila 1, con los nombres de las columnas, se queda arriba.
 
 ### Paso 7. El gráfico
 
@@ -199,7 +199,7 @@ En Excel para Windows: pestaña `Insert` → icono `Insert Scatter (X, Y) or Bub
 
 ![Nuestro gráfico en Excel: seis curvas de la biblioteca del USGS de 0,35 a 2,5 µm. Los huecos son las bandas eliminadas de las curvas de campo](../../images/ch03-01-chart.jpg)
 
-**Comprobación.** En el eje X, la longitud de onda en µm; en el eje Y, la reflectancia, la fracción de la luz incidente, de 0 a 1 (0,85 significa que la superficie refleja el 85 % de la luz). Seis líneas, con los nombres en la leyenda, bajo el gráfico. La línea `oak_leaf_fresh` sube bruscamente hacia 0,7 µm. `chamise_bush`, `burned_surface` y `marsh_water` tienen huecos hacia 1,4 y 1,9 µm. Los colores de las líneas en tu Excel pueden ser otros: los elige el programa.
+**Comprobación.** En el eje X, la longitud de onda en µm; en el eje Y, la reflectancia, la fracción de la luz incidente, de 0 a 1 (0,85 significa que la superficie refleja el 85 % de la luz). Seis líneas, con los nombres en la leyenda, bajo el gráfico. La línea `oak_leaf_fresh` sube bruscamente hacia 0,7 µm. `chamise_bush`, `burned_surface` y `marsh_water` tienen los huecos más anchos hacia 1,4 y 1,9 µm; también hay huecos estrechos, por ejemplo hacia 0,76 µm en el arbusto y el agua, y un corte después de 2,4 µm. Los colores de las líneas en tu Excel pueden ser otros: los elige el programa.
 
 ### Paso 8. Guardamos
 
@@ -228,9 +228,9 @@ En la hoja `Sheet1` escribimos la dirección en `Name Box` y `Return`, y miramos
 
 ![La fila 485 de nuestra tabla: 0,833 µm (NIR). La hoja refleja 0,847; el arbusto, 0,254; la hierba seca, 0,308; el limo seco, 0,533; la zona quemada, 0,039; el agua, 0,025](../../images/ch03-01-row-485.jpg)
 
-![Cómo leer la curva de la hoja: 1, pico verde (0,18); 2, valle en el red (0,10); 3, borde rojo; 4, meseta en el NIR (0,85); 5 y 6, valles en el SWIR, donde absorbe el agua de la hoja (0,24 y 0,11)](../../images/ch03-01-read-a-curve.svg)
+![Cómo leer la curva de la hoja: 1, pico verde (0,18); 2, valle en el red (0,10); 3, borde rojo; 4, meseta en el NIR (0,85); 5 y 6, valles en el SWIR, donde absorbe el agua de la hoja (0,24 y 0,11). Curvas: USGS Spectral Library v7 (Kokaly et al. 2017)](../../images/ch03-01-read-a-curve.svg)
 
-**Comprobación.** Busca los mismos puntos en tu gráfico: la subida hacia 0,7 µm, la meseta hacia 0,85 y los valles en 1,45 y 1,94 µm.
+**Comprobación.** Buscamos los mismos puntos en nuestro gráfico: la subida hacia 0,7 µm, la meseta hacia 0,85 y los valles en 1,45 y 1,94 µm.
 
 ### Paso 10. Tres puntos del espectro para las seis
 
@@ -275,7 +275,7 @@ Redondeamos a centésimas:
 Abrimos `bustantigo/log.txt` y añadimos al final:
 
 ```
-## 3.1 Light, wavelength, reflectance — <today's date>
+## Light, wavelength, reflectance — <today's date>
 - USGS Spectral Library v7 ASCIIdata_splib07a.zip (CC0) -> data/usgs_splib07_<date>/
 - work/spectra_usgs.xlsx: Sheet1 = wavelength_um + 6 curves (2151 rows, 0.350-2.500 um); spectra_chart = chart
 - deleted channels -1.23E+34 cleared: 980 replacements
@@ -312,7 +312,7 @@ Y lo principal para todo el libro: todo esto es luz solar reflejada. Estas curva
 
 ## Dato curioso
 
-Los huecos de las curvas de campo, hacia 1,4 y 1,9 µm, están donde el vapor de agua del aire absorbe casi toda la luz solar [1]. Ahí el satélite no ve el suelo. Los diseñadores de Sentinel-2 lo aprovecharon: una de las bandas del satélite está justo en una de esas franjas, hacia 1,374 µm. La luz reflejada por el suelo no llega hasta allí, así que, si en esa banda algo refleja mucho, es una nube alta, por encima del vapor de agua: un cirro (cirrus) [10].
+Los huecos más anchos de las curvas de campo, hacia 1,4 y 1,9 µm, están donde el vapor de agua del aire absorbe casi toda la luz solar [1]. Ahí el satélite no ve el suelo. Los diseñadores de Sentinel-2 lo aprovecharon: una de las bandas del satélite está justo en una de esas franjas, hacia 1,374 µm. La luz reflejada por el suelo no llega hasta allí, así que, si en esa banda algo refleja mucho, es una nube alta, por encima del vapor de agua: un cirro (cirrus) [10].
 
 ## Trucos de programador
 

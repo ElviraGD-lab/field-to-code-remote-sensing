@@ -6,7 +6,7 @@ title: "Project specification"
 
 Before any engineering project, a specification is written: what we are doing, for whom, from which data, by which route, and how we will know that the result is right. This is our specification. We wrote it before starting the work, after studying how others have carried out similar studies: scientific papers on fires and on what grows after them, guides to checking maps, descriptions of open data. We have not calculated anything yet. Many of the methods mentioned here we ourselves know only by name so far – we will take each one apart from scratch when we get to it.
 
-The specification was written in advance on purpose. If it is said beforehand what each result will mean, the conclusion cannot later be quietly adjusted to fit what we would like. So we have put the full version of this plan in the project's open repository [1], and before we start labelling images we will register it in OSF, an open registry of research plans, where the date and the text are fixed for good. If the plan has to change, we write the change next to it – with the date and the reason.
+The specification was written in advance on purpose. If it is said beforehand what each result will mean, the conclusion cannot later be quietly adjusted to fit what we would like. So we have put the full version of this plan in the project's open repository [1], and on 7 December 2026, before labelling any images, we registered it in OSF, an open registry of research plans: https://doi.org/10.17605/OSF.IO/7MDUA. There the date and the text are fixed for good. If the plan has to change, we write the change next to it – with the date and the reason.
 
 ## Why this study
 
@@ -30,7 +30,7 @@ But before answering, we have to make sure that we can find burnt ground in imag
 
 Fire burns the shrubs above ground. After a fire, gorse and heather grow back from surviving roots and from seeds in the soil, so after a single fire the shrubs should come back within a few years. Three things can prevent this. Livestock eat the young shoots straight after the fire – and grass is left. Fires come more often than the shrubs can grow – and the plants have nothing left to grow back from. Rain washes away the soil while the slope is bare – and there is nothing left to grow in. If the first is stronger, we will see pasture. If the second and third are, there will be more bare ground with every fire.
 
-What others have seen: in a heathland in Galicia the shrubs came back in four years [3]; in the Pyrenees in about fifteen years, and fire did not turn the shrubland into meadow [4], while clearing restored the meadow better than fire [6]. On bare ground the studies disagree: in one park in Galicia there was more of it where fires had been repeated [7], while in other shrublands of north-west Spain a second fire changed nothing [8]. So we write down in advance: we expect the shrubs to come back in four to fifteen years and fire not to leave pasture for long; about bare ground we expect nothing. Any outcome will be a result, including an honest "these data cannot tell".
+What others have seen: in a heathland in Galicia the shrubs came back in four years [3]; in the Pyrenees in about fifteen years, and fire did not turn the shrubland into meadow [4], while clearing restored the meadow better than fire [6]. On bare ground the studies disagree: in one park in Galicia there was more of it where fires had been repeated [7], while in other shrublands of north-west Spain the frequency of fires explained soil losses less well than the severity of the fire in the soil [8]. So we write down in advance: we expect the shrubs to come back in four to fifteen years and fire not to leave pasture for long; about bare ground we expect nothing. Any outcome will be a result, including an honest "these data cannot tell".
 
 ## How to compare fairly
 
@@ -94,18 +94,18 @@ The book follows the work. First, what an engineer can already do: find a fire i
 
 ## Sources
 
-1. Project repository: the research plan (`research/analysis-plan.md`, version 2 of 6 December 2026) and decisions (`research/decisions.md`). <https://github.com/ElviraGD-lab/field-to-code-remote-sensing/tree/main/research>
+1. Project repository: the research plan (`research/analysis-plan.md`, version 2.1 of 7 December 2026, registered in OSF: https://doi.org/10.17605/OSF.IO/7MDUA) and decisions (`research/decisions.md`). <https://github.com/ElviraGD-lab/field-to-code-remote-sensing/tree/main/research>
 2. Principado de Asturias. Plan anual de prevención, vigilancia y extinción de incendios forestales, campaña 2025–2026 (data for 2024). <https://www.asturias.es/documents/4911212/4919383/Plan+anual+de+prevencion+vigilancia+extincion+25-26.pdf/d9f28045-072d-ddcb-17c7-6be7e2c17519>
-3. Fernández C. et al. 2016. Effect of fuel treatments and backfiring on the recovery of an obligate seeder-dominated heathland. *Forest Systems*.
-4. Mora J. L. et al. 2022. Fire does not transform shrublands of *Echinospartum horridum* into grasslands in the Pyrenees. *Journal of Environmental Management*.
-5. Huerta S. et al. 2022. Resilience of Mediterranean communities to fire depends on burn severity and type of ecosystem. *Fire Ecology*.
-6. Alados C. L. et al. 2019. Clearing vs. burning for restoring Pyrenean grasslands after shrub encroachment. *Cuadernos de Investigación Geográfica*.
-7. García-Redondo C. et al. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science*.
-8. Fernández C. 2022. Soil fire severity is more relevant than fire frequency in shrublands of NW Spain. *Journal of Environmental Management*.
-9. González Díaz J. A. et al. 2018. Dynamics of rural landscapes in marginal areas of northern Spain. *Land Degradation and Development*.
+3. Fernández C., Vega J. A. 2016. Effect of fuel treatments and backfiring on the recovery of an obligate seeder-dominated heathland. *Forest Systems* 25(3): eSC12. https://doi.org/10.5424/fs/2016253-09119
+4. Mora J. L., Badía-Villas D., Gómez D. 2022. Fire does not transform shrublands of *Echinospartum horridum* (Vahl) Rothm. into grasslands in the Pyrenees: development of community structure and nutritive value after single prescribed burns. *Journal of Environmental Management* 315: 115125. https://doi.org/10.1016/j.jenvman.2022.115125
+5. Huerta S., Marcos E., Fernández-García V., Calvo L. 2022. Resilience of Mediterranean communities to fire depends on burn severity and type of ecosystem. *Fire Ecology* 18: 28. https://doi.org/10.1186/s42408-022-00156-1
+6. Alados C. L. et al. 2019. Clearing vs. burning for restoring Pyrenean grasslands after shrub encroachment. *Cuadernos de Investigación Geográfica* 45(2): 441–468. https://doi.org/10.18172/cig.3589
+7. García-Redondo C., Díaz-Raviña M., Regos A. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science* 14: 13103. https://doi.org/10.3389/sjss.2024.13103
+8. Fernández C. 2023. Soil fire severity is more relevant than fire frequency in explaining soil, carbon and nitrogen losses and vegetation recovery after wildfire in NW Spain. *Journal of Environmental Management* 327: 116876. https://doi.org/10.1016/j.jenvman.2022.116876
+9. González Díaz J. A. et al. 2019. Dynamics of rural landscapes in marginal areas of northern Spain: past, present, and future. *Land Degradation & Development* 30(2): 141–150. https://doi.org/10.1002/ldr.3201
 10. Instituto Geográfico Nacional. PNOA-LiDAR. <https://pnoa.ign.es/>
 11. EFFIS. Data and services: how the burnt areas database is compiled. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services>
-12. Parks S. A., Dillon G. K., Miller C. 2014. A new metric for quantifying burn severity: the relativized burn ratio. *Remote Sensing* 6(3): 1827–1844.
+12. Parks S. A., Dillon G. K., Miller C. 2014. A new metric for quantifying burn severity: the relativized burn ratio. *Remote Sensing* 6(3): 1827–1844. https://doi.org/10.3390/rs6031827
 13. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57.
 14. U.S. Geological Survey. Landsat missions. <https://www.usgs.gov/landsat-missions>
 15. Bayle A. et al. 2019. Improved mapping of mountain shrublands using the Sentinel-2 red-edge band. *Remote Sensing*.

@@ -95,7 +95,7 @@ We checked the PNOA years over the slope ourselves in the IGN service: for 2021,
 
 **Check.** The map shows an aerial photograph of the slope in natural colour: the dark green of the shrubs, light patches of rock and bare ground, paths. On top of it is the burn scar outline.
 
-![The PNOA 2023 aerial photograph and the outline of the 2026 burn scar, 1:40,000. PNOA 2023 CC-BY 4.0 scne.es](../../images/ch03-02-pnoa-burn.jpg)
+![The PNOA 2023 aerial photograph and the outline of the 2026 burn scar, 1:40,000. PNOA 2023 CC-BY 4.0 scne.es; burn outline © European Union, EFFIS](../../images/ch03-02-pnoa-burn.jpg)
 
 ### Step 2. A 10 m grid – Sentinel-2 pixels
 
@@ -144,7 +144,7 @@ By hand: 300 / 30 = 10 in a row, 10 rows, 10 × 10 = **100** squares.
 
 **Check.** The layer `grid_30m` has appeared in the list of layers. Both grids lie as one square inside the burn scar outline.
 
-![The grids in place – a 300 × 300 m square inside the burn scar, 1:20,000. PNOA 2023 CC-BY 4.0 scne.es](../../images/ch03-02-window-on-burn.jpg)
+![The grids in place – a 300 × 300 m square inside the burn scar, 1:20,000. PNOA 2023 CC-BY 4.0 scne.es; burn outline © European Union, EFFIS](../../images/ch03-02-window-on-burn.jpg)
 
 ### Step 4. We draw the grids as outlines only
 
@@ -213,7 +213,7 @@ We look at a blue square on the screen. It holds a bush, grass, a patch of rock,
 
 For Landsat all these bands are 30 m. Landsat also has a panchromatic band, B8 (0.50–0.68 µm, 15 m), and two bands in `TIR`: B10 (10.6–11.19 µm) and B11 (11.50–12.51 µm), acquired at 100 m [3]. Sentinel-2 has no bands in `TIR`.
 
-![Where Sentinel-2 (top) and Landsat 8–9 (bottom) measure, on the curves of the fresh oak leaf and the burn scar surface. The colour of a strip shows the pixel size of the band](../../images/ch03-02-bands.svg)
+![Where Sentinel-2 (top) and Landsat 8–9 (bottom) measure, on the curves of the fresh oak leaf and the burn scar surface. The colour of a strip shows the pixel size of the band. Curves: USGS Spectral Library v7 (Kokaly et al. 2017)](../../images/ch03-02-bands.svg)
 
 1. We find in the table the three places in the spectrum where we compared surfaces: `red`, 0.665 µm; `NIR`, 0.833 µm; `SWIR`, 2.203 µm.
 2. On the diagram we see in which of these three bands the leaf curve and the burn scar curve are farthest apart.
@@ -238,7 +238,7 @@ For Landsat all these bands are 30 m. Landsat also has a panchromatic band, B8 (
 We open `bustantigo/log.txt` and add at the end:
 
 ```
-## 3.2 Which sensor for which question — <today's date>
+## Which sensor for which question — <today's date>
 - PNOA 2023 (WMS https://www.ign.es/wms/pnoa-historico, layer PNOA2023), 25 cm, EPSG:32629
 - PNOA years over the burn: 2006, 2009, 2011, 2014, 2017, 2020, 2023
 - window 688600-688900, 4801800-4802100 (EPSG:32629), 300 x 300 m, inside the 2026 burn

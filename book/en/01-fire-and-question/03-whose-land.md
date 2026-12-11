@@ -254,7 +254,7 @@ The boundary runs through the burn scar for 4.34 km. Shifting it by one metre mo
 In `log.txt` we add:
 
 ```
-## 1.3 Whose land — <today's date>
+## Whose land — <today's date>
 - IDEAS WFS UnidadesAdministrativas, layer Concejos: 78 features, EPSG:25830
 - saved as data/ideas_<date>/ideas_concejos.gpkg (layer concejos)
 - Intersection effis_294223 x concejos: work/effis_294223_by_concejo.gpkg, EPSG:32629, 2 features

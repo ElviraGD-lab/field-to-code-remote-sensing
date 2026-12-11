@@ -37,6 +37,7 @@ Open the project `bustantigo/project_qgis/bustantigo.qgz`. In the `Layers` panel
 - **A value exactly on a boundary.** Where does a slope of exactly 15° go – into the first class or the second? We take one rule for all the tables: the lower boundary belongs to the class, the upper does not. 15° is already the second class. Check: we choose the rule in the tool window, the same one for both tables.
 - **North lies on both sides of zero.** The north class is from 315° to 360° and from 0° to 45°. In the table this is two rows with the same code. Check: the aspect table has five rows, not four.
 - **"Flat" is decided by slope, not aspect.** A gentle place has an aspect, but for the plan it does not matter: a slope under 5° is the "flat" class, whichever way it faces. Check: a separate step with the calculator.
+- **Perfectly flat ground.** Where the slope is exactly 0°, a cell has no direction, and GDAL writes "no data" (−9999) for its aspect. Where an input is "no data", the calculator returns "no data", not class 5. Check: the cell sums by slope and by aspect under the burn scar must match; ours do, so there are no such cells.
 - **The "no data" code.** If "no data" coincides with a class code, the class disappears. The classes are 1 to 5, "no data" is 0.
 - **A cell at the edge of an outline.** A cell either goes into the count whole or not at all. So the area by cells is close to the area of the outline but need not match it to the hundredth. Check: we compare the sum of cells under the burn scar with the area of the outline.
 - **Coarse EFFIS outlines.** The pieces by last fire were built from EFFIS outlines. This is a first look, not the classes of the study: we will build the real fire history of the slope later, from Landsat images. Check: we say so in the conclusions.
@@ -132,7 +133,7 @@ How to read the formula. `(B>=5)` is 1 where the slope is 5° or more, and 0 whe
 
 The layer `aspect_class_2m_window` has appeared – the aspect classes. Under the burn scar we see what we read from the hillshade: a ridge from south to north and slopes facing west and east.
 
-![QGIS: the aspect classes in shades of grey under the outline of the 2026 burn scar](../../images/ch02-04-aspect-classes.jpg)
+![QGIS: the aspect classes in shades of grey under the outline of the 2026 burn scar. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; burn outline © European Union, EFFIS](../../images/ch02-04-aspect-classes.jpg)
 
 **Check.** We go back to the cell for which we calculated slope and aspect by hand: slope 26.0°, aspect 230.4°. In the `Coordinate` field we type `688474,4801954`, Enter; in the `Scale` field, `1:2000`, Enter. `Identify Features` → a click in the centre of the map. `slope_class_2m_window` has `2` in `Band 1` (from 15° to 30°), and `aspect_class_2m_window` has `4` (west, from 225° to 315°). That is as it should be.
 
@@ -210,16 +211,16 @@ Then we divide each number by the total of its row and get the shares. This is w
 | no EFFIS fire since 2016 | 24.5% | 25.4% | 23.3% | 26.3% | 0.4% |
 | whole burn scar | 25.4% | 20.9% | 18.3% | 34.7% | 0.7% |
 
-![The terrain under the 2026 burn scar by the last fire before it: the shares of slope and aspect classes for 2017, 2022–2023, "no EFFIS fire since 2016" and the whole burn scar](../../images/ch02-04-terrain-by-class.svg)
+![The terrain under the 2026 burn scar by the last fire before it: the shares of slope and aspect classes for 2017, 2022–2023, "no EFFIS fire since 2016" and the whole burn scar. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; burn outline © European Union, EFFIS](../../images/ch02-04-terrain-by-class.svg)
 
-**Check.** Add up all the cells of one terrain property – for example, `slope_1` + `slope_2` + `slope_3` over all five rows. We get 1,750,560 cells × 4 m² = 7,002,240 m² = 700.22 ha. The same table has the field `area_utm_ha`, with the areas of the pieces from their outlines; their sum is 700.23 ha. The difference of a hundredth of a hectare comes from the cells at the edge of an outline, which are counted whole or not at all.
+**Check.** We add up all the cells of one terrain property – for example, `slope_1` + `slope_2` + `slope_3` over all five rows. We get 1,750,560 cells × 4 m² = 7,002,240 m² = 700.22 ha. The same table has the field `area_utm_ha`, with the areas of the pieces from their outlines; their sum is 700.23 ha. The difference of a hundredth of a hectare comes from the cells at the edge of an outline, which are counted whole or not at all.
 
 ### Step 6. We write it down
 
 We open `bustantigo/log.txt` and add at the end:
 
 ```
-## 2.4 Terrain under the burn — <today's date>
+## Terrain under the burn — <today's date>
 - classes from the research plan; rule min <= value < max; no data = 0; Byte
 - work/slope_class_2m_window.tif: 1 = below 15, 2 = 15-30, 3 = above 30 deg
 - work/aspect_class_2m_window.tif: 1 N, 2 E, 3 S, 4 W, 5 flat (slope below 5 deg); GDAL calc A*(B>=5)+5*(B<5)

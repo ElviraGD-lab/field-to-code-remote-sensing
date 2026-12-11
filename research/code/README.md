@@ -4,7 +4,7 @@ Scripts that recompute the numbers published in the book and in `../results/`.
 
 - One script per result. The script name, its inputs (as listed in `../data-register.md`) and its output file are written at the top of the script.
 - A script reads the original files and writes only to `../results/`.
-- Work done by hand in SNAP or QGIS in the lessons is repeated here by a script, as an independent second computation. If the two disagree, the difference is explained in `../decisions.md` before anything is published.
+- The published numbers come from the steps of the book, done in QGIS, SNAP and Copernicus Browser (rule 2 in `../README.md`). These scripts are checks of those steps on the same input files: if a script and the book disagree, the difference is found and explained in `../decisions.md` before anything is published.
 
 Scripts:
 

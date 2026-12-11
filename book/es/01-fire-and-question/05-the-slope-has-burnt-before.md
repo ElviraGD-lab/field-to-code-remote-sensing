@@ -247,7 +247,7 @@ Las capas temporales `last_2022_2023`, `rest_1`, `last_2017` y `no_fire_since_20
 En `log.txt` añadimos:
 
 ```
-## 1.5 The slope has burnt before — <today's date>
+## The slope has burnt before — <today's date>
 - EFFIS burnt areas, data/effis_<date>/effis_layer/modis.ba.poly.shp: 109555 features, first FIREDATE 2016-02-07
 - fires touching the 2026 burn: 10242 (2017-04-20), 11461 (2017-10-15), 201504 (2022-01-02), 214237 (2023-03-29)
 - last fire classes (Intersection / Difference, newest first): work/effis_294223_last_fire.gpkg, 5 pieces
@@ -280,7 +280,7 @@ Por eso los grupos de comparación los construiremos con nuestra propia historia
 
 ## Dato curioso
 
-Mira los meses de la tabla de incendios: abril, octubre, enero, marzo, y abril de 2026. Cuatro de los cinco incendios cayeron entre enero y abril, cuando la hierba nueva todavía no ha salido y la del año anterior está seca. Nuestra ladera vive con el mismo calendario que toda Asturias: aquí la época principal de incendios es el final del invierno y el comienzo de la primavera, febrero, marzo y la primera quincena de abril, cuando llueve poco y el viento es seco [5].
+Miramos los meses de la tabla de incendios: abril, octubre, enero, marzo, y abril de 2026. Cuatro de los cinco incendios cayeron entre enero y abril, cuando la hierba nueva todavía no ha salido y la del año anterior está seca. Nuestra ladera vive con el mismo calendario que toda Asturias: aquí la época principal de incendios va de enero a mediados de abril, cuando llueve poco y el viento es seco; un segundo pico, menor, va de julio a octubre [5].
 
 ## Trucos de programador
 

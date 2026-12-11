@@ -16,7 +16,7 @@ En el disco tenemos cuatro hojas del modelo del relieve MDT02: las altitudes del
 
 **Para qué lo necesita el proyecto.** Con el relieve calcularemos la pendiente y la orientación, y después las repartiremos en las clases del plan de la investigación, bajo la zona quemada y a su alrededor. Para eso hace falta una sola superficie en la que cada celda tenga vecinas, y un solo marco dentro del cual esté toda la zona quemada con sus alrededores.
 
-**Qué se sabe.** Para que un SIG coloque la malla sobre el terreno, junto con los números el fichero guarda una ficha: las coordenadas de la esquina superior izquierda y el tamaño de la celda [lectura de apoyo]. En la biblioteca abierta GDAL, con la que funcionan las herramientas ráster de QGIS, el origen de la malla es la esquina superior izquierda de la celda superior izquierda, y el tamaño de la celda en vertical se escribe con signo menos: las filas van hacia abajo [1]. Para juntar hojas, GDAL tiene el ráster virtual: un pequeño fichero de texto en formato XML que describe un ráster formado a partir de otros ficheros [2].
+**Qué se sabe.** Para que un SIG coloque la malla sobre el terreno, junto con los números el fichero guarda una ficha: las coordenadas de la esquina superior izquierda y el tamaño de la celda [GI]. En la biblioteca abierta GDAL, con la que funcionan las herramientas ráster de QGIS, el origen de la malla es la esquina superior izquierda de la celda superior izquierda, y el tamaño de la celda en vertical se escribe con signo menos: las filas van hacia abajo [1]. Para juntar hojas, GDAL tiene el ráster virtual: un pequeño fichero de texto en formato XML que describe un ráster formado a partir de otros ficheros [2].
 
 **Qué opciones hay.**
 
@@ -59,7 +59,7 @@ Leemos el apartado `Information from provider`:
 | `Origin` | 687159…, 4810125… | origen de la malla: la esquina superior izquierda |
 | `Pixel Size` | `2,-2` | 2 m hacia la derecha, 2 m hacia abajo: las filas van de arriba abajo |
 
-Las colas como `687159.0000030335` son la forma en que se guarda el número en el fichero: tres millonésimas de milímetro, sin efecto en el trabajo. Más abajo, en el apartado `Coordinate Reference System (CRS)`, pone `EPSG:3041 - ETRS89 / UTM zone 29N (N-E)`. Es la misma proyección que el `EPSG:25829`, el habitual en España; en el registro EPSG tienen distinto orden de ejes: primero el norte y después el este. Las hojas han caído exactamente en su sitio en el proyecto; por tanto, QGIS las ha leído bien.
+Las colas como `687159.0000030335` son la forma en que se guarda el número en el fichero: tres milésimas de milímetro, sin efecto en el trabajo. Más abajo, en el apartado `Coordinate Reference System (CRS)`, pone `EPSG:3041 - ETRS89 / UTM zone 29N (N-E)`. Es la misma proyección que el `EPSG:25829`, el habitual en España; en el registro EPSG tienen distinto orden de ejes: primero el norte y después el este. Las hojas han caído exactamente en su sitio en el proyecto; por tanto, QGIS las ha leído bien.
 
 En el apartado `More information` está la línea `AREA_OR_POINT=Point`. Significa que la altitud de la celda es la altitud del punto del centro de la celda, no la media de su superficie [1]. Ahí mismo están los tamaños de las copias reducidas de la malla, 3468 × 2437 y menores: son las que dibuja QGIS cuando miramos la hoja de lejos.
 
@@ -67,7 +67,7 @@ Si en el apartado `Band 1` hay líneas `STATISTICS_…`, las ha calculado un pro
 
 El código NoData QGIS lo muestra en la pestaña `Transparency`: en el apartado `NoData Value`, junto a la casilla `Use original source NoData value`, pone −32767.
 
-![La ficha de la hoja 0026-4 en un esquema: el origen de la malla es la esquina superior izquierda (687159, 4810125), 6937 columnas y 4875 filas de 2 m, y la esquina inferior derecha (701033, 4800375)](../../images/ch02-02-passport.svg)
+![La ficha de la hoja 0026-4 en un esquema: el origen de la malla es la esquina superior izquierda (687159, 4810125), 6937 columnas y 4875 filas de 2 m, y la esquina inferior derecha (701033, 4800375). Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-02-passport.svg)
 
 **Comprobación con aritmética.** Un ingeniero no se fía de los números hasta que cuadran entre sí.
 
@@ -92,7 +92,7 @@ Los dos números coinciden con `Extent`. El origen, el paso y el número de celd
 
 **Comprobación.** En el panel `Identify Results` hay dos bloques de hojas: `MDT02-ETRS89-HU29-0026-3-COB2` y `MDT02-ETRS89-HU29-0026-4-COB2`. En los dos, `Band 1` es igual. A nosotros nos sale 571,73 m. Si tu clic ha caído en la celda de al lado, el número será un poco distinto, pero en las dos hojas coincidirá. Las hojas están cortadas del mismo modelo del relieve, y la costura solo está en el coloreado.
 
-Aquí la escala importa. ¿Recuerdas las copias reducidas de la malla que vimos en la pestaña `Information`? Si el mapa se muestra en pequeño, `Identify Features` lee el número de ellas, y cada hoja tiene sus propias copias. Entonces las dos hojas darán altitudes distintas, aunque las mallas coincidan. A escala `1:2000` la celda es más grande que un punto de la pantalla, y QGIS lee el número de la propia malla.
+Aquí la escala importa. Recordemos las copias reducidas de la malla que vimos en la pestaña `Information`. Si el mapa se muestra en pequeño, `Identify Features` lee el número de ellas, y cada hoja tiene sus propias copias. Entonces las dos hojas darán altitudes distintas, aunque las mallas coincidan. A escala `1:2000` la celda es más grande que un punto de la pantalla, y QGIS lee el número de la propia malla.
 
 ### Paso 3. Juntamos las hojas con un ráster virtual
 
@@ -103,7 +103,7 @@ Aquí la escala importa. ¿Recuerdas las copias reducidas de la malla que vimos 
 - Las cuatro capas de las hojas: `MDT02-ETRS89-HU29-0026-3-COB2`, `MDT02-ETRS89-HU29-0026-4-COB2`, `MDT02-ETRS89-HU29-0050-1-COB2`, `MDT02-ETRS89-HU29-0050-2-COB2`.
 
 1. Menú `Processing` → `Toolbox`. Con teclas: macOS, `Cmd+Alt+T`; Windows y Linux, `Ctrl+Alt+T`.
-2. En el campo de búsqueda de la parte superior del panel `Processing Toolbox` escribimos `virtual`. En el grupo `GDAL` → `Raster miscellaneous` abrimos con doble clic `Build virtual raster`. Se abre la ventana `Raster Miscellaneous - Build Virtual Raster`.
+2. En el campo de búsqueda de la parte superior del panel `Processing Toolbox` escribimos `virtual`. En el grupo `GDAL` → `Raster miscellaneous` abrimos con doble clic `Build virtual raster` [4]. Se abre la ventana `Raster Miscellaneous - Build Virtual Raster`.
 3. `Input layers`: pulsamos `…` a la derecha del campo. En la lista de capas marcamos las cuatro capas `MDT02-ETRS89-HU29-…-COB2`, y solo esas. Pulsamos `OK`. En el campo pone ahora `4 input(s) selected`.
 4. `Resolution`: dejamos `Average`. Todas las hojas tienen la misma celda, de 2 m, así que el tamaño medio de celda son los mismos 2 m.
 5. `Place each input file into a separate band`: sin marcar. Si se marca, no sale una superficie, sino cuatro capas de números una encima de otra.
@@ -127,7 +127,7 @@ Width  = (701309 - 673663) / 2 = 13823
 Height = (4810125 - 4790759) / 2 = 9683
 ```
 
-Cuadra. El fichero `work/mdt02_bustantigo.vrt` pesa unos 3 KB. Ábrelo con cualquier editor de texto: dentro hay cuatro líneas `<SourceFilename>` con las rutas de las hojas.
+Cuadra. El fichero `work/mdt02_bustantigo.vrt` pesa unos 3 KB. Lo abrimos con cualquier editor de texto: dentro hay cuatro líneas `<SourceFilename>` con las rutas de las hojas.
 
 ### Paso 4. Recortamos la ventana de trabajo por la malla
 
@@ -140,7 +140,7 @@ Cuadra. El fichero `work/mdt02_bustantigo.vrt` pesa unos 3 KB. Ábrelo con cualq
 - Límites de celda: el origen de la malla es 687159, 4810125, y el paso, 2 m. Por tanto, los límites de celda van por metros impares: …, 685997, 685999, 686001, …
 - Ventana: x de 685999 a 690999, y de 4798899 a 4804899. Es el rectángulo de la zona quemada ampliado alrededor de un kilómetro por cada lado, con los bordes sobre límites de celda: 5000 m = 2500 celdas, 6000 m = 3000 celdas.
 
-1. En el campo de búsqueda de `Processing Toolbox` escribimos `clip raster`. En el grupo `GDAL` → `Raster extraction` abrimos con doble clic `Clip raster by extent`. Se abre la ventana `Raster Extraction - Clip Raster by Extent`.
+1. En el campo de búsqueda de `Processing Toolbox` escribimos `clip raster`. En el grupo `GDAL` → `Raster extraction` abrimos con doble clic `Clip raster by extent` [5]. Se abre la ventana `Raster Extraction - Clip Raster by Extent`.
 2. `Input layer`: elegimos en la lista `mdt02_bustantigo [EPSG:3041]`.
 3. `Clipping extent`: hacemos clic en el campo, borramos lo que hay escrito y escribimos exactamente `685999,690999,4798899,4804899 [EPSG:32629]`. El orden de los números: x izquierda, x derecha, y abajo, y arriba. Entre corchetes, el sistema en el que están escritos los números: el sistema de nuestro proyecto.
 4. `Override the projection for the output file`: sin marcar.
@@ -151,7 +151,7 @@ Cuadra. El fichero `work/mdt02_bustantigo.vrt` pesa unos 3 KB. Ábrelo con cualq
 
 En macOS, QGIS puede guardar el fichero con el nombre `dem_2m_window.tiff.tif`. Es una particularidad del guardado de QGIS en macOS. El fichero está bien, y la capa del panel `Layers` se llama `dem_2m_window`, como la nuestra. En el libro escribimos los nombres de fichero con un solo `.tif`.
 
-![La ventana de trabajo: la zona quemada de 2026, el rectángulo que la rodea y la ventana de 5 × 6 km con un margen de entre 1008 y 1098 m por cada lado; los bordes de la ventana van por límites de celda, por metros impares](../../images/ch02-02-window.svg)
+![La ventana de trabajo: la zona quemada de 2026, el rectángulo que la rodea y la ventana de 5 × 6 km con un margen de entre 1008 y 1098 m por cada lado; los bordes de la ventana van por límites de celda, por metros impares. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; perímetro © European Union, EFFIS](../../images/ch02-02-window.svg)
 
 **Comprobación.** Botón derecho en la capa `dem_2m_window` → `Properties…` → pestaña `Information`:
 
@@ -163,14 +163,14 @@ En macOS, QGIS puede guardar el fichero con el nombre `dem_2m_window.tiff.tif`. 
 
 En el mapa, el perímetro de la zona quemada está entero dentro de la ventana, con una franja de ladera alrededor.
 
-![QGIS: la ventana de trabajo del relieve dem_2m_window bajo el perímetro de la zona quemada de 2026, con una sola escala de grises y sin costuras; las hojas y el ráster virtual están ocultos](../../images/ch02-02-window-map.jpg)
+![QGIS: la ventana de trabajo del relieve dem_2m_window bajo el perímetro de la zona quemada de 2026, con una sola escala de grises y sin costuras; las hojas y el ráster virtual están ocultos. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; perímetro © European Union, EFFIS](../../images/ch02-02-window-map.jpg)
 
 ### Paso 5. Lo anotamos
 
 Desmarcamos la capa `mdt02_bustantigo`: a partir de ahora trabajamos con la ventana. Abrimos `bustantigo/log.txt` y añadimos al final:
 
 ```
-## 2.2 Raster inside — <today's date>
+## Raster inside — <today's date>
 - passport of sheet 0026-4: 6937 x 4875 cells, pixel 2 m, Float32, NoData -32767, EPSG:3041 (ETRS89 / UTM 29N, N-E), AREA_OR_POINT=Point
 - check: 687159 + 6937 * 2 = 701033; 4810125 - 4875 * 2 = 4800375
 - overlap 0026-3 / 0026-4 at 687340, 4802000: same height on both sheets
@@ -270,7 +270,7 @@ Abre la ficha de tu hoja y compruébala con aritmética: el origen más el núme
 1. Comprueba la ficha de la hoja 0050-2: origen de la malla, 687415, 4800869; `Width`, 6947; `Height`, 4875. ¿Cuáles son los bordes derecho e inferior de la hoja?
 
    :::{dropdown} Respuesta
-   X derecha = 687415 + 6947 · 2 = 701309; y abajo = 4800869 − 4875 · 2 = 4791119. Son precisamente los bordes derecho e inferior del ráster virtual: la hoja 0050-2 es la del sureste.
+   X derecha = 687415 + 6947 · 2 = 701309; y abajo = 4800869 − 4875 · 2 = 4791119. 701309 es el borde derecho del ráster virtual: la hoja 0050-2 es la que está más al este. Su borde inferior, 4791119, queda por encima del borde inferior del ráster, 4790759: ese lo da la hoja 0050-1, que baja 360 m más.
    :::
 
 2. (Sobre las superficies en hectáreas.) ¿Qué superficie tiene la ventana de trabajo y cuántas veces es mayor que la zona quemada de 700,18 ha?
@@ -303,7 +303,7 @@ Abre la ficha de tu hoja y compruébala con aritmética: el origen más el núme
 
 ## Fuentes
 
-Lectura de apoyo: QGIS Documentation. A Gentle Introduction to GIS, 6. Raster Data (6.3 Georeferencing). <https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/raster_data.html> — consultado el 8 de diciembre de 2026.
+Lectura de apoyo [GI]: QGIS Documentation. A Gentle Introduction to GIS, 6. Raster Data (6.3 Georeferencing). <https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/raster_data.html> — consultado el 8 de diciembre de 2026.
 
 1. GDAL. Raster Data Model: geotransform (origen de la malla, tamaño de la celda), `AREA_OR_POINT`. <https://gdal.org/en/stable/user/raster_data_model.html> — consultado el 8 de diciembre de 2026.
 2. GDAL. VRT — GDAL Virtual Format. <https://gdal.org/en/stable/drivers/raster/vrt.html> — consultado el 8 de diciembre de 2026.

@@ -16,7 +16,7 @@ Hasta ahora solo hemos trabajado con perímetros: la zona quemada del 6 de abril
 
 **Para qué lo necesita el proyecto.** Una ladera orientada al sol se ve más clara en la imagen que la misma ladera en sombra. Una ladera empinada pierde suelo más deprisa que una suave. Y la gente no quema en cualquier sitio, sino en ciertas laderas. Por eso, todo lo que vamos a comparar (lo quemado y lo no quemado, lo que ardió una vez y lo que ardió muchas) lo comparamos sobre un relieve parecido. Para eso, en cada punto necesitamos tres números: la altitud, la pendiente y la orientación, es decir, hacia dónde mira la ladera. La pendiente y la orientación se calculan a partir de las altitudes. Así que hoy necesitamos las altitudes del terreno de toda la ladera.
 
-**Qué se sabe.** Un ráster es una malla de cuadraditos iguales, las celdas, y en cada celda hay un número que describe su trocito de terreno [lectura de apoyo]. Para que un SIG coloque la malla en su sitio, junto con los números se guardan las coordenadas de la esquina superior izquierda y el tamaño de la celda [lectura de apoyo]. Si en las celdas está la altitud sobre el nivel del mar, a ese ráster se le llama modelo del relieve.
+**Qué se sabe.** Un ráster es una malla de cuadraditos iguales, las celdas, y en cada celda hay un número que describe su trocito de terreno [GI]. Para que un SIG coloque la malla en su sitio, junto con los números se guardan las coordenadas de la esquina superior izquierda y el tamaño de la celda [GI]. Si en las celdas está la altitud sobre el nivel del mar, a ese ráster se le llama modelo del relieve.
 
 En España, los modelos del relieve los hace el Instituto Geográfico Nacional a partir del escaneo láser aerotransportado del PNOA-LiDAR. El láser se refleja en todo lo que encuentra (copas, tejados, suelo), y después los puntos se separan en clases. Con los puntos de la clase «suelo» se construye el modelo del terreno desnudo, el MDT (modelo digital del terreno). Con el suelo junto con la vegetación y las construcciones, el modelo de superficies, el MDS (modelo digital de superficies) [2]. El país ya se ha escaneado con láser tres veces: la primera cobertura, en 2008–2015; la segunda, en 2015–2021; la tercera, en 2022–2025 [2].
 
@@ -37,7 +37,7 @@ Cada hoja del MDT02 tiene dos variantes: en la proyección UTM de su huso, con l
 
 **Cómo encontrar las hojas.** El CNIG distribuye el modelo por trozos, por hojas del mapa MTN25 [1]. El catálogo sabe buscar una hoja por su número, por municipio, por un punto y por un fichero con un perímetro [3]. Nuestra zona quemada ha caído en la esquina donde se juntan cuatro hojas: la búsqueda por punto encontraría una de ellas, y la búsqueda por municipio, además, todas las hojas sobrantes de los dos concejos. Por eso preguntaremos al catálogo con nuestro propio perímetro: el catálogo devolverá todas las hojas que toca la zona quemada, y solo esas. Este método funciona con cualquier zona.
 
-![Las cuatro hojas del MDT02 y la zona quemada de 2026 en sus coordenadas reales: la zona quemada está en la junta de las hojas 0026-3, 0026-4, 0050-1 y 0050-2; las hojas vecinas se solapan un poco.](../../images/ch02-01-sheets-burn.svg)
+![Las cuatro hojas del MDT02 y la zona quemada de 2026 en sus coordenadas reales: la zona quemada está en la junta de las hojas 0026-3, 0026-4, 0050-1 y 0050-2; las hojas vecinas se solapan un poco. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; perímetro © European Union, EFFIS](../../images/ch02-01-sheets-burn.svg)
 
 **Qué nos puede engañar y cómo nos daremos cuenta.**
 
@@ -67,7 +67,7 @@ Cada hoja del MDT02 tiene dos variantes: en la proyección UTM de su huso, con l
 | fila 3 | 842,90 | 843,70 | 844,43 | 845,17 |
 | fila 4 | 842,30 | 843,20 | 843,84 | 844,63 |
 
-![La misma tabla como malla: el origen de la malla es la esquina superior izquierda (x0, y0), el paso es de 2 m, las columnas van hacia el este y las filas hacia el sur; el punto azul es el centro de la celda de la fila 2, columna 1. Cuanto más alto el terreno, más clara la celda.](../../images/ch02-01-raster-grid.svg)
+![La misma tabla como malla: el origen de la malla es la esquina superior izquierda (x0, y0), el paso es de 2 m, las columnas van hacia el este y las filas hacia el sur; el punto azul es el centro de la celda de la fila 2, columna 1. Cuanto más alto el terreno, más clara la celda. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-01-raster-grid.svg)
 
 Leemos la tabla pieza a pieza.
 
@@ -84,9 +84,9 @@ Leemos la tabla pieza a pieza.
 - **Sistema de coordenadas**: en qué están escritas esas x e y. Sin él, los números 688471 y 4801957 no significan nada. Con él, son metros en el huso 29 de la proyección UTM, el mismo huso que el de nuestro proyecto.
 - **NoData**: un número especial que se pone en una celda donde no hay medición. En el MDT02 es −32767. En nuestras cuatro hojas no hay celdas así: todas tienen altitud.
 
-Ahora mira la tabla con ojos de topógrafo. Hacia la derecha, hacia el este, la altitud sube entre 0,6 y 0,9 m de celda en celda. Hacia arriba, hacia el norte, entre 0,5 y 0,8 m. El terreno sube hacia el noreste; por tanto, aquí la ladera mira al suroeste. Cuánta pendiente tiene lo calcularemos con estos mismos números cuando lleguemos a la pendiente y la orientación.
+Ahora miramos la tabla con ojos de topógrafo. Hacia la derecha, hacia el este, la altitud sube entre 0,6 y 0,9 m de celda en celda. Hacia arriba, hacia el norte, entre 0,4 y 0,8 m. El terreno sube hacia el noreste; por tanto, aquí la ladera mira al suroeste. Cuánta pendiente tiene lo calcularemos con estos mismos números cuando lleguemos a la pendiente y la orientación.
 
-**Comprobación.** Calcula tú el centro de la celda de la fila 4, columna 4, y busca su altitud en la tabla. La respuesta está en el primer ejercicio, al final de la lección.
+**Comprobación.** Calculamos nosotros el centro de la celda de la fila 4, columna 4, y buscamos su altitud en la tabla. La respuesta está en el primer ejercicio, al final de la lección.
 
 Un fichero de modelo del relieve es una tabla igual, solo que grande. La hoja 0026-4 tiene 4875 filas y 6937 columnas: casi 34 millones de altitudes. En el fichero las acompaña una ficha: el origen de la malla, el paso, el sistema de coordenadas y el código NoData. La ficha la leeremos cuando juntemos las hojas en una sola capa de trabajo.
 
@@ -142,7 +142,7 @@ La web muestra una lista: `MDT02 - 2ª cobertura : 8 ficheros`.
 
 ![Respuesta del catálogo: ocho ficheros del MDT02, cuatro hojas en dos variantes, ETRS89-HU29 y WGS84, todas con fecha 2020](../../images/ch02-01-cnig-results.jpg)
 
-Leemos el nombre del fichero por partes: `MDT02`, modelo del terreno con paso de 2 m; `ETRS89-HU29`, la variante en proyección UTM, huso 29, o `WGS84`, la variante en grados; `0026-3`, el número de la hoja: la hoja 26 del mapa MTN50, más grande, y su cuarto, que es una hoja del MTN25; `COB2`, segunda cobertura. Los cuartos se cuentan como las líneas de un texto: 1, noroeste; 2, noreste; 3, suroeste; 4, sureste. Nuestra zona quemada ha caído donde los cuartos del sur de la hoja 26 se juntan con los cuartos del norte de la hoja 50. La columna `Fecha` es el año de los datos de la hoja: 2020.
+Leemos el nombre del fichero por partes: `MDT02`, modelo del terreno con paso de 2 m; `ETRS89-HU29`, la variante en proyección UTM, huso 29, o `WGS84`, la variante en grados; `0026-3`, el número de la hoja: la hoja 26 del mapa MTN50 (cuatro veces mayor que una hoja del MTN25) y su cuarto, que es una hoja del MTN25; `COB2`, segunda cobertura. Los cuartos se cuentan como las líneas de un texto: 1, noroeste; 2, noreste; 3, suroeste; 4, sureste. Nuestra zona quemada ha caído donde los cuartos del sur de la hoja 26 se juntan con los cuartos del norte de la hoja 50. La columna `Fecha` es el año de los datos de la hoja: 2020.
 
 **Comprobación.** En la lista hay ocho ficheros: cuatro hojas, cada una con dos variantes.
 
@@ -202,7 +202,7 @@ En la lista del catálogo la extensión está en mayúsculas, `.TIF`. En nuestro
 3. En el campo `Raster dataset(s)` pulsamos `…`, abrimos la carpeta `bustantigo/data/mdt02_<date>/` y seleccionamos los cuatro ficheros: macOS, `Cmd+A`; Windows y Linux, `Ctrl+A`. Pulsamos `Open`.
 4. Pulsamos `Add` y después `Close`.
 
-En el panel `Layers` han aparecido cuatro capas con los nombres de los ficheros, por ejemplo `MDT02-ETRS89-HU29-0026-4-COB2`. Cada una está dibujada en tonos de gris: cuanto más alto el terreno, más claro. Arrastra la capa `effis_294223` al principio del panel `Layers` para que el perímetro de la zona quemada se vea encima de las hojas.
+En el panel `Layers` han aparecido cuatro capas con los nombres de los ficheros, por ejemplo `MDT02-ETRS89-HU29-0026-4-COB2`. Cada una está dibujada en tonos de gris: cuanto más alto el terreno, más claro. Arrastramos la capa `effis_294223` al principio del panel `Layers` para que el perímetro de la zona quemada se vea encima de las hojas.
 
 Las hojas salen con tonos distintos, y las juntas entre ellas se notan. No es un error de los datos: QGIS estira la escala de grises de cada hoja según las altitudes de esa misma hoja. El color es solo la forma de mostrar. Los datos son los números de las celdas.
 
@@ -210,7 +210,7 @@ Ahora leemos un número. Activamos la herramienta `Identify Features`: el botón
 
 A nosotros el clic nos ha caído en el punto x = 688790, y = 4801894: altitud 988,55 m, columna 815, fila 4115 de la hoja 0026-4. Lo comprobamos con la misma regla que en papel: el número de la celda es la distancia desde la esquina de la hoja dividida entre el paso. La esquina superior izquierda de la hoja 0026-4 es x = 687159, y = 4810125. Columna: (688790 − 687159) / 2 = 815,5, la celda 815; fila: (4810125 − 4801894) / 2 = 4115,5, la celda 4115. El medio indica que el punto está en el centro de la celda. La regla es la misma que en papel.
 
-![QGIS: cuatro hojas del MDT02 bajo el perímetro de la zona quemada; cada hoja está coloreada según sus propias altitudes, por eso en las uniones se ven franjas](../../images/ch02-01-qgis-sheets.jpg)
+![QGIS: cuatro hojas del MDT02 bajo el perímetro de la zona quemada; cada hoja está coloreada según sus propias altitudes, por eso en las uniones se ven franjas. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; perímetro © European Union, EFFIS](../../images/ch02-01-qgis-sheets.jpg)
 
 **Comprobación.**
 
@@ -227,7 +227,7 @@ Si haces clic junto a la junta de dos hojas, la altitud la muestran las dos: las
 Abrimos `bustantigo/log.txt` y añadimos al final:
 
 ```
-## 2.1 Raster and terrain model — <today's date>
+## Raster and terrain model — <today's date>
 - MDT02 2nd coverage (CNIG): ground model, 2 m grid, LiDAR data 2020, ETRS89 / UTM zone 29N, heights in metres above sea level
 - search by outline: work/effis_294223_wgs84.geojson (EPSG:4326) -> 8 files = 4 sheets x 2 variants
 - downloaded to data/mdt02_<date>/: 0026-3, 0026-4, 0050-1, 0050-2 (variant ETRS89-HU29)
@@ -367,7 +367,7 @@ Fuera de España, el modelo del relieve lo da el servicio cartográfico nacional
 
 ## Fuentes
 
-Lectura de apoyo: QGIS Documentation. A Gentle Introduction to GIS, 6. Raster Data (6.1 Overview, 6.3 Georeferencing, 6.5 Spatial Resolution). <https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/raster_data.html> — consultado el 8 de diciembre de 2026.
+Lectura de apoyo [GI]: QGIS Documentation. A Gentle Introduction to GIS, 6. Raster Data (6.1 Overview, 6.3 Georeferencing, 6.5 Spatial Resolution). <https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/raster_data.html> — consultado el 8 de diciembre de 2026.
 
 1. CNIG. Centro de Descargas. MDT02 – 2ª cobertura: descripción, sistema de coordenadas, unidad de distribución, licencia y leyenda. <https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-terreno-mdt02-segunda-cobertura> — consultado el 8 de diciembre de 2026.
 2. CNIG. Centro de Descargas. Modelos Digitales de Elevaciones: nubes de puntos LiDAR de las tres coberturas, modelos del terreno y de superficies, productos derivados. <https://centrodedescargas.cnig.es/CentroDescargas/modelos-digitales-elevaciones> — consultado el 8 de diciembre de 2026.
