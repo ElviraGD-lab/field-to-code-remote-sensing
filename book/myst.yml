@@ -50,6 +50,7 @@ project:
           children:
             - file: es/03-what-the-satellite-measures/01-light-and-reflectance.md
             - file: es/03-what-the-satellite-measures/02-which-sensor.md
+            - file: es/03-what-the-satellite-measures/03-atmosphere-and-levels.md
     - title: English
       children:
         - file: en/index.md
@@ -73,6 +74,7 @@ project:
           children:
             - file: en/03-what-the-satellite-measures/01-light-and-reflectance.md
             - file: en/03-what-the-satellite-measures/02-which-sensor.md
+            - file: en/03-what-the-satellite-measures/03-atmosphere-and-levels.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -96,6 +98,7 @@ project:
           children:
             - file: ru/03-what-the-satellite-measures/01-light-and-reflectance.md
             - file: ru/03-what-the-satellite-measures/02-which-sensor.md
+            - file: ru/03-what-the-satellite-measures/03-atmosphere-and-levels.md
 site:
   template: book-theme
   options:
