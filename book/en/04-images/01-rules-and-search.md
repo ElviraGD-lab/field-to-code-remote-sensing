@@ -1,5 +1,7 @@
 ---
 title: "4.1 Selection rules and the search"
+site:
+  hide_footer_links: true
 ---
 
 ## Where we are
