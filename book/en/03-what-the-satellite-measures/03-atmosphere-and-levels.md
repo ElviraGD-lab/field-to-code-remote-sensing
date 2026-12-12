@@ -1,7 +1,5 @@
 ---
 title: "3.3 The atmosphere and processing levels"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we are
@@ -13,7 +11,7 @@ We know how differently a leaf, grass, bare ground and a burn scar reflect light
 - A Copernicus Data Space account and our first image in Copernicus Browser: the burn scar near Bustantigo on 10 April 2026, four days after the fire.
 - The same image at two processing levels, L1C and L2A, side by side on one screen.
 - The reflectance of a patch of the burn scar at both levels, in every Sentinel-2 band.
-- The comparability rule: the rule by which, from now on, we will choose images for the burn scar map and for the history of the slope. We write it in `log.txt`.
+- The image comparability rule: the rule by which, from now on, we will choose images for the burn scar map and for the history of the slope. We write it in `log.txt`.
 
 ## Before we start
 
@@ -156,7 +154,7 @@ For the exact window we read both products pixel by pixel: 900 pixels of 10 m, 2
 
 **Check.** At L2A the reflectance in `SWIR`, 2.202 µm (0.168), is higher than in `NIR`, 0.833 µm (0.091), almost twice as high. This is how a burn scar behaves on the USGS curve. At L1C the difference is smaller (0.125 and 0.080): the air blurs the signature of the burn scar.
 
-### Step 7. We write down the comparability rule
+### Step 7. We write down the image comparability rule
 
 We open `bustantigo/log.txt` and add at the end:
 
@@ -182,7 +180,7 @@ The air changes the numbers in every band, and in different ways.
 - **In `NIR` and `SWIR`, L1C is darker than L2A.** Part of the light is absorbed by the air, and part never reached the slope, which is turned away from the sun; Sen2Cor corrected both.
 - **The burn scar signature is sharper on L2A.** The ratio `SWIR` / `NIR` is 0.168 / 0.091 ≈ 1.9 for L2A and 0.125 / 0.080 ≈ 1.6 for L1C. It is precisely on this difference that we will build the burn scar map.
 
-**The comparability rule** – the result of the lesson for the project:
+**The image comparability rule** – the result of the lesson for the project:
 
 1. We compare dates only at level L2A, surface reflectance.
 2. All images are processed by the same program, Sen2Cor.
@@ -292,7 +290,7 @@ Find your own slope, field or forest in Copernicus Browser on a clear day and co
 | File | Where |
 |---|---|
 | Copernicus Data Space account | email and password – kept by you |
-| the entry for this lesson and the comparability rule | `bustantigo/log.txt` |
+| the entry for this lesson and the image comparability rule | `bustantigo/log.txt` |
 
 ## Sources
 

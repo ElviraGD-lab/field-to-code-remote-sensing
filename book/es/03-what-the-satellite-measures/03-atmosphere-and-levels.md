@@ -1,7 +1,5 @@
 ---
 title: "3.3 La atmósfera y los niveles de procesamiento"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde estamos

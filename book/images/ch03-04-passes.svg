@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="1000" height="380" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">Passes in which VIIRS saw fire on the slope, 6-7 April 2026 (49 points, 9 passes)</text>
+<line x1="120" y1="250" x2="950" y2="250" stroke="#333333"/>
+<line x1="120.0" y1="250" x2="120.0" y2="256" stroke="#333333"/>
+<text x="120.0" y="274" text-anchor="middle" fill="#333333">22:00</text>
+<text x="120.0" y="296" text-anchor="middle" fill="#777777">00:00</text>
+<line x1="223.8" y1="250" x2="223.8" y2="256" stroke="#333333"/>
+<text x="223.8" y="274" text-anchor="middle" fill="#333333">02:00</text>
+<text x="223.8" y="296" text-anchor="middle" fill="#777777">04:00</text>
+<line x1="327.5" y1="250" x2="327.5" y2="256" stroke="#333333"/>
+<text x="327.5" y="274" text-anchor="middle" fill="#333333">06:00</text>
+<text x="327.5" y="296" text-anchor="middle" fill="#777777">08:00</text>
+<line x1="431.2" y1="250" x2="431.2" y2="256" stroke="#333333"/>
+<text x="431.2" y="274" text-anchor="middle" fill="#333333">10:00</text>
+<text x="431.2" y="296" text-anchor="middle" fill="#777777">12:00</text>
+<line x1="535.0" y1="250" x2="535.0" y2="256" stroke="#333333"/>
+<text x="535.0" y="274" text-anchor="middle" fill="#333333">14:00</text>
+<text x="535.0" y="296" text-anchor="middle" fill="#777777">16:00</text>
+<line x1="638.8" y1="250" x2="638.8" y2="256" stroke="#333333"/>
+<text x="638.8" y="274" text-anchor="middle" fill="#333333">18:00</text>
+<text x="638.8" y="296" text-anchor="middle" fill="#777777">20:00</text>
+<line x1="742.5" y1="250" x2="742.5" y2="256" stroke="#333333"/>
+<text x="742.5" y="274" text-anchor="middle" fill="#333333">22:00</text>
+<text x="742.5" y="296" text-anchor="middle" fill="#777777">00:00</text>
+<line x1="846.2" y1="250" x2="846.2" y2="256" stroke="#333333"/>
+<text x="846.2" y="274" text-anchor="middle" fill="#333333">02:00</text>
+<text x="846.2" y="296" text-anchor="middle" fill="#777777">04:00</text>
+<line x1="950.0" y1="250" x2="950.0" y2="256" stroke="#333333"/>
+<text x="950.0" y="274" text-anchor="middle" fill="#333333">06:00</text>
+<text x="950.0" y="296" text-anchor="middle" fill="#777777">08:00</text>
+<text x="50" y="274" fill="#333333">UTC</text>
+<text x="50" y="296" fill="#777777">local</text>
+<line x1="171.9" y1="50" x2="171.9" y2="250" stroke="#cccccc" stroke-dasharray="4 4"/>
+<text x="177.9" y="64" text-anchor="start" fill="#777777">6 April, 00:00 UTC</text>
+<line x1="794.4" y1="50" x2="794.4" y2="250" stroke="#cccccc" stroke-dasharray="4 4"/>
+<text x="788.4" y="64" text-anchor="end" fill="#777777">7 April, 00:00 UTC</text>
+<rect x="207.3" y="244.5" width="6" height="5.5" fill="#e67e22"/>
+<text x="210.3" y="238.5" text-anchor="middle" fill="#e67e22" font-weight="bold">1</text>
+<rect x="242.4" y="239.0" width="6" height="11.0" fill="#2c6fb7"/>
+<text x="238.4" y="233.0" text-anchor="end" fill="#2c6fb7" font-weight="bold">2</text>
+<rect x="251.0" y="239.0" width="6" height="11.0" fill="#e67e22"/>
+<text x="261.0" y="233.0" text-anchor="start" fill="#e67e22" font-weight="bold">2</text>
+<rect x="494.8" y="244.5" width="6" height="5.5" fill="#2c6fb7"/>
+<text x="490.8" y="238.5" text-anchor="end" fill="#2c6fb7" font-weight="bold">1</text>
+<rect x="503.5" y="228.0" width="6" height="22.0" fill="#e67e22"/>
+<text x="513.5" y="222.0" text-anchor="start" fill="#e67e22" font-weight="bold">4</text>
+<rect x="538.1" y="233.5" width="6" height="16.5" fill="#2c6fb7"/>
+<text x="534.1" y="227.5" text-anchor="end" fill="#2c6fb7" font-weight="bold">3</text>
+<rect x="547.1" y="239.0" width="6" height="11.0" fill="#e67e22"/>
+<text x="557.1" y="233.0" text-anchor="start" fill="#e67e22" font-weight="bold">2</text>
+<rect x="856.7" y="96.0" width="6" height="154.0" fill="#2c6fb7"/>
+<text x="852.7" y="90.0" text-anchor="end" fill="#2c6fb7" font-weight="bold">28</text>
+<rect x="865.3" y="217.0" width="6" height="33.0" fill="#e67e22"/>
+<text x="875.3" y="211.0" text-anchor="start" fill="#e67e22" font-weight="bold">6</text>
+<text x="231.5" y="320" text-anchor="middle" fill="#555555">night</text>
+<text x="523.3" y="320" text-anchor="middle" fill="#555555">day</text>
+<text x="864.4" y="320" text-anchor="middle" fill="#555555">night</text>
+<rect x="50" y="334" width="12" height="12" fill="#2c6fb7"/><text x="68" y="345">Suomi NPP</text>
+<rect x="170" y="334" width="12" height="12" fill="#e67e22"/><text x="188" y="345">NOAA-20</text>
+<text x="290" y="345" fill="#555555">bar height and number = fire points in the pass; local time = UTC + 2 h</text>
+<text x="50" y="368" fill="#555555">No fire points near the burn on any other day of 2026 in our files. Data: NASA FIRMS, VIIRS 375 m</text>
+</svg>

@@ -51,6 +51,10 @@ project:
             - file: es/03-what-the-satellite-measures/01-light-and-reflectance.md
             - file: es/03-what-the-satellite-measures/02-which-sensor.md
             - file: es/03-what-the-satellite-measures/03-atmosphere-and-levels.md
+            - file: es/03-what-the-satellite-measures/04-fire-from-orbit.md
+        - title: "4. Las imágenes"
+          children:
+            - file: es/04-images/01-rules-and-search.md
     - title: English
       children:
         - file: en/index.md
@@ -75,30 +79,10 @@ project:
             - file: en/03-what-the-satellite-measures/01-light-and-reflectance.md
             - file: en/03-what-the-satellite-measures/02-which-sensor.md
             - file: en/03-what-the-satellite-measures/03-atmosphere-and-levels.md
-    - title: Русский
-      children:
-        - file: ru/index.md
-        - file: ru/00-prologue.md
-        - file: ru/00-how-to-work.md
-        - file: ru/00-project-specification.md
-        - title: "1. Пожар и вопрос"
+            - file: en/03-what-the-satellite-measures/04-fire-from-orbit.md
+        - title: "4. Images"
           children:
-            - file: ru/01-fire-and-question/01-workplace.md
-            - file: ru/01-fire-and-question/02-one-fire-in-open-sources.md
-            - file: ru/01-fire-and-question/03-whose-land.md
-            - file: ru/01-fire-and-question/04-what-grew-before-fire.md
-            - file: ru/01-fire-and-question/05-the-slope-has-burnt-before.md
-        - title: "2. Растр: модель рельефа"
-          children:
-            - file: ru/02-raster-elevation-model/01-raster-and-terrain-model.md
-            - file: ru/02-raster-elevation-model/02-raster-inside.md
-            - file: ru/02-raster-elevation-model/03-slope-and-aspect.md
-            - file: ru/02-raster-elevation-model/04-terrain-under-burn.md
-        - title: "3. Что измеряет спутник"
-          children:
-            - file: ru/03-what-the-satellite-measures/01-light-and-reflectance.md
-            - file: ru/03-what-the-satellite-measures/02-which-sensor.md
-            - file: ru/03-what-the-satellite-measures/03-atmosphere-and-levels.md
+            - file: en/04-images/01-rules-and-search.md
 site:
   template: book-theme
   options:

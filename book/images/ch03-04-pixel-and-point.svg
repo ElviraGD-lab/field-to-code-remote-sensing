@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Helvetica, Arial, sans-serif" font-size="15">
+  <rect width="720" height="360" fill="#ffffff"/>
+  <text x="20" y="28" font-size="17" font-weight="bold">One VIIRS fire point = the centre of one 375 m pixel</text>
+  <g stroke="#999999" fill="none">
+    <rect x="60" y="60" width="120" height="120"/><rect x="180" y="60" width="120" height="120"/><rect x="300" y="60" width="120" height="120"/>
+    <rect x="60" y="180" width="120" height="120"/><rect x="300" y="180" width="120" height="120"/>
+  </g>
+  <rect x="180" y="180" width="120" height="120" fill="#ffe3d6" stroke="#c0392b" stroke-width="2.5"/>
+  <path d="M196 286 q10 -22 4 -34 q14 8 12 22 q8 -6 6 -16 q12 14 4 28 z" fill="#e67e22" stroke="#c0392b"/>
+  <circle cx="240" cy="240" r="6" fill="#c0392b"/>
+  <line x1="240" y1="240" x2="470" y2="150" stroke="#333333"/>
+  <text x="476" y="146">point in the file:</text>
+  <text x="476" y="166">centre of the pixel</text>
+  <line x1="212" y1="276" x2="470" y2="262" stroke="#333333"/>
+  <text x="476" y="258">the fire itself: somewhere</text>
+  <text x="476" y="278">inside the pixel, any size</text>
+  <line x1="180" y1="318" x2="300" y2="318" stroke="#333333"/><line x1="180" y1="312" x2="180" y2="324" stroke="#333333"/><line x1="300" y1="312" x2="300" y2="324" stroke="#333333"/>
+  <text x="207" y="340">375 m</text>
+  <text x="476" y="320" fill="#555555">so a point may lie a few hundred</text>
+  <text x="476" y="340" fill="#555555">metres away from the flames</text>
+</svg>
