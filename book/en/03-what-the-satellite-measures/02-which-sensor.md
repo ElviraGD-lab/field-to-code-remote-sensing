@@ -1,7 +1,5 @@
 ---
 title: "3.2 Which sensor for which question"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we are

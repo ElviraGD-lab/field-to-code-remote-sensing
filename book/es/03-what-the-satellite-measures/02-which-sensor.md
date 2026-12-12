@@ -1,7 +1,5 @@
 ---
 title: "3.2 Qué sensor para qué pregunta"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde estamos
