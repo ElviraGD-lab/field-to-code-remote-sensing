@@ -20,7 +20,7 @@ Open the project `bustantigo/project_qgis/bustantigo.qgz`. In the `Layers` panel
 
 ## Research
 
-**Why the project needs this.** The research plan wrote down the slope classes before any calculation. Aspect: north (from 315° to 45°), east (45°–135°), south (135°–225°), west (225°–315°), and "flat", where the slope is less than 5°. Slope: under 15°, from 15° to 30°, over 30°. We will compare burnt with unburnt within these classes. Today, for the first time, we look at how much of each class lies under the burn scar, and whether it is spread equally between pieces with different fire histories.
+**Why the project needs this.** The research plan wrote down the slope classes before any calculation [4]. Aspect: north (from 315° to 45°), east (45°–135°), south (135°–225°), west (225°–315°), and "flat", where the slope is less than 5°. Slope: under 15°, from 15° to 30°, over 30°. We will compare burnt with unburnt within these classes. Today, for the first time, we look at how much of each class lies under the burn scar, and whether it is spread equally between pieces with different fire histories.
 
 **What is known.** Aspect cannot be averaged: it is an angle on a circle, and the average of 350° and 10° is 180°, south. So the terrain under an outline is described not by an average but by the shares of classes: how many cells of each class fall under the outline. A cell is a 2 × 2 m square, that is, 4 m², so the number of cells gives the area directly. QGIS has two tools for this: `Reclassify by table` turns the numbers of a raster into classes by a table, and `Zonal histogram` counts how many cells of each value lie under each outline [1].
 
@@ -117,7 +117,7 @@ The layer `aspect4_2m_window` has appeared. This is an intermediate raster: it d
 - Raster B: `slope_2m_window` – slope in degrees.
 - Formula: `A*(B>=5)+5*(B<5)`.
 
-How to read the formula. `(B>=5)` is 1 where the slope is 5° or more, and 0 where it is less. `(B<5)` is the opposite. So on a slope the side `A` stays, and on flat ground we get 5.
+How to read the formula. `(B>=5)` is 1 where the slope is 5° or more, and 0 where it is less. `(B<5)` is the opposite. So on a slope the side `A` stays, and on flat ground we get 5. This is how conditions are written in `Raster calculator` [2]: it is the syntax of the `gdal_calc` program [3].
 
 1. In the `Processing Toolbox` search field we type `raster calculator`. We open `GDAL` → `Raster miscellaneous` → `Raster calculator` with a double click.
 2. `Input layer A`: `aspect4_2m_window`. `Number of raster band for A`: `Band 1 (Gray)`.

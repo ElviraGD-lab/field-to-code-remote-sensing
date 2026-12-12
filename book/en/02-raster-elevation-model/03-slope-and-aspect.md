@@ -19,7 +19,7 @@ Open the project `bustantigo/project_qgis/bustantigo.qgz`. In the `Layers` panel
 
 ## Research
 
-**Why the project needs this.** The research plan, written down before any calculations, has slope classes. Aspect: north (from 315° to 45°), east (45°–135°), south (135°–225°), west (225°–315°), and a separate class "flat", where the slope is less than 5°. Slope: under 15°, from 15° to 30°, over 30°. We will compare burnt with unburnt within these classes, because fire is not set by chance: people burn particular slopes. Later, from slope and aspect, we will also calculate the slope illumination at the moment of each satellite image. All of this rests on the two layers we make today.
+**Why the project needs this.** The research plan, written down before any calculations, has slope classes [5]. Aspect: north (from 315° to 45°), east (45°–135°), south (135°–225°), west (225°–315°), and a separate class "flat", where the slope is less than 5°. Slope: under 15°, from 15° to 30°, over 30°. We will compare burnt with unburnt within these classes, because fire is not set by chance: people burn particular slopes. Later, from slope and aspect, we will also calculate the slope illumination at the moment of each satellite image. All of this rests on the two layers we make today.
 
 **What is known.** A surveyor calculates the slope between two points as the height difference divided by the horizontal distance. On a grid of heights each cell has eight neighbours, and slope is calculated over a 3 × 3 window. The most widespread method is Horn's formula (Horn, 1981) [4]: it takes the height difference between the eastern and western columns of the window and between its northern and southern rows, with the middle cells weighted twice as much as the corner ones. The GDAL library uses Horn's method unless asked for another [2]. GDAL writes aspect as an azimuth: 0° is north, 90° east, 180° south, 270° west [1]. This is the direction down the slope – the way a ball would roll.
 
@@ -96,7 +96,7 @@ This is the slope a surveyor knows: 0.488 is the rise per metre of horizontal di
 
 ### Step 2. The slope layer
 
-**Why.** To calculate the same thing for all 7.5 million cells of the window.
+**Why.** To calculate the same thing for all 7.5 million cells of the window. The `Slope`, `Aspect` and `Hillshade` tools are described in the QGIS documentation [3].
 
 **Data**
 
