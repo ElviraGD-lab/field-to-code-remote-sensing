@@ -20,7 +20,7 @@ Abre el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el panel `Layers`,
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** Las clases de ladera las anotó el plan de la investigación antes de todos los cálculos. Orientación: norte (de 315° a 45°), este (45°–135°), sur (135°–225°), oeste (225°–315°) y «llano», donde la pendiente es menor de 5°. Pendiente: menos de 15°, de 15° a 30°, más de 30°. Dentro de estas clases compararemos lo quemado con lo no quemado. Hoy miramos por primera vez cuánto hay de cada clase bajo la zona quemada y si se reparte igual entre los trozos con historias de incendios distintas.
+**Para qué lo necesita el proyecto.** Las clases de ladera las anotó el plan de la investigación antes de todos los cálculos [4]. Orientación: norte (de 315° a 45°), este (45°–135°), sur (135°–225°), oeste (225°–315°) y «llano», donde la pendiente es menor de 5°. Pendiente: menos de 15°, de 15° a 30°, más de 30°. Dentro de estas clases compararemos lo quemado con lo no quemado. Hoy miramos por primera vez cuánto hay de cada clase bajo la zona quemada y si se reparte igual entre los trozos con historias de incendios distintas.
 
 **Qué se sabe.** La orientación no se puede promediar: es un ángulo en un círculo, y la media de 350° y 10° es 180°, el sur. Por eso el relieve bajo un perímetro no se describe con una media, sino con las proporciones de las clases: cuántas celdas de cada clase han caído bajo el perímetro. Una celda es un cuadrado de 2 × 2 m, es decir, 4 m², y el número de celdas da directamente la superficie. En QGIS hay dos herramientas para esto: `Reclassify by table` pasa los números del ráster a clases con una tabla, y `Zonal histogram` cuenta cuántas celdas de cada valor hay bajo cada perímetro [1].
 
@@ -117,7 +117,7 @@ Ha aparecido la capa `aspect4_2m_window`. Es un ráster intermedio: todavía no 
 - Ráster B: `slope_2m_window`, la pendiente en grados.
 - Fórmula: `A*(B>=5)+5*(B<5)`.
 
-Cómo se lee la fórmula. `(B>=5)` vale 1 donde la pendiente es de 5° o más, y 0 donde es menor. `(B<5)`, al revés. Resultado: en una ladera queda el lado `A`, y en un sitio llano, 5.
+Cómo se lee la fórmula. `(B>=5)` vale 1 donde la pendiente es de 5° o más, y 0 donde es menor. `(B<5)`, al revés. Resultado: en una ladera queda el lado `A`, y en un sitio llano, 5. Así se escriben las condiciones en `Raster calculator` [2]: es la sintaxis del programa `gdal_calc` [3].
 
 1. En el campo de búsqueda de `Processing Toolbox` escribimos `raster calculator`. Abrimos con doble clic `GDAL` → `Raster miscellaneous` → `Raster calculator`.
 2. `Input layer A`: `aspect4_2m_window`. `Number of raster band for A`: `Band 1 (Gray)`.

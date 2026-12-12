@@ -79,7 +79,7 @@ Any outcome is a result: lasting grassland, no lasting grassland, or "cannot be 
 |---|---|---|
 | Sentinel-2 L2A, tile T29TPJ, relative orbit R037 | Copernicus Data Space Ecosystem | burn map 2026 (Q1); check of the fire history from 2017 |
 | Landsat bi-monthly mosaics, 30 m, surface reflectance with a clear-sky mask, 1997–2024 [14] | Copernicus Data Space Ecosystem | fire history 2000–2024; trajectories at sample points |
-| Landsat 8–9 surface reflectance, 2025–2026 | Copernicus Data Space Ecosystem | fire history 2025–2026, processed like the mosaics |
+| Landsat 8–9 surface reflectance (Collection 2 Level-2), 2025–2026 | U.S. Geological Survey (USGS EarthExplorer) | fire history 2025–2026, processed like the mosaics |
 | PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023 (25–50 cm) and 2026 (flown 5 July – 19 September 2026, pending); SIGPAC 1997–2003 and the 1956–57 flight as context | IGN, historical PNOA service | reference cover at the sample points |
 | PNOA-LiDAR point clouds, 1st (2008–2015), 2nd (2015–2021) and 3rd (2022–2025) national coverages; flight years over the study area read from the CNIG metadata before use [17] | CNIG | independent check of the cover labels (vegetation height) |
 | EFFIS burnt areas 2016–2026 (downloadable database) | European Forest Fire Information System | calibration and check of the fire history; not used to define strata |
@@ -247,3 +247,5 @@ References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs a
 Screening numbers used for these changes: `code/` and `results/` (EFFIS records in the 10 km square, 6 December 2026).
 
 **5 December 2026 (data description, no change of method).** The Spanish Forest Map for Asturias describes 2006–2007, not the years just before 2026: it was interpreted on PNOA 2006–2007 orthophotos and published in 2012 (IDEE metadata record ac11b891-6c6c-4458-b89c-2b73f593d019; MITECO data dictionary). The whole 2026 burn lies in one map unit (tesela 260372, shrubland, 17,627 ha). The map is therefore used as the study-area mask and as a coarse description of the slope before the fire series, not as a measurement of the slope; cover at the sample points comes from the orthophotos, as planned.
+
+**12 December 2026 (data source, no change of method; before any fire-history computation).** Section 7 named the Copernicus Data Space Ecosystem as the source of Landsat 8–9 surface reflectance for 2025–2026. That service holds Landsat 8–9 Collection 2 Level-1 only (top-of-atmosphere, not corrected for the atmosphere; CDSE news of 12 and 16 January and 7 July 2026). Surface reflectance of the same scenes is the USGS Collection 2 Level-2 product, so the source is now USGS EarthExplorer. The years, the sensor, the index and the detection rule (8.2) are unchanged.

@@ -19,7 +19,7 @@ Abre el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el panel `Layers` 
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** En el plan de la investigación, escrito antes de los cálculos, hay clases de ladera. Orientación: norte (de 315° a 45°), este (45°–135°), sur (135°–225°), oeste (225°–315°) y una clase aparte, «llano», donde la pendiente es menor de 5°. Pendiente: menos de 15°, de 15° a 30°, más de 30°. Compararemos lo quemado con lo no quemado dentro de estas clases, porque el fuego no lo pone el azar: la gente quema ciertas laderas. Más adelante, con la pendiente y la orientación calcularemos también la iluminación de la ladera en el momento de cada imagen de satélite. Todo eso se apoya en las dos capas que haremos hoy.
+**Para qué lo necesita el proyecto.** En el plan de la investigación, escrito antes de los cálculos, hay clases de ladera [5]. Orientación: norte (de 315° a 45°), este (45°–135°), sur (135°–225°), oeste (225°–315°) y una clase aparte, «llano», donde la pendiente es menor de 5°. Pendiente: menos de 15°, de 15° a 30°, más de 30°. Compararemos lo quemado con lo no quemado dentro de estas clases, porque el fuego no lo pone el azar: la gente quema ciertas laderas. Más adelante, con la pendiente y la orientación calcularemos también la iluminación de la ladera en el momento de cada imagen de satélite. Todo eso se apoya en las dos capas que haremos hoy.
 
 **Qué se sabe.** Un topógrafo calcula la pendiente entre dos puntos: el desnivel dividido entre la distancia reducida. En una malla de altitudes, cada celda tiene ocho vecinas, y la pendiente se calcula con una ventana de 3 × 3. El método más extendido es la fórmula de Horn (Horn, 1981) [4]: toma la diferencia de altitudes entre las columnas este y oeste de la ventana y entre las filas norte y sur, y las celdas del medio pesan el doble que las de los extremos. La biblioteca GDAL calcula con Horn si no se le pide otra cosa [2]. La orientación, GDAL la escribe como un acimut: 0°, norte; 90°, este; 180°, sur; 270°, oeste [1]. Es la dirección pendiente abajo: hacia donde rodaría una pelota.
 
@@ -96,7 +96,7 @@ Es la pendiente que conoce cualquier topógrafo: 0,488 es el desnivel por metro 
 
 ### Paso 2. La capa de pendiente
 
-**Para qué.** Calcular lo mismo para los 7,5 millones de celdas de la ventana.
+**Para qué.** Calcular lo mismo para los 7,5 millones de celdas de la ventana. Las herramientas `Slope`, `Aspect` y `Hillshade` están descritas en la documentación de QGIS [3].
 
 **Data**
 
