@@ -4,7 +4,7 @@ title: "Пролог. Склон, который горит снова"
 
 ## Одна ночь в апреле
 
-В ночь на 6 апреля 2026 года в горах на западе Asturias, у деревни Bustantigo, между муниципалитетами Allande и Tineo, загорелся склон. Европейская служба наблюдения за лесными пожарами EFFIS записала этот пожар под номером 294223: начало в 01:30, около 700 гектаров [1]. Горел почти не лес. По записи EFFIS, огонь прошёл по горным землям под кустарником и травой — вереском, утёсником, пастбищами [1].
+В ночь на 6 апреля 2026 года в горах на западе Asturias, у деревни Bustantigo, между муниципалитетами Allande и Tineo, загорелся склон. Европейская служба наблюдения за лесными пожарами EFFIS записала этот пожар под номером 294223: начало в 01:30, около 700 гектаров [1]. Горел почти не лес: по записи EFFIS, 99 % гари — «другие природные земли» [1]. По официальной лесной карте Испании это кустарник — утёсник в смеси с вереском [9].
 
 ![Гарь у Bustantigo на снимке Sentinel-2 от 10 апреля 2026 года, вид SWIR: сгоревшее — тёмно-бурое, живая растительность — зелёная. Тёмное пятно справа, у La Cebedal, — другая, более ранняя гарь. Содержит изменённые данные Copernicus Sentinel (2026); подписи мест © участники OpenStreetMap.](../images/ch00-prologue-swir-2026-04-10.jpg)
 
@@ -95,3 +95,4 @@ title: "Пролог. Склон, который горит снова"
 6. García-Redondo C., Díaz-Raviña M., Regos A. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science* 14: 13103. https://doi.org/10.3389/sjss.2024.13103
 7. Fernández C. 2023. Soil fire severity is more relevant than fire frequency in explaining soil, carbon and nitrogen losses and vegetation recovery after wildfire in NW Spain. *Journal of Environmental Management* 327: 116876. https://doi.org/10.1016/j.jenvman.2022.116876
 8. Cátedra de Cambio Climático, Universidad de Oviedo; статья авторов в El Debate, 21 мая 2025 года. <https://www.eldebate.com/sociedad/sociedad-medio-ambiente/20250521/asturias-dirige-hacia-escenario-climatico-precedentes_299375.html>
+9. MITECO. Mapa Forestal de España a escala 1:25.000 (MFE25), Principado de Asturias: участок карты под гарью — «Tojares mixtos (incluyendo tojo-brezales, …)». <https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_asturias.html>

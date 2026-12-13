@@ -12,7 +12,7 @@ title: "Техническое задание проекта"
 
 В Asturias склоны поджигают нарочно, чаще всего в конце зимы и весной. По данным служб Asturias за 2024 год, почти четыре пятых расследованной сгоревшей площади дали умышленные пожары, и около трети из них устроили пастухи и скотоводы, чтобы на склоне выросла свежая трава [2]. Одни считают такой пал дешёвым способом держать пастбище открытым. Другие — причиной того, что склоны беднеют: после пожара земля стоит голой, и дождь уносит с крутого склона почву.
 
-Кто прав, на наших склонах никто толком не измерял. Учёные изучали, что растёт после пожара, в соседних горах — в Galicia, León, Pyrenees, — обычно на маленьких площадках и после одного пожара [3–5]. Измерения для горной пустоши Asturias на всём склоне, за двадцать лет и после нескольких пожаров подряд мы при коротком поиске не нашли. Это пока не утверждение: перед тем как писать научную статью, мы проведём полный поиск литературы.
+Кто прав? Учёные изучали, что растёт после пожара, в соседних горах — в Galicia, León, Pyrenees, — обычно на маленьких площадках и после одного пожара [3–5]. Измерения для горной пустоши Asturias на всём склоне, за двадцать лет и после нескольких пожаров подряд мы при коротком поиске не нашли. Это пока не утверждение: перед тем как писать научную статью, мы проведём полный поиск литературы.
 
 Наш ответ нужен тем, кто решает, что делать с горами Asturias, и тем, кто на них работает. Он поможет в трёх вопросах. Первый: успевает ли склон зарасти до следующего пожара — если да, палы держат его в бесконечном круге «кустарник — огонь — кустарник». Второй: даёт ли огонь пастбище, ради которого жгут, — если нет, стоит думать о расчистке без огня. Третий: где склон начинает разрушаться и где в первую очередь нужна защита от эрозии.
 
@@ -106,6 +106,6 @@ title: "Техническое задание проекта"
 10. Instituto Geográfico Nacional. PNOA-LiDAR. <https://pnoa.ign.es/>
 11. EFFIS. Data and services: как составляется база гарей. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services>
 12. Parks S. A., Dillon G. K., Miller C. 2014. A new metric for quantifying burn severity: the relativized burn ratio. *Remote Sensing* 6(3): 1827–1844. https://doi.org/10.3390/rs6031827
-13. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57.
+13. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. https://doi.org/10.1016/j.rse.2014.02.015
 14. U.S. Geological Survey. Landsat missions. <https://www.usgs.gov/landsat-missions>
-15. Bayle A. et al. 2019. Improved mapping of mountain shrublands using the Sentinel-2 red-edge band. *Remote Sensing*.
+15. Bayle A. et al. 2019. Improved mapping of mountain shrublands using the Sentinel-2 red-edge band. *Remote Sensing* 11: 2807. https://doi.org/10.3390/rs11232807
