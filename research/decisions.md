@@ -2,6 +2,16 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 13 December 2026 — three additions before any computation
+
+The plan gives a yes-or-no answer to whether fire leaves lasting grassland (Q3), but not how much grassland one fire gives. **Pasture-years per fire** is added as a secondary measure: the excess of grassland over unburnt land, summed over the first 9 years after a fire. It uses the same labels and links the study to the practical choice between burning and clearing; costs are not part of this study.
+
+**The record is extended back to 1956.** The Principado de Asturias has published orthophotos of the whole region from 1956–57 and 1968–70 (0.5 m). Labelling the same plots on these dates shows what the slope was before the fire history starts and how woody cover changed where no fire is known: the strongest check on the alternative explanation that shrub spreads because grazing declined. It costs about a quarter more labelling and stays descriptive. While writing the addition, a gap was found: fires of 2000–2005 had no orthophoto before them; the 2003 orthophoto (and SIGPAC, if its date fits) closes part of it.
+
+**A slope chronicle** — the same windows on every date from 1956 to 2026, as a time-lapse — shows the change to readers who will not read tables. It is a figure, not an analysis.
+
+All three are recorded under *Changes* in `analysis-plan.md` and repeated in the second registration.
+
 ## 11 December 2026 — two wording corrections in the plan
 
 A review of the book found two wording errors in `analysis-plan.md`: "twice" for 6 years against 4 years (it is one and a half times) and the third PNOA-LiDAR coverage given as 2022–2026 (it is 2022–2025). Both are corrected and recorded under *Changes* in the plan. Nothing in the method changes; the OSF registration of 7 December 2026 keeps the old wording.
