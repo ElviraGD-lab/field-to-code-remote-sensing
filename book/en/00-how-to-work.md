@@ -18,7 +18,7 @@ And one more thing that does not show in the table of contents: the habit of wor
 
 - **Programming.** Here everything is done by hand in ready-made programs. This is deliberate: first we need to understand what happens to the image, and only then hand it over to code. The same skills in code are in the book *Cloud Native*.
 - **The whole of remote sensing.** Radar images, thermal imaging of the surface, hyperspectral imaging, neural networks – these are outside the book; from thermal data we take only ready-made active fire points. We take a solid foundation and what the project needs.
-- **A statistics course.** We apply the sample and the confidence interval and explain them just enough to understand every step. The detail is in the book *Spatial Statistics*.
+- **A statistics course.** We apply the sample and the confidence interval and explain them just enough to understand every step.
 - **A "click here" recipe.** If you need a burn scar map in ten minutes, there are ready-made instructions online. This book is for those who want to understand why the map came out as it did and whether it can be trusted.
 
 ## What you need to know beforehand
@@ -36,6 +36,7 @@ Experience with maps is useful but not required. We explain physics, terms and p
 | QGIS 4.4 or newer | maps, terrain, areas, point sampling, labelling aerial photographs | free |
 | SNAP | processing satellite images: one grid, masks, indices, classification | free |
 | A browser and a Copernicus Data Space account | to search for, view and download images | free |
+| A spreadsheet program: Excel or LibreOffice Calc | tables, charts, checking sums | LibreOffice Calc is free |
 
 The book was written on a MacBook with an Intel processor. Where a step looks different on Windows or Linux, the lesson says so directly, in a line marked "Windows / Linux".
 

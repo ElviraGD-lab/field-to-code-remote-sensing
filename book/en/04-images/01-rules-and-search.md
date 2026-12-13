@@ -26,7 +26,7 @@ We know what the satellite measures and that there is air between it and the slo
 
 **Why rules are written before the search.** Suppose we looked at the images first and only then decided which ones "fit". Then it would be easy to bend the rules to suit the ones we liked: this image is beautiful, so the thin haze "does not count". This is the same researcher's freedom we talked about when we sorted the slope into classes: a choice made after the result is already visible can be turned any way we like. So the order is: first the rules, with a date, then the search. If no pair passes every rule, we take the best one, name the broken rule and check how it affected the result. We do not relax the rules silently.
 
-The rules of our project were written in the open repository on 10 November 2026, before any images were chosen [1]. There are seven. Here they are in plain words, each with its reason.
+The rules of our project were written in the open repository on 10 November 2026, before any images were chosen [1]. There are seven. We refined rule 7 on 4 December: the first version said “no earlier burn on the area”, but our slope had burnt before; that is how the study is built. The date and the reason are recorded in the same file, under Changes [1]. Here they are in plain words, each with its reason.
 
 | No. | Rule | Why |
 |---|---|---|

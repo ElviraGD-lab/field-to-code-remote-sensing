@@ -4,7 +4,7 @@ title: "Prologue. The slope that burns again"
 
 ## One night in April
 
-In the night of 5 to 6 April 2026, a slope caught fire in the mountains of western Asturias, near the village of Bustantigo, between the municipalities of Allande and Tineo. The European Forest Fire Information System, EFFIS, recorded the fire under number 294223: start at 01:30, about 700 hectares [1]. Very little of what burnt was forest. According to the EFFIS record, the fire swept across mountain land under shrubs and grass – heather, gorse, pasture [1].
+In the night of 5 to 6 April 2026, a slope caught fire in the mountains of western Asturias, near the village of Bustantigo, between the municipalities of Allande and Tineo. The European Forest Fire Information System, EFFIS, recorded the fire under number 294223: start at 01:30, about 700 hectares [1]. Very little of what burnt was forest: according to the EFFIS record, 99% of the burn is “other natural land” [1]. The official forest map of Spain shows what that land is: shrubland, gorse mixed with heather [9].
 
 ![The burn scar near Bustantigo in the Sentinel-2 image of 10 April 2026, SWIR view: burnt ground is dark brown, live vegetation green. The dark patch on the right, near La Cebedal, is another, earlier burn scar. Contains modified Copernicus Sentinel data (2026); place labels © OpenStreetMap contributors.](../images/ch00-prologue-swir-2026-04-10.jpg)
 
@@ -95,3 +95,4 @@ I love Asturias, and I am against these burns. It seems to me that the climate h
 6. García-Redondo C., Díaz-Raviña M., Regos A. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science* 14: 13103. https://doi.org/10.3389/sjss.2024.13103
 7. Fernández C. 2023. Soil fire severity is more relevant than fire frequency in explaining soil, carbon and nitrogen losses and vegetation recovery after wildfire in NW Spain. *Journal of Environmental Management* 327: 116876. https://doi.org/10.1016/j.jenvman.2022.116876
 8. Cátedra de Cambio Climático, Universidad de Oviedo; article by its authors in El Debate, 21 May 2025. <https://www.eldebate.com/sociedad/sociedad-medio-ambiente/20250521/asturias-dirige-hacia-escenario-climatico-precedentes_299375.html>
+9. MITECO. Mapa Forestal de España a escala 1:25.000 (MFE25), Principado de Asturias: the map polygon under the burn, “Tojares mixtos (incluyendo tojo-brezales, …)”. <https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_asturias.html>

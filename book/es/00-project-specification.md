@@ -12,7 +12,7 @@ La especificación está escrita de antemano a propósito. Si se dice de anteman
 
 En Asturias se prende fuego a las laderas a propósito, sobre todo a finales del invierno y en primavera. Según los datos de los servicios de Asturias de 2024, casi cuatro quintas partes de la superficie quemada investigada correspondieron a incendios intencionados, y alrededor de un tercio de ellos los provocaron pastores y ganaderos para que en la ladera saliera hierba nueva [2]. Unos ven esta quema como una forma barata de mantener abierto el pasto. Otros, como la causa de que las laderas se empobrezcan: después del incendio el suelo queda desnudo, y la lluvia arrastra la tierra pendiente abajo.
 
-Quién tiene razón en nuestras laderas, nadie lo ha medido bien. Los científicos han estudiado lo que crece después de un incendio en las montañas vecinas (Galicia, León, los Pirineos), normalmente en parcelas pequeñas y después de un solo incendio [3–5]. En una búsqueda rápida no hemos encontrado mediciones para el brezal de montaña de Asturias en una ladera entera, a lo largo de veinte años y después de varios incendios seguidos. Esto todavía no es una afirmación: antes de escribir un artículo científico haremos una búsqueda bibliográfica completa.
+¿Quién tiene razón? Los científicos han estudiado lo que crece después de un incendio en las montañas vecinas (Galicia, León, los Pirineos), normalmente en parcelas pequeñas y después de un solo incendio [3–5]. En una búsqueda rápida no hemos encontrado mediciones para el brezal de montaña de Asturias en una ladera entera, a lo largo de veinte años y después de varios incendios seguidos. Esto todavía no es una afirmación: antes de escribir un artículo científico haremos una búsqueda bibliográfica completa.
 
 Nuestra respuesta la necesitan quienes deciden qué hacer con los montes de Asturias y quienes trabajan en ellos. Ayudará con tres cuestiones. La primera: ¿le da tiempo a la ladera a cerrarse antes del siguiente incendio? Si es así, las quemas la mantienen en un círculo sin fin «matorral, fuego, matorral». La segunda: ¿da el fuego el pasto por el que se quema? Si no lo da, conviene pensar en desbrozar sin fuego. La tercera: ¿dónde empieza a degradarse la ladera y dónde hace falta protegerla de la erosión antes que en ningún otro sitio?
 
@@ -106,6 +106,6 @@ El libro sigue al trabajo. Primero, lo que un ingeniero ya sabe hacer: encontrar
 10. Instituto Geográfico Nacional. PNOA-LiDAR. <https://pnoa.ign.es/>
 11. EFFIS. Data and services: cómo se elabora la base de zonas quemadas. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services>
 12. Parks S. A., Dillon G. K., Miller C. 2014. A new metric for quantifying burn severity: the relativized burn ratio. *Remote Sensing* 6(3): 1827–1844. https://doi.org/10.3390/rs6031827
-13. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57.
+13. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. https://doi.org/10.1016/j.rse.2014.02.015
 14. U.S. Geological Survey. Landsat missions. <https://www.usgs.gov/landsat-missions>
-15. Bayle A. et al. 2019. Improved mapping of mountain shrublands using the Sentinel-2 red-edge band. *Remote Sensing*.
+15. Bayle A. et al. 2019. Improved mapping of mountain shrublands using the Sentinel-2 red-edge band. *Remote Sensing* 11: 2807. https://doi.org/10.3390/rs11232807

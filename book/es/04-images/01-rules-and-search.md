@@ -26,7 +26,7 @@ Sabemos qué mide el satélite y que entre él y la ladera hay aire. Conocemos l
 
 **Por qué las reglas se escriben antes de buscar.** Supongamos que primero miramos las imágenes y después decidimos cuáles «sirven». Entonces es fácil ajustar las reglas a lo que nos ha gustado: esta imagen es bonita, así que la bruma fina «no cuenta». Es la misma libertad del investigador de la que hablamos cuando repartimos la ladera en clases: una elección hecha cuando ya se ve el resultado se puede inclinar hacia cualquier lado. Por eso el orden es este: primero las reglas, con fecha; después, la búsqueda. Si ningún par cumple todas las reglas, tomamos el mejor, nombramos la regla incumplida y comprobamos cómo ha influido. Las reglas no se relajan en silencio.
 
-Las reglas de nuestro proyecto están escritas en el repositorio abierto desde el 10 de noviembre de 2026, antes de elegir las imágenes [1]. Son siete. Aquí están, en palabras sencillas y con el motivo de cada una.
+Las reglas de nuestro proyecto están escritas en el repositorio abierto desde el 10 de noviembre de 2026, antes de elegir las imágenes [1]. Son siete. La regla 7 la precisamos el 4 de diciembre: la primera versión decía «no hay quemas anteriores en la zona», pero nuestra ladera ya había ardido antes; así es el propio estudio. La fecha y el motivo están en el mismo fichero, en el apartado de cambios [1]. Aquí están, en palabras sencillas y con el motivo de cada una.
 
 | N.º | Regla | Por qué |
 |---|---|---|

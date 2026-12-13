@@ -28,7 +28,7 @@ We have a question – what repeated fires do to the slope near Bustantigo – a
 
 **Order in the files is a decision too, not a habit.** Downloaded data will be kept separate from what we calculated. Then everything calculated can be deleted and obtained again from the source data – and that is the test that the work is reproducible. The project diary answers the question "where did this number come from" when memory no longer can.
 
-**What could mislead us.** A UTM zone boundary runs through Asturias: the meridian 6° W [1]. Data from the east of the region often come in zone 30, from the west in zone 29. If we do not keep track of the coordinate reference system of every layer, a map assembled from both halves will drift apart by hundreds of kilometres. So from day one we watch the coordinate reference system button in the corner of the QGIS window. The second trap is spaces and letters with diacritics in file paths: some tools break on such paths.
+**What could mislead us.** A UTM zone boundary runs through Asturias: the meridian 6° W [1]. Data from the east of the region often come in zone 30, from the west in zone 29. If a layer's coordinate reference system is recorded wrongly or not at all, the layer lands hundreds of kilometres from where it belongs. If it is recorded correctly, QGIS fits zones 29 and 30 together on its own. So from day one we watch the coordinate reference system button in the corner of the QGIS window. The second trap is spaces and letters with diacritics in file paths: some tools break on such paths.
 
 ## How to do it
 

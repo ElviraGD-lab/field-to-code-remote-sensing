@@ -28,7 +28,7 @@ Tenemos una pregunta (qué hacen los incendios recurrentes con la ladera de Bust
 
 **El orden de los ficheros también es una decisión, no una costumbre.** Los datos descargados estarán separados de lo que calculemos nosotros. Así, todo lo calculado se puede borrar y volver a obtener a partir de los originales: esa es la comprobación de que el trabajo es reproducible. El diario del proyecto responde a «de dónde ha salido este número» cuando la memoria ya no responde.
 
-**Qué nos puede engañar.** Por Asturias pasa el límite entre husos UTM: el meridiano 6° W [1]. Los datos del este de la región suelen llegar en el huso 30, y los del oeste, en el 29. Si no vigilamos el sistema de coordenadas de cada capa, un mapa montado con las dos mitades se desplazará cientos de kilómetros. Por eso, desde el primer día vigilamos el botón del sistema de coordenadas de la esquina de la ventana de QGIS. La segunda trampa son los espacios y las letras con signos diacríticos en las rutas de los ficheros: parte de las herramientas falla con rutas así.
+**Qué nos puede engañar.** Por Asturias pasa el límite entre husos UTM: el meridiano 6° W [1]. Los datos del este de la región suelen llegar en el huso 30, y los del oeste, en el 29. Si el sistema de coordenadas de una capa está mal escrito o no está escrito, la capa aparecerá en el mapa a cientos de kilómetros de su sitio. Si está bien escrito, QGIS encaja solo los husos 29 y 30. Por eso, desde el primer día vigilamos el botón del sistema de coordenadas de la esquina de la ventana de QGIS. La segunda trampa son los espacios y las letras con signos diacríticos en las rutas de los ficheros: parte de las herramientas falla con rutas así.
 
 ## Cómo se hace
 

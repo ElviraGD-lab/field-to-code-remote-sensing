@@ -4,7 +4,7 @@ title: "Prólogo. La ladera que vuelve a arder"
 
 ## Una noche de abril
 
-En la madrugada del 6 de abril de 2026, en las montañas del occidente de Asturias, junto al pueblo de Bustantigo, entre los municipios de Allande y Tineo, se prendió una ladera. El servicio europeo de seguimiento de incendios forestales, EFFIS, registró el incendio con el número 294223: inicio a las 01:30, unas 700 hectáreas [1]. Casi no ardió bosque. Según el registro de EFFIS, el fuego recorrió tierras de montaña cubiertas de matorral y hierba: brezo, tojo, pastos [1].
+En la madrugada del 6 de abril de 2026, en las montañas del occidente de Asturias, junto al pueblo de Bustantigo, entre los municipios de Allande y Tineo, se prendió una ladera. El servicio europeo de seguimiento de incendios forestales, EFFIS, registró el incendio con el número 294223: inicio a las 01:30, unas 700 hectáreas [1]. Casi no ardió bosque: según el registro de EFFIS, el 99 % del área quemada son «otras tierras naturales» [1]. Según el mapa forestal oficial de España, es matorral: tojo mezclado con brezo [9].
 
 ![La zona quemada de Bustantigo en la imagen Sentinel-2 del 10 de abril de 2026, vista SWIR: lo quemado, marrón oscuro; la vegetación viva, verde. La mancha oscura de la derecha, junto a La Cebedal, es otra zona quemada, anterior. Contiene datos modificados de Copernicus Sentinel (2026); nombres de lugares © colaboradores de OpenStreetMap.](../images/ch00-prologue-swir-2026-04-10.jpg)
 
@@ -95,3 +95,4 @@ Quiero a Asturias, y estoy en contra de estas quemas. A mí me parece que aquí 
 6. García-Redondo C., Díaz-Raviña M., Regos A. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science* 14: 13103. https://doi.org/10.3389/sjss.2024.13103
 7. Fernández C. 2023. Soil fire severity is more relevant than fire frequency in explaining soil, carbon and nitrogen losses and vegetation recovery after wildfire in NW Spain. *Journal of Environmental Management* 327: 116876. https://doi.org/10.1016/j.jenvman.2022.116876
 8. Cátedra de Cambio Climático, Universidad de Oviedo; artículo de sus autores en El Debate, 21 de mayo de 2025. <https://www.eldebate.com/sociedad/sociedad-medio-ambiente/20250521/asturias-dirige-hacia-escenario-climatico-precedentes_299375.html>
+9. MITECO. Mapa Forestal de España a escala 1:25.000 (MFE25), Principado de Asturias: la tesela bajo el área quemada, «Tojares mixtos (incluyendo tojo-brezales, …)». <https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_asturias.html>

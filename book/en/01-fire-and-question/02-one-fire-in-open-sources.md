@@ -284,7 +284,7 @@ The takeaway is simple: even with the most reliable source it is worth reading b
 
 - **The description first, then the data.** `readme.txt`, metadata, the description of the fields. Five minutes of reading, and you know what the data cannot do before you have built conclusions on them.
 - **The field type decides everything.** In EFFIS even the area is stored as text. Adding the two texts "700" and "86" is not the same as adding two numbers. Before a calculation, look at the field type: `Properties…` → `Fields`. In an expression, text can be turned into a number with the function `to_real("AREA_HA")`.
-- **Double quotes for a field, single quotes for a value.** Put the value in double quotes, `"294223"`, and QGIS will look for a field with that name and report an error: `Field '294223' not found`. Put the field in single quotes, `'id'`, and QGIS will compare the word id with the number, select nothing and say nothing.
+- **Double quotes for a field, single quotes for a value.** Put the value in double quotes, `"294223"`, and QGIS will look for a field with that name and report an error: `Field '294223' not found`. Put the field in single quotes, `'id'`, and QGIS will compare the word id with the text 294223, select nothing and say nothing.
 - **A large layer is only for selecting.** We selected what we needed, saved it separately and removed the large layer from the project. The map stays fast and the project light.
 - **A file's fingerprint.** To prove in a month that you have the same file, write down its checksum. Terminal on macOS: `shasum -a 256 effis_layer.zip`. Windows, PowerShell: `Get-FileHash effis_layer.zip`. Linux: `sha256sum effis_layer.zip`. Your copy will have a different checksum from ours: the database is updated every day.
 

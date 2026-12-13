@@ -12,7 +12,7 @@ The specification was written in advance on purpose. If it is said beforehand wh
 
 In Asturias, slopes are set on fire deliberately, most often at the end of winter and in spring. According to the services of Asturias, in 2024 almost four fifths of the investigated burnt area came from deliberate fires, and about a third of those were set by shepherds and livestock farmers to bring fresh grass to the slope [2]. Some see such burning as a cheap way to keep pasture open. Others see it as the reason why the slopes are growing poorer: after a fire the ground stands bare, and rain washes the soil off the steep slope.
 
-Nobody has really measured who is right on our slopes. Scientists have studied what grows after fire in neighbouring mountains – in Galicia, León and the Pyrenees – usually on small plots and after a single fire [3–5]. In a short search we did not find measurements for the mountain heath of Asturias over a whole slope, over twenty years and after several fires in a row. This is not yet a claim: before writing a scientific paper we will carry out a full literature search.
+Who is right? Scientists have studied what grows after fire in neighbouring mountains – in Galicia, León and the Pyrenees – usually on small plots and after a single fire [3–5]. In a short search we did not find measurements for the mountain heath of Asturias over a whole slope, over twenty years and after several fires in a row. This is not yet a claim: before writing a scientific paper we will carry out a full literature search.
 
 Our answer is needed by those who decide what to do with the mountains of Asturias and by those who work on them. It will help with three questions. First: does the slope manage to grow over before the next fire? If it does, burning keeps it in an endless cycle of "shrubs – fire – shrubs". Second: does fire give the pasture people burn for? If not, it is worth thinking about clearing without fire. Third: where does the slope begin to break down, and where is protection from erosion needed first?
 
@@ -106,6 +106,6 @@ The book follows the work. First, what an engineer can already do: find a fire i
 10. Instituto Geográfico Nacional. PNOA-LiDAR. <https://pnoa.ign.es/>
 11. EFFIS. Data and services: how the burnt areas database is compiled. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services>
 12. Parks S. A., Dillon G. K., Miller C. 2014. A new metric for quantifying burn severity: the relativized burn ratio. *Remote Sensing* 6(3): 1827–1844. https://doi.org/10.3390/rs6031827
-13. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57.
+13. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. https://doi.org/10.1016/j.rse.2014.02.015
 14. U.S. Geological Survey. Landsat missions. <https://www.usgs.gov/landsat-missions>
-15. Bayle A. et al. 2019. Improved mapping of mountain shrublands using the Sentinel-2 red-edge band. *Remote Sensing*.
+15. Bayle A. et al. 2019. Improved mapping of mountain shrublands using the Sentinel-2 red-edge band. *Remote Sensing* 11: 2807. https://doi.org/10.3390/rs11232807

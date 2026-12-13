@@ -72,7 +72,7 @@ We take six curves. None is from Asturias: these are samples from the USA.
 
 **What could mislead us, and how we will notice.**
 
-- **Not our plants and not our ground.** We have broom, heather and our own soils, not a Californian shrub and desert mud. The shape of a curve – where its dips and rises are – is set by chlorophyll, leaf cells and water; that is physics, and it is the same. The exact numbers are not. Check: in the conclusions we compare the shape and the order of the surfaces, not hundredths.
+- **Not our plants and not our ground.** We have gorse, heather and our own soils, not a Californian shrub and desert mud. The shape of a curve – where its dips and rises are – is set by chlorophyll, leaf cells and water; that is physics, and it is the same. The exact numbers are not. Check: in the conclusions we compare the shape and the order of the surfaces, not hundredths.
 - **Laboratory and field.** In the laboratory the spectrometer measures one leaf; in the field, the whole bush, with shadows between the branches and the ground beneath it. Check: we compare leaf and bush in `NIR`, 0.833 µm.
 - **Deleted channels.** In the field curves some values have been replaced by the number −1.23·10³⁴: this is how the library marks channels where the gases of the air absorbed the light on its way to the spectrometer [1]. If we do not remove them, the chart will break. Check: Excel will report how many cells were cleared – it should be 980.
 - **Units.** Wavelength is in µm, reflectance a share from 0 to 1 – not nanometres and not per cent. Check: the first wavelength is 0.350, the last 2.500; reflectance is no more than 1.

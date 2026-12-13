@@ -18,7 +18,7 @@ Y una cosa más, que no se ve en el índice: la costumbre de trabajar de forma q
 
 - **Programación.** Aquí todo se hace a mano en programas ya hechos. Es a propósito: primero hay que entender qué le pasa a la imagen, y solo después encargárselo al código. Las mismas habilidades con código están en el libro *Cloud Native*.
 - **Toda la teledetección.** Las imágenes de radar, la teledetección térmica de la superficie, las imágenes hiperespectrales y las redes neuronales quedan fuera del libro; de los datos térmicos solo usamos los puntos de fuego activo ya elaborados. Nos quedamos con una base sólida y con lo que necesita el proyecto.
-- **Un curso de estadística.** La muestra y el intervalo de confianza los aplicamos y los explicamos lo justo para entender cada paso. Con detalle, en el libro *Spatial Statistics*.
+- **Un curso de estadística.** La muestra y el intervalo de confianza los aplicamos y los explicamos lo justo para entender cada paso.
 - **Una receta de «pulsa aquí».** Si necesitas un mapa de zona quemada en diez minutos, en la red hay instrucciones ya hechas. Este libro es para quien quiere entender por qué el mapa ha salido así y si se puede confiar en él.
 
 ## Qué hay que saber de antemano
@@ -36,6 +36,7 @@ La experiencia con mapas ayuda, pero no es obligatoria. La física, los término
 | QGIS 4.4 o posterior | mapas, relieve, superficies, muestra de puntos, marcado de fotografías aéreas | gratis |
 | SNAP | procesado de imágenes de satélite: una misma malla, máscaras, índices, clasificación | gratis |
 | Un navegador y una cuenta de Copernicus Data Space | buscar, ver y descargar imágenes | gratis |
+| Un programa de hojas de cálculo: Excel o LibreOffice Calc | tablas, gráficos, comprobar sumas | LibreOffice Calc, gratis |
 
 El libro está escrito en un MacBook con procesador Intel. Donde un paso es distinto en Windows o Linux, se dice en la propia lección, en una línea «Windows / Linux».
 

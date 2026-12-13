@@ -284,7 +284,7 @@ La lección es sencilla: incluso de la fuente más fiable conviene leer las dos 
 
 - **Primero la ficha, después los datos.** `readme.txt`, metadatos, descripción de los campos. Cinco minutos de lectura y sabes qué no pueden hacer los datos antes de haber sacado conclusiones de ellos.
 - **El tipo de campo lo decide todo.** En EFFIS hasta la superficie está guardada como texto. Sumar dos textos «700» y «86» no es lo mismo que sumar dos números. Antes de calcular, mira el tipo del campo: `Properties…` → `Fields`. Para convertir un texto en número dentro de una expresión está la función `to_real("AREA_HA")`.
-- **Comillas dobles, campo; simples, valor.** Si ponemos el valor entre comillas dobles, `"294223"`, QGIS buscará un campo con ese nombre y avisará del error: `Field '294223' not found`. Si ponemos el campo entre comillas simples, `'id'`, QGIS comparará la palabra id con el número, no seleccionará nada y no avisará.
+- **Comillas dobles, campo; simples, valor.** Si ponemos el valor entre comillas dobles, `"294223"`, QGIS buscará un campo con ese nombre y avisará del error: `Field '294223' not found`. Si ponemos el campo entre comillas simples, `'id'`, QGIS comparará la palabra id con el texto 294223, no seleccionará nada y no avisará.
 - **Una capa grande, solo para elegir.** Eliges lo que necesitas, lo guardas aparte y quitas la capa grande del proyecto. El mapa irá rápido y el proyecto será ligero.
 - **La huella del fichero.** Para poder demostrar dentro de un mes que tienes el mismo fichero, anota su suma de comprobación. Terminal en macOS: `shasum -a 256 effis_layer.zip`. Windows, PowerShell: `Get-FileHash effis_layer.zip`. Linux: `sha256sum effis_layer.zip`. La suma de tu copia será distinta de la nuestra: la base se actualiza cada día.
 
