@@ -1,7 +1,5 @@
 ---
 title: "4.1 Reglas de selección y búsqueda"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde estamos
@@ -55,7 +53,7 @@ Las reglas de nuestro proyecto están escritas en el repositorio abierto desde e
 - **El límite de nubosidad del calendario.** El calendario tiene un deslizador, `Max. cloud coverage`. Los días con más nubes que el límite los muestra apagados, y las flechas de fecha se los saltan. Comprobación: el deslizador, al 100 %.
 - **Varias teselas.** Sobre un mismo lugar, un mismo día, hay varios productos: uno por tesela. Nuestra ladera está junto al borde sur de la tesela `T29TPJ`. Comprobación: miramos las huellas de los productos en el mapa y tomamos el producto en el que la ladera entra entera.
 - **La zona quemada se parece a una sombra.** Una mancha oscura en la imagen posterior puede ser la zona quemada o la sombra de una nube. Comprobación: miramos si al lado está la propia nube y comparamos con el perímetro de la zona quemada que conocemos.
-- **La bruma fina.** En color natural es fácil no verla. Por eso la regla 4 exige además mirar en el `SWIR`. Esa mirada la haremos cuando veamos cómo las bandas se convierten en los colores de la pantalla; hasta entonces, el par es provisional.
+- **Bruma, nubes y sombras.** La bruma se busca en color natural: ahí se ve como un velo blanquecino. Las nubes y sus sombras se ven mejor en el `SWIR`, y en él la zona quemada no se confunde con una sombra. Por eso la regla 4 exige dos miradas. Esa mirada la haremos cuando veamos cómo las bandas se convierten en los colores de la pantalla; hasta entonces, el par es provisional.
 
 ## Cómo se hace
 
@@ -296,7 +294,7 @@ El par ha salido sólido. Entre las dos imágenes hay solo siete días. En una s
 Lo que conviene recordar:
 
 - **Los satélites son distintos.** Sentinel-2B y Sentinel-2A llevan sensores iguales por diseño, pero son dos instrumentos. Las reglas no lo prohíben; lo hemos apuntado en la ficha. Cuando midamos sobre el terreno no quemado cuánto se diferencian las imágenes por sí solas, esta diferencia entrará en el ruido medido.
-- **El par es provisional.** La regla 4 exige mirar en el `SWIR`: la bruma fina puede pasar inadvertida en color natural. Si al mirar en el `SWIR` la encontramos en alguna de las imágenes, volveremos a la lista y tomaremos el siguiente candidato.
+- **El par es provisional.** La regla 4 exige además mirar en el `SWIR`: en color natural, la sombra de una nube sobre la zona quemada, que es oscura, puede confundirse con la propia zona quemada. Si al mirar en el `SWIR` encontramos una nube o una sombra en alguna de las imágenes, volveremos a la lista y tomaremos el siguiente candidato.
 - **La lista de candidatos está apuntada.** Los seis días del 3 al 20 de abril están en el diario. Cualquiera puede abrir esas mismas seis imágenes y comprobar si está de acuerdo con nuestra elección.
 - **No hemos ido a marzo.** Solo hará falta en un caso: si la mirada en el `SWIR` rechaza la imagen del 3 de abril. Entonces abriremos marzo e iremos desde el incendio hacia atrás de la misma manera.
 
@@ -311,7 +309,7 @@ Y una observación sobre la propia búsqueda: el porcentaje de nubes de la escen
 - **La nubosidad de la escena sale de la ficha del producto**, no de la imagen en pantalla; el 43,2 % de la imagen del 10 de abril coincide con lo que leímos antes.
 - **Las horas del incendio salen de una fuente independiente.** Que el 3 de abril la ladera todavía no ardía y el 10 de abril ya no, no lo dicen las imágenes, sino los puntos VIIRS.
 - **El mapa de clases coincide con el ojo.** Según el mapa de clases de píxeles que viene en cada producto L2A, en el rectángulo «zona quemada y un kilómetro alrededor» no hay ni un píxel de la clase «nube» el 3 ni el 10 de abril, y el 8 de abril las nubes finas y las normales ocupan alrededor del 7 %. Cómo leer este mapa nosotros mismos lo veremos cuando descarguemos las imágenes.
-- **Qué no se ha comprobado.** La bruma en el `SWIR`. Cuánto se diferencian los sensores de los dos satélites en nuestra ladera.
+- **Qué no se ha comprobado.** Las nubes y las sombras en el `SWIR`. Cuánto se diferencian los sensores de los dos satélites en nuestra ladera.
 
 ## Dato curioso
 
@@ -382,7 +380,7 @@ Toma tu incendio. Apunta las reglas en tu diario antes de buscar: las mismas sie
 
 ## Tres ejercicios
 
-1. Supón que la mirada en el `SWIR` ha encontrado bruma en la imagen del 10 de abril. ¿Qué imagen posterior al incendio dan las reglas? Abre en el calendario los días siguientes, uno por uno, y comprueba la zona del marco. ¿Cuántos días habrá entre las imágenes del par y cómo se llama eso en la regla 3?
+1. Supón que la mirada en el `SWIR` ha encontrado la sombra de una nube en la imagen del 10 de abril. ¿Qué imagen posterior al incendio dan las reglas? Abre en el calendario los días siguientes, uno por uno, y comprueba la zona del marco. ¿Cuántos días habrá entre las imágenes del par y cómo se llama eso en la regla 3?
 
    :::{dropdown} Respuesta
    El día siguiente es el 13 de abril, y después el 18: los dos días la zona está bajo las nubes. El 20 de abril la zona está despejada, aunque la escena tenga un 77,9 % de nubes. El par sería el 3 y el 20 de abril, con 17 días entre las imágenes: más de dos semanas, pero menos de seis, «aceptable». Sería un par más débil que el nuestro: en 17 días de abril la hierba crece y la lluvia se lleva la ceniza.

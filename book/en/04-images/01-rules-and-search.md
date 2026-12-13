@@ -1,7 +1,5 @@
 ---
 title: "4.1 Selection rules and the search"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we are
@@ -55,7 +53,7 @@ The rules of our project were written in the open repository on 10 November 2026
 - **The cloud limit in the calendar.** The calendar has a slider, `Max. cloud coverage`. Days with more cloud than the limit are shown faded, and the date arrows skip them. Check: the slider at 100%.
 - **Several tiles.** Over one place on one day there are several products, one per tile. Our slope lies near the southern edge of tile `T29TPJ`. Check: we look at the product footprints on the map and take the one that covers the slope completely.
 - **A burn scar looks like a shadow.** A dark patch on the post-fire image may be the burn scar, or it may be a cloud shadow. Check: we look for the cloud itself nearby, and compare with the burn scar outline we know.
-- **Thin haze.** It is easy to miss in true colour. That is why rule 4 also asks for a look in `SWIR`. We will do that once we have worked out how bands become the colours on the screen; until then the pair is provisional.
+- **Haze, clouds and shadows.** We look for haze in true colour, where it shows as a whitish veil. Clouds and their shadows show better in `SWIR`, and there a burn scar cannot be mistaken for a shadow. That is why rule 4 asks for two looks. We will do that once we have worked out how bands become the colours on the screen; until then the pair is provisional.
 
 ## How to do it
 
@@ -296,7 +294,7 @@ The pair turned out strong. There are only seven days between the images. In a w
 What to keep in mind.
 
 - **The satellites are different.** Sentinel-2B and Sentinel-2A carry sensors identical by design, but they are two instruments. The rules do not forbid this; we have put it in the record. When we measure on unburnt ground how much the images differ on their own, this difference will be part of the measured noise.
-- **The pair is provisional.** Rule 4 requires a look in `SWIR`: thin haze can go unseen in true colour. If the look in `SWIR` finds it on one of the images, we will go back to the list and take the next candidate.
+- **The pair is provisional.** Rule 4 also requires a look in `SWIR`: in true colour, a cloud shadow on the dark burn scar can be mistaken for the burn scar itself. If the look in `SWIR` finds a cloud or a shadow on one of the images, we will go back to the list and take the next candidate.
 - **The list of candidates is on record.** The six days from 3 to 20 April are in the log. Anyone can open the same six images and check whether they agree with our choice.
 - **We did not go into March.** We will need it in only one case: if the look in `SWIR` rejects the image of 3 April. Then we will open March and go back from the fire in the same way.
 
@@ -311,7 +309,7 @@ And an observation about the search itself: the scene cloud percentage would hav
 - **The scene cloud cover comes from the product record**, not from the picture; the 43.2% for the image of 10 April matches what we read before.
 - **The hours of the fire come from an independent source.** That the slope was not yet burning on 3 April and was no longer burning on 10 April is shown not by the images but by the VIIRS points.
 - **The class map agrees with the eye.** According to the scene classification map that comes in every L2A product, in the rectangle "burn scar plus a kilometre" there is not a single pixel of the class "cloud" on 3 and 10 April, while on 8 April thin and ordinary clouds take up about 7%. How to read this map ourselves we will cover once we have downloaded the images.
-- **What has not been checked.** Haze in `SWIR`. How much the sensors of the two satellites differ on our slope.
+- **What has not been checked.** Clouds and shadows in `SWIR`. How much the sensors of the two satellites differ on our slope.
 
 ## Worth knowing
 
@@ -382,7 +380,7 @@ Take your own fire. Write the rules in your log before the search – the same s
 
 ## Three exercises
 
-1. Imagine that the look in `SWIR` found haze on the image of 10 April. Which post-fire image do the rules give then? Open the following days in the calendar one by one and check the area inside the frame. How many days would there be between the images of the pair, and what does rule 3 call that?
+1. Imagine that the look in `SWIR` found a cloud shadow on the image of 10 April. Which post-fire image do the rules give then? Open the following days in the calendar one by one and check the area inside the frame. How many days would there be between the images of the pair, and what does rule 3 call that?
 
    :::{dropdown} Answer
    The next day is 13 April, then 18 April: on both days the area is under cloud. On 20 April the area is clear, even though the scene has 77.9% cloud. The pair would be 3 and 20 April, 17 days apart: more than two weeks but less than six – "acceptable". The pair would be weaker than ours: in 17 days in April the grass grows, and rain washes away the ash.
