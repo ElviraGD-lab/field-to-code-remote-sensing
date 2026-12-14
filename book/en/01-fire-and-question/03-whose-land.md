@@ -93,7 +93,7 @@ At the bottom of the window there is a tick box `Only request features overlappi
 
 **Coordinate reference system.** The layer arrived in `EPSG:25830` – ETRS89 / UTM zone **30N**. This is one of the three systems we considered when choosing the project's system. IDEAS serves the layer in zone 30, although our slope lies west of the meridian 6° W, in zone 29. Nothing needs to be reprojected: QGIS aligns the layers on the fly, as it aligned the EFFIS outline in degrees with the project in metres.
 
-**Check.** We switch the layer on: the grey concejo outlines lie on the basemap, and the coastline matches. We select the layer `effis_294223` and drag it with the mouse above the concejos layer in the `Layers` panel. Now the main thing is visible: **the boundary between two concejos runs right through the burn scar**.
+**Check.** We switch the layer on: the concejo outlines lie on the map, and the coastline matches. We select the layer `effis_294223` and drag it with the mouse above the concejos layer in the `Layers` panel. Now the main thing is visible: **the boundary between two concejos runs right through the burn scar**.
 
 ![IDEAS concejo boundaries over burn scar 294223: the boundary between Allande and Tineo crosses the burn scar. Boundaries: Origen de los datos: Administración del Principado de Asturias (Unidades Administrativas 2026, CC BY 4.0); outline © European Union, EFFIS.](../../images/ch01-03-concejos-over-burn.jpg)
 

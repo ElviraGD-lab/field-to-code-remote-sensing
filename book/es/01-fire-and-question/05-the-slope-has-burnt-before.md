@@ -236,7 +236,7 @@ Las capas temporales `last_2022_2023`, `rest_1`, `last_2017` y `no_fire_since_20
 3. `Value`: `layer`.
 4. Pulsamos `Classify` y después `OK`.
 
-![La zona quemada de 2026 coloreada según el último incendio: 2022–2023, 2017 y sin incendios de EFFIS desde 2016. Perímetros © European Union, EFFIS; fondo: Mapa Forestal de España, © Ministerio para la Transición Ecológica y el Reto Demográfico.](../../images/ch01-05-last-fire-map.jpg)
+![La zona quemada de 2026 coloreada según el último incendio: 2022–2023, 2017 y sin incendios de EFFIS desde 2016. Perímetros © European Union, EFFIS.](../../images/ch01-05-last-fire-map.jpg)
 
 **Comprobación.** En el mapa hay tres colores, y en el panel `Layers`, debajo de la capa, una leyenda con tres clases.
 

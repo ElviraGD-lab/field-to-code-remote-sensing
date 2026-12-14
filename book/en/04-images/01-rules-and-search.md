@@ -198,7 +198,7 @@ S2A_MSIL2A_20260410T112131_N0512_R037_T29TPJ_20260410T195511.SAFE
 5. On the left, in the `ATTRIBUTES` section, the `Summary` row is open: name, size, acquisition time. On the right are `PREVIEW`, a picture of the whole scene, and `FOOTPRINT`, its place on the map.
 6. Below `Summary` we click the arrow at the end of the `Product` row. We find the `Cloud cover` row.
 
-![The PRODUCT INFO window for the product of 10 April 2026: the Product section, Cloud cover row, 43.175372](../../images/ch04-01-product-info.jpg)
+![The PRODUCT INFO window for the product of 10 April 2026: the Product section, Cloud cover row, 43.175372. Contains modified Copernicus Sentinel data (2026)](../../images/ch04-01-product-info.jpg)
 
 The image of 10 April has `Cloud cover` 43.175372, that is 43.2%: the very number we already know. We look at `PREVIEW`: the whole northern half of the scene is sea under cloud. That is where the 43% comes from. Our slope is in the south of the scene, where it is clear.
 

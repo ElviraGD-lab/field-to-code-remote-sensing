@@ -93,7 +93,7 @@ En la parte inferior de la ventana hay una casilla, `Only request features overl
 
 **El sistema de coordenadas.** La capa ha llegado en `EPSG:25830`: ETRS89 / UTM zone **30N**. Es uno de los tres sistemas que analizamos al elegir el sistema del proyecto. IDEAS entrega la capa en el huso 30, aunque nuestra ladera está al oeste del meridiano 6° W, en el 29. No hace falta reproyectar nada: QGIS superpone las capas al vuelo, igual que superponía el perímetro de EFFIS en grados con el proyecto en metros.
 
-**Comprobación.** Activamos la capa: los límites grises de los concejos encajan sobre el mapa base y la línea de costa coincide. Seleccionamos la capa `effis_294223` y la arrastramos con el ratón, en el panel `Layers`, por encima de la capa de concejos. Ahora se ve lo principal: **el límite entre dos concejos pasa justo por la zona quemada**.
+**Comprobación.** Activamos la capa: los límites de los concejos encajan sobre el mapa y la línea de costa coincide. Seleccionamos la capa `effis_294223` y la arrastramos con el ratón, en el panel `Layers`, por encima de la capa de concejos. Ahora se ve lo principal: **el límite entre dos concejos pasa justo por la zona quemada**.
 
 ![Límites de concejos de IDEAS sobre la zona quemada 294223: el límite entre Allande y Tineo cruza la zona quemada. Límites: Origen de los datos: Administración del Principado de Asturias (Unidades Administrativas 2026, CC BY 4.0); perímetro © European Union, EFFIS.](../../images/ch01-03-concejos-over-burn.jpg)
 

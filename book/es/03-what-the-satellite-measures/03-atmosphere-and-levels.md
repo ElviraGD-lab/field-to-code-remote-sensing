@@ -199,7 +199,7 @@ El aire cambia los números en todas las bandas, y no siempre igual.
 
 ## Dato curioso
 
-Una misma imagen tiene dos porcentajes de nubes distintos: la L1C, un 65,7 %, y la L2A, un 43,2 % [2]. En estos productos las nubes las buscan algoritmos distintos, y cada uno da su propio porcentaje para toda la tesela. Y sobre nuestra zona quemada, el mapa de clases de la L2A no ha encontrado ni un píxel de nube: de los 225 píxeles de 20 m, 141 están en la clase `NOT_VEGETATED` (sin vegetación) y 84 en la clase `CAST_SHADOWS`, sombras del relieve [S2]. En la ventana no hay sombra: la ladera está iluminada; lo que pasa es que la zona quemada es oscura. Para Sen2Cor, una zona quemada oscura se parece a una sombra; volveremos a esto cuando hagamos las máscaras de nubes. Una semana antes, el 3 de abril, 208 de esos mismos 225 píxeles estaban en la clase `VEGETATION`, vegetación.
+Una misma imagen tiene dos porcentajes de nubes distintos: la L1C, un 65,7 %, y la L2A, un 43,2 % [2]. En estos productos las nubes las buscan algoritmos distintos, y cada uno da su propio porcentaje para toda la tesela. Y sobre nuestra zona quemada, el mapa de clases de la L2A no ha encontrado ni un píxel de nube: de los 225 píxeles de 20 m, 141 están en la clase `NOT_VEGETATED` (sin vegetación) y 84 en la clase `CAST_SHADOW`, sombras del relieve [S2]. En la ventana no hay sombra: la ladera está iluminada; lo que pasa es que la zona quemada es oscura. Para Sen2Cor, una zona quemada oscura se parece a una sombra; volveremos a esto cuando hagamos las máscaras de nubes. Una semana antes, el 3 de abril, 208 de esos mismos 225 píxeles estaban en la clase `VEGETATION`, vegetación.
 
 ## Trucos de programador
 

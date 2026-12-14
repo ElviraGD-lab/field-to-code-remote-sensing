@@ -198,7 +198,7 @@ S2A_MSIL2A_20260410T112131_N0512_R037_T29TPJ_20260410T195511.SAFE
 5. A la izquierda, en la sección `ATTRIBUTES`, está desplegada la fila `Summary`: nombre, tamaño, hora de la toma. A la derecha, `PREVIEW`, la imagen de toda la escena, y `FOOTPRINT`, su posición en el mapa.
 6. Debajo de `Summary` pulsamos la flecha al final de la fila `Product`. Buscamos la fila `Cloud cover`.
 
-![Ventana PRODUCT INFO del producto del 10 de abril de 2026: sección Product, fila Cloud cover, 43.175372](../../images/ch04-01-product-info.jpg)
+![Ventana PRODUCT INFO del producto del 10 de abril de 2026: sección Product, fila Cloud cover, 43.175372. Contains modified Copernicus Sentinel data (2026)](../../images/ch04-01-product-info.jpg)
 
 La imagen del 10 de abril tiene un `Cloud cover` de 43.175372, es decir, un 43,2 %: el mismo número que ya conocemos. Miramos `PREVIEW`: toda la mitad norte de la escena es mar bajo las nubes. De ahí sale el 43 %. Nuestra ladera está en el sur de la escena, donde está despejado.
 
