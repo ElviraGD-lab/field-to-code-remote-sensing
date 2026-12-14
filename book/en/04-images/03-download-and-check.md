@@ -1,12 +1,10 @@
 ---
 title: "4.3 Download and look inside"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we are
 
-The pair of images for the burn scar map is chosen: 3 and 10 April 2026, tile `T29TPJ`. So far we have looked at them in Copernicus Browser, while the data themselves stayed on the server. From now on we will do the calculations ourselves, on our own computer. So we need the images on our own disk.
+The pair of images for the burn scar map is chosen: 3 and 10 April 2026, tile `T29TPJ`. So far we have looked at them in Copernicus Browser, while the data themselves stayed on the server. From now on we will do the calculations ourselves, on our own computer. So we need the images on our own disk. The question of the lesson: how do we download exactly our product, and what is inside it?
 
 ## What we will have at the end
 
@@ -17,7 +15,7 @@ The pair of images for the burn scar map is chosen: 3 and 10 April 2026, tile `T
 ## Before we start
 
 - A browser and a Copernicus Data Space account.
-- About 2 GB of free space: each product is about 1 GB.
+- About 4 GB of free space: two archives of about 1 GB each and two unzipped folders of the same size.
 - The file `bustantigo/log.txt`.
 
 ## Research
@@ -142,7 +140,7 @@ We open `IMG_DATA`. It has three folders, one for each pixel size:
 
 ![The folder of the 10 April product in Finder (list view): GRANULE → L2A_T29TPJ_… → IMG_DATA → R20m – the bands at 20 m, the layers AOT, SCL, TCI, WVP and their sizes](../../images/ch04-03-safe-r20m.jpg)
 
-Each band is a separate file. The name tells us everything: `T29TPJ_20260403T112109_B12_20m.jp2` – tile, acquisition time, band, pixel size. The `.jp2` extension is the JPEG 2000 format: a picture compressed without losing any of the numbers.
+Each band is a separate file. The name tells us everything: `T29TPJ_20260403T112109_B12_20m.jp2` – tile, acquisition time, band, pixel size. The `.jp2` extension is the JPEG 2000 format: a picture compressed without losing any of the numbers [S2].
 
 Besides the bands, these folders hold ready-made L2A layers:
 
@@ -187,7 +185,7 @@ Both products of the pair are on our disk. We know they are the right ones: the 
 
 - **It is the right product.** The name, acquisition time and tile were read on the product card, and the product footprint was shown on the map by Copernicus Browser itself.
 - **The files are complete.** The server wrote the checksum of each file into the archive, and the unzipping program checked it [2].
-- **The folder contents come from our own disk.** All the names, file counts and folder sizes in the tables are taken from our 3 April product.
+- **The folder contents come from our own disk.** All the names, file counts and folder sizes in the tables are taken from our 3 April product [3].
 
 ## Worth knowing
 

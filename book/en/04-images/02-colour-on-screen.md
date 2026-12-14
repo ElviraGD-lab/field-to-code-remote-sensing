@@ -27,7 +27,7 @@ We have a pair of images for the burn scar map: 3 April and 10 April 2026. For n
 
 *How the screen makes colour.* Every point on the screen is three tiny lights: red, green and blue. The brightness of each is set by a number from 0 to 255. All three at 0 – the point is black. All three at 255 – white. All three equal – grey. The red one brighter than the others – the point is reddish. Every colour on the screen is three numbers.
 
-*How an image becomes colour.* A Sentinel-2 image has twelve bands; the screen has three lights. So we have to choose three bands and say which of them lights the red light, which the green and which the blue. This choice is called a **band composite** [CC]. If the red light gets the red band B4, the green light the green band B3 and the blue light the blue band B2, we get true colour: roughly what the eye would see. Any other choice is **false colour**: the colour on the screen no longer means the colour on the ground.
+*How an image becomes colour.* A Sentinel-2 L2A product has twelve bands (band B10 is not in it); the screen has three lights. So we have to choose three bands and say which of them lights the red light, which the green and which the blue. This choice is called a **band composite** [CC]. If the red light gets the red band B4, the green light the green band B3 and the blue light the blue band B2, we get true colour: roughly what the eye would see. Any other choice is **false colour**: the colour on the screen no longer means the colour on the ground.
 
 *How reflectance becomes brightness.* A band holds reflectance – a share from 0 to 1. A light needs a number from 0 to 255. The rule for converting one into the other is called a **stretch**. For the `SWIR` layer in Copernicus Browser the rule is this: reflectance 0 – the light is off; from there the brightness rises evenly, in proportion to reflectance, until reflectance reaches 0.37, which is already 92% brightness; anything brighter still, such as clouds and snow, is compressed so that it does not merge into solid white [1, 2]. For the slope this means something simple: light brightness = reflectance / 0.4 × 255. A reflectance of 0.2 gives half brightness, 128.
 
@@ -207,11 +207,11 @@ The most useful thing for the work ahead is the way to tell a burn scar from a s
 
 ## Worth knowing
 
-A cloud shadow does not black out the slope completely: the sky lights it. But the sky does not shine like the sun: the blue sky is scattered short-wavelength light, and its share differs from band to band. So a shadow is not simply "darker". In our two shadows this shows in the numbers. On the green slope `B8A` and `B12` dropped almost equally, to roughly a quarter. On the burn scar `B8A` fell by half and `B12` to a third. Why the two shadows behave differently we cannot tell from two rectangles: the shadows are of different thickness, and the surfaces beneath them differ. One thing is clear: a shadow cannot be "subtracted" with a single number. So we simply do not use images with cloud shadows.
+A cloud shadow does not black out the slope completely: the sky lights it. But the sky does not shine like the sun: the blue sky is scattered short-wavelength light, and its share differs from band to band. So a shadow is not simply "darker". In our two shadows this shows in the numbers. On the green slope `B8A` and `B12` dropped almost equally, to roughly a quarter (for us `B8A` 0.052 against 0.236, `B12` 0.029 against 0.123). On the burn scar `B8A` fell by half and `B12` to a third. Why the two shadows behave differently we cannot tell from two rectangles: the shadows are of different thickness, and the surfaces beneath them differ. One thing is clear: a shadow cannot be "subtracted" with a single number. So we simply do not use images with cloud shadows.
 
 ## Programmer's tips
 
-- **Read the layer label first.** `Based on bands B12, B8A, B4` tells you in a second what is on which light.
+- **We read the layer label first.** `Based on bands B12, B8A, B4` tells you in a second what is on which light.
 - **The `</>` icon opens the layer's rule.** It shows which bands and which stretch. Layers that look alike may stretch brightness differently.
 - **Numbers come from `Spectral Explorer`, not from the picture.** Brightness on the screen is the result of a stretch, not reflectance.
 - **A rectangle is placed with two clicks**, and removed with the green pentagon, `Remove area of interest`. If you do not remove it, the next one is added to the first.
@@ -253,7 +253,7 @@ Open your own fire on the first clear image after the fire. Look at it in `True 
 1. What is a band composite, and why can a satellite have many bands while a screen has three colours?
 
    :::{dropdown} Answer
-   A screen makes colour with three lights – red, green and blue. A composite is the choice of three bands of the image for these three lights. Sentinel-2 has twelve bands, so there are many possible threes; each shows something different.
+   A screen makes colour with three lights – red, green and blue. A composite is the choice of three bands of the image for these three lights. An L2A product has twelve bands, so there are many possible threes; each shows something different.
    :::
 
 2. Why is the burn scar red-brown and the living slope green in the `SWIR` layer?
@@ -282,7 +282,7 @@ Open your own fire on the first clear image after the fire. Look at it in `True 
    Half brightness, 128, comes at a reflectance of 0.2. A cloud reflects a lot in all three bands – usually more than 0.37, where the stretch is already compressing the brightest values. All three lights shine at almost full strength, and when all three are bright and equal, the point is white.
    :::
 
-3. (On the sun.) On 10 April at 11:21 UTC the sun stood at azimuth 155°. On which side of a cloud should we look for its shadow? And if the image had been taken in the morning, with the sun in the east?
+3. (On the sun.) On 10 April at 11:29 UTC, when our tile was imaged, the sun stood at azimuth 155°. On which side of a cloud should we look for its shadow? And if the image had been taken in the morning, with the sun in the east?
 
    :::{dropdown} Answer
    A shadow falls on the side away from the sun: 155° + 180° = 335°, that is, to the north-north-west. In the morning, with the sun in the east, the shadow would fall to the west of the cloud.

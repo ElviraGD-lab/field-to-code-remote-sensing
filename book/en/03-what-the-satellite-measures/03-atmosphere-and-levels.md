@@ -132,7 +132,7 @@ The step from L1C to L2A is done by ESA's program Sen2Cor [S2, 1]. It estimates 
 
 **Why.** To compare our numbers with the exact calculation for the window and understand where the difference comes from.
 
-For the exact window we read both products pixel by pixel: 900 pixels of 10 m, 225 of 20 m (how to read the product files themselves we will cover when we download images). Our means:
+For the exact window we read both products pixel by pixel: 900 pixels of 10 m, 225 of 20 m and 25 of 60 m (how to read the product files themselves we will cover when we open the downloaded images). Our means:
 
 | Band | Where | L1C | L2A | L1C − L2A |
 |---|---|---|---|---|
@@ -262,7 +262,7 @@ Find your own slope, field or forest in Copernicus Browser on a clear day and co
 1. Open the same slope in Copernicus Browser on 3 April 2026, three days before the fire, at level L2A. Draw the same area and write down the reflectance in B08 and B12 from Spectral Explorer. What changed after the fire?
 
    :::{dropdown} Answer
-   For the exact window on 3 April (a Sentinel-2B image), B08 is 0.23 and B12 is 0.12: more in `NIR` than in `SWIR`, which is how living vegetation reflects. On 10 April it is the other way round: B08 0.09, B12 0.17. The fire removed the green: `NIR` dropped by a factor of 2.5, `SWIR` rose. Your numbers from Spectral Explorer will be close, but not the same: the area was drawn by eye.
+   For the exact window on 3 April (a Sentinel-2B image), B08 is 0.23 and B12 is 0.12: more in `NIR` than in `SWIR`, which is how living vegetation reflects. On 10 April it is the other way round: B08 0.09, B12 0.17. The fire removed the green: `NIR` dropped by a factor of about 2.6, `SWIR` rose. Your numbers from Spectral Explorer will be close, but not the same: the area was drawn by eye.
    :::
 
 2. Using the table in step 6: how many times more does a fresh oak leaf from the USGS library reflect in `NIR`, 0.833 µm, than our burn scar at level L2A?

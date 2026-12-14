@@ -6,7 +6,7 @@ Why the project is designed the way it is. Each entry states what was decided an
 
 The plan gives a yes-or-no answer to whether fire leaves lasting grassland (Q3), but not how much grassland one fire gives. **Pasture-years per fire** is added as a secondary measure: the excess of grassland over unburnt land, summed over the first 9 years after a fire. It uses the same labels and links the study to the practical choice between burning and clearing; costs are not part of this study.
 
-**The record is extended back to 1956.** The Principado de Asturias has published orthophotos of the whole region from 1956–57 and 1968–70 (0.5 m). Labelling the same plots on these dates shows what the slope was before the fire history starts and how woody cover changed where no fire is known: the strongest check on the alternative explanation that shrub spreads because grazing declined. It costs about a quarter more labelling and stays descriptive. While writing the addition, a gap was found: fires of 2000–2005 had no orthophoto before them; the 2003 orthophoto (and SIGPAC, if its date fits) closes part of it.
+**The record is extended back to 1956.** The Principado de Asturias has published orthophotos of the whole region from 1956–57 and 1968–70 (0.5 m). Labelling the same plots on these dates shows what the slope was before the fire history starts and how woody cover changed where no fire is known: the strongest check on the alternative explanation that shrub spreads because grazing declined. It adds about 40% more plot-dates to the labelling (three dates to the seven PNOA dates) and stays descriptive. While writing the addition, a gap was found: fires of 2000–2005 had no orthophoto before them; the 2003 orthophoto (and SIGPAC, if its date fits) closes part of it.
 
 **A slope chronicle** — the same windows on every date from 1956 to 2026, as a time-lapse — shows the change to readers who will not read tables. It is a figure, not an analysis.
 
@@ -58,7 +58,7 @@ An internal review read the plan as a referee, a remote-sensing engineer, a scie
 
 **No field campaign.** Cover over two decades cannot be measured in the field today; it is read on the orthophotos. A field visit months after the fire would not measure burn severity either.
 
-**Tools by step.** Image processing in SNAP 14 (made for Sentinel-2 products: one grid for bands of three resolutions, two dates in one product, spectra, indices, masks, k-means, random forest); vectors, terrain, fire history, orthophoto interpretation, sample and areas in QGIS 4.4 (its built-in k-means works on vector points only); search and time series in Copernicus Browser. The same work in code is the subject of the book *Cloud Native* of the series.
+**Tools by step.** Image processing in SNAP 14 (made for Sentinel-2 products: one grid for bands of three resolutions, two dates in one product, spectra, indices, masks, k-means, random forest); vectors, terrain, fire history, orthophoto interpretation, sample and areas in QGIS 4.4 (its built-in k-means works on vector points only); search and time series in Copernicus Browser. The same work in code is planned for a later book of the series.
 
 **Formats.** BEAM-DIMAP only while processing in SNAP; every result in GeoTIFF (Cloud Optimized GeoTIFF) or GeoPackage.
 

@@ -132,7 +132,7 @@ El paso de L1C a L2A lo hace el programa Sen2Cor de la ESA [S2, 1]. El espesor d
 
 **Para qué.** Comparar nuestros números con el cálculo exacto para la ventana y entender de dónde sale la diferencia.
 
-Para la ventana exacta hemos leído los dos productos píxel a píxel: 900 píxeles de 10 m y 225 de 20 m (cómo se leen los archivos de los propios productos lo veremos cuando descarguemos imágenes). Nuestras medias:
+Para la ventana exacta hemos leído los dos productos píxel a píxel: 900 píxeles de 10 m, 225 de 20 m y 25 de 60 m (cómo se leen los archivos de los propios productos lo veremos cuando abramos las imágenes descargadas). Nuestras medias:
 
 | Banda | Dónde | L1C | L2A | L1C − L2A |
 |---|---|---|---|---|
@@ -262,7 +262,7 @@ Busca en Copernicus Browser tu ladera, tu campo o tu bosque un día despejado y 
 1. Abre en Copernicus Browser la misma ladera el 3 de abril de 2026, tres días antes del incendio, en el nivel L2A. Rodea la misma área y apunta la reflectancia en B08 y B12 que da Spectral Explorer. ¿Qué ha cambiado después del incendio?
 
    :::{dropdown} Respuesta
-   En la ventana exacta, el 3 de abril (imagen de Sentinel-2B), B08 da 0,23 y B12, 0,12: más en el `NIR` que en el `SWIR`, que es como refleja la vegetación viva. El 10 de abril es al revés: B08, 0,09; B12, 0,17. El fuego se ha llevado el verde: el `NIR` es ahora 2,5 veces menor y el `SWIR` ha subido. Tus números de Spectral Explorer serán parecidos, pero no iguales: el área está rodeada a ojo.
+   En la ventana exacta, el 3 de abril (imagen de Sentinel-2B), B08 da 0,23 y B12, 0,12: más en el `NIR` que en el `SWIR`, que es como refleja la vegetación viva. El 10 de abril es al revés: B08, 0,09; B12, 0,17. El fuego se ha llevado el verde: el `NIR` es ahora unas 2,6 veces menor y el `SWIR` ha subido. Tus números de Spectral Explorer serán parecidos, pero no iguales: el área está rodeada a ojo.
    :::
 
 2. Con la tabla del paso 6: ¿cuántas veces más refleja en el `NIR`, 0,833 µm, la hoja fresca de roble de la biblioteca del USGS que nuestra zona quemada en el nivel L2A?

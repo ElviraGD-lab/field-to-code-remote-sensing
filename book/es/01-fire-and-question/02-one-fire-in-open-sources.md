@@ -16,7 +16,7 @@ Tenemos la carpeta del proyecto `bustantigo`, un proyecto de QGIS en el sistema 
 
 **Para qué lo necesita el proyecto.** Todo el proyecto se apoya en dónde y cuándo ardió. Empezamos por lo más sencillo y lo más conocido: el perímetro oficial del incendio de 2026. Más adelante dibujaremos nosotros la zona quemada, con imágenes, y la compararemos con él. Y para comparar, primero hay que entender qué es este perímetro, de dónde ha salido y qué no sabe hacer.
 
-**Qué se sabe.** Cualquier número sobre un incendio tiene tres preguntas sin cuya respuesta no vale nada: **quién** lo obtuvo, **cómo** (con qué datos y de qué manera) y **cuándo**, a qué fecha. El número «700 hectáreas» lo dio el sistema europeo EFFIS (European Forest Fire Information System). Lo lleva el Centro Común de Investigación de la Comisión Europea, dentro del programa Copernicus. Cada día el sistema busca en las imágenes de satélite nuevas zonas quemadas en Europa, Oriente Próximo y el norte de África, y dibuja sus perímetros [1].
+**Qué se sabe.** Cualquier número sobre un incendio tiene tres preguntas sin cuya respuesta no vale nada: **quién** lo obtuvo, **cómo** (con qué datos y de qué manera) y **cuándo**, a qué fecha. El número «700 hectáreas» lo dio el sistema europeo EFFIS (European Forest Fire Information System). Lo lleva el Centro Común de Investigación de la Comisión Europea, dentro del programa Copernicus. Cada día el sistema busca en las imágenes de satélite nuevas zonas quemadas y dibuja sus perímetros [1].
 
 Cómo lo hace lo describe el propio EFFIS. Primero un programa localiza la zona quemada de forma automática: con umbrales en las bandas de las imágenes y con datos auxiliares, como el mapa de cobertura del suelo CORINE, los puntos de fuego activo y las noticias sobre incendios. Después una persona la revisa a ojo y corrige el perímetro con imágenes [1]. Las imágenes son de dos tipos. MODIS es un instrumento a bordo de dos satélites estadounidenses: toma imágenes cada día, pero con un píxel de 250 m. Sentinel-2 son satélites europeos con un píxel de 20 m; EFFIS los usa desde 2018 para encontrar incendios pequeños y afinar los perímetros [1].
 
@@ -72,7 +72,7 @@ Lo principal para nosotros:
 - para cada zona quemada se calcula qué proporción corresponde a cada tipo de cobertura del suelo, según el mapa CORINE Land Cover;
 - las mismas advertencias que en la web: las islas pequeñas dentro de la zona quemada no se recortan, las fechas pueden no coincidir con las reales y hay que comparar con otros datos con prudencia.
 
-**Comprobación.** Sabes responder a partir de qué tamaño cartografía EFFIS los incendios y con qué imágenes.
+**Comprobación.** Ahora podemos responder a partir de qué tamaño cartografía EFFIS los incendios y con qué imágenes.
 
 ### Paso 3. Abrimos la base en QGIS
 

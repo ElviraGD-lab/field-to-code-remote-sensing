@@ -101,7 +101,7 @@ Guardamos `log.txt`.
 
 ![Calendario de la pestaña VISUALISE, abril de 2026, Max. cloud coverage al 100 %: enmarcados, los días con imagen sobre la ladera. Contains modified Copernicus Sentinel data (2026); rótulos del mapa © OpenStreetMap contributors](../../images/ch04-01-calendar.jpg)
 
-Una parte de los días está en casillas grises con marco azul. Son los días en que hay imagen sobre el lugar que está en el mapa. Los demás días están vacíos: esos días el satélite no pasó sobre la ladera o la tomó desde otra franja.
+Una parte de los días está en casillas grises con marco azul. Son los días en que hay imagen sobre el lugar que está en el mapa. Los demás días están vacíos: esos días el satélite no pasó sobre la ladera o su franja pasó de largo.
 
 En abril tenemos nueve días así: 3, 8, 10, 13, 18, 20, 23, 28 y 30. El incendio fue el 6 y el 7 de abril, entre el 3 y el 8. Es decir, no hay imagen del propio incendio: la más cercana antes es la del 3 de abril, y la primera después, la del 8 de abril. Ahí están los dos primeros candidatos, y todavía no hemos buscado nada.
 
@@ -218,7 +218,7 @@ En esta tabla hay tres cosas que conviene notar.
 
 **El porcentaje de la escena no dice nada de la ladera.** El 8 y el 10 de abril es casi igual, 53 y 43, y sobre la ladera una imagen no sirve y la otra está limpia.
 
-**La órbita es la misma.** Los tres productos tienen `R037`, y la hora de la toma es la misma, las 11:21 UTC. Así tiene que ser: el calendario solo ha mostrado los días en que el satélite pasaba sobre la ladera por esa trayectoria. La regla 6 se cumple sola.
+**La órbita es la misma.** Los tres productos tienen `R037`, y el inicio de la toma de la franja es el mismo, las 11:21 UTC. Así tiene que ser: sobre la ladera solo pasa esta trayectoria. La vecina, `R080`, también toca la tesela `T29TPJ`, pero otra parte de ella, y sus días no aparecen en el calendario. La regla 6 se cumple sola.
 
 **Hay tres satélites.** `S2B`, `S2C`, `S2A`: tres satélites distintos con el mismo sensor MSI. Por eso los días del calendario no van a intervalos iguales: 3, 8, 10, 13, es decir, cada 5, 2 y 3 días. Normalmente Sentinel-2 trabaja con dos satélites, ahora 2B y 2C, que pasan sobre un mismo lugar cada 5 días. Sentinel-2A sigue en servicio en 2025–2026, más allá de su vida prevista, y toma imágenes adicionales [4].
 
@@ -257,7 +257,7 @@ Fichas:
 
 | | Imagen anterior al incendio | Imagen posterior al incendio |
 |---|---|---|
-| Fecha y hora, UTC | 3 de abril de 2026, 11:21 | 10 de abril de 2026, 11:21 |
+| Fecha e inicio de la toma de la franja, UTC | 3 de abril de 2026, 11:21 | 10 de abril de 2026, 11:21 |
 | Satélite | Sentinel-2B | Sentinel-2A |
 | Órbita relativa | R037 | R037 |
 | Tesela | T29TPJ | T29TPJ |
@@ -313,7 +313,7 @@ Y una observación sobre la propia búsqueda: el porcentaje de nubes de la escen
 
 ## Dato curioso
 
-Mira otra vez la última fila de la tabla: 20 de abril, 77,9 % de nubes en la escena. Casi cuatro quintas partes de la tesela bajo las nubes: una imagen así no la abriría nadie. Y sobre nuestra ladera está despejada, como el 10 de abril. En las montañas de Asturias las nubes se quedan a menudo sobre el mar y sobre la cordillera, y los valles entre ellos quedan abiertos. Para quien trabaja con una sola ladera, es una regla para toda la vida: el porcentaje de la escena habla de la escena.
+Miramos otra vez la última fila de la tabla: 20 de abril, 77,9 % de nubes en la escena. Casi cuatro quintas partes de la tesela bajo las nubes. Y sobre nuestra ladera está casi despejada: una sola nube pequeña en medio de la zona quemada, y la regla 4 ya no la deja pasar. El porcentaje de nubes habla de la escena; de la ladera solo habla la mirada a la propia ladera.
 
 ## Trucos de programador
 
@@ -375,7 +375,7 @@ Toma tu incendio. Apunta las reglas en tu diario antes de buscar: las mismas sie
 3. ¿Por qué no se pueden elegir las imágenes por el porcentaje de nubes de la ficha?
 
    :::{dropdown} Respuesta
-   Es la proporción de nubes en toda la tesela de 110 × 110 km. El 10 de abril tiene un 43,2 %, y el 20 de abril, un 77,9 %, y sobre nuestra ladera las dos están despejadas. El 8 de abril tiene un 52,9 %, y las nubes están justo sobre la zona quemada. De la ladera, este porcentaje no dice nada.
+   Es la proporción de nubes en toda la tesela de 110 × 110 km. El 10 de abril tiene un 43,2 %, y el 20 de abril, un 77,9 %, y sobre nuestra ladera el 10 de abril está despejado, mientras que el 20 de abril hay una nube pequeña. El 8 de abril tiene un 52,9 %, y las nubes están justo sobre la zona quemada. De la ladera, este porcentaje no dice nada.
    :::
 
 ## Tres ejercicios
@@ -383,10 +383,10 @@ Toma tu incendio. Apunta las reglas en tu diario antes de buscar: las mismas sie
 1. Supón que la mirada en el `SWIR` ha encontrado la sombra de una nube en la imagen del 10 de abril. ¿Qué imagen posterior al incendio dan las reglas? Abre en el calendario los días siguientes, uno por uno, y comprueba la zona del marco. ¿Cuántos días habrá entre las imágenes del par y cómo se llama eso en la regla 3?
 
    :::{dropdown} Respuesta
-   El día siguiente es el 13 de abril, y después el 18: los dos días la zona está bajo las nubes. El 20 de abril la zona está despejada, aunque la escena tenga un 77,9 % de nubes. El par sería el 3 y el 20 de abril, con 17 días entre las imágenes: más de dos semanas, pero menos de seis, «aceptable». Sería un par más débil que el nuestro: en 17 días de abril la hierba crece y la lluvia se lleva la ceniza.
+   El día siguiente es el 13 de abril, y después el 18: los dos días la zona está bajo las nubes. El 20 de abril la escena tiene un 77,9 % de nubes, y una nube pequeña está justo sobre el centro de la zona quemada: unas 4 ha en el mapa de clasificación de la escena. La regla 4 no se cumple. Los siguientes días del calendario son el 23 y el 28 de abril, y hay que comprobarlos del mismo modo. Y cualquier par así sería más débil que el nuestro: cuantos más días entre las imágenes, más crece la hierba y más ceniza se lleva la lluvia.
    :::
 
-2. (Sobre el tiempo universal.) Todas las imágenes de nuestra lista están tomadas hacia las 11:21 UTC. ¿Qué hora local es el 10 de abril? ¿Y qué hora sería el 24 de marzo?
+2. (Sobre el tiempo universal.) En todas las imágenes de nuestra lista, la toma de la franja empieza hacia las 11:21 UTC. ¿Qué hora local es el 10 de abril? ¿Y qué hora sería el 24 de marzo?
 
    :::{dropdown} Respuesta
    El 10 de abril rige el horario de verano, UTC + 2: las 13:21. El 24 de marzo el horario de verano todavía no había empezado (empezó el 29 de marzo), UTC + 1: las 12:21. En el reloj de la pared, la hora de la toma ha cambiado en una hora, pero a las 11:21 UTC el Sol está donde estaba.

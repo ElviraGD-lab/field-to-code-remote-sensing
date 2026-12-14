@@ -64,7 +64,7 @@ We order the whole of Spain for all years at once. For the hours of the 2026 fir
 - **No point does not mean there was no fire.** The satellite looks for a few minutes a day. No one looks for fire under a cloud. A weak fire in daytime is hard to tell from ground heated by the sun. And the file records only detections: when the satellite passed over and saw nothing, there is no row. So we say "the satellites saw fire at such and such hours", not "the fire burned only at these hours".
 - **The time in the file is UTC** [VI], Coordinated Universal Time, not Spanish time. Check: we convert every overpass to local time.
 - **Distance in degrees.** The points arrive in degrees, and 375 is metres. Check: before selecting, we transform the points into the project's coordinate reference system, in metres.
-- **The service itself gives a warning.** In the data documentation FIRMS writes that the data are provided "as is" and are not meant for decisions on the ground [3]. For us the points are witnesses of time and place, which we compare with outlines and images, not a map of the fire.
+- **The service itself gives a warning.** In the data documentation FIRMS writes that the data are provided "as is" and that users bear all responsibility for their use [3]. For us the points are witnesses of time and place, which we compare with outlines and images, not a map of the fire.
 
 ## How to do it
 
@@ -90,7 +90,7 @@ We order the whole of Spain for all years at once. For the hours of the 2026 fir
 
 - NASA FIRMS, Archive Download: <https://firms.modaps.eosdis.nasa.gov/download/> [2].
 - Sources: `VIIRS S-NPP 375m` (from 20 January 2012) and `VIIRS NOAA-20 375m` (from 1 April 2018) [2].
-- Terms: NASA distributes these data openly and freely; when we use them, we name the source – NASA FIRMS [3].
+- Terms: NASA distributes these data openly and freely; when we use them, we name the source – NASA FIRMS [3]. In figure captions we write just "Data: NASA FIRMS"; the full acknowledgement the service asks for is: "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS)."
 
 1. We open the page and sign in the way it offers: with an Earthdata account or with a code the service sends by email [2].
 2. We create a request: area – the whole of Spain; source – `VIIRS S-NPP 375m`; dates – from the first available to the last; format – shapefile.
@@ -102,7 +102,7 @@ We order the whole of Spain for all years at once. For the hours of the 2026 fir
 
 Why two layers. `fire_nrt` is fresh data, near real-time: it is produced within hours of the overpass. `fire_archive` holds the same measurements, processed again without the rush; after a few months they replace the fresh ones [2, 3]. April 2026 is long since in the archive, so we work only with the `fire_archive_…` layers.
 
-`Readme.txt` is the data documentation. It holds one line with an address: <https://firms.modaps.eosdis.nasa.gov/download/Readme.txt>. Since December 2026 there has been no page at this address, but the same text is kept in the Web Archive: <https://web.archive.org/web/20240530124249/https://firms.modaps.eosdis.nasa.gov/download/Readme.txt>. We open this copy in the browser and read: what the files are called, how `fire_nrt` differs from `fire_archive`, which coordinate reference system the points are in (WGS 84, degrees), and the service's warning about what these data are not suitable for [3].
+`Readme.txt` is the data documentation. It holds one line with an address: <https://firms.modaps.eosdis.nasa.gov/download/Readme.txt>. Since December 2026 there has been no page at this address, but its version of 30 May 2024 is kept in the Web Archive: <https://web.archive.org/web/20240530124249/https://firms.modaps.eosdis.nasa.gov/download/Readme.txt>. It is older than our files: it still says there are no archive data for NOAA-20, while now there are – we have downloaded them. We open this copy in the browser and read: what the files are called, how `fire_nrt` differs from `fire_archive`, which coordinate reference system the points are in (WGS 84, degrees), and the service's disclaimer: the data are provided "as is" [3].
 
 ### Step 3. We open the points and read the table
 

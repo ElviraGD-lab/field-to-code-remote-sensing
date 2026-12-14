@@ -67,7 +67,7 @@ Slope is never more than 90°, so the upper boundary of the last class is 90.
 2. In the search field at the top of the `Processing Toolbox` panel we type `reclassify`. In the `Raster analysis` group we open `Reclassify by table` with a double click.
 3. `Raster layer`: `slope_2m_window`. `Band number`: `Band 1 (Gray)`.
 4. `Reclassification table`: we click `…` to the right of the field. The `Reclassification table` panel opens right inside the window, with the columns `Minimum`, `Maximum`, `Value`. We click `Add Row` three times. With a double click on a cell we enter the numbers from the table above. We click `OK` – the panel closes, and the field now says `Fixed table (3x3)`.
-5. If the fields below are not visible, expand `Advanced Parameters` at the top of the window.
+5. If the fields below are not visible, we expand `Advanced Parameters` at the top of the window.
 6. `Output NoData value`: `0`. Zero is not used by any class.
 7. `Range boundaries`: `min <= value < max` – the lower boundary belongs to the class, the upper does not.
 8. The box `Use NoData when no range matches value` – we tick it. If a number falls into no class, let it be "no data" rather than the old value.
@@ -245,7 +245,7 @@ The limit of the result: the pieces were built from EFFIS outlines – this is a
 - **The classes were written down in advance.** The class boundaries come from the research plan, registered before any calculations. We did not choose them to suit the numbers.
 - **The cell is checked.** Our cell with a slope of 26.0° and an aspect of 230.4° fell into slope class 2 and aspect class 4 – exactly where the plan's boundaries put it.
 - **The area matches.** The cells under the burn scar give 700.22 ha, the outlines 700.23 ha.
-- **The rows match.** In each row the sum of the `slope_` fields equals the sum of the `aspect_` fields: these are the same cells, sorted in two ways. Check it on any row.
+- **The rows match.** In each row the sum of the `slope_` fields equals the sum of the `aspect_` fields: these are the same cells, sorted in two ways. We check it on any row.
 - **What has not been checked.** How well the EFFIS outlines divide the burn scar by last fire these data cannot tell us; the fire history from images will check that.
 
 ## Worth knowing

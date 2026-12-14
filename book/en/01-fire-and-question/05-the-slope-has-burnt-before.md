@@ -236,7 +236,7 @@ The temporary layers `last_2022_2023`, `rest_1`, `last_2017` and `no_fire_since_
 3. `Value`: `layer`.
 4. We click `Classify`, then `OK`.
 
-![The 2026 burn scar coloured by last fire: 2022–2023, 2017, and no EFFIS fire since 2016. Outlines © European Union, EFFIS.](../../images/ch01-05-last-fire-map.jpg)
+![The 2026 burn scar coloured by last fire: 2022–2023, 2017, and no EFFIS fire since 2016. Outlines © European Union, EFFIS; background: Mapa Forestal de España, © Ministerio para la Transición Ecológica y el Reto Demográfico.](../../images/ch01-05-last-fire-map.jpg)
 
 **Check.** The map has three colours, and the `Layers` panel shows a legend of three classes under the layer.
 

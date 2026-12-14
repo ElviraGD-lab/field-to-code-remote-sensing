@@ -62,7 +62,7 @@ We need the third.
 
 - service: IDEAS, `UnidadesAdministrativas`, WFS;
 - address: `https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer`
-- licence: CC BY 4.0; the source is credited with the formula "Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias" [3].
+- licence: CC BY 4.0; the source is credited as the IDEAS terms ask: "Origen de los datos: Administración del Principado de Asturias" [3].
 
 A service is connected once, like the `XYZ Tiles` basemap: we give the connection a name and enter the address. After that QGIS remembers it.
 
@@ -95,7 +95,7 @@ At the bottom of the window there is a tick box `Only request features overlappi
 
 **Check.** We switch the layer on: the grey concejo outlines lie on the basemap, and the coastline matches. We select the layer `effis_294223` and drag it with the mouse above the concejos layer in the `Layers` panel. Now the main thing is visible: **the boundary between two concejos runs right through the burn scar**.
 
-![IDEAS concejo boundaries over burn scar 294223: the boundary between Allande and Tineo crosses the burn scar. Boundaries: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias; outline © European Union, EFFIS.](../../images/ch01-03-concejos-over-burn.jpg)
+![IDEAS concejo boundaries over burn scar 294223: the boundary between Allande and Tineo crosses the burn scar. Boundaries: Origen de los datos: Administración del Principado de Asturias (Unidades Administrativas 2026, CC BY 4.0); outline © European Union, EFFIS.](../../images/ch01-03-concejos-over-burn.jpg)
 
 **The table.** Right-click the concejos layer → `Open Attribute Table`. The table has six fields:
 
@@ -155,7 +155,7 @@ Our layers are in different coordinate reference systems: the burn scar in zone 
 
 We click the western piece, Allande, with the `Identify Features` tool and expand the `(Derived)` section. The `Parts` line says 2. The second part is a tiny sliver, about 11 square metres: in one place the concejo boundary runs almost along the edge of the burn scar, and a narrow scrap is left between the two lines. The IDEAS boundaries and the EFFIS outline were drawn by different people from different data, so such slivers where they meet are normal. It does not affect the area: 0.001 ha.
 
-![The burn scar cut by the concejo boundary into two pieces: Allande in the west, Tineo in the east. Boundaries: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias; outline © European Union, EFFIS.](../../images/ch01-03-by-concejo.jpg)
+![The burn scar cut by the concejo boundary into two pieces: Allande in the west, Tineo in the east. Boundaries: Origen de los datos: Administración del Principado de Asturias (Unidades Administrativas 2026, CC BY 4.0); outline © European Union, EFFIS.](../../images/ch01-03-by-concejo.jpg)
 
 ### Step 5. We calculate the areas of the pieces and check them by the sum
 

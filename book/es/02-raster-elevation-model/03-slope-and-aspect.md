@@ -82,7 +82,7 @@ Por cada metro hacia el norte, el terreno sube 4,96 / 16 = 0,310 m.
 **3. La pendiente.** La subida más empinada no va exactamente hacia el este ni exactamente hacia el norte, sino entre los dos. Su inclinación la da el teorema de Pitágoras:
 
 ```
-rise per metre = sqrt(0.376^2 + 0.310^2) = 0.488
+rise per metre = sqrt(0.37625^2 + 0.310^2) = 0.4875
 slope = arctan(0.488) = 26.0 degrees
 ```
 
@@ -122,7 +122,7 @@ Si bajamos por los parámetros, en el apartado `GDAL/OGR console call` se ve la 
 
 En el panel `Layers` ha aparecido la capa `slope_2m_window`. Es gris: cuanto más clara, más empinada. Lo oscuro son los sitios llanos, las cumbres y el fondo de los valles; lo claro, las laderas empinadas de los valles.
 
-**Comprobación.** Acércate a cualquier borde de la ventana: a lo largo del borde hay un marco de una celda de ancho sin valor. Son precisamente las celdas a las que les faltaron vecinas.
+**Comprobación.** Nos acercamos a cualquier borde de la ventana: a lo largo del borde hay un marco de una celda de ancho sin valor. Son precisamente las celdas a las que les faltaron vecinas.
 
 ### Paso 3. La capa de orientación
 

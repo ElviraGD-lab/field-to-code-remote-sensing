@@ -101,7 +101,7 @@ We save `log.txt`.
 
 ![The calendar in the VISUALISE tab, April 2026, Max. cloud coverage 100%: the framed days are the days with an image over the slope. Contains modified Copernicus Sentinel data (2026); map labels © OpenStreetMap contributors](../../images/ch04-01-calendar.jpg)
 
-Some days are in grey boxes with a blue frame. These are the days with an image over the place on the map. The other days are empty: on those days the satellite did not pass over the slope, or imaged it from a different swath.
+Some days are in grey boxes with a blue frame. These are the days with an image over the place on the map. The other days are empty: on those days the satellite did not pass over the slope, or its swath passed the slope by.
 
 We have nine such days in April: 3, 8, 10, 13, 18, 20, 23, 28 and 30. The fire burned on 6 and 7 April – between the 3rd and the 8th. So there is no image of the fire itself: the closest one before it is 3 April, the first one after it is 8 April. Those are our first two candidates, and we have not searched for anything yet.
 
@@ -218,7 +218,7 @@ Three things in this table are worth noticing.
 
 **The scene percentage says nothing about the slope.** For 8 and 10 April it is almost the same, 53 and 43, yet over the slope one image will not do and the other is clear.
 
-**There is one orbit.** All three products have `R037`, and the acquisition time is the same, 11:21 UTC. This is as it should be: the calendar showed only the days when the satellite passed over the slope along this track. Rule 6 is met by itself.
+**There is one orbit.** All three products have `R037`, and the strip starts at the same time, 11:21 UTC. This is as it should be: only this track passes over the slope. The neighbouring one, `R080`, also touches tile `T29TPJ`, but another part of it, and its days do not appear in the calendar. Rule 6 is met by itself.
 
 **There are three satellites.** `S2B`, `S2C`, `S2A` – three different satellites with the same MSI sensor. That is why the days in the calendar are not evenly spaced: 3, 8, 10, 13 – 5, 2 and 3 days apart. Normally Sentinel-2 works with two satellites, now 2B and 2C, which pass over the same place every 5 days. Sentinel-2A has been kept in service through 2025–2026, beyond its planned life, and takes additional images [4].
 
@@ -257,7 +257,7 @@ Image records:
 
 | | Pre-fire image | Post-fire image |
 |---|---|---|
-| Date and time, UTC | 3 April 2026, 11:21 | 10 April 2026, 11:21 |
+| Date and start of the strip, UTC | 3 April 2026, 11:21 | 10 April 2026, 11:21 |
 | Satellite | Sentinel-2B | Sentinel-2A |
 | Relative orbit | R037 | R037 |
 | Tile | T29TPJ | T29TPJ |
@@ -313,7 +313,7 @@ And an observation about the search itself: the scene cloud percentage would hav
 
 ## Worth knowing
 
-Look again at the last row of the table: 20 April, 77.9% cloud over the scene. Almost four fifths of the tile under cloud – nobody would bother opening such an image. Yet over our slope it is clear, just like 10 April. In the mountains of Asturias clouds often sit over the sea and over the ridge, while the valleys between them are open. For anyone working with a single slope, this is a rule for life: the scene percentage is about the scene.
+We look again at the last row of the table: 20 April, 77.9% cloud over the scene. Almost four fifths of the tile under cloud. Over our slope it is almost clear: a single small cloud in the middle of the burn scar – and rule 4 already rejects it. The cloud percentage speaks about the scene; only a look at the slope itself speaks about the slope.
 
 ## Programmer's tips
 
@@ -375,7 +375,7 @@ Take your own fire. Write the rules in your log before the search – the same s
 3. Why can we not choose images by the cloud percentage in the record?
 
    :::{dropdown} Answer
-   It is the share of cloud over the whole 110 × 110 km tile. 10 April has 43.2%, 20 April has 77.9% – yet over our slope both are clear. 8 April has 52.9% – and the clouds are right over the burn scar. This percentage says nothing about the slope.
+   It is the share of cloud over the whole 110 × 110 km tile. 10 April has 43.2%, 20 April has 77.9% – over our slope 10 April is clear, while on 20 April there is one small cloud. 8 April has 52.9% – and the clouds are right over the burn scar. This percentage says nothing about the slope.
    :::
 
 ## Three exercises
@@ -383,10 +383,10 @@ Take your own fire. Write the rules in your log before the search – the same s
 1. Imagine that the look in `SWIR` found a cloud shadow on the image of 10 April. Which post-fire image do the rules give then? Open the following days in the calendar one by one and check the area inside the frame. How many days would there be between the images of the pair, and what does rule 3 call that?
 
    :::{dropdown} Answer
-   The next day is 13 April, then 18 April: on both days the area is under cloud. On 20 April the area is clear, even though the scene has 77.9% cloud. The pair would be 3 and 20 April, 17 days apart: more than two weeks but less than six – "acceptable". The pair would be weaker than ours: in 17 days in April the grass grows, and rain washes away the ash.
+   The next day is 13 April, then 18 April: on both days the area is under cloud. On 20 April the scene has 77.9% cloud, and one small cloud sits right over the middle of the burn scar – about 4 ha on the scene classification map. Rule 4 is not met. The next days in the calendar are 23 and 28 April, and they have to be checked in the same way. And any such pair would be weaker than ours: the more days between the images, the more the grass grows and the more ash the rain washes away.
    :::
 
-2. (On universal time.) All the images on our list were taken at about 11:21 UTC. What local time is that on 10 April? And what would it have been on 24 March?
+2. (On universal time.) For all the images on our list, the strip starts at about 11:21 UTC. What local time is that on 10 April? And what would it have been on 24 March?
 
    :::{dropdown} Answer
    On 10 April summer time is in force, UTC + 2: 13:21. On 24 March summer time had not yet begun (it began on 29 March), UTC + 1: 12:21. By the clock on the wall the acquisition time changed by an hour, but at 11:21 UTC the sun stands where it always did.

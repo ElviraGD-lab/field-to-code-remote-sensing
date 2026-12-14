@@ -2,7 +2,7 @@
 
 Every input file of the project. Large files are not stored in this repository; with the name and the checksum anyone can download the same file and confirm that it is identical. Data still to be obtained are listed at the end with their source and use.
 
-Last update: 7 December 2026.
+Last update: 14 December 2026.
 
 ## Sentinel-2 products
 
@@ -25,7 +25,7 @@ Read from the product metadata:
 | 3 April 2026 | 40.71° | 155.79° | 0.02% | pre-fire image of the burn map (Q1) |
 | 8 April 2026 | — | — | 52.87% | alternative post-fire image (two small clouds over the area of interest) |
 | 10 April 2026 | 38.02° | 155.41° | 43.18% | post-fire image of the burn map (Q1); no cloud over the area of interest |
-| 20 April 2026 | — | — | 77.89% | second post-fire date, for reference labels |
+| 20 April 2026 | — | — | 77.89% | second post-fire date, for reference labels; a small cloud over the middle of the burn (scene classification: 97 pixels of 20 m, about 3.9 ha), so it fails rule 4 of the image selection |
 
 The terrain model named in the L2A metadata (`DEM_TYPE`) is `CopernicusDEM30`.
 
@@ -46,6 +46,46 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 |---|---|---|
 | `effis_asturias_all_years_attributes.json` | attributes of all 2693 EFFIS burnt areas of Asturias, without geometry (monthly shares of burnt area) | `c86222fdccb9d8dda1b73fe81c5865187be7bcf7a21b48ff20c963d06496adfe` |
 | `effis_allande_2017_2023.geojson` | outlines of the earlier burns at Bustantigo (2017, 2023) | `b45188152e2674ed2a7480ee0b8032f6c5f26f34298639caab580a2dda2297de` |
+
+**EFFIS burnt areas API, Asturias 2000–2015** (outlines of the older records, used for the screening of 6 December 2026), retrieved 6 December 2026:
+
+| File | SHA-256 |
+|---|---|
+| `effis_api_asturias_2000_2015.gpkg` | `3f21389a3ff4075241a33aca260c8ad7699e17635e449d1863441ac832eb544f` |
+
+## Active fires
+
+**NASA FIRMS archive download**, VIIRS 375 m, Spain (https://firms.modaps.eosdis.nasa.gov/download/), requested 6 November 2026. Two requests: Suomi NPP (`DL_FIRE_SV-C2_810761`) and NOAA-20 (`DL_FIRE_J1V-C2_839330`); a third request (MODIS, `DL_FIRE_M-C61_839329`) is kept but not used. Acknowledgement: "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS)."
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `fire_archive_SV-C2_810761.shp` | 6632768 | `1f5bf3b112c86277ef409c558366493611d1c9a2f4ffa78d89d612f14b7a9eef` |
+| `fire_archive_SV-C2_810761.dbf` | 61352692 | `c7b5f3d76294274f24ff685ff4b38a892574f486d0aa03a3158e4ce0ca0cc45e` |
+| `fire_nrt_SV-C2_810761.shp` | 387060 | `029661e34419d2572afa9c274123120b1d5385db5973eef56c4c65d39c4b3083` |
+| `fire_nrt_SV-C2_810761.dbf` | 3496941 | `86aaa02ef863ac4335235b4296bb1689ee283b0c21ba681f714c2dfd6eed5c23` |
+| `fire_archive_J1V-C2_839330.shp` | 4265648 | `df7407ae6425c4c42e1058b3d76fc5a3c9446bef03361abc22335a376cb1d14d` |
+| `fire_archive_J1V-C2_839330.dbf` | 39456832 | `e1a26ee9ae1dfda28982b8feb494822c853ef0f68e6923c37f4313f017b8528d` |
+| `fire_nrt_J1V-C2_839330.shp` | 199768 | `65efed0efa459eea754318375dc4dccd3a75f099e349612d3f35d38d3fbdd028` |
+| `fire_nrt_J1V-C2_839330.dbf` | 1804624 | `069fc8d95e850014213ce03efd24580722ed3e350ecf1ce4aa5c88ed155f40b9` |
+
+## Terrain
+
+**MDT02, 2nd coverage** (digital terrain model, 2 m), four sheets, ETRS89 / UTM zone 29N. Source: CNIG download centre (https://centrodedescargas.cnig.es); downloaded 8 December 2026. Licence: CC BY 4.0; credit: "Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es".
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `MDT02-ETRS89-HU29-0026-3-COB2.tif` | 147858865 | `45b12a7578a05f19279e15f3aced34e75bb9558d543c7a0e8ebbf57545740a3a` |
+| `MDT02-ETRS89-HU29-0026-4-COB2.tif` | 147125178 | `01500d2cea70674d802fe56b8073e83644763965925b232d3bcbfd5958200e3c` |
+| `MDT02-ETRS89-HU29-0050-1-COB2.tif` | 145873278 | `0f5567867a1c5010eb8f39c407222f70ac18688b6874a19765d92853cb277dd3` |
+| `MDT02-ETRS89-HU29-0050-2-COB2.tif` | 140209396 | `6d5d34ce578a9daf2020362b708a68dea7f644bb6b3bdb20612c11c4adaede6a` |
+
+## Reference spectra
+
+**USGS Spectral Library Version 7** (splib07a, ASCII data), U.S. Geological Survey Data Series 1035 (https://doi.org/10.5066/F7RR1WDJ); downloaded 10 December 2026; public domain.
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `ASCIIdata_splib07a.zip` | 21812828 | `d232645740869a82aafcad5839448c50b1dc72965ce042d1374f29b7a798a91c` |
 
 ## Administrative boundaries
 
@@ -74,17 +114,16 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 
 | Data | Source | Use |
 |---|---|---|
-| PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023; SIGPAC 1997–2003; 1956–57 flight | IGN, historical PNOA service (https://www.ign.es/wms/pnoa-historico) and CNIG download centre | reference cover at the sample points |
+| PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023; SIGPAC 1997–2003 | IGN, historical PNOA service (https://www.ign.es/wms/pnoa-historico) and CNIG download centre | reference cover at the sample points |
+| Historical orthophotos of Asturias 1956–57 (AMS B), 1968–70 and 2003 (added 13 December 2026) | Principado de Asturias, SITPA-IDEAS (https://ideas.asturias.es/w/nuevo-ortofoto-historica-ams-b-1956-1957) | cover at the sample points before the fire history; slope chronicle |
 | PNOA orthophoto 2026 (flown 5 July – 19 September 2026; pending) | CNIG download centre | reference for the burn map; cover after the 2026 fire |
 | Landsat bi-monthly mosaics 1997–2024 | Copernicus Data Space Ecosystem | fire history 2000–2024; trajectories between orthophoto dates |
 | Landsat 8–9 surface reflectance (Collection 2 Level-2) 2025–2026 | U.S. Geological Survey (USGS EarthExplorer) | fire history 2025–2026 |
 | Sentinel-2 L2A series 2017–2026 over the study area | Copernicus Data Space Ecosystem | check of the fire history; cover maps |
 | PNOA-LiDAR point clouds, all coverages over the study area | CNIG download centre | check of the cover labels (vegetation height) |
-| VIIRS active fires 2012–2026 | NASA FIRMS | date of the 2026 fire; fires missing from the history |
 | Settlements and roads (official national topographic data) | IGN / CNIG | covariates: distance to settlement and road |
 | Livestock by concejo; grazing status of land parcels | to be checked for open access | context for Q3 |
 | EGIF forest fire statistics: records of Allande and Tineo, all years available | MITECO, https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-datos.html | check of the fire history; causes |
 | Authorised burns, fire investigations, clearing (optional; the project does not depend on them) | Principado de Asturias, on request | to explain single fires in the history |
-| MDT02 terrain model, 2nd coverage | CNIG download centre | slope, aspect, elevation mask |
 | Station records | AEMET OpenData | weather of the first years after each fire |
 | PlanetScope images of April 2026 (requested) | Planet, Education and Research programme | reference for the burn map |

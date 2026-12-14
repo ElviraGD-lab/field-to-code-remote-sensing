@@ -64,7 +64,7 @@ Pedimos de una vez toda España y todos los años. Para las horas del incendio d
 - **Que no haya punto no significa que no hubiera fuego.** El satélite mira unos minutos al día. Bajo una nube no se busca fuego. Un fuego débil, de día, cuesta distinguirlo del suelo calentado por el sol. Y en el fichero solo se apuntan los hallazgos: cuando el satélite pasó y no vio nada, no hay fila. Por eso decimos «los satélites vieron fuego a tales horas», y no «el fuego solo estuvo a estas horas».
 - **La hora del fichero es UTC** [VI], el tiempo universal, no la hora española. Comprobación: pasamos cada pasada a hora local.
 - **Distancias en grados.** Los puntos llegan en grados, y 375 son metros. Comprobación: antes de seleccionar, pasamos los puntos al sistema del proyecto, en metros.
-- **El propio servicio avisa.** En la ficha de los datos, FIRMS escribe que los datos se dan «tal cual» y que no están pensados para tomar decisiones sobre el terreno [3]. Para nosotros, los puntos son testigos de hora y lugar que contrastamos con perímetros e imágenes, no un mapa del incendio.
+- **El propio servicio avisa.** En la ficha de los datos, FIRMS escribe que los datos se dan «tal cual» y que toda la responsabilidad de su uso es del usuario [3]. Para nosotros, los puntos son testigos de hora y lugar que contrastamos con perímetros e imágenes, no un mapa del incendio.
 
 ## Cómo se hace
 
@@ -90,7 +90,7 @@ Pedimos de una vez toda España y todos los años. Para las horas del incendio d
 
 - NASA FIRMS, Archive Download: <https://firms.modaps.eosdis.nasa.gov/download/> [2].
 - Fuentes: `VIIRS S-NPP 375m` (desde el 20 de enero de 2012) y `VIIRS NOAA-20 375m` (desde el 1 de abril de 2018) [2].
-- Condiciones: la NASA distribuye estos datos de forma abierta y libre; al usarlos, citamos la fuente, NASA FIRMS [3].
+- Condiciones: la NASA distribuye estos datos de forma abierta y libre; al usarlos, citamos la fuente, NASA FIRMS [3]. En los pies de figura escribimos solo «Datos: NASA FIRMS»; la fórmula completa que pide el servicio es: «We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS).»
 
 1. Abrimos la página y entramos como ella propone: con una cuenta de Earthdata o con el código que el servicio envía al correo [2].
 2. Creamos una solicitud: zona, toda España; fuente, `VIIRS S-NPP 375m`; fechas, de la primera disponible a la última; formato, shapefile.
@@ -102,7 +102,7 @@ Pedimos de una vez toda España y todos los años. Para las horas del incendio d
 
 Por qué hay dos capas. `fire_nrt` son datos recientes, near real-time: se hacen en las horas siguientes a la pasada. `fire_archive` son las mismas medidas procesadas de nuevo, ya sin prisa; al cabo de unos meses sustituyen a las recientes [2, 3]. Abril de 2026 hace tiempo que está en el archivo, así que trabajamos solo con las capas `fire_archive_…`.
 
-`Readme.txt` es la ficha de los datos. Tiene una sola línea con una dirección: <https://firms.modaps.eosdis.nasa.gov/download/Readme.txt>. Desde diciembre de 2026 esa página ya no existe, pero el mismo texto está guardado en Web Archive: <https://web.archive.org/web/20240530124249/https://firms.modaps.eosdis.nasa.gov/download/Readme.txt>. Abrimos esa copia en el navegador y leemos cómo se llaman los ficheros, en qué se diferencia `fire_nrt` de `fire_archive`, en qué sistema de coordenadas están los puntos (WGS 84, grados) y la advertencia del servicio sobre para qué no sirven estos datos [3].
+`Readme.txt` es la ficha de los datos. Tiene una sola línea con una dirección: <https://firms.modaps.eosdis.nasa.gov/download/Readme.txt>. Desde diciembre de 2026 esa página ya no existe, pero su versión del 30 de mayo de 2024 está guardada en Web Archive: <https://web.archive.org/web/20240530124249/https://firms.modaps.eosdis.nasa.gov/download/Readme.txt>. Es anterior a nuestros ficheros: todavía dice que no hay datos de archivo de NOAA-20, y ahora sí los hay: los hemos descargado. Abrimos esa copia en el navegador y leemos cómo se llaman los ficheros, en qué se diferencia `fire_nrt` de `fire_archive`, en qué sistema de coordenadas están los puntos (WGS 84, grados) y la advertencia del servicio: los datos se dan «tal cual» [3].
 
 ### Paso 3. Abrimos los puntos y leemos la tabla
 

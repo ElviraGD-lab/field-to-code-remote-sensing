@@ -67,7 +67,7 @@ La pendiente nunca es mayor de 90°, así que el límite superior de la última 
 2. En el campo de búsqueda de la parte superior del panel `Processing Toolbox` escribimos `reclassify`. En el grupo `Raster analysis` abrimos con doble clic `Reclassify by table`.
 3. `Raster layer`: `slope_2m_window`. `Band number`: `Band 1 (Gray)`.
 4. `Reclassification table`: pulsamos `…` a la derecha del campo. En la misma ventana se abre el panel `Reclassification table`, con las columnas `Minimum`, `Maximum` y `Value`. Pulsamos tres veces `Add Row`. Con doble clic en cada casilla escribimos los números de la tabla de arriba. Pulsamos `OK`: el panel se cierra, y en el campo pone `Fixed table (3x3)`.
-5. Si no se ven los campos de debajo, despliega `Advanced Parameters` en la parte superior de la ventana.
+5. Si no se ven los campos de debajo, desplegamos `Advanced Parameters` en la parte superior de la ventana.
 6. `Output NoData value`: `0`. El cero no lo usa ninguna clase.
 7. `Range boundaries`: `min <= value < max`: el límite inferior entra en la clase, y el superior, no.
 8. Casilla `Use NoData when no range matches value`: la marcamos. Si un número no cae en ninguna clase, que sea «sin datos» y no el valor antiguo.
@@ -245,7 +245,7 @@ El límite del resultado: los trozos están hechos con los perímetros de EFFIS;
 - **Las clases están escritas de antemano.** Los límites de las clases vienen del plan de la investigación, registrado antes de los cálculos. No los hemos ajustado a los números.
 - **La celda está comprobada.** Nuestra celda, con una pendiente de 26,0° y una orientación de 230,4°, ha caído en la clase de pendiente 2 y en la clase de orientación 4: justo donde la ponen los límites del plan.
 - **La superficie cuadra.** Las celdas bajo la zona quemada dan 700,22 ha, y los perímetros, 700,23 ha.
-- **Las filas cuadran.** En cada fila, la suma de los campos `slope_` es igual a la suma de los campos `aspect_`: son las mismas celdas repartidas de dos maneras. Compruébalo en cualquier fila.
+- **Las filas cuadran.** En cada fila, la suma de los campos `slope_` es igual a la suma de los campos `aspect_`: son las mismas celdas repartidas de dos maneras. Lo comprobamos en cualquier fila.
 - **Qué no está comprobado.** Con estos datos no se puede saber hasta qué punto dividen bien los perímetros de EFFIS la zona quemada según el último incendio; eso lo comprobará la historia de incendios hecha con imágenes.
 
 ## Dato curioso

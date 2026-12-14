@@ -6,7 +6,7 @@ site:
 
 ## Dónde estamos
 
-El par de imágenes para el mapa de la zona quemada ya está elegido: el 3 y el 10 de abril de 2026, tesela `T29TPJ`. Hasta ahora las hemos mirado en Copernicus Browser, y los datos propiamente dichos estaban en el servidor. A partir de aquí vamos a calcular nosotros, en nuestro ordenador. Así que necesitamos las imágenes en nuestro disco.
+El par de imágenes para el mapa de la zona quemada ya está elegido: el 3 y el 10 de abril de 2026, tesela `T29TPJ`. Hasta ahora las hemos mirado en Copernicus Browser, y los datos propiamente dichos estaban en el servidor. A partir de aquí vamos a calcular nosotros, en nuestro ordenador. Así que necesitamos las imágenes en nuestro disco. La pregunta de hoy: ¿cómo descargamos justo nuestro producto y qué hay dentro?
 
 ## Qué tendremos al final
 
@@ -17,7 +17,7 @@ El par de imágenes para el mapa de la zona quemada ya está elegido: el 3 y el 
 ## Preparación
 
 - Un navegador y la cuenta de Copernicus Data Space.
-- Unos 2 GB de espacio libre: cada producto ocupa alrededor de 1 GB.
+- Unos 4 GB de espacio libre: dos archivos comprimidos de alrededor de 1 GB y dos carpetas descomprimidas del mismo tamaño.
 - El fichero `bustantigo/log.txt`.
 
 ## Investigación
@@ -142,7 +142,7 @@ Abrimos `IMG_DATA`. Hay tres carpetas, una por cada tamaño de píxel:
 
 ![La carpeta del producto del 10 de abril en Finder (vista de lista): GRANULE → L2A_T29TPJ_… → IMG_DATA → R20m: las bandas a 20 m, las capas AOT, SCL, TCI y WVP, y sus tamaños](../../images/ch04-03-safe-r20m.jpg)
 
-Cada banda es un fichero aparte. El nombre lo dice todo: `T29TPJ_20260403T112109_B12_20m.jp2` es la tesela, la hora de la toma, la banda y el tamaño del píxel. La terminación `.jp2` corresponde al formato JPEG 2000: una imagen comprimida sin perder ni un solo valor.
+Cada banda es un fichero aparte. El nombre lo dice todo: `T29TPJ_20260403T112109_B12_20m.jp2` es la tesela, la hora de la toma, la banda y el tamaño del píxel. La terminación `.jp2` corresponde al formato JPEG 2000: una imagen comprimida sin perder ni un solo valor [S2].
 
 Además de las bandas, en estas carpetas están las capas ya hechas del nivel L2A:
 
@@ -187,7 +187,7 @@ Los dos productos del par están en nuestro disco. Sabemos que son exactamente e
 
 - **El producto es el que buscábamos.** El nombre, la hora de la toma y la tesela los hemos leído en la ficha del producto, y la huella la ha mostrado en el mapa el propio Copernicus Browser.
 - **Los ficheros están enteros.** La suma de verificación de cada fichero la apuntó el servidor en el archivo comprimido, y la ha cotejado el programa de descompresión [2].
-- **El contenido de la carpeta sale de nuestro propio disco.** Todos los nombres, el número de ficheros y los tamaños de las carpetas de las tablas están tomados de nuestro producto del 3 de abril.
+- **El contenido de la carpeta sale de nuestro propio disco.** Todos los nombres, el número de ficheros y los tamaños de las carpetas de las tablas están tomados de nuestro producto del 3 de abril [3].
 
 ## Dato curioso
 

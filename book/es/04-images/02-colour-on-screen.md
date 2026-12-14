@@ -27,7 +27,7 @@ Tenemos un par de imágenes para el mapa de la zona quemada: el 3 y el 10 de abr
 
 *Cómo hace el color la pantalla.* Cada punto de la pantalla son tres luces diminutas: una roja, una verde y una azul. El brillo de cada una se indica con un número de 0 a 255. Si las tres están a 0, el punto es negro. Si las tres están a 255, es blanco. Si las tres son iguales, es gris. Si la roja brilla más que las otras, el punto sale rojizo. Cualquier color de la pantalla son tres números.
 
-*Cómo una imagen se convierte en color.* Una imagen Sentinel-2 tiene doce bandas, y la pantalla, tres luces. Así que hay que elegir tres bandas y decidir cuál encenderá la luz roja, cuál la verde y cuál la azul. Esa elección se llama **composición de bandas** (composite) [CC]. Si a la luz roja le damos la banda roja B4, a la verde la banda verde B3 y a la azul la banda azul B2, sale el color natural: más o menos lo que vería el ojo. Cualquier otra elección es **falso color** (false colour): el color de la pantalla ya no es el color del terreno.
+*Cómo una imagen se convierte en color.* Un producto L2A de Sentinel-2 tiene doce bandas (la banda B10 no está en él), y la pantalla, tres luces. Así que hay que elegir tres bandas y decidir cuál encenderá la luz roja, cuál la verde y cuál la azul. Esa elección se llama **composición de bandas** (composite) [CC]. Si a la luz roja le damos la banda roja B4, a la verde la banda verde B3 y a la azul la banda azul B2, sale el color natural: más o menos lo que vería el ojo. Cualquier otra elección es **falso color** (false colour): el color de la pantalla ya no es el color del terreno.
 
 *Cómo la reflectancia se convierte en brillo.* La banda guarda la reflectancia, una fracción entre 0 y 1. La luz necesita un número entre 0 y 255. La regla que pasa de una a otro se llama **realce** (estiramiento, stretch). La capa `SWIR` de Copernicus Browser usa esta regla: con reflectancia 0, la luz está apagada; a partir de ahí, el brillo crece de forma uniforme, en proporción a la reflectancia, hasta que la reflectancia llega a 0,37, que ya es el 92 % del brillo; lo que es todavía más claro, como las nubes y la nieve, se comprime para que no se funda en un blanco uniforme [1, 2]. Para la ladera, eso quiere decir algo sencillo: brillo de la luz = reflectancia / 0,4 × 255. Una reflectancia de 0,2 da la mitad del brillo, 128.
 
@@ -207,7 +207,7 @@ Lo más útil para el trabajo que viene es la forma de distinguir la zona quemad
 
 ## Dato curioso
 
-La sombra de una nube no apaga la ladera del todo: la ilumina el cielo. Pero el cielo no ilumina como el Sol: el cielo azul es luz de onda corta dispersada, y su parte es distinta en cada banda. Por eso la sombra no es simplemente «más oscura». En nuestras dos sombras se ve en los números. En la ladera verde, `B8A` y `B12` bajaron casi por igual, más o menos a una cuarta parte. En la zona quemada, `B8A` bajó a la mitad, y `B12`, a un tercio. Por qué las dos sombras se comportan de forma distinta no se puede decir con dos rectángulos: las sombras tienen distinto espesor, y debajo hay superficies distintas. Una cosa está clara: la sombra no se puede «restar» con un solo número. Por eso, las imágenes con sombras de nubes, sencillamente, no las tomamos.
+La sombra de una nube no apaga la ladera del todo: la ilumina el cielo. Pero el cielo no ilumina como el Sol: el cielo azul es luz de onda corta dispersada, y su parte es distinta en cada banda. Por eso la sombra no es simplemente «más oscura». En nuestras dos sombras se ve en los números. En la ladera verde, `B8A` y `B12` bajaron casi por igual, más o menos a una cuarta parte (en nuestro caso, `B8A` 0,052 frente a 0,236 y `B12` 0,029 frente a 0,123). En la zona quemada, `B8A` bajó a la mitad, y `B12`, a un tercio. Por qué las dos sombras se comportan de forma distinta no se puede decir con dos rectángulos: las sombras tienen distinto espesor, y debajo hay superficies distintas. Una cosa está clara: la sombra no se puede «restar» con un solo número. Por eso, las imágenes con sombras de nubes, sencillamente, no las tomamos.
 
 ## Trucos de programador
 
@@ -253,7 +253,7 @@ Abran su incendio en la primera imagen despejada después del fuego. Mírenlo en
 1. ¿Qué es una composición de bandas, y por qué el satélite puede tener muchas bandas mientras la pantalla tiene solo tres colores?
 
    :::{dropdown} Respuesta
-   La pantalla hace el color con tres luces: roja, verde y azul. Una composición es la elección de tres bandas de la imagen para esas tres luces. Sentinel-2 tiene doce bandas, así que hay muchos tríos posibles, y cada uno enseña algo distinto.
+   La pantalla hace el color con tres luces: roja, verde y azul. Una composición es la elección de tres bandas de la imagen para esas tres luces. Un producto L2A tiene doce bandas, así que hay muchos tríos posibles, y cada uno enseña algo distinto.
    :::
 
 2. ¿Por qué en la capa `SWIR` la zona quemada se ve pardo rojiza y la ladera viva, verde?
@@ -282,7 +282,7 @@ Abran su incendio en la primera imagen despejada después del fuego. Mírenlo en
    La mitad del brillo, 128, corresponde a una reflectancia de 0,2. La nube refleja mucho en las tres bandas, normalmente más de 0,37, donde el realce ya comprime lo más claro. Las tres luces brillan casi al máximo, y cuando las tres brillan mucho y por igual, el punto es blanco.
    :::
 
-3. (Sobre el Sol.) El 10 de abril a las 11:21 UTC, el Sol estaba en un acimut de 155°. ¿Hacia qué lado de la nube hay que buscar su sombra? ¿Y si la imagen se hubiera tomado por la mañana, con el Sol al este?
+3. (Sobre el Sol.) El 10 de abril a las 11:29 UTC, cuando se tomó nuestra tesela, el Sol estaba en un acimut de 155°. ¿Hacia qué lado de la nube hay que buscar su sombra? ¿Y si la imagen se hubiera tomado por la mañana, con el Sol al este?
 
    :::{dropdown} Respuesta
    La sombra cae hacia el lado contrario al Sol: 155° + 180° = 335°, es decir, al nor-noroeste. Por la mañana, con el Sol al este, la sombra caería al oeste de la nube.

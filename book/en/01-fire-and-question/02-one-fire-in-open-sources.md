@@ -16,7 +16,7 @@ We have the project folder `bustantigo`, a QGIS project in the coordinate refere
 
 **Why the project needs this.** The whole project rests on where and when it burnt. We start with the simplest and best-known thing – the official outline of the 2026 fire. Later we will map the burn scar ourselves, from images, and compare it with this outline. And to compare, we first have to understand what this outline is, where it came from and what it cannot do.
 
-**What is known.** Every number about a fire comes with three questions, and without the answers it is worth nothing: **who** obtained it, **how** – from which data and by which method – and **when**, for which date. The figure "700 hectares" comes from the European system EFFIS (European Forest Fire Information System). It is run by the Joint Research Centre of the European Commission within the Copernicus programme. Every day the system looks for new burn scars in satellite images of Europe, the Middle East and North Africa and draws their outlines [1].
+**What is known.** Every number about a fire comes with three questions, and without the answers it is worth nothing: **who** obtained it, **how** – from which data and by which method – and **when**, for which date. The figure "700 hectares" comes from the European system EFFIS (European Forest Fire Information System). It is run by the Joint Research Centre of the European Commission within the Copernicus programme. Every day the system looks for new burn scars in satellite images and draws their outlines [1].
 
 EFFIS describes itself how it does this. First the program finds a burn scar automatically: by thresholds in the image bands and by auxiliary data – the CORINE land cover map, active fire points, news reports of fires. Then a person checks it by eye and corrects the outline using images [1]. There are two kinds of image. MODIS is an instrument on two American satellites: it images every day, but with a 250 m pixel. Sentinel-2 are European satellites with a 20 m pixel; EFFIS has used them since 2018 to find small fires and refine outlines [1].
 
@@ -72,7 +72,7 @@ What matters most for us in it:
 - for each burn scar the share falling on different land cover types is calculated from the CORINE Land Cover map;
 - the same caveats as on the website: small islands inside a burn scar are not cut out, dates may not match the real ones, comparison with other data needs caution.
 
-**Check.** You can say from what size EFFIS maps fires, and from which images.
+**Check.** Now we can say from what size EFFIS maps fires, and from which images.
 
 ### Step 3. We open the database in QGIS
 

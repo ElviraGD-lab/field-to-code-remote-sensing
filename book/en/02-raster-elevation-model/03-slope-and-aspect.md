@@ -82,7 +82,7 @@ For every metre to the north the ground rises by 4.96 / 16 = 0.310 m.
 **3. Slope.** The steepest rise runs neither exactly east nor exactly north, but between them. Its steepness is given by Pythagoras' theorem:
 
 ```
-rise per metre = sqrt(0.376^2 + 0.310^2) = 0.488
+rise per metre = sqrt(0.37625^2 + 0.310^2) = 0.4875
 slope = arctan(0.488) = 26.0 degrees
 ```
 
@@ -122,7 +122,7 @@ If you scroll down the parameters, the `GDAL/OGR console call` section shows the
 
 The layer `slope_2m_window` has appeared in the `Layers` panel. It is grey: the lighter, the steeper. Dark areas are flat ground, ridges and valley floors; light areas are the steep sides of valleys.
 
-**Check.** Zoom in on any edge of the window: along the edge runs a border one cell wide without a value. These are the cells that did not have enough neighbours.
+**Check.** We zoom in on any edge of the window: along the edge runs a border one cell wide without a value. These are the cells that did not have enough neighbours.
 
 ### Step 3. The aspect layer
 

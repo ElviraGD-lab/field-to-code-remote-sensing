@@ -62,7 +62,7 @@ Necesitamos la tercera.
 
 - servicio: IDEAS, `UnidadesAdministrativas`, WFS;
 - dirección: `https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer`
-- licencia: CC BY 4.0; la fuente se cita con la fórmula «Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias» [3].
+- licencia: CC BY 4.0; la fuente se cita como piden las condiciones de IDEAS: «Origen de los datos: Administración del Principado de Asturias» [3].
 
 El servicio se conecta una sola vez, como el mapa base de `XYZ Tiles`: damos un nombre a la conexión y escribimos la dirección. Después QGIS la recuerda.
 
@@ -95,7 +95,7 @@ En la parte inferior de la ventana hay una casilla, `Only request features overl
 
 **Comprobación.** Activamos la capa: los límites grises de los concejos encajan sobre el mapa base y la línea de costa coincide. Seleccionamos la capa `effis_294223` y la arrastramos con el ratón, en el panel `Layers`, por encima de la capa de concejos. Ahora se ve lo principal: **el límite entre dos concejos pasa justo por la zona quemada**.
 
-![Límites de concejos de IDEAS sobre la zona quemada 294223: el límite entre Allande y Tineo cruza la zona quemada. Límites: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias; perímetro © European Union, EFFIS.](../../images/ch01-03-concejos-over-burn.jpg)
+![Límites de concejos de IDEAS sobre la zona quemada 294223: el límite entre Allande y Tineo cruza la zona quemada. Límites: Origen de los datos: Administración del Principado de Asturias (Unidades Administrativas 2026, CC BY 4.0); perímetro © European Union, EFFIS.](../../images/ch01-03-concejos-over-burn.jpg)
 
 **La tabla.** Botón derecho en la capa de concejos → `Open Attribute Table`. La tabla tiene seis campos:
 
@@ -155,7 +155,7 @@ Nuestras capas están en sistemas de coordenadas distintos: la zona quemada, en 
 
 Hacemos clic con la herramienta `Identify Features` en el trozo occidental, el de Allande, y desplegamos el apartado `(Derived)`. En la línea `Parts` pone 2. La segunda parte es una astilla diminuta, de unos 11 metros cuadrados: en un sitio, el límite de los concejos pasa casi por el borde de la zona quemada, y entre las dos líneas ha quedado una franja estrecha. Los límites de IDEAS y el perímetro de EFFIS los han dibujado personas distintas con datos distintos, así que estas astillas en la junta son normales. No afecta a la superficie: 0,001 ha.
 
-![La zona quemada cortada en dos trozos por el límite de concejos: Allande al oeste, Tineo al este. Límites: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias; perímetro © European Union, EFFIS.](../../images/ch01-03-by-concejo.jpg)
+![La zona quemada cortada en dos trozos por el límite de concejos: Allande al oeste, Tineo al este. Límites: Origen de los datos: Administración del Principado de Asturias (Unidades Administrativas 2026, CC BY 4.0); perímetro © European Union, EFFIS.](../../images/ch01-03-by-concejo.jpg)
 
 ### Paso 5. Calculamos las superficies de los trozos y comprobamos con la suma
 

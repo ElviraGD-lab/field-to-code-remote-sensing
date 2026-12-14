@@ -287,7 +287,7 @@ And the layer `MFE_12` will be useful again: according to the project specificat
 
 ## Worth knowing
 
-Every tesela in MFE25 has one more field – `ModeloComb`, the **fuel model**: how fire will spread through this vegetation. The models are taken from the system of R. C. Rothermel, in the version adopted by the ministry [2]. Model 5 in the data dictionary is dense green shrubland below one metre. Our tesela 260372 has `Parecido al modelo 5 pero con especies más inflamables o con restos de podasy pl de mayor talla`: similar to model 5, but the species burn more easily or the plants are taller. So already from the 2006 images, the state map described this slope as shrubland that burns particularly easily.
+Every tesela in MFE25 has one more field – `ModeloComb`, the **fuel model**: how fire will spread through this vegetation. The models are taken from the system of R. C. Rothermel, in the version adopted by the ministry [2]. Model 5 in the data dictionary is dense green shrubland below one metre. Our tesela 260372 has `Parecido al modelo 5 pero con especies más inflamables o con restos de podasy pl de mayor talla`: similar to model 5, but the species burn more easily, or there are pruning remains and the plants are taller. So already from the 2006 images, the state map described this slope as shrubland that burns particularly easily.
 
 ## Programmer's tips
 

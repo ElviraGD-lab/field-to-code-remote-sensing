@@ -287,7 +287,7 @@ Y la capa `MFE_12` todavía nos servirá: según la especificación técnica, mo
 
 ## Dato curioso
 
-Cada tesela del MFE25 tiene un campo más, `ModeloComb`, el **modelo de combustible**: cómo avanzará el fuego por esa vegetación. Los modelos proceden del sistema de R. C. Rothermel, en la versión adoptada por el ministerio [2]. El modelo 5, en el diccionario de datos, es matorral verde denso de menos de un metro. Nuestra tesela 260372 tiene anotado `Parecido al modelo 5 pero con especies más inflamables o con restos de podasy pl de mayor talla`: parecido al modelo 5, pero con especies que arden con más facilidad o plantas más altas. Así que ya con las imágenes de 2006 el mapa del Estado describía esta ladera como un matorral que arde con especial facilidad.
+Cada tesela del MFE25 tiene un campo más, `ModeloComb`, el **modelo de combustible**: cómo avanzará el fuego por esa vegetación. Los modelos proceden del sistema de R. C. Rothermel, en la versión adoptada por el ministerio [2]. El modelo 5, en el diccionario de datos, es matorral verde denso de menos de un metro. Nuestra tesela 260372 tiene anotado `Parecido al modelo 5 pero con especies más inflamables o con restos de podasy pl de mayor talla`: parecido al modelo 5, pero con especies que arden con más facilidad, o con restos de poda y plantas más altas. Así que ya con las imágenes de 2006 el mapa del Estado describía esta ladera como un matorral que arde con especial facilidad.
 
 ## Trucos de programador
 
