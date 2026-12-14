@@ -236,7 +236,7 @@ title: "1.5 Этот склон уже горел"
 3. `Value`: `layer`.
 4. Нажимаем `Classify`, затем `OK`.
 
-![Гарь 2026 года, раскрашенная по последнему пожару: 2022–2023, 2017 и без пожаров EFFIS с 2016 года. Контуры © European Union, EFFIS.](../../images/ch01-05-last-fire-map.jpg)
+![Гарь 2026 года, раскрашенная по последнему пожару: 2022–2023, 2017 и без пожаров EFFIS с 2016 года. Контуры © European Union, EFFIS; фон — Mapa Forestal de España: © Ministerio para la Transición Ecológica y el Reto Demográfico.](../../images/ch01-05-last-fire-map.jpg)
 
 **Проверка.** На карте три цвета, в панели `Layers` под слоем — легенда из трёх классов.
 

@@ -62,7 +62,7 @@ title: "1.3 Чья это земля"
 
 - служба: IDEAS, `UnidadesAdministrativas`, WFS;
 - адрес: `https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer`
-- лицензия: CC BY 4.0; источник указывается формулой «Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias» [3].
+- лицензия: CC BY 4.0; источник указывается так, как просят условия IDEAS: «Origen de los datos: Administración del Principado de Asturias» [3].
 
 Службу подключают один раз, как подложку `XYZ Tiles`: даём связи имя и вписываем адрес. Потом QGIS её помнит.
 
@@ -93,9 +93,9 @@ title: "1.3 Чья это земля"
 
 **Система координат.** Слой пришёл в `EPSG:25830` — ETRS89 / UTM zone **30N**. Это одна из трёх систем, которые мы разбирали, выбирая систему проекта. IDEAS отдаёт слой в 30-й зоне, хотя наш склон лежит западнее меридиана 6° з. д., в 29-й. Перепроецировать ничего не надо: QGIS совмещает слои на лету, как совмещал контур EFFIS в градусах с проектом в метрах.
 
-**Проверка.** Включаем слой: серые контуры concejos легли на подложку, береговая линия совпала. Выделяем слой `effis_294223` и перетаскиваем его мышью в панели `Layers` выше слоя concejos. Теперь видно главное: **граница двух concejos проходит прямо через гарь**.
+**Проверка.** Включаем слой: контуры concejos легли на карту, береговая линия совпала. Выделяем слой `effis_294223` и перетаскиваем его мышью в панели `Layers` выше слоя concejos. Теперь видно главное: **граница двух concejos проходит прямо через гарь**.
 
-![Границы concejos IDEAS поверх гари 294223: граница Allande и Tineo пересекает гарь. Границы: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias; контур © European Union, EFFIS.](../../images/ch01-03-concejos-over-burn.jpg)
+![Границы concejos IDEAS поверх гари 294223: граница Allande и Tineo пересекает гарь. Границы: Origen de los datos: Administración del Principado de Asturias (Unidades Administrativas 2026, CC BY 4.0); контур © European Union, EFFIS.](../../images/ch01-03-concejos-over-burn.jpg)
 
 **Таблица.** Правой кнопкой по слою concejos → `Open Attribute Table`. В таблице шесть полей:
 
@@ -155,7 +155,7 @@ title: "1.3 Чья это земля"
 
 Щёлкаем инструментом `Identify Features` по западному куску, Allande, и раскрываем раздел `(Derived)`. В строке `Parts` стоит 2. Вторая часть — крошечный обрезок, около 11 квадратных метров: в одном месте граница concejos проходит почти по краю гари, и между двумя линиями остался узкий клочок. Границы IDEAS и контур EFFIS нарисованы разными людьми по разным данным, поэтому такие обрезки на стыке нормальны. На площадь он не влияет: 0,001 га.
 
-![Гарь, разрезанная границей concejos на два куска: Allande на западе, Tineo на востоке. Границы: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias; контур © European Union, EFFIS.](../../images/ch01-03-by-concejo.jpg)
+![Гарь, разрезанная границей concejos на два куска: Allande на западе, Tineo на востоке. Границы: Origen de los datos: Administración del Principado de Asturias (Unidades Administrativas 2026, CC BY 4.0); контур © European Union, EFFIS.](../../images/ch01-03-by-concejo.jpg)
 
 ### Шаг 5. Считаем площади кусков и проверяем суммой
 
