@@ -102,7 +102,7 @@ We order the whole of Spain for all years at once. For the hours of the 2026 fir
 
 Why two layers. `fire_nrt` is fresh data, near real-time: it is produced within hours of the overpass. `fire_archive` holds the same measurements, processed again without the rush; after a few months they replace the fresh ones [2, 3]. April 2026 is long since in the archive, so we work only with the `fire_archive_…` layers.
 
-`Readme.txt` is the data documentation. It holds one line with an address: <https://firms.modaps.eosdis.nasa.gov/download/Readme.txt>. We open this address in the browser and read: what the files are called, how `fire_nrt` differs from `fire_archive`, which coordinate reference system the points are in (WGS 84, degrees), and the service's warning about what these data are not suitable for [3].
+`Readme.txt` is the data documentation. It holds one line with an address: <https://firms.modaps.eosdis.nasa.gov/download/Readme.txt>. Since December 2026 there has been no page at this address, but the same text is kept in the Web Archive: <https://web.archive.org/web/20240530124249/https://firms.modaps.eosdis.nasa.gov/download/Readme.txt>. We open this copy in the browser and read: what the files are called, how `fire_nrt` differs from `fire_archive`, which coordinate reference system the points are in (WGS 84, degrees), and the service's warning about what these data are not suitable for [3].
 
 ### Step 3. We open the points and read the table
 
@@ -490,7 +490,7 @@ Background reading [VI]: NASA Earthdata. VIIRS I-Band 375 m Active Fire Data: sa
 
 1. Schroeder, W., Oliva, P., Giglio, L., Csiszar, I. A. (2014). The New VIIRS 375 m active fire detection data product: Algorithm description and initial assessment. *Remote Sensing of Environment* 143: 85–96. https://doi.org/10.1016/j.rse.2013.12.008 (bands I4 and I5; pixel size beneath the satellite and at the edge of the swath; comparing a pixel with its neighbours; clouds; night and day; the ceiling of band I4, 367 K).
 2. NASA FIRMS. Archive Download: sources and start dates of the records, sign-in, formats, the email with a link, replacement of fresh data by archive data. <https://firms.modaps.eosdis.nasa.gov/download/> – accessed 12 December 2026.
-3. NASA FIRMS. Readme for the archives: file names, `fire_nrt` and `fire_archive`, coordinate reference system, terms of use and the service's warning. <https://firms.modaps.eosdis.nasa.gov/download/Readme.txt> – accessed 12 December 2026.
+3. NASA FIRMS. Readme for the archives: file names, `fire_nrt` and `fire_archive`, coordinate reference system, terms of use and the service's warning. <https://firms.modaps.eosdis.nasa.gov/download/Readme.txt> – not available since 12 December 2026 (404); Web Archive copy of 30 May 2024: <https://web.archive.org/web/20240530124249/https://firms.modaps.eosdis.nasa.gov/download/Readme.txt> – accessed 14 December 2026.
 4. QGIS Documentation. Processing algorithms, QGIS: Vector selection → Select within distance. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorselection.html> – accessed 12 December 2026.
 5. Boletín Oficial del Estado. Calendario del período de la hora de verano correspondiente a los años 2022 a 2026 (BOE-A-2022-4026). <https://boe.es/boe/dias/2022/03/15/pdfs/BOE-A-2022-4026.pdf> – accessed 12 December 2026.
 6. AEMET. Hablando del tiempo: Tiempo Universal Coordinado (UTC). <https://aemetblog.es/2018/10/27/hablando-del-tiempo-tiempo-universal-coordinado-utc/> – accessed 12 December 2026.
