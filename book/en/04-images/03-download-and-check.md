@@ -1,5 +1,7 @@
 ---
 title: "4.3 Download and look inside"
+site:
+  hide_footer_links: true
 ---
 
 ## Where we are
