@@ -64,7 +64,7 @@ A la izquierda se abre la pestaña `SEARCH`: `Showing 2 results`. Son todos los 
 |---|---|
 | `S2B` | satélite Sentinel-2B |
 | `MSIL2A` | instrumento MSI, nivel L2A: reflectancia de superficie, después de la corrección atmosférica |
-| `20260403T112109` | hora de la toma: 3 de abril de 2026, 11:21:09 UTC |
+| `20260403T112109` | inicio de la toma de la franja: 3 de abril de 2026, 11:21:09 UTC (nuestra tesela se tomó un poco después, a las 11:29) |
 | `R037` | órbita relativa 37 |
 | `T29TPJ` | nuestra tesela |
 | `20260403T153931` | hora a la que se generó el producto en tierra |
@@ -98,7 +98,7 @@ Abajo a la derecha de la ficha hay tres iconos [1]:
 ### Paso 5. El segundo producto: el 10 de abril
 
 1. En la pestaña `VISUALISE` elegimos en el calendario el 10 de abril de 2026 y pulsamos `Find products for current view`.
-2. Ese día la lista es más larga: `Showing 6 results`. Ese día pasaron sobre nuestra zona dos satélites: Sentinel-2A a las 11:21, por la órbita `R037`, y Sentinel-2B a las 11:06, por la órbita `R137`. De ahí que haya productos de distintas teselas y de dos pasadas. Necesitamos uno: `S2A_MSIL2A_20260410T112131_N0512_R037_T29TPJ_20260410T195511.SAFE`. Pasamos el ratón por encima y comprobamos que el marco de la zona de interés está dentro de la huella resaltada. `Size`: `991MB`.
+2. Ese día la lista es más larga: `Showing 6 results`. Ese día pasaron sobre nuestra zona dos satélites: Sentinel-2A por la órbita `R037` (franja iniciada a las 11:21) y Sentinel-2B por la órbita `R137` (a las 11:06). De ahí que haya productos de distintas teselas y de dos pasadas. Necesitamos uno: `S2A_MSIL2A_20260410T112131_N0512_R037_T29TPJ_20260410T195511.SAFE`. Pasamos el ratón por encima y comprobamos que el marco de la zona de interés está dentro de la huella resaltada. `Size`: `991MB`.
 
 ![Lista de productos del 10 de abril de 2026: seis productos de dos pasadas; el ratón, sobre la ficha T29TPJ de la órbita R037; el marco de la zona de interés, dentro de la huella. Contains modified Copernicus Sentinel data (2026); rótulos del mapa © OpenStreetMap contributors](../../images/ch04-03-products-april-10.jpg)
 
@@ -136,9 +136,9 @@ Abrimos `IMG_DATA`. Hay tres carpetas, una por cada tamaño de píxel:
 
 | Carpeta | Qué contiene | Ocupa en nuestro caso |
 |---|---|---|
-| `R10m` | 7 ficheros: las bandas `B02`, `B03`, `B04` y `B08`, y tres capas más | 541 MB |
-| `R20m` | 14 ficheros: las bandas `B05`, `B06`, `B07`, `B8A`, `B11` y `B12`, además de `B02`–`B04` rebajadas a 20 m, `B01` remuestreada a la malla de 20 m, y capas | 290 MB |
-| `R60m` | 15 ficheros: casi todas las bandas a 60 m (salvo `B08`), entre ellas `B09`, y capas | 42 MB |
+| `R10m` | 7 ficheros: las bandas `B02`, `B03`, `B04` y `B08`, y tres capas más | 566 MB |
+| `R20m` | 14 ficheros: las bandas `B05`, `B06`, `B07`, `B8A`, `B11` y `B12`, además de `B02`–`B04` rebajadas a 20 m, `B01` remuestreada a la malla de 20 m, y capas | 303 MB |
+| `R60m` | 15 ficheros: casi todas las bandas a 60 m (salvo `B08`), entre ellas `B09`, y capas | 44 MB |
 
 ![La carpeta del producto del 10 de abril en Finder (vista de lista): GRANULE → L2A_T29TPJ_… → IMG_DATA → R20m: las bandas a 20 m, las capas AOT, SCL, TCI y WVP, y sus tamaños](../../images/ch04-03-safe-r20m.jpg)
 
@@ -191,7 +191,7 @@ Los dos productos del par están en nuestro disco. Sabemos que son exactamente e
 
 ## Dato curioso
 
-Miremos los tamaños de las carpetas: 541, 290 y 42 MB. La carpeta `R60m` tiene más ficheros que `R10m` y, sin embargo, ocupa trece veces menos. Todo depende del tamaño del píxel. Un píxel de 60 m tiene 36 veces más superficie que uno de 10 m, así que en la tesela hay 36 veces menos píxeles. De ahí sale una regla sencilla: la banda más detallada es la que más pesa. Para una ladera de unos pocos kilómetros cuadrados nos basta con 20 m, y los ficheros serán ligeros.
+Miremos los tamaños de las carpetas: 566, 303 y 44 MB. La carpeta `R60m` tiene más ficheros que `R10m` y, sin embargo, ocupa casi trece veces menos. Todo depende del tamaño del píxel. Un píxel de 60 m tiene 36 veces más superficie que uno de 10 m, así que en la tesela hay 36 veces menos píxeles. De ahí sale una regla sencilla: la banda más detallada es la que más pesa. Para una ladera de unos pocos kilómetros cuadrados nos basta con 20 m, y los ficheros serán ligeros.
 
 ## Trucos de programador
 

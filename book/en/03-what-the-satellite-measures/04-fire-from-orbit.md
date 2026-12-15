@@ -90,7 +90,7 @@ We order the whole of Spain for all years at once. For the hours of the 2026 fir
 
 - NASA FIRMS, Archive Download: <https://firms.modaps.eosdis.nasa.gov/download/> [2].
 - Sources: `VIIRS S-NPP 375m` (from 20 January 2012) and `VIIRS NOAA-20 375m` (from 1 April 2018) [2].
-- Terms: NASA distributes these data openly and freely; when we use them, we name the source – NASA FIRMS [3]. In figure captions we write just "Data: NASA FIRMS"; the full acknowledgement the service asks for is: "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS)."
+- Terms: NASA distributes these data openly and freely; when we use them, we name the source – NASA FIRMS [3]. In figure captions we write just "Data: NASA FIRMS"; the full acknowledgement the service asks for is: "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance) and NASA's Earth Science Data and Information System (ESDIS)."
 
 1. We open the page and sign in the way it offers: with an Earthdata account or with a code the service sends by email [2].
 2. We create a request: area – the whole of Spain; source – `VIIRS S-NPP 375m`; dates – from the first available to the last; format – shapefile.

@@ -15,7 +15,7 @@ Tenemos la ventana de trabajo del relieve `work/dem_2m_window.tif`: 2500 × 3000
 
 ## Preparación
 
-Abre el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el panel `Layers` tienen que estar visibles (marcadas) dos capas: `effis_294223` arriba y `dem_2m_window` debajo. Las cuatro hojas del MDT02 y el ráster virtual `mdt02_bustantigo` siguen ocultos, sin marcar.
+Abrimos el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el panel `Layers` tienen que estar visibles (marcadas) dos capas: `effis_294223` arriba y `dem_2m_window` debajo. Las cuatro hojas del MDT02 y el ráster virtual `mdt02_bustantigo` siguen ocultos, sin marcar.
 
 ## Investigación
 
@@ -83,14 +83,14 @@ Por cada metro hacia el norte, el terreno sube 4,96 / 16 = 0,310 m.
 
 ```
 rise per metre = sqrt(0.37625^2 + 0.310^2) = 0.4875
-slope = arctan(0.488) = 26.0 degrees
+slope = arctan(0.4875) = 26.0 degrees
 ```
 
-Es la pendiente que conoce cualquier topógrafo: 0,488 es el desnivel por metro de distancia reducida, y 26,0°, el ángulo de inclinación.
+Es la pendiente que conoce cualquier topógrafo: 0,4875 es el desnivel por metro de distancia reducida, y 26,0°, el ángulo de inclinación.
 
 **4. La orientación.** La subida va hacia el este y hacia el norte, es decir, hacia el noreste. Su acimut es arctan(0,376 / 0,310) = 50,5° desde el norte, en el sentido de las agujas del reloj. La ladera mira hacia el lado contrario, hacia donde baja: 50,5° + 180° = 230,5°, suroeste.
 
-![A la izquierda, la pendiente: un desnivel de 0,488 m por 1 m de distancia reducida, ángulo de 26,0°; a la derecha, la orientación en planta: la subida hacia el acimut 50,5°, la bajada y la orientación, 230,5°, suroeste; el acimut se cuenta desde el norte en el sentido de las agujas del reloj. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-03-slope-aspect.svg)
+![A la izquierda, la pendiente: un desnivel de 0,4875 m por 1 m de distancia reducida, ángulo de 26,0°; a la derecha, la orientación en planta: la subida hacia el acimut 50,5°, la bajada y la orientación, 230,5°, suroeste; el acimut se cuenta desde el norte en el sentido de las agujas del reloj. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-03-slope-aspect.svg)
 
 **Comprobación.** Recordemos lo que notamos la primera vez que miramos esta tabla: la altitud sube hacia el este y hacia el norte, y la ladera mira al suroeste. El cálculo dice lo mismo, solo que con un número.
 
@@ -262,7 +262,7 @@ En la fórmula de Horn no está la altitud de la propia celda. La pendiente de u
 
 **En la ventana de la herramienta están los campos `Elevation layer` y `Z factor`, no `Input layer`.** Está abierta la herramienta del grupo `Raster terrain analysis`. Ciérrala y abre `GDAL` → `Raster analysis` → `Slope`.
 
-**La pendiente en nuestro punto es 48.77, no 26.** Estaba marcada la casilla `Express slope as percent instead of degrees`: es la pendiente en porcentaje (0,488 · 100). Vuelve a calcularla sin ella.
+**La pendiente en nuestro punto es 48.77, no 26.** Estaba marcada la casilla `Express slope as percent instead of degrees`: es la pendiente en porcentaje (0,4875 · 100). Vuelve a calcularla sin ella.
 
 **La pendiente sale casi en todas partes cerca de 90° o cerca de 0°.** Se ha cambiado `Ratio of vertical units to horizontal`. Vuelve a poner `1.0`.
 
@@ -313,7 +313,7 @@ Elige una celda de tu ladera, anota las altitudes de sus ocho vecinas y calcula 
 2. ¿Cuál sería la pendiente de nuestra primera celda en porcentaje?
 
    :::{dropdown} Respuesta
-   0,488 · 100 ≈ 48,8 %. La herramienta, con la casilla de porcentaje, da 48,77.
+   0,4875 · 100 ≈ 48,75 %. La herramienta, con la casilla de porcentaje, da 48,77.
    :::
 
 3. ¿En qué clase de orientación del plan de la investigación cae nuestra celda, con una orientación de 230,4°?

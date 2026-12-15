@@ -1,7 +1,5 @@
 ---
 title: "4.3 Download and look inside"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we are
@@ -64,7 +62,7 @@ The `SEARCH` tab opens on the left: `Showing 2 results`. These are all the produ
 |---|---|
 | `S2B` | the satellite Sentinel-2B |
 | `MSIL2A` | the MSI instrument, level L2A – surface reflectance, after atmospheric correction |
-| `20260403T112109` | acquisition time, 3 April 2026, 11:21:09 UTC |
+| `20260403T112109` | start of the strip, 3 April 2026, 11:21:09 UTC (our tile was imaged a little later, at 11:29) |
 | `R037` | relative orbit 37 |
 | `T29TPJ` | our tile |
 | `20260403T153931` | the time the product was put together on the ground |
@@ -98,7 +96,7 @@ At the bottom right of the card there are three icons [1]:
 ### Step 5. The second product: 10 April
 
 1. In the `VISUALISE` tab we choose 10 April 2026 in the calendar and click `Find products for current view`.
-2. On this day the list is longer: `Showing 6 results`. Two satellites passed over our region that day: Sentinel-2A at 11:21 on orbit `R037` and Sentinel-2B at 11:06 on orbit `R137`. Hence products from different tiles and two overpasses. We need one of them: `S2A_MSIL2A_20260410T112131_N0512_R037_T29TPJ_20260410T195511.SAFE`. We move the mouse over it and check that the frame of the area is inside the highlighted footprint. `Size`: `991MB`.
+2. On this day the list is longer: `Showing 6 results`. Two satellites passed over our region that day: Sentinel-2A on orbit `R037` (strip started at 11:21) and Sentinel-2B on orbit `R137` (at 11:06). Hence products from different tiles and two overpasses. We need one of them: `S2A_MSIL2A_20260410T112131_N0512_R037_T29TPJ_20260410T195511.SAFE`. We move the mouse over it and check that the frame of the area is inside the highlighted footprint. `Size`: `991MB`.
 
 ![The list of products for 10 April 2026: six products from two overpasses; the mouse is on the T29TPJ card of orbit R037, and the frame of the area is inside the footprint. Contains modified Copernicus Sentinel data (2026); map labels © OpenStreetMap contributors](../../images/ch04-03-products-april-10.jpg)
 
@@ -136,9 +134,9 @@ We open `IMG_DATA`. It has three folders, one for each pixel size:
 
 | Folder | What is in it | Size for us |
 |---|---|---|
-| `R10m` | 7 files: bands `B02`, `B03`, `B04`, `B08` and three more layers | 541 MB |
-| `R20m` | 14 files: bands `B05`, `B06`, `B07`, `B8A`, `B11`, `B12`, plus `B02`–`B04` coarsened to 20 m, `B01` resampled to the 20 m grid, and the layers | 290 MB |
-| `R60m` | 15 files: almost all the bands at 60 m (except `B08`), including `B09`, and the layers | 42 MB |
+| `R10m` | 7 files: bands `B02`, `B03`, `B04`, `B08` and three more layers | 566 MB |
+| `R20m` | 14 files: bands `B05`, `B06`, `B07`, `B8A`, `B11`, `B12`, plus `B02`–`B04` coarsened to 20 m, `B01` resampled to the 20 m grid, and the layers | 303 MB |
+| `R60m` | 15 files: almost all the bands at 60 m (except `B08`), including `B09`, and the layers | 44 MB |
 
 ![The folder of the 10 April product in Finder (list view): GRANULE → L2A_T29TPJ_… → IMG_DATA → R20m – the bands at 20 m, the layers AOT, SCL, TCI, WVP and their sizes](../../images/ch04-03-safe-r20m.jpg)
 
@@ -191,7 +189,7 @@ Both products of the pair are on our disk. We know they are the right ones: the 
 
 ## Worth knowing
 
-Look at the folder sizes: 541, 290 and 42 MB. The `R60m` folder holds more files than `R10m`, yet it is thirteen times smaller. It is all down to pixel size. A 60 m pixel has 36 times the area of a 10 m pixel, so a tile has 36 times fewer pixels. Hence a simple rule: the most detailed band is the heaviest. For a slope of a few square kilometres, 20 m is enough for us – and the files will be light.
+Look at the folder sizes: 566, 303 and 44 MB. The `R60m` folder holds more files than `R10m`, yet it is almost thirteen times smaller. It is all down to pixel size. A 60 m pixel has 36 times the area of a 10 m pixel, so a tile has 36 times fewer pixels. Hence a simple rule: the most detailed band is the heaviest. For a slope of a few square kilometres, 20 m is enough for us – and the files will be light.
 
 ## Programmer's tips
 

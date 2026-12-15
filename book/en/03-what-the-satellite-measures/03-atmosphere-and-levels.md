@@ -46,7 +46,7 @@ The step from L1C to L2A is done by ESA's program Sen2Cor [S2, 1]. It estimates 
 
 **Our choice and why.** The third. The same correction method for every date, open and documented [S2, 1]. This is what the research plan says: Sentinel-2 L2A. But L2A is a calculation from a model, not a direct measurement of the ground. So today we see for ourselves how much Sen2Cor changes on our slope, and where.
 
-**Where we look.** The same 300 × 300 m window inside the burn scar as last time: X 688,600–688,900, Y 4,801,800–4,802,100 (EPSG:32629). In degrees, that is from 43.3453 to 43.3481 north latitude and from −6.6731 to −6.6693 longitude. The image: Sentinel-2A, 10 April 2026, 11:21 UTC, tile T29TPJ.
+**Where we look.** The same 300 × 300 m window inside the burn scar as last time: X 688,600–688,900, Y 4,801,800–4,802,100 (EPSG:32629). In degrees, that is from 43.3453 to 43.3481 north latitude and from −6.6731 to −6.6693 longitude. The image: Sentinel-2A, 10 April 2026, 11:29 UTC, tile T29TPJ.
 
 **What could mislead us, and how we will notice.**
 
@@ -73,7 +73,7 @@ The step from L1C to L2A is done by ESA's program Sen2Cor [S2, 1]. It estimates 
 
 **Data**
 
-- Copernicus Sentinel-2A, 10 April 2026, 11:21 UTC, tile T29TPJ. Copernicus Sentinel data: free use, with the credit "Contains modified Copernicus Sentinel data (2026)" [4].
+- Copernicus Sentinel-2A, 10 April 2026, 11:29 UTC, tile T29TPJ. Copernicus Sentinel data: free use, with the credit "Contains modified Copernicus Sentinel data (2026)" [4].
 
 1. In the place search box at the top right we type `Bustantigo` and choose Bustantigo in Allande from the list. The burn scar is the large dark patch just east of the village.
 2. We zoom in with the mouse wheel until the burn scar fills almost the whole screen.
@@ -138,11 +138,11 @@ For the exact window we read both products pixel by pixel: 900 pixels of 10 m, 2
 |---|---|---|---|---|
 | B01 | `visible`, 0.443 µm | 0.118 | 0.038 | +0.080 |
 | B02 | `blue`, 0.493 µm | 0.090 | 0.039 | +0.051 |
-| B04 | `red`, 0.665 µm | 0.062 | 0.054 | +0.007 |
+| B04 | `red`, 0.665 µm | 0.062 | 0.054 | +0.008 |
 | B08 | `NIR`, 0.833 µm | 0.080 | 0.091 | −0.011 |
 | B09 | `NIR`, 0.945 µm | 0.039 | 0.104 | −0.065 |
 | B10 | `SWIR`, 1.374 µm | 0.004 | — | — |
-| B12 | `SWIR`, 2.202 µm | 0.125 | 0.168 | −0.044 |
+| B12 | `SWIR`, 2.202 µm | 0.125 | 0.168 | −0.043 |
 
 ![Spectrum of the window inside the burn scar, 10 April 2026: at the top of the atmosphere (L1C, red) and at the surface (L2A, blue). Data: Copernicus Sentinel-2 (2026), our calculation from the window's pixels](../../images/ch03-03-toa-surface.svg)
 
@@ -161,7 +161,7 @@ We open `bustantigo/log.txt` and add at the end:
 ```
 ## Atmosphere and processing levels — <today's date>
 - Copernicus Data Space account; Copernicus Browser
-- Sentinel-2A, 2026-04-10 11:21 UTC, tile T29TPJ; scene clouds L1C 65.7 %, L2A 43.2 %; over the burn: none
+- Sentinel-2A, 2026-04-10 11:29 UTC, tile T29TPJ; scene clouds L1C 65.7 %, L2A 43.2 %; over the burn: none
 - window mean, L1C / L2A: B01 0.118/0.038, B02 0.090/0.039, B04 0.062/0.054, B08 0.080/0.091,
   B09 0.039/0.104, B10 0.004/-, B12 0.125/0.168
 - my Spectral Explorer, L1C / L2A: B02 ... / ..., B08 ... / ..., B12 ... / ...

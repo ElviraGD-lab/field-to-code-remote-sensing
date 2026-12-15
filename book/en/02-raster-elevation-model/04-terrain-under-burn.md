@@ -16,7 +16,7 @@ We have a slope layer and an aspect layer for the whole working window. And earl
 
 ## Before we start
 
-Open the project `bustantigo/project_qgis/bustantigo.qgz`. In the `Layers` panel, tick the layer `effis_294223_last_fire`: we will need it as outlines. The layers `slope_2m_window` and `aspect_2m_window` should be in the project; whether they are visible does not matter.
+We open the project `bustantigo/project_qgis/bustantigo.qgz`. In the `Layers` panel, we tick the layer `effis_294223_last_fire`: we will need it as outlines. The layers `slope_2m_window` and `aspect_2m_window` should be in the project; whether they are visible does not matter.
 
 ## Research
 

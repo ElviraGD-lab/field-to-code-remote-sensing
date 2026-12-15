@@ -16,7 +16,7 @@ Tenemos la capa de pendiente y la capa de orientación de toda la ventana de tra
 
 ## Preparación
 
-Abre el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el panel `Layers`, marca la capa `effis_294223_last_fire`: la vamos a necesitar como perímetros. Las capas `slope_2m_window` y `aspect_2m_window` tienen que estar en el proyecto; da igual si se ven o no.
+Abrimos el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el panel `Layers`, marcamos la capa `effis_294223_last_fire`: la vamos a necesitar como perímetros. Las capas `slope_2m_window` y `aspect_2m_window` tienen que estar en el proyecto; da igual si se ven o no.
 
 ## Investigación
 

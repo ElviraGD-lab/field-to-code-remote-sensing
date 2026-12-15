@@ -23,9 +23,9 @@ Read from the product metadata:
 | Sensing date | Sun zenith angle | Sun azimuth | Cloud cover of the whole tile | Role |
 |---|---|---|---|---|
 | 3 April 2026 | 40.71° | 155.79° | 0.02% | pre-fire image of the burn map (Q1) |
-| 8 April 2026 | — | — | 52.87% | alternative post-fire image (two small clouds over the area of interest) |
+| 8 April 2026 | — | — | 52.87% | alternative post-fire image (two small clouds over the area of interest); not used for the burn map; for reference labels only outside clouds and cloud shadows (scene classification) |
 | 10 April 2026 | 38.02° | 155.41° | 43.18% | post-fire image of the burn map (Q1); no cloud over the area of interest |
-| 20 April 2026 | — | — | 77.89% | second post-fire date, for reference labels; a small cloud over the middle of the burn (scene classification: 97 pixels of 20 m, about 3.9 ha), so it fails rule 4 of the image selection |
+| 20 April 2026 | — | — | 77.89% | second post-fire date; a small cloud over the middle of the burn (scene classification: 97 pixels of 20 m, about 3.9 ha), so it fails rule 4 of the image selection and is not used for the burn map; for reference labels only outside clouds and cloud shadows (scene classification) |
 
 The terrain model named in the L2A metadata (`DEM_TYPE`) is `CopernicusDEM30`.
 
@@ -55,7 +55,7 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 
 ## Active fires
 
-**NASA FIRMS archive download**, VIIRS 375 m, Spain (https://firms.modaps.eosdis.nasa.gov/download/), requested 6 November 2026. Two requests: Suomi NPP (`DL_FIRE_SV-C2_810761`) and NOAA-20 (`DL_FIRE_J1V-C2_839330`); a third request (MODIS, `DL_FIRE_M-C61_839329`) is kept but not used. Acknowledgement: "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS)."
+**NASA FIRMS archive download**, VIIRS 375 m, Spain (https://firms.modaps.eosdis.nasa.gov/download/), requested 6 November 2026. Two requests: Suomi NPP (`DL_FIRE_SV-C2_810761`) and NOAA-20 (`DL_FIRE_J1V-C2_839330`); a third request (MODIS, `DL_FIRE_M-C61_839329`) is kept but not used. Acknowledgement: "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance) and NASA's Earth Science Data and Information System (ESDIS)."
 
 | File | Bytes | SHA-256 |
 |---|---|---|
@@ -89,7 +89,7 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 
 ## Administrative boundaries
 
-**Concejos of Asturias** (78 municipalities). Source: IDEAS, Principado de Asturias, WFS service `UnidadesAdministrativas`, layer `Concejos`, https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer ; retrieved 4 December 2026 and saved without changes as `ideas_concejos.gpkg`, layer `concejos`, EPSG:25830. Licence: CC BY 4.0; attribution "Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias". A copy saved from the service on another day may differ in its bytes even if the boundaries are the same; the number of features (78) and the areas in `../results/area_by_concejo_294223.csv` identify the version used.
+**Concejos of Asturias** (78 municipalities). Source: IDEAS, Principado de Asturias, WFS service `UnidadesAdministrativas`, layer `Concejos`, https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer ; retrieved 4 December 2026 and saved without changes as `ideas_concejos.gpkg`, layer `concejos`, EPSG:25830. Licence: CC BY 4.0; attribution "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)" (the IDEAS terms ask for the first part and a link to https://www.asturias.es/; the layer description names IGN as the holder of the boundaries). A copy saved from the service on another day may differ in its bytes even if the boundaries are the same; the number of features (78) and the areas in `../results/area_by_concejo_294223.csv` identify the version used.
 
 | File | SHA-256 |
 |---|---|

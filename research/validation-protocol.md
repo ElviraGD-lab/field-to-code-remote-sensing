@@ -38,7 +38,7 @@ The label of each unit comes from the best source available on the day labelling
 
 1. **PNOA orthophoto of 2026** (flight over Asturias from 5 July to 19 September 2026), if published. It was flown three to five months after the fire: charred shrub stems and bare ground should still be visible; new grass may hide lightly burnt ground. This limit is reported.
 2. **PlanetScope images** (about 3 m) of April 2026, if access is granted.
-3. **Sentinel-2 10 m bands** of 3, 8, 10 and 20 April 2026, in true and false colour. This is the same sensor as the maps, so it is not independent: units labelled only from this source are flagged, and accuracy is also reported without them.
+3. **Sentinel-2 10 m bands** of 3, 8, 10 and 20 April 2026, in true and false colour. On 8 and 20 April only the parts outside clouds and cloud shadows of the scene classification (SCL) are used; both images fail rule 4 of the image selection and are not used for the burn map (`data-register.md`). This is the same sensor as the maps, so it is not independent: units labelled only from this source are flagged, and accuracy is also reported without them.
 
 ## 5. Labelling
 

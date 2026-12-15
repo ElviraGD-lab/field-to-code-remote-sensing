@@ -90,7 +90,7 @@ Pedimos de una vez toda España y todos los años. Para las horas del incendio d
 
 - NASA FIRMS, Archive Download: <https://firms.modaps.eosdis.nasa.gov/download/> [2].
 - Fuentes: `VIIRS S-NPP 375m` (desde el 20 de enero de 2012) y `VIIRS NOAA-20 375m` (desde el 1 de abril de 2018) [2].
-- Condiciones: la NASA distribuye estos datos de forma abierta y libre; al usarlos, citamos la fuente, NASA FIRMS [3]. En los pies de figura escribimos solo «Datos: NASA FIRMS»; la fórmula completa que pide el servicio es: «We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS).»
+- Condiciones: la NASA distribuye estos datos de forma abierta y libre; al usarlos, citamos la fuente, NASA FIRMS [3]. En los pies de figura escribimos solo «Datos: NASA FIRMS»; la fórmula completa que pide el servicio es: «We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance) and NASA's Earth Science Data and Information System (ESDIS).»
 
 1. Abrimos la página y entramos como ella propone: con una cuenta de Earthdata o con el código que el servicio envía al correo [2].
 2. Creamos una solicitud: zona, toda España; fuente, `VIIRS S-NPP 375m`; fechas, de la primera disponible a la última; formato, shapefile.

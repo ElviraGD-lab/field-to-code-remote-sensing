@@ -46,7 +46,7 @@ El paso de L1C a L2A lo hace el programa Sen2Cor de la ESA [S2, 1]. El espesor d
 
 **Nuestra elección y por qué.** La tercera. El mismo método de corrección para todas las fechas, abierto y documentado [S2, 1]. Así figura en el plan de investigación: Sentinel-2 L2A. Pero la L2A es un cálculo con un modelo, no una medida directa del suelo. Por eso hoy veremos nosotros mismos cuánto cambia Sen2Cor en nuestra ladera y dónde.
 
-**Dónde miramos.** La misma ventana de 300 × 300 m dentro de la zona quemada que la vez anterior: X 688 600–688 900, Y 4 801 800–4 802 100 (EPSG:32629). En grados, de 43,3453 a 43,3481 de latitud norte y de −6,6731 a −6,6693 de longitud. La imagen: Sentinel-2A, 10 de abril de 2026, 11:21 UTC, tesela T29TPJ.
+**Dónde miramos.** La misma ventana de 300 × 300 m dentro de la zona quemada que la vez anterior: X 688 600–688 900, Y 4 801 800–4 802 100 (EPSG:32629). En grados, de 43,3453 a 43,3481 de latitud norte y de −6,6731 a −6,6693 de longitud. La imagen: Sentinel-2A, 10 de abril de 2026, 11:29 UTC, tesela T29TPJ.
 
 **Qué nos puede engañar (y cómo nos daremos cuenta).**
 
@@ -73,7 +73,7 @@ El paso de L1C a L2A lo hace el programa Sen2Cor de la ESA [S2, 1]. El espesor d
 
 **Data**
 
-- Copernicus Sentinel-2A, 10 de abril de 2026, 11:21 UTC, tesela T29TPJ. Copernicus Sentinel data: uso libre con la atribución «Contains modified Copernicus Sentinel data (2026)» [4].
+- Copernicus Sentinel-2A, 10 de abril de 2026, 11:29 UTC, tesela T29TPJ. Copernicus Sentinel data: uso libre con la atribución «Contains modified Copernicus Sentinel data (2026)» [4].
 
 1. En el campo de búsqueda de lugares, arriba a la derecha, escribimos `Bustantigo` y elegimos en la lista Bustantigo, en Allande. La zona quemada es la gran mancha oscura justo al este del pueblo.
 2. Acercamos el mapa con la rueda del ratón hasta que la zona quemada ocupe casi toda la pantalla.
@@ -138,11 +138,11 @@ Para la ventana exacta hemos leído los dos productos píxel a píxel: 900 píxe
 |---|---|---|---|---|
 | B01 | `visible`, 0,443 µm | 0,118 | 0,038 | +0,080 |
 | B02 | `blue`, 0,493 µm | 0,090 | 0,039 | +0,051 |
-| B04 | `red`, 0,665 µm | 0,062 | 0,054 | +0,007 |
+| B04 | `red`, 0,665 µm | 0,062 | 0,054 | +0,008 |
 | B08 | `NIR`, 0,833 µm | 0,080 | 0,091 | −0,011 |
 | B09 | `NIR`, 0,945 µm | 0,039 | 0,104 | −0,065 |
 | B10 | `SWIR`, 1,374 µm | 0,004 | — | — |
-| B12 | `SWIR`, 2,202 µm | 0,125 | 0,168 | −0,044 |
+| B12 | `SWIR`, 2,202 µm | 0,125 | 0,168 | −0,043 |
 
 ![Espectro de la ventana dentro de la zona quemada, 10 de abril de 2026: en el techo de la atmósfera (L1C, rojo) y en la superficie (L2A, azul). Datos: Copernicus Sentinel-2 (2026), cálculo propio con los píxeles de la ventana](../../images/ch03-03-toa-surface.svg)
 
@@ -161,7 +161,7 @@ Abrimos `bustantigo/log.txt` y añadimos al final:
 ```
 ## Atmosphere and processing levels — <today's date>
 - Copernicus Data Space account; Copernicus Browser
-- Sentinel-2A, 2026-04-10 11:21 UTC, tile T29TPJ; scene clouds L1C 65.7 %, L2A 43.2 %; over the burn: none
+- Sentinel-2A, 2026-04-10 11:29 UTC, tile T29TPJ; scene clouds L1C 65.7 %, L2A 43.2 %; over the burn: none
 - window mean, L1C / L2A: B01 0.118/0.038, B02 0.090/0.039, B04 0.062/0.054, B08 0.080/0.091,
   B09 0.039/0.104, B10 0.004/-, B12 0.125/0.168
 - my Spectral Explorer, L1C / L2A: B02 ... / ..., B08 ... / ..., B12 ... / ...

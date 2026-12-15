@@ -15,7 +15,7 @@ We have the working terrain window `work/dem_2m_window.tif`: 2,500 × 3,000 cell
 
 ## Before we start
 
-Open the project `bustantigo/project_qgis/bustantigo.qgz`. In the `Layers` panel two layers should be visible (ticked): `effis_294223` on top and `dem_2m_window` below it. The four MDT02 sheets and the virtual raster `mdt02_bustantigo` stay hidden, unticked.
+We open the project `bustantigo/project_qgis/bustantigo.qgz`. In the `Layers` panel two layers should be visible (ticked): `effis_294223` on top and `dem_2m_window` below it. The four MDT02 sheets and the virtual raster `mdt02_bustantigo` stay hidden, unticked.
 
 ## Research
 
@@ -83,14 +83,14 @@ For every metre to the north the ground rises by 4.96 / 16 = 0.310 m.
 
 ```
 rise per metre = sqrt(0.37625^2 + 0.310^2) = 0.4875
-slope = arctan(0.488) = 26.0 degrees
+slope = arctan(0.4875) = 26.0 degrees
 ```
 
-This is the slope a surveyor knows: 0.488 is the rise per metre of horizontal distance, and 26.0° is the angle of inclination.
+This is the slope a surveyor knows: 0.4875 is the rise per metre of horizontal distance, and 26.0° is the angle of inclination.
 
 **4. Aspect.** The rise runs east and north, that is, north-east. Its azimuth is arctan(0.376 / 0.310) = 50.5° from north, clockwise. The slope faces the opposite way – where the ground falls: 50.5° + 180° = 230.5°, south-west.
 
-![On the left, slope: a rise of 0.488 m per 1 m of horizontal distance, an angle of 26.0°; on the right, aspect in plan: the rise towards azimuth 50.5°, the fall and the aspect at 230.5°, south-west; azimuth is measured from north, clockwise. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-03-slope-aspect.svg)
+![On the left, slope: a rise of 0.4875 m per 1 m of horizontal distance, an angle of 26.0°; on the right, aspect in plan: the rise towards azimuth 50.5°, the fall and the aspect at 230.5°, south-west; azimuth is measured from north, clockwise. Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es](../../images/ch02-03-slope-aspect.svg)
 
 **Check.** Let us recall what we noticed when we first looked at this table: the height rises to the east and north, and the slope faces south-west. The calculation says the same, only as a number.
 
@@ -262,7 +262,7 @@ Horn's formula does not use the height of the cell itself. The slope of a cell i
 
 **The tool window has the fields `Elevation layer` and `Z factor`, not `Input layer`.** The tool from the `Raster terrain analysis` group is open. Close it and open `GDAL` → `Raster analysis` → `Slope`.
 
-**The slope at our point is 48.77, not 26.** `Express slope as percent instead of degrees` was ticked: this is the slope in per cent (0.488 · 100). Calculate again without it.
+**The slope at our point is 48.77, not 26.** `Express slope as percent instead of degrees` was ticked: this is the slope in per cent (0.4875 · 100). Calculate again without it.
 
 **The slope is about 90° or about 0° almost everywhere.** `Ratio of vertical units to horizontal` was changed. Set it back to `1.0`.
 
@@ -313,7 +313,7 @@ Choose a cell on your own slope, write out the heights of its eight neighbours a
 2. What would the slope of our first cell be in per cent?
 
    :::{dropdown} Answer
-   0.488 · 100 ≈ 48.8%. The tool with the per cent box ticked gives 48.77.
+   0.4875 · 100 ≈ 48.75%. The tool with the per cent box ticked gives 48.77.
    :::
 
 3. Which aspect class of the research plan does our cell with an aspect of 230.4° fall into?
