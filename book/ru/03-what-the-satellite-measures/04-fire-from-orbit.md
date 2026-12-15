@@ -90,7 +90,7 @@ title: "3.4 Огонь с орбиты: точки VIIRS"
 
 - NASA FIRMS, Archive Download: <https://firms.modaps.eosdis.nasa.gov/download/> [2].
 - Источники: `VIIRS S-NPP 375m` (с 20 января 2012 года) и `VIIRS NOAA-20 375m` (с 1 апреля 2018 года) [2].
-- Условия: NASA раздаёт эти данные открыто и свободно; при использовании называем источник — NASA FIRMS [3]. В подписях к рисункам пишем коротко «Данные: NASA FIRMS», а полная формула, которую просит служба, такая: «We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS).»
+- Условия: NASA раздаёт эти данные открыто и свободно; при использовании называем источник — NASA FIRMS [3]. В подписях к рисункам пишем коротко «Данные: NASA FIRMS», а полная формула, которую просит служба, такая: «We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance) and NASA's Earth Science Data and Information System (ESDIS).»
 
 1. Открываем страницу и входим так, как она предлагает: через учётную запись Earthdata или по коду, который служба присылает на почту [2].
 2. Создаём запрос: область — вся Испания; источник — `VIIRS S-NPP 375m`; даты — от первой доступной до последней; формат — shapefile.

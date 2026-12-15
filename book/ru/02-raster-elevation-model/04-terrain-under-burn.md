@@ -16,7 +16,7 @@ title: "2.4 Рельеф под гарью"
 
 ## Подготовка
 
-Откройте проект `bustantigo/project_qgis/bustantigo.qgz`. В панели `Layers` поставьте галочку у слоя `effis_294223_last_fire`: он понадобится как контуры. Слои `slope_2m_window` и `aspect_2m_window` должны быть в проекте; видны они или нет, неважно.
+Открываем проект `bustantigo/project_qgis/bustantigo.qgz`. В панели `Layers` ставим галочку у слоя `effis_294223_last_fire`: он понадобится как контуры. Слои `slope_2m_window` и `aspect_2m_window` должны быть в проекте; видны они или нет, неважно.
 
 ## Исследование
 
