@@ -209,7 +209,7 @@ title: "3.2 Какой датчик под какой вопрос"
 | B11 | 1,614 | `SWIR` | 20 м | B6 | 1,57–1,65 |
 | B12 | 2,202 | `SWIR` | 20 м | B7 | 2,11–2,29 |
 
-У Landsat все эти каналы — 30 м. Ещё у Landsat есть панхроматический канал B8 (0,50–0,68 мкм, 15 м) и два канала в `TIR`: B10 (10,6–11,19 мкм) и B11 (11,50–12,51 мкм), их снимают по 100 м [3]. У Sentinel-2 каналов в `TIR` нет.
+У Landsat все эти каналы — 30 м. Ещё у Landsat есть панхроматический канал B8 (0,50–0,68 мкм, 15 м) и два канала в `TIR`: B10 (10,6–11,19 мкм) и B11 (11,50–12,51 мкм), их снимают по 100 м [3]. У Sentinel-2 каналов в `TIR` нет. У прежних Landsat 5 и 7 те же участки спектра записаны под другими номерами: `NIR` — канал B4, `SWIR` около 2,2 мкм — канал B7 [7]. Это понадобится, когда мы будем строить историю пожаров с 2000 года.
 
 ![Где меряют Sentinel-2 (вверху) и Landsat 8–9 (внизу) на кривых свежего листа дуба и поверхности гари. Цвет полосы — размер пикселя канала. Кривые: USGS Spectral Library v7 (Kokaly et al. 2017)](../../images/ch03-02-bands.svg)
 
@@ -380,3 +380,4 @@ title: "3.2 Какой датчик под какой вопрос"
 4. Instituto Geográfico Nacional. WMS «Ortofotos históricas de España y PNOA anual», <https://www.ign.es/wms/pnoa-historico> — список слоёв (`GetCapabilities`) и запросы картинки над окном 688600–688900, 4801800–4802100 (EPSG:32629) по каждому году; описание слоя `AMS_1956-1957` — проверено 10.12.2026.
 5. Instituto Geográfico Nacional. Condiciones de uso de los productos y servicios del IGN (CC BY 4.0, Orden FOM/2807/2015; формула подписи «<продукт> <дата> CC-BY 4.0 <производитель>»). <https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf> — проверено 10.12.2026.
 6. Kokaly, R. F. и др. (2017). USGS Spectral Library Version 7 Data. U.S. Geological Survey data release, CC0 1.0. https://doi.org/10.5066/F7RR1WDJ
+7. U.S. Geological Survey. What are the band designations for the Landsat satellites? Landsat 4–5 TM и Landsat 7 ETM+: `NIR` — канал 4, `SWIR` 2 — канал 7. <https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites> — проверено 16.12.2026.
