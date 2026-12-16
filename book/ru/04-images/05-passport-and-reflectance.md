@@ -162,7 +162,7 @@ reflectance = (DN - 1000) / 10000
 SNAP считает так: число × 0,0001 − 0,1. Кажется, что это другое правило, но это то же самое. Умножить на 0,0001 — то же, что разделить на 10 000. А 0,1 — это наша 1000, тоже разделённая на 10 000. Проверим на числе 3367 — его мы скоро сами увидим в файле:
 
 ```
-passport: (3367 - 1000) / 10000 = 0.2367
+metadata: (3367 - 1000) / 10000 = 0.2367
 SNAP:      3367 * 0.0001 - 0.1  = 0.3367 - 0.1 = 0.2367
 ```
 
@@ -238,14 +238,14 @@ SNAP:      3367 * 0.0001 - 0.1  = 0.3367 - 0.1 = 0.2367
 Открываем `bustantigo/log.txt` и дописываем в конец:
 
 ```
-## Image passport: sun and reflectance — <today's date>
-- sun (Mean_Sun_Angle, tile passport): 3 April zenith 40.71, azimuth 155.79; 10 April zenith 38.02, azimuth 155.41
+## Image metadata: sun and reflectance — <today's date>
+- sun (Mean_Sun_Angle, tile metadata): 3 April zenith 40.71, azimuth 155.79; 10 April zenith 38.02, azimuth 155.41
 - sun height = 90 - zenith: 49.3 (3 April), 52.0 (10 April); sun in the south-south-east
 - light on a 26 deg slope, 10 April, flat ground = 100%: facing S or SE about 120%, E 104%, SW 102%, W 76%, N 59%; our cell (SW) 99%
-- rule (both passports): BOA_QUANTIFICATION_VALUE 10000, BOA_ADD_OFFSET -1000 in all bands
+- rule (both metadata files): BOA_QUANTIFICATION_VALUE 10000, BOA_ADD_OFFSET -1000 in all bands
 - reflectance = (DN - 1000) / 10000; SNAP B8A: scaling factor 1.0E-4, offset -0.1 -> the same rule
 - B8A at the burn point 688550, 4802050 (QGIS Identify, column 4427, row 4898): DN 3367 -> 0.2367 (3 April), DN 1461 -> 0.0461 (10 April); 19% left after the fire
-- offset forgotten: 0.3367 and 0.1461 -> 43% left instead of 19%; read the rule in the passport of every image
+- offset forgotten: 0.3367 and 0.1461 -> 43% left instead of 19%; read the rule in the metadata of every image
 ```
 
 Два слоя `B8A` в QGIS оставляем: они ещё пригодятся.
@@ -372,7 +372,7 @@ SNAP:      3367 * 0.0001 - 0.1  = 0.3367 - 0.1 = 0.2367
 
 Учебная опора [SN]: ESA. SNAP Help: разделы о метаданных продукта и об окне `Information` (встроенная справка SNAP 14, меню `Help`).
 
-1. ESA, Sentinel Online. Sentinel-2 MSI: Level-2A Algorithms and Products: с версии обработки 04.00 (25 января 2022 года) шкала L2A сдвинута на `BOA_ADD_OFFSET`, чтобы хранить отрицательное отражение над очень тёмными поверхностями; сначала −1000 для всех каналов; DN = 0 остаётся «нет данных». <https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/level-2a-algorithms-products> — проверено 14.12.2026.
+1. ESA, Sentinel Online. Sentinel-2 MSI: Level-2A Algorithms and Products: с версии обработки 04.00 (25 января 2022 года) шкала L2A сдвинута на `BOA_ADD_OFFSET`, чтобы хранить отрицательное отражение над очень тёмными поверхностями; сначала −1000 для всех каналов; DN = 0 остаётся «нет данных». Страницы по прежнему адресу больше нет; копия Web Archive от 23.02.2024: <https://web.archive.org/web/20240223141216/https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/level-2a-algorithms-products> — проверено 16.12.2026.
 2. ESA, Copernicus. Copernicus Sentinel-2: Major Products Upgrade Upcoming (2021): смещение `BOA_ADD_OFFSET` в продуктах L2A. <https://sentinels.copernicus.eu/-/copernicus-sentinel-2-major-products-upgrade-upcoming> — проверено 14.12.2026.
 3. ESA STEP Forum. [INFO] Introduction of additional Radiometric Offset in PB04.00 products: смещение L2A −1000; до версии 04.00 отрицательные значения обрезались; в SNAP пересчёт со смещением включается настройкой `Add negative radiometric offset` у `Sentinel-2 Reader`. <https://forum.step.esa.int/t/info-introduction-of-additional-radiometric-offset-in-pb04-00-products/35431> — проверено 14.12.2026. Название настройки сверено в SNAP 14.0.0.
 4. ESA, Copernicus SentiWiki. S2 Processing: улучшения версий обработки до 04.00 перенесены на исторический архив. <https://sentiwiki.copernicus.eu/web/s2-processing> — проверено 14.12.2026.
