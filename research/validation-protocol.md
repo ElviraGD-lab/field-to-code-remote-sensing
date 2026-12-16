@@ -36,8 +36,8 @@ Unclear units are reported. The area is computed twice, counting them once as bu
 
 The label of each unit comes from the best source available on the day labelling starts, in this order; the source of every label and that day are recorded:
 
-1. **PNOA orthophoto of 2026** (flight over Asturias from 5 July to 19 September 2026), if published. It was flown three to five months after the fire: charred shrub stems and bare ground should still be visible; new grass may hide lightly burnt ground. This limit is reported.
-2. **PlanetScope images** (about 3 m) of April 2026, if access is granted.
+1. **PNOA orthophoto of 2026** (flight over Asturias from 5 July to 19 September 2026), if published. It was flown three to five months after the fire: charred shrub stems and bare ground should still be visible; new grass may hide lightly burnt ground. This limit is reported. Not published on 16 December 2026.
+2. **PlanetScope images** (about 3 m) of April 2026, if access is granted. Not used: no access was requested (16 December 2026).
 3. **Sentinel-2 10 m bands** of 3, 8, 10 and 20 April 2026, in true and false colour. On 8 and 20 April only the parts outside clouds and cloud shadows of the scene classification (SCL) are used; both images fail rule 4 of the image selection and are not used for the burn map (`data-register.md`). This is the same sensor as the maps, so it is not independent: units labelled only from this source are flagged, and accuracy is also reported without them.
 
 ## 5. Labelling
@@ -57,6 +57,7 @@ The label of each unit comes from the best source available on the day labelling
 ## 7. Limits stated in advance
 
 - No reference source is perfect: the orthophoto is late, PlanetScope has fewer bands, Sentinel-2 10 m is the same sensor.
+- On 16 December 2026 neither the 2026 orthophoto nor PlanetScope is available. If this still holds when labelling starts, every label comes from Sentinel-2 10 m, all units are flagged, and the accuracy measures agreement with the same sensor, not independent accuracy. This is stated with the result.
 - One interpreter: the two rounds measure consistency, not correctness.
 - Units at the edge of the burn are mixed by nature; the *edge* stratum exists to measure this.
 
@@ -66,5 +67,7 @@ The label of each unit comes from the best source available on the day labelling
 - Stehman, S. V. (2014). Estimating area and map accuracy for stratified random sampling when the strata are different from the map classes. *International Journal of Remote Sensing* 35, 4923–4939. https://doi.org/10.1080/01431161.2014.930207
 
 ## Changes
+
+**16 December 2026, evening (availability of reference data checked; no change of method).** The 2026 orthophoto is not published and PlanetScope was not requested (section 4); the consequence is written in section 7. Details: `data-register.md` and `analysis-plan.md`, *Changes*.
 
 **16 December 2026** (before any map, sample or label exists). Pass criterion changed from overall accuracy to the accuracy of the burnt class; cross-references to the plan corrected (8.1, 9). Reason and the full list: `analysis-plan.md`, *Changes* 16 December 2026. The order in section 5 (labels before maps) is kept and the book now follows it.
