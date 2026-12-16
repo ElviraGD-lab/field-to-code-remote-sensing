@@ -162,7 +162,7 @@ The notation `1.0E-4` means 1.0 × 10⁻⁴, that is, 0.0001.
 SNAP calculates: number × 0.0001 − 0.1. It looks like a different rule, but it is the same one. Multiplying by 0.0001 is the same as dividing by 10,000. And 0.1 is our 1000, also divided by 10,000. We check it on the number 3367 – we will soon see it in the file ourselves:
 
 ```
-passport: (3367 - 1000) / 10000 = 0.2367
+metadata: (3367 - 1000) / 10000 = 0.2367
 SNAP:      3367 * 0.0001 - 0.1  = 0.3367 - 0.1 = 0.2367
 ```
 
@@ -238,14 +238,14 @@ Both numbers grew by 0.1. But something worse happened: the share changed. With 
 We open `bustantigo/log.txt` and add at the end:
 
 ```
-## Image passport: sun and reflectance — <today's date>
-- sun (Mean_Sun_Angle, tile passport): 3 April zenith 40.71, azimuth 155.79; 10 April zenith 38.02, azimuth 155.41
+## Image metadata: sun and reflectance — <today's date>
+- sun (Mean_Sun_Angle, tile metadata): 3 April zenith 40.71, azimuth 155.79; 10 April zenith 38.02, azimuth 155.41
 - sun height = 90 - zenith: 49.3 (3 April), 52.0 (10 April); sun in the south-south-east
 - light on a 26 deg slope, 10 April, flat ground = 100%: facing S or SE about 120%, E 104%, SW 102%, W 76%, N 59%; our cell (SW) 99%
-- rule (both passports): BOA_QUANTIFICATION_VALUE 10000, BOA_ADD_OFFSET -1000 in all bands
+- rule (both metadata files): BOA_QUANTIFICATION_VALUE 10000, BOA_ADD_OFFSET -1000 in all bands
 - reflectance = (DN - 1000) / 10000; SNAP B8A: scaling factor 1.0E-4, offset -0.1 -> the same rule
 - B8A at the burn point 688550, 4802050 (QGIS Identify, column 4427, row 4898): DN 3367 -> 0.2367 (3 April), DN 1461 -> 0.0461 (10 April); 19% left after the fire
-- offset forgotten: 0.3367 and 0.1461 -> 43% left instead of 19%; read the rule in the passport of every image
+- offset forgotten: 0.3367 and 0.1461 -> 43% left instead of 19%; read the rule in the metadata of every image
 ```
 
 We keep the two `B8A` layers in QGIS: we will need them again.
@@ -372,7 +372,7 @@ Open the product metadata for your own fire. Find the sun angle and see which sl
 
 Background reading [SN]: ESA. SNAP Help: the sections on product metadata and the `Information` window (built-in help of SNAP 14, menu `Help`).
 
-1. ESA, Sentinel Online. Sentinel-2 MSI: Level-2A Algorithms and Products: since processing baseline 04.00 (25 January 2022) the L2A scale has been shifted by `BOA_ADD_OFFSET` so that negative reflectance over very dark surfaces can be stored; initially −1000 for all bands; DN = 0 remains "no data". <https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/level-2a-algorithms-products> – accessed 14 December 2026.
+1. ESA, Sentinel Online. Sentinel-2 MSI: Level-2A Algorithms and Products: since processing baseline 04.00 (25 January 2022) the L2A scale has been shifted by `BOA_ADD_OFFSET` so that negative reflectance over very dark surfaces can be stored; initially −1000 for all bands; DN = 0 remains "no data". The page is no longer at its former address; Web Archive copy of 23 February 2024: <https://web.archive.org/web/20240223141216/https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/level-2a-algorithms-products> – accessed 16 December 2026.
 2. ESA, Copernicus. Copernicus Sentinel-2: Major Products Upgrade Upcoming (2021): the `BOA_ADD_OFFSET` offset in L2A products. <https://sentinels.copernicus.eu/-/copernicus-sentinel-2-major-products-upgrade-upcoming> – accessed 14 December 2026.
 3. ESA STEP Forum. [INFO] Introduction of additional Radiometric Offset in PB04.00 products: L2A offset of −1000; before baseline 04.00, negative values were clipped; in SNAP, conversion with the offset is switched on by the `Add negative radiometric offset` setting of `Sentinel-2 Reader`. <https://forum.step.esa.int/t/info-introduction-of-additional-radiometric-offset-in-pb04-00-products/35431> – accessed 14 December 2026. The name of the setting checked in SNAP 14.0.0.
 4. ESA, Copernicus SentiWiki. S2 Processing: the improvements of processing baselines up to 04.00 carried over to the historical archive. <https://sentiwiki.copernicus.eu/web/s2-processing> – accessed 14 December 2026.

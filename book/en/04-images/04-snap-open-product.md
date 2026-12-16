@@ -31,7 +31,7 @@ What exactly must match? We go through it one by one, because each condition has
 
 - **Processing level.** L1C is top-of-atmosphere reflectance, L2A is surface reflectance. If we compare L1C with L2A, the air gets into the difference.
 - **Processing baseline.** From time to time ESA changes the software that turns raw data into a product. The same image processed with different baselines gives slightly different numbers.
-- **Orbit and flight direction.** From the same orbit the satellite looks at the slope from the same side and at the same angle. Shadows on the slope fall the same way.
+- **Orbit and flight direction.** From the same orbit the satellite looks at the slope from the same side and at the same angle, and passes over it at the same time of day. Shadows depend on the sun: in a week it has hardly moved, so the shadows on the slope fell almost the same way.
 - **Grid.** To compare pixel with pixel, the pixels of both images must be in the same coordinate reference system and on the same grid.
 
 Some of this we already know from the name. But the name is built from the metadata, and the metadata is the primary source. And the metadata holds things the name does not: the flight direction, the coordinate reference system, the exact time our tile was imaged. So we check against the metadata.
@@ -173,7 +173,7 @@ Now the grid.
 | `ULX` | `600000` | x of the tile's upper-left corner, m |
 | `ULY` | `4900020` | y of the tile's upper-left corner, m |
 
-`EPSG:32629` is exactly the coordinate reference system our whole project is in. So the image will fit our layers without reprojection, and the pixels will not need to be recalculated.
+`EPSG:32629` is exactly the coordinate reference system of our QGIS project and our vector layers. So the image will fit our layers without reprojection, and the pixels will not need to be recalculated.
 
 We also check that our slope really is in this tile. The tile starts at x = 600,000 and runs 109,800 m east, to 709,800. From y = 4,900,020 it runs 109,800 m south, to 4,790,220. Our slope is at about x = 688,600 and y = 4,801,800. It is inside, about 11.6 km from the southern edge of the tile.
 
@@ -218,7 +218,7 @@ In place of `<version>` we write the SNAP version from the menu `Help` → `Abou
 
 ## What we got and what it means
 
-The metadata of the two images matched in everything that makes them comparable. The level is the same – surface reflectance, without the air. The processing software is the same, so the numbers were calculated the same way. The orbit and flight direction are the same: the satellite looked at the slope from the same side and at the same angle, and shadows fell the same way. The coordinate reference system and the grid are the same, and it is our project's grid. Even the time our tile was imaged is almost the same: 11:29 on both days.
+The metadata of the two images matched in everything that makes them comparable. The level is the same – surface reflectance, without the air. The processing software is the same, so the numbers were calculated the same way. The orbit and flight direction are the same: the satellite looked at the slope from the same side and at the same angle. And the sun hardly moved in a week, so the shadows fell almost the same way. The coordinate reference system and the grid are the same, and it is our project's grid. Even the time our tile was imaged is almost the same: 11:29 on both days.
 
 For the burn scar map, this means the main thing: the difference between the two images on our slope will come from what happened on the ground, not from how the images were taken.
 
@@ -234,7 +234,7 @@ There is one difference: the images were taken by different satellites, Sentinel
 
 ## Worth knowing
 
-Look at the times our tile was imaged: 11:29:12 on 3 April and 11:29:33 on 10 April. Two different satellites, a week apart, yet almost the same time. This is no coincidence. The Sentinel-2 orbit is sun-synchronous: heading south, the satellite always crosses the equator at 10:30 local solar time [2]. So it passes over the same place at the same time of day every time. The sun stands almost the same way at the moment of acquisition, and images from different days can be compared with each other.
+Look at the times our tile was imaged: 11:29:12 on 3 April and 11:29:33 on 10 April. Two different satellites, a week apart, yet almost the same time. This is no coincidence. The Sentinel-2 orbit is sun-synchronous: heading south, the satellite always crosses the equator at 10:30 local solar time [2]. So it passes over the same place at the same time of day every time. That is why, on nearby days of the same season, the sun stands almost the same way at the moment of acquisition, and such images can be compared with each other. From season to season, though, the height of the sun changes a lot.
 
 ## Programmer's tips
 

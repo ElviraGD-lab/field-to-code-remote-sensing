@@ -31,12 +31,12 @@ Hoy los abrimos. Para eso necesitamos un programa que sepa leer los productos Se
 
 - **El nivel de procesamiento.** L1C es la reflectancia en el techo de la atmósfera; L2A, la reflectancia de superficie. Si comparamos L1C con L2A, en la diferencia entra el aire.
 - **La versión de procesamiento.** La ESA cambia de vez en cuando el programa que convierte los datos en bruto en un producto. La misma imagen procesada con versiones distintas da números algo distintos.
-- **La órbita y la dirección de vuelo.** Desde la misma órbita, el satélite mira la ladera desde el mismo lado y con el mismo ángulo. Las sombras caen igual sobre la ladera.
-- **La rejilla.** Para comparar píxel con píxel, los píxeles de las dos imágenes tienen que estar en el mismo sistema de coordenadas y en la misma rejilla.
+- **La órbita y la dirección de vuelo.** Desde la misma órbita, el satélite mira la ladera desde el mismo lado y con el mismo ángulo, y pasa sobre ella a la misma hora del día. Las sombras dependen del Sol: en una semana casi no se ha movido, así que las sombras cayeron casi igual sobre la ladera.
+- **La malla.** Para comparar píxel con píxel, los píxeles de las dos imágenes tienen que estar en el mismo sistema de coordenadas y en la misma malla.
 
 Parte de esto ya lo sabemos por el nombre. Pero el nombre se forma a partir de los metadatos, y los metadatos son la fuente original. Además, en ellos hay cosas que no están en el nombre: la dirección de vuelo, el sistema de coordenadas, la hora exacta de la toma de nuestra tesela. Así que lo comprobamos en los metadatos.
 
-**Por qué SNAP.** Los metadatos son un fichero de texto, y se pueden abrir con cualquier editor. Pero tienen cientos de líneas, y buscar a ojo lo que hace falta es lento y poco fiable. QGIS sabe mostrar las bandas, pero no ordena los metadatos de Sentinel-2. SNAP (Sentinel Application Platform) lo hace la Agencia Espacial Europea precisamente para las imágenes Sentinel. Lee la carpeta `.SAFE` por sí solo: muestra las bandas y ordena los metadatos en un árbol en el que cada fila tiene su nombre. Todos los pasos siguientes con las imágenes —una sola rejilla, el espectro de un punto, los índices— también los haremos en SNAP. El programa es gratuito y funciona en Windows, Mac y Linux; ahora mismo, en la web de la ESA está la versión 14.0.0 [1].
+**Por qué SNAP.** Los metadatos son un fichero de texto, y se pueden abrir con cualquier editor. Pero tienen cientos de líneas, y buscar a ojo lo que hace falta es lento y poco fiable. QGIS sabe mostrar las bandas, pero no ordena los metadatos de Sentinel-2. SNAP (Sentinel Application Platform) lo hace la Agencia Espacial Europea precisamente para las imágenes Sentinel. Lee la carpeta `.SAFE` por sí solo: muestra las bandas y ordena los metadatos en un árbol en el que cada fila tiene su nombre. Todos los pasos siguientes con las imágenes —una sola malla, el espectro de un punto, los índices— también los haremos en SNAP. El programa es gratuito y funciona en Windows, Mac y Linux; ahora mismo, en la web de la ESA está la versión 14.0.0 [1].
 
 **Qué nos puede engañar.**
 
@@ -88,7 +88,7 @@ Abrirlo tarda hasta un minuto: SNAP lee los metadatos y, a partir de ellos, mont
 
 **Comprobación.** Al final de la rama `Bands` están las bandas, con sus longitudes de onda: `B1 (443.0 nm)`, `B2 (490.0 nm)` … `B8A (865.0 nm)`, `B9 (945.0 nm)`, `B11 (1610.0 nm)`, `B12 (2190.0 nm)`. No está la banda `B10`: no forma parte del producto L2A. Por encima de las bandas están las carpetas de capas auxiliares: ángulos del sol y de observación (`sun`, `view`), calidad, máscaras de nubes y de nieve.
 
-Lo importante aquí es esto. En la carpeta `.SAFE`, las bandas estaban repartidas en tres carpetas, `R10m`, `R20m` y `R60m`, y muchas estaban en más de una. SNAP muestra cada banda una sola vez, con su resolución original: `B4`, a 10 m; `B12`, a 20 m; `B9`, a 60 m. El resultado es un producto con bandas de distintos tamaños. Nos lo volveremos a encontrar cuando las llevemos a una sola rejilla.
+Lo importante aquí es esto. En la carpeta `.SAFE`, las bandas estaban repartidas en tres carpetas, `R10m`, `R20m` y `R60m`, y muchas estaban en más de una. SNAP muestra cada banda una sola vez, con su resolución original: `B4`, a 10 m; `B12`, a 20 m; `B9`, a 60 m. El resultado es un producto con bandas de distintos tamaños. Nos lo volveremos a encontrar cuando las llevemos a una sola malla.
 
 ### Paso 4. La ventana `Information`: lo principal del producto
 
@@ -145,9 +145,9 @@ El nivel y la versión son los mismos que en el nombre (`MSIL2A`, `N0512`). Ahor
 
 Fijémonos: el inicio de la toma continua y el inicio del producto son la misma hora, las 11:21:09. Es el inicio de la franja. Y la dirección de vuelo no estaba en el nombre: la añaden los metadatos. El satélite volaba de norte a sur.
 
-### Paso 6. Los metadatos de la tesela: cuándo se tomó y en qué rejilla está
+### Paso 6. Los metadatos de la tesela: cuándo se tomó y en qué malla está
 
-**Para qué.** Saber la hora de la toma de nuestra tesela y la rejilla en la que están sus píxeles.
+**Para qué.** Saber la hora de la toma de nuestra tesela y la malla en la que están sus píxeles.
 
 La franja empieza en algún punto lejano, al norte. A nuestra tesela el satélite llega más tarde. Esa hora no está en los metadatos del producto, sino en los de la tesela.
 
@@ -156,7 +156,7 @@ La franja empieza en algún punto lejano, al norte. A nuestra tesela el satélit
 
 **Comprobación.** En nuestro caso, `2026-04-03T11:29:12.231297Z`. Nuestra tesela se tomó a las 11:29:12 UTC, ocho minutos después del inicio de la franja. Esa es la hora de la toma de nuestra ladera.
 
-Ahora, la rejilla.
+Ahora, la malla.
 
 3. En `Level-2A_Tile_29TPJ` desplegamos `Geometric_Info` y hacemos doble clic en `Tile_Geocoding`.
 4. Leemos las filas `HORIZONTAL_CS_NAME` y `HORIZONTAL_CS_CODE`.
@@ -173,7 +173,7 @@ Ahora, la rejilla.
 | `ULX` | `600000` | x de la esquina superior izquierda de la tesela, m |
 | `ULY` | `4900020` | y de la esquina superior izquierda de la tesela, m |
 
-`EPSG:32629` es exactamente el sistema de coordenadas en el que está todo nuestro proyecto. Así que la imagen encajará sobre nuestras capas sin reproyectar, y no habrá que recalcular los píxeles.
+`EPSG:32629` es exactamente el sistema de coordenadas de nuestro proyecto de QGIS y de nuestras capas vectoriales. Así que la imagen encajará sobre nuestras capas sin reproyectar, y no habrá que recalcular los píxeles.
 
 Y comprobamos que nuestra ladera está de verdad en esta tesela. La tesela empieza en x = 600 000 y se extiende 109 800 m hacia el este, hasta 709 800. Desde y = 4 900 020 baja 109 800 m hacia el sur, hasta 4 790 220. Nuestra ladera está hacia x = 688 600 e y = 4 801 800. Está dentro, a unos 11,6 km del borde sur de la tesela.
 
@@ -218,7 +218,7 @@ En lugar de `<version>` escribimos la versión de SNAP que aparece en el menú `
 
 ## Qué ha salido y qué significa
 
-Los metadatos de las dos imágenes coinciden en todo lo que las hace comparables. El nivel es el mismo: reflectancia de superficie, sin el aire. El programa de procesamiento es el mismo, así que los números se han calculado igual. La órbita y la dirección de vuelo son las mismas: el satélite miró la ladera desde el mismo lado y con el mismo ángulo, y las sombras cayeron igual. El sistema de coordenadas y la rejilla son los mismos, y es la rejilla de nuestro proyecto. Incluso la hora de la toma de la tesela es casi la misma: las 11:29 los dos días.
+Los metadatos de las dos imágenes coinciden en todo lo que las hace comparables. El nivel es el mismo: reflectancia de superficie, sin el aire. El programa de procesamiento es el mismo, así que los números se han calculado igual. La órbita y la dirección de vuelo son las mismas: el satélite miró la ladera desde el mismo lado y con el mismo ángulo. Y el Sol casi no se movió en una semana, así que las sombras cayeron casi igual. El sistema de coordenadas y la malla son los mismos, y es la malla de nuestro proyecto. Incluso la hora de la toma de la tesela es casi la misma: las 11:29 los dos días.
 
 Para el mapa de la zona quemada esto significa lo principal: la diferencia entre las dos imágenes en nuestra ladera vendrá de lo que pasó en el terreno, y no de cómo se tomaron.
 
@@ -234,7 +234,7 @@ Hay una diferencia: las tomaron satélites distintos, Sentinel-2B y Sentinel-2A.
 
 ## Dato curioso
 
-Miremos la hora de la toma de nuestra tesela: el 3 de abril, las 11:29:12; el 10 de abril, las 11:29:33. Dos satélites distintos, una semana de diferencia, y la hora es casi la misma. No es casualidad. La órbita de Sentinel-2 es heliosíncrona: cuando va hacia el sur, el satélite cruza el ecuador siempre a las 10:30 de la hora solar local [2]. Por eso pasa sobre un mismo lugar siempre a la misma hora del día. El Sol, en el momento de la toma, está casi igual, y las imágenes de días distintos se pueden comparar entre sí.
+Miremos la hora de la toma de nuestra tesela: el 3 de abril, las 11:29:12; el 10 de abril, las 11:29:33. Dos satélites distintos, una semana de diferencia, y la hora es casi la misma. No es casualidad. La órbita de Sentinel-2 es heliosíncrona: cuando va hacia el sur, el satélite cruza el ecuador siempre a las 10:30 de la hora solar local [2]. Por eso pasa sobre un mismo lugar siempre a la misma hora del día. Así, en días cercanos de una misma estación, el Sol está casi igual en el momento de la toma, y esas imágenes se pueden comparar entre sí. De una estación a otra, en cambio, la altura del Sol cambia mucho.
 
 ## Trucos de programador
 

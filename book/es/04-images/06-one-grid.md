@@ -1,5 +1,5 @@
 ---
-title: "4.6 Una sola rejilla"
+title: "4.6 Una sola malla"
 site:
   hide_footer_links: true
 ---
@@ -8,15 +8,15 @@ site:
 
 Tenemos un par de imágenes, del 3 y del 10 de abril, y sabemos leer en ellas la reflectancia. Pero de momento cada imagen va por su cuenta, y en cada una hay bandas de tres tamaños: 10, 20 y 60 m. Y a partir de ahora vamos a calcular con fórmulas en las que las bandas aparecen juntas. El NBR, por ejemplo, toma `B8A` y `B12` de una misma imagen, y la diferencia, un mismo píxel en dos fechas.
 
-La fórmula trabaja píxel con píxel. Así que todas las bandas de las dos fechas tienen que estar en una sola rejilla, celda sobre celda.
+La fórmula trabaja píxel con píxel. Así que todas las bandas de las dos fechas tienen que estar en una sola malla, celda sobre celda.
 
 La pregunta de hoy: **¿cómo hacemos que dos imágenes se puedan comparar píxel a píxel?**
 
 ## Qué tendremos al final
 
-- Un solo producto de SNAP con las dos imágenes dentro: todas las bandas en la rejilla de 20 m, en una ventana de 5 × 6 km alrededor de la zona quemada.
+- Un solo producto de SNAP con las dos imágenes dentro: todas las bandas en la malla de 20 m, en una ventana de 5 × 6 km alrededor de la zona quemada.
 - Las bandas, con la fecha en el nombre: `B8A_pre`, antes del incendio; `B8A_post`, después.
-- La comprobación de que las rejillas coinciden: en un píxel de la zona quemada, los dos números son los mismos que leímos en los ficheros la otra vez.
+- La comprobación de que las mallas coinciden: en un píxel de la zona quemada, los dos números son los mismos que leímos en los ficheros la otra vez.
 
 ## Preparación
 
@@ -26,7 +26,7 @@ La pregunta de hoy: **¿cómo hacemos que dos imágenes se puedan comparar píxe
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** El mapa de la zona quemada lo construiremos con la diferencia entre «antes» y «después». Si los píxeles de las dos fechas no están celda sobre celda, la diferencia no comparará el mismo sitio, sino sitios vecinos. En el borde de la zona quemada, eso dará una «zona quemada» falsa o una ladera «sin quemar» falsa. Por eso el plan de investigación lo exige expresamente: las bandas, en una sola rejilla de 20 m.
+**Para qué lo necesita el proyecto.** El mapa de la zona quemada lo construiremos con la diferencia entre «antes» y «después». Si los píxeles de las dos fechas no están celda sobre celda, la diferencia no comparará el mismo sitio, sino sitios vecinos. En el borde de la zona quemada, eso dará una «zona quemada» falsa o una ladera «sin quemar» falsa. Por eso el plan de investigación lo exige expresamente: las bandas, en una sola malla de 20 m.
 
 **Qué se sabe.** Sentinel-2 tiene bandas con tres tamaños de píxel [1]:
 
@@ -34,26 +34,26 @@ La pregunta de hoy: **¿cómo hacemos que dos imágenes se puedan comparar píxe
 - 20 m: `B5`, `B6`, `B7`, `B8A`, `B11`, `B12` y el mapa de clasificación de la escena (SCL);
 - 60 m: `B1`, `B9`.
 
-Las bandas principales para nosotros, `B8A` y `B12`, con las que se calcula el NBR, y la SCL ya están a 20 m. Por eso la rejilla común es de 20 m. Las bandas de 10 m habrá que agregarlas, y las de 60 m, desagregarlas.
+Las bandas principales para nosotros, `B8A` y `B12`, con las que se calcula el NBR, y la SCL ya están a 20 m. Por eso la malla común es de 20 m. Las bandas de 10 m habrá que agregarlas, y las de 60 m, desagregarlas.
 
-La buena noticia: nuestras dos imágenes son de la misma tesela, T29TPJ. Vimos en los metadatos que la rejilla de la tesela empieza en el mismo punto, x = 600 000, y = 4 900 020, y que las dos imágenes tienen el mismo sistema de coordenadas. Es decir, los píxeles de las dos fechas ya están uno encima de otro. No habrá que mover nada: solo llevarlo todo al mismo tamaño y meterlo en un solo producto.
+La buena noticia: nuestras dos imágenes son de la misma tesela, T29TPJ. Vimos en los metadatos que la malla de la tesela empieza en el mismo punto, x = 600 000, y = 4 900 020, y que las dos imágenes tienen el mismo sistema de coordenadas. Es decir, los píxeles de las dos fechas ya están uno encima de otro. No habrá que mover nada: solo llevarlo todo al mismo tamaño y meterlo en un solo producto.
 
 **Cómo agregar y cómo desagregar** (figura 1).
 
 - **De 10 m a 20 m.** En un píxel de 20 m caben cuatro píxeles de 10 m. Se puede tomar uno de ellos, o su media. Tomamos la **media** (`Mean`): así vería ese cuadrado un instrumento con un píxel de 20 m.
 - **De 60 m a 20 m.** Un píxel de 60 m cubre nueve píxeles de 20 m. Tomamos el **más próximo** (`Nearest`): cada uno de los nueve recibe el número de su píxel grande. No se inventa nada: las bandas de 60 m siguen siendo igual de bastas, solo que escritas en píxeles más pequeños.
 
-![Figura 1. Tres tamaños de píxel y una sola rejilla de 20 m. Bandas de 10 m (B2, B3, B4, B8): cuatro píxeles pasan a ser uno, su media. Las bandas de 20 m no cambian. Bandas de 60 m: un píxel se copia en nueve](../../images/ch04-06-three-grids.svg)
+![Figura 1. Tres tamaños de píxel y una sola malla de 20 m. Bandas de 10 m (B2, B3, B4, B8): cuatro píxeles pasan a ser uno, su media. Las bandas de 20 m no cambian. Bandas de 60 m: un píxel se copia en nueve](../../images/ch04-06-three-grids.svg)
 
-**Para qué la ventana.** La tesela mide 110 × 110 km, y nosotros necesitamos la ladera. Tomamos la misma ventana de 5 × 6 km alrededor de la zona quemada que usamos para el relieve, pero en la rejilla de la imagen. Un producto con todas las bandas de las dos fechas en esa ventana ocupa unos 13 MB, no gigabytes. Todo lo que calculemos a partir de ahora se calcula en esta ventana.
+**Para qué la ventana.** La tesela mide 110 × 110 km, y nosotros necesitamos la ladera. Tomamos la misma ventana de 5 × 6 km alrededor de la zona quemada que usamos para el relieve, pero en la malla de la imagen. Un producto con todas las bandas de las dos fechas en esa ventana ocupa unos 40 MB, no gigabytes: más de dos tercios son los metadatos del fichero `.dim`; las bandas mismas, unos 13 MB. Todo lo que calculemos a partir de ahora se calcula en esta ventana.
 
 **Qué hacemos** (figura 2). Tres operaciones en SNAP: `Resampling` lleva todas las bandas de la imagen a 20 m; `Subset` recorta la ventana, y `Collocation` junta las dos fechas en un solo producto. Las dos primeras operaciones las hacemos para cada fecha.
 
-![Figura 2. La cadena de hoy: cada imagen pasa por Resampling (todas las bandas a 20 m) y Subset (ventana de 250 × 300 píxeles); después, Collocation da un solo producto con las bandas B8A_pre, B8A_post y las demás. La ventana: x 686000–691000, y 4798900–4804900 (EPSG:32629), columnas 4300–4549 y filas 4756–5055 de la rejilla de 20 m](../../images/ch04-06-chain.svg)
+![Figura 2. La cadena de hoy: cada imagen pasa por Resampling (todas las bandas a 20 m) y Subset (ventana de 250 × 300 píxeles); después, Collocation da un solo producto con las bandas B8A_pre, B8A_post y las demás. La ventana: x 686000–691000, y 4798900–4804900 (EPSG:32629), columnas 4300–4549 y filas 4756–5055 de la malla de 20 m](../../images/ch04-06-chain.svg)
 
 **Qué nos puede engañar.**
 
-- **Una ventana que no sigue la rejilla.** Si el borde de la ventana pasa por el centro de un píxel, el programa lo redondeará, y la ventana se moverá. Por eso la ventana la damos con números de píxel, no con coordenadas.
+- **Una ventana que no sigue la malla.** Si el borde de la ventana pasa por el centro de un píxel, el programa lo redondeará, y la ventana se moverá. Por eso la ventana la damos con números de píxel, no con coordenadas.
 - **Fechas confundidas.** En un mismo producto hay dos `B8A`. Por eso les damos enseguida nombres con la fecha: `_pre` y `_post`.
 - **Las bandas de 60 m parecen más detalladas de lo que son.** Después de desagregarlas tienen píxeles de 20 m, pero no han ganado detalle. Para la zona quemada no las usamos.
 
@@ -66,7 +66,7 @@ La buena noticia: nuestras dos imágenes son de la misma tesela, T29TPJ. Vimos e
 1. En `Product Explorer` hacemos un clic en el producto `[1]`.
 2. Menú `Raster` → `Geometric` → `Resampling`. Se abre la ventana `Resampling`, con dos pestañas.
 3. Pestaña `I/O Parameters`. En `Source Product` está elegido `[1]`. En el apartado `Target Product` desmarcamos `Save as:`: no hace falta guardar toda la tesela, SNAP la calculará sobre la marcha. La casilla `Open in SNAP` se queda marcada.
-4. Pestaña `Resampling Parameters`. En el apartado `Define size of resampled product` marcamos `By reference band from source product:` y en la lista de al lado elegimos `B8A`. Debajo aparecerán `Resulting target width: 5490` y `Resulting target height: 5490`: es la rejilla de 20 m.
+4. Pestaña `Resampling Parameters`. En el apartado `Define size of resampled product` marcamos `By reference band from source product:` y en la lista de al lado elegimos `B8A`. Debajo aparecerán `Resulting target width: 5490` y `Resulting target height: 5490`: es la malla de 20 m.
 5. En el apartado `Define resampling algorithm`: `Upsampling method`, `Nearest`; `Downsampling method`, `Mean`; `Flag downsampling method`, `First`. La casilla `Resample on pyramid levels (for faster imaging)` no la tocamos.
 6. Pulsamos `Run`.
 
@@ -133,10 +133,10 @@ row of y = 4798900:    (4900020 - 4798900) / 20 = 5056, so the last row is 5055
 **Para qué.** Juntar las ventanas de las dos fechas en un solo producto, para calcular después con una sola fórmula.
 
 1. Menú `Raster` → `Geometric` → `Collocation`. Se abre la ventana `Collocation`.
-2. En el apartado `Source Products`, en la lista `Reference (pixel values are conserved):`, elegimos `[5]`, la ventana del 3 de abril. El producto «de referencia» marca la rejilla, y sus números no cambian.
+2. En el apartado `Source Products`, en la lista `Reference (pixel values are conserved):`, elegimos `[5]`, la ventana del 3 de abril. El producto «de referencia» marca la malla, y sus números no cambian.
 3. A la lista `Secondary Products` añadimos `[6]`, la ventana del 10 de abril: botón con el signo más a la derecha de la lista → `Add product(s)...` → marcamos `[6]`. La casilla `Include metadata of secondary in result` no la marcamos.
 4. En el apartado `Renaming of Source Product Components`, las dos casillas están marcadas. En el campo `Rename reference components:`, en lugar de lo que pone, escribimos `${ORIGINAL_NAME}_pre`. En el campo `Rename secondary components:` escribimos `${ORIGINAL_NAME}_post`. Así, `B8A` del 3 de abril pasará a llamarse `B8A_pre`, y `B8A` del 10 de abril, `B8A_post`.
-5. En el apartado `Resampling`, el campo `Method` lo dejamos en `Nearest neighbour resampling`. Nuestras rejillas ya coinciden, así que no hay nada que recalcular: cada píxel se toma tal cual.
+5. En el apartado `Resampling`, el campo `Method` lo dejamos en `Nearest neighbour resampling`. Nuestras mallas ya coinciden, así que no hay nada que recalcular: cada píxel se toma tal cual.
 6. En el apartado `Target Product`: `Name:`, `s2_pair_20m_window`; la casilla `Save as:`, marcada, con el formato `BEAM-DIMAP`. En el campo `Directory:`, la carpeta `bustantigo/work/work`: los productos de SNAP los guardamos ahí, separados de las capas de QGIS. Si esa carpeta todavía no existe, la creamos dentro de `bustantigo/work` (con Finder en el Mac, con el Explorador de archivos en Windows, con el gestor de archivos en Linux), y después la buscamos y la elegimos con el botón `...` a la derecha del campo. `Open in SNAP 14`, marcada.
 7. Pulsamos `Run` y esperamos a que se escriba el producto.
 
@@ -148,7 +148,7 @@ row of y = 4798900:    (4900020 - 4798900) / 20 = 5056, so the last row is 5055
 
 El formato `BEAM-DIMAP` es el formato propio de SNAP: un fichero `.dim` con los metadatos y una carpeta `.data` con las bandas. Es nuestro producto de trabajo; los resultados para el libro y para el artículo los guardaremos más adelante en GeoTIFF.
 
-### Paso 6. Comprobamos que las rejillas coinciden
+### Paso 6. Comprobamos que las mallas coinciden
 
 **Para qué.** Asegurarnos de que un mismo píxel de las dos fechas es el mismo sitio.
 
@@ -182,7 +182,7 @@ Abrimos `bustantigo/log.txt` y añadimos al final:
 
 ## Qué ha salido y qué significa
 
-Tenemos un solo producto, `s2_pair_20m_window`, con las dos imágenes dentro. Todas las bandas de las dos fechas están en una sola rejilla de 20 m, en una ventana de 5 × 6 km alrededor de la zona quemada, y cada banda lleva la fecha en el nombre. Lo hemos comprobado en un píxel de la zona quemada: los números son los mismos que en los ficheros originales, y el píxel es el mismo.
+Tenemos un solo producto, `s2_pair_20m_window`, con las dos imágenes dentro. Todas las bandas de las dos fechas están en una sola malla de 20 m, en una ventana de 5 × 6 km alrededor de la zona quemada, y cada banda lleva la fecha en el nombre. Lo hemos comprobado en un píxel de la zona quemada: los números son los mismos que en los ficheros originales, y el píxel es el mismo.
 
 Para lo que viene, esto significa que cualquier fórmula aplicada a este producto compara el mismo sitio del terreno. Por él empezaremos: el espectro de un punto antes y después, las máscaras de nubes y sombras, el NBR y la diferencia.
 
@@ -190,7 +190,7 @@ Para lo que viene, esto significa que cualquier fórmula aplicada a este product
 
 ## Por qué podemos fiarnos
 
-- **Una sola rejilla, según los metadatos.** Las dos imágenes son de la tesela T29TPJ, con la misma esquina de rejilla, 600 000 y 4 900 020, y el mismo sistema de coordenadas. No hemos movido nada: solo hemos agregado, desagregado y recortado.
+- **Una sola malla, según los metadatos.** Las dos imágenes son de la tesela T29TPJ, con la misma esquina de malla, 600 000 y 4 900 020, y el mismo sistema de coordenadas. No hemos movido nada: solo hemos agregado, desagregado y recortado.
 - **El píxel, comprobado con un número.** En el píxel de la zona quemada, el producto ha dado 0,2367 y 0,0461: exactamente lo que leímos la otra vez en los ficheros con QGIS.
 
 ## Dato curioso
@@ -199,7 +199,7 @@ Junto a `B8A`, en el producto está `B8`, también del infrarrojo cercano: 842 n
 
 ## Trucos de programador
 
-- **La ventana, con números de píxel.** El número es la distancia a la esquina de la tesela dividida entre el tamaño del píxel. Así la ventana encaja exactamente en la rejilla.
+- **La ventana, con números de píxel.** El número es la distancia a la esquina de la tesela dividida entre el tamaño del píxel. Así la ventana encaja exactamente en la malla.
 - **Las fechas, en los nombres de las bandas.** `_pre` y `_post` dicen enseguida qué es «antes» y qué es «después».
 - **Lo grande no se guarda.** Después de `Resampling`, SNAP tiene toda la tesela calculada sobre la marcha, sin escribirla en disco. Solo guardamos el pequeño resultado final.
 - **`Pixel Info` muestra a la vez las coordenadas y los números** de todas las bandas abiertas que hay bajo el ratón.
@@ -212,8 +212,8 @@ Junto a `B8A`, en el producto está `B8`, también del infrarrojo cercano: 842 n
 | Agregación (downsampling) | hacer un píxel grande a partir de píxeles pequeños; aquí, con su media (`Mean`) |
 | Desagregación (upsampling) | hacer píxeles pequeños a partir de uno grande; aquí, copiando el más próximo (`Nearest`) |
 | Ventana (`Subset`) | rectángulo recortado de la imagen |
-| Colocación (`Collocation`) | poner dos productos en una sola rejilla, dentro de un solo producto |
-| Producto de referencia (reference) | el producto cuya rejilla se mantiene; sus números no cambian |
+| Colocación (`Collocation`) | poner dos productos en una sola malla, dentro de un solo producto |
+| Producto de referencia (reference) | el producto cuya malla se mantiene; sus números no cambian |
 | `BEAM-DIMAP` | el formato propio de SNAP: un fichero `.dim` y una carpeta `.data` |
 | `Pixel Info` | ventana de SNAP: las coordenadas y los números de las bandas bajo el ratón |
 
@@ -233,14 +233,14 @@ Junto a `B8A`, en el producto está `B8`, también del infrarrojo cercano: 842 n
 
 ## Pruébalo con tus datos
 
-Hagan un producto igual para el par de su incendio. Si las imágenes de antes y de después son de teselas distintas, las rejillas no coincidirán por sí solas: entonces las ajustará en `Collocation` el producto de referencia, y habrá que comprobarlo con un camino o con el borde de un campo. Comparen el número de un píxel del producto con el número del fichero.
+Hagan un producto igual para el par de su incendio. Si las imágenes de antes y de después son de teselas distintas, las mallas no coincidirán por sí solas: entonces las ajustará en `Collocation` el producto de referencia, y habrá que comprobarlo con un camino o con el borde de un campo. Comparen el número de un píxel del producto con el número del fichero.
 
 ## Tres preguntas
 
-1. ¿Para qué llevar las bandas a una sola rejilla, si las dos imágenes son de la misma tesela?
+1. ¿Para qué llevar las bandas a una sola malla, si las dos imágenes son de la misma tesela?
 
    :::{dropdown} Respuesta
-   Las esquinas de sus rejillas coinciden, pero dentro de cada imagen hay bandas de tres tamaños: 10, 20 y 60 m. Las fórmulas calculan píxel con píxel, así que todas las bandas tienen que tener el mismo tamaño, y las dos fechas tienen que estar en un mismo producto.
+   Las esquinas de sus mallas coinciden, pero dentro de cada imagen hay bandas de tres tamaños: 10, 20 y 60 m. Las fórmulas calculan píxel con píxel, así que todas las bandas tienen que tener el mismo tamaño, y las dos fechas tienen que estar en un mismo producto.
    :::
 
 2. ¿Por qué las bandas de 10 m se agregan con la media y las de 60 m se desagregan con el más próximo?
@@ -252,7 +252,7 @@ Hagan un producto igual para el par de su incendio. Si las imágenes de antes y 
 3. ¿Por qué la ventana se da con números de píxel y no con coordenadas del mapa?
 
    :::{dropdown} Respuesta
-   El número de píxel es siempre entero, y la ventana encaja exactamente en la rejilla. Una coordenada puede caer en el centro de un píxel, y el programa redondeará la ventana a su manera.
+   El número de píxel es siempre entero, y la ventana encaja exactamente en la malla. Una coordenada puede caer en el centro de un píxel, y el programa redondeará la ventana a su manera.
    :::
 
 ## Tres ejercicios
@@ -278,7 +278,7 @@ Hagan un producto igual para el par de su incendio. Si las imágenes de antes y 
 ## Lo que ya sabemos hacer
 
 - Llevar todas las bandas de una imagen a un mismo tamaño de píxel y elegir el método: la media al agregar, el más próximo al desagregar.
-- Recortar una ventana que encaje exactamente en la rejilla, con números de píxel.
+- Recortar una ventana que encaje exactamente en la malla, con números de píxel.
 - Juntar dos fechas en un solo producto y poner la fecha en el nombre de las bandas.
 - Comprobar la colocación con un número en un píxel.
 
@@ -286,7 +286,7 @@ Hagan un producto igual para el par de su incendio. Si las imágenes de antes y 
 
 | Archivo | Dónde |
 |---|---|
-| el par del 3 y el 10 de abril en la rejilla de 20 m, ventana de 5 × 6 km | `bustantigo/work/work/s2_pair_20m_window.dim` y `.data` |
+| el par del 3 y el 10 de abril en la malla de 20 m, ventana de 5 × 6 km | `bustantigo/work/work/s2_pair_20m_window.dim` y `.data` |
 | los parámetros y la comprobación | `bustantigo/log.txt` |
 
 ## Fuentes

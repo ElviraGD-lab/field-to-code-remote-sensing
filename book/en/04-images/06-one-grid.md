@@ -1,7 +1,5 @@
 ---
 title: "4.6 One grid"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we are
@@ -45,7 +43,7 @@ The good news: both our images are the same tile, T29TPJ. We saw in the metadata
 
 ![Figure 1. Three pixel sizes and one 20 m grid. 10 m bands (B2, B3, B4, B8): four pixels become one – their mean. 20 m bands do not change. 60 m bands: one pixel is copied into nine](../../images/ch04-06-three-grids.svg)
 
-**Why a window.** The tile is 110 × 110 km, and we need the slope. We take the same 5 × 6 km window around the burn scar as for the terrain, only on the image's grid. A product with all the bands of both dates in such a window weighs about 13 MB, not gigabytes. Everything we calculate from here on is calculated in this window.
+**Why a window.** The tile is 110 × 110 km, and we need the slope. We take the same 5 × 6 km window around the burn scar as for the terrain, only on the image's grid. A product with all the bands of both dates in such a window weighs about 40 MB, not gigabytes: more than two thirds of it is the metadata in the `.dim` file; the bands themselves take about 13 MB. Everything we calculate from here on is calculated in this window.
 
 **What we do** (figure 2). Three operations in SNAP: `Resampling` brings all the bands of an image to 20 m, `Subset` cuts out the window, and `Collocation` puts the two dates into one product. We do the first two for each date.
 

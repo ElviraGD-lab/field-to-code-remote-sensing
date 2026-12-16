@@ -4,7 +4,7 @@ title: "4.5 Los metadatos de la imagen: el Sol y el número en reflectancia"
 
 ## Dónde estamos
 
-Hemos abierto en SNAP las dos imágenes del par y hemos leído en sus metadatos cómo se tomaron. Se pueden comparar: coinciden el nivel, el procesamiento, la órbita y la rejilla.
+Hemos abierto en SNAP las dos imágenes del par y hemos leído en sus metadatos cómo se tomaron. Se pueden comparar: coinciden el nivel, el procesamiento, la órbita y la malla.
 
 En los metadatos hay otras dos cosas que nos harán falta a cada paso a partir de ahora.
 
@@ -93,7 +93,7 @@ Pasamos el ángulo cenital a altura: 90° − 40,7° = 49,3° el 3 de abril, y 9
 
 El acimut de 155° es el sur-sureste. En esa misma dirección buscamos el Sol cuando distinguíamos la sombra de una nube de la zona quemada.
 
-¿Por qué se llama ángulo medio? La tesela es un cuadrado de 110 × 110 km, y sobre sus distintos bordes el Sol está en una posición algo distinta. En los metadatos está la media de toda la tesela. Sobre nuestra ladera, el ángulo se aparta de la media alrededor de medio grado: lo hemos comprobado con la rejilla de ángulos `Sun_Angles_Grid`, donde los ángulos están anotados cada 5 km. Para nuestro trabajo, es suficiente.
+¿Por qué se llama ángulo medio? La tesela es un cuadrado de 110 × 110 km, y sobre sus distintos bordes el Sol está en una posición algo distinta. En los metadatos está la media de toda la tesela. Sobre nuestra ladera, el ángulo se aparta de la media alrededor de medio grado: lo hemos comprobado con la malla de ángulos `Sun_Angles_Grid`, donde los ángulos están anotados cada 5 km. Para nuestro trabajo, es suficiente.
 
 ### Paso 2. Qué significa el Sol para nuestras laderas
 
@@ -162,7 +162,7 @@ La notación `1.0E-4` significa 1,0 × 10⁻⁴, es decir, 0,0001.
 SNAP calcula así: número × 0,0001 − 0,1. Parece otra regla, pero es la misma. Multiplicar por 0,0001 es lo mismo que dividir entre 10 000. Y 0,1 es nuestro 1000, también dividido entre 10 000. Lo comprobamos con el número 3367, que enseguida veremos nosotros mismos en el fichero:
 
 ```
-passport: (3367 - 1000) / 10000 = 0.2367
+metadata: (3367 - 1000) / 10000 = 0.2367
 SNAP:      3367 * 0.0001 - 0.1  = 0.3367 - 0.1 = 0.2367
 ```
 
@@ -238,14 +238,14 @@ Los dos números han subido 0,1. Pero lo peor es otra cosa: ha cambiado la propo
 Abrimos `bustantigo/log.txt` y añadimos al final:
 
 ```
-## Image passport: sun and reflectance — <today's date>
-- sun (Mean_Sun_Angle, tile passport): 3 April zenith 40.71, azimuth 155.79; 10 April zenith 38.02, azimuth 155.41
+## Image metadata: sun and reflectance — <today's date>
+- sun (Mean_Sun_Angle, tile metadata): 3 April zenith 40.71, azimuth 155.79; 10 April zenith 38.02, azimuth 155.41
 - sun height = 90 - zenith: 49.3 (3 April), 52.0 (10 April); sun in the south-south-east
 - light on a 26 deg slope, 10 April, flat ground = 100%: facing S or SE about 120%, E 104%, SW 102%, W 76%, N 59%; our cell (SW) 99%
-- rule (both passports): BOA_QUANTIFICATION_VALUE 10000, BOA_ADD_OFFSET -1000 in all bands
+- rule (both metadata files): BOA_QUANTIFICATION_VALUE 10000, BOA_ADD_OFFSET -1000 in all bands
 - reflectance = (DN - 1000) / 10000; SNAP B8A: scaling factor 1.0E-4, offset -0.1 -> the same rule
 - B8A at the burn point 688550, 4802050 (QGIS Identify, column 4427, row 4898): DN 3367 -> 0.2367 (3 April), DN 1461 -> 0.0461 (10 April); 19% left after the fire
-- offset forgotten: 0.3367 and 0.1461 -> 43% left instead of 19%; read the rule in the passport of every image
+- offset forgotten: 0.3367 and 0.1461 -> 43% left instead of 19%; read the rule in the metadata of every image
 ```
 
 Las dos capas `B8A` las dejamos en QGIS: todavía nos harán falta.
@@ -372,7 +372,7 @@ Abran los metadatos del producto de su incendio. Busquen el ángulo del Sol y mi
 
 Lectura de apoyo [SN]: ESA. SNAP Help: los apartados sobre los metadatos del producto y sobre la ventana `Information` (ayuda integrada de SNAP 14, menú `Help`).
 
-1. ESA, Sentinel Online. Sentinel-2 MSI: Level-2A Algorithms and Products: desde la versión de procesamiento 04.00 (25 de enero de 2022), la escala L2A está desplazada con `BOA_ADD_OFFSET` para guardar la reflectancia negativa sobre superficies muy oscuras; al principio, −1000 en todas las bandas; DN = 0 sigue significando «sin datos». <https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/level-2a-algorithms-products> — consultado el 14 de diciembre de 2026.
+1. ESA, Sentinel Online. Sentinel-2 MSI: Level-2A Algorithms and Products: desde la versión de procesamiento 04.00 (25 de enero de 2022), la escala L2A está desplazada con `BOA_ADD_OFFSET` para guardar la reflectancia negativa sobre superficies muy oscuras; al principio, −1000 en todas las bandas; DN = 0 sigue significando «sin datos». La página ya no está en la dirección anterior; copia de Web Archive del 23 de febrero de 2024: <https://web.archive.org/web/20240223141216/https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/level-2a-algorithms-products> — consultado el 16 de diciembre de 2026.
 2. ESA, Copernicus. Copernicus Sentinel-2: Major Products Upgrade Upcoming (2021): el desplazamiento `BOA_ADD_OFFSET` en los productos L2A. <https://sentinels.copernicus.eu/-/copernicus-sentinel-2-major-products-upgrade-upcoming> — consultado el 14 de diciembre de 2026.
 3. ESA STEP Forum. [INFO] Introduction of additional Radiometric Offset in PB04.00 products: desplazamiento L2A de −1000; antes de la versión 04.00, los valores negativos se recortaban; en SNAP, la conversión con desplazamiento se activa con la opción `Add negative radiometric offset` de `Sentinel-2 Reader`. <https://forum.step.esa.int/t/info-introduction-of-additional-radiometric-offset-in-pb04-00-products/35431> — consultado el 14 de diciembre de 2026. Nombre de la opción cotejado en SNAP 14.0.0.
 4. ESA, Copernicus SentiWiki. S2 Processing: las mejoras de las versiones de procesamiento hasta la 04.00 se han trasladado al archivo histórico. <https://sentiwiki.copernicus.eu/web/s2-processing> — consultado el 14 de diciembre de 2026.
