@@ -1,5 +1,7 @@
 ---
 title: "4.6 One grid"
+site:
+  hide_footer_links: true
 ---
 
 ## Where we are

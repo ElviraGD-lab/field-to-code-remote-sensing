@@ -101,6 +101,7 @@ title: "2.4 Рельеф под гарью"
 3. `Reclassification table`: `…` → пять раз `Add Row` → вписываем таблицу выше → `OK`. В поле — `Fixed table (5x3)`.
 
 ![Панель Reclassification table: пять строк — 0–45 → 1, 45–135 → 2, 135–225 → 3, 225–315 → 4, 315–361 → 1](../../images/ch02-04-fixed-table.jpg)
+
 4. `Output NoData value`: `0`. `Range boundaries`: `min <= value < max`. Галочка `Use NoData when no range matches value` стоит. `Output data type`: `Byte`.
 5. `Reclassified raster`: `…` → `Save to File…` → `bustantigo/work/`, имя `aspect4_2m_window.tif` → `Save`.
 6. `Run`, затем `Close`.
