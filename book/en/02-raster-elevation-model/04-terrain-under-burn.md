@@ -101,6 +101,7 @@ Why 361? Aspect can be exactly 360° – that is north too. Under the rule "the 
 3. `Reclassification table`: `…` → `Add Row` five times → we enter the table above → `OK`. The field says `Fixed table (5x3)`.
 
 ![The Reclassification table panel: five rows – 0–45 → 1, 45–135 → 2, 135–225 → 3, 225–315 → 4, 315–361 → 1](../../images/ch02-04-fixed-table.jpg)
+
 4. `Output NoData value`: `0`. `Range boundaries`: `min <= value < max`. The box `Use NoData when no range matches value` is ticked. `Output data type`: `Byte`.
 5. `Reclassified raster`: `…` → `Save to File…` → `bustantigo/work/`, name `aspect4_2m_window.tif` → `Save`.
 6. `Run`, then `Close`.

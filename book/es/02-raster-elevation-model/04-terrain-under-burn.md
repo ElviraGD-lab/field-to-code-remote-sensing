@@ -101,6 +101,7 @@ En el panel `Layers` ha aparecido la capa `slope_class_2m_window`: tres tonos de
 3. `Reclassification table`: `…` → cinco veces `Add Row` → escribimos la tabla de arriba → `OK`. En el campo pone `Fixed table (5x3)`.
 
 ![Panel Reclassification table: cinco filas: 0–45 → 1, 45–135 → 2, 135–225 → 3, 225–315 → 4, 315–361 → 1](../../images/ch02-04-fixed-table.jpg)
+
 4. `Output NoData value`: `0`. `Range boundaries`: `min <= value < max`. Casilla `Use NoData when no range matches value`, marcada. `Output data type`: `Byte`.
 5. `Reclassified raster`: `…` → `Save to File…` → `bustantigo/work/`, nombre `aspect4_2m_window.tif` → `Save`.
 6. `Run` y después `Close`.

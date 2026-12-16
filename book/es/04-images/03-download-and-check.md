@@ -1,7 +1,5 @@
 ---
 title: "4.3 Descargar y mirar por dentro"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde estamos
