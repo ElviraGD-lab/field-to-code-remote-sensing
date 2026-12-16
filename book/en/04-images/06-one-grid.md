@@ -1,7 +1,5 @@
 ---
 title: "4.6 One grid"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we are
@@ -105,7 +103,7 @@ row of y = 4798900:    (4900020 - 4798900) / 20 = 5056, so the last row is 5055
 3. The `Spatial Subset` tab, and inside it the `Pixel Coordinates` tab. We type: `Scene start X:` – `4300`, `Scene start Y:` – `4756`, `Scene end X:` – `4549`, `Scene end Y:` – `5055`. We leave `Scene step X:` and `Scene step Y:` at `1`.
 4. Below, we check: `Subset scene width:` – `250.0`, `Subset scene height:` – `300.0`.
 
-![Figure 4. The Specify Product Subset window, Pixel Coordinates tab: a window from column 4300 to 4549 and from row 4756 to 5055, 250 × 300 pixels](../../images/ch04-06-subset-pixels.jpg)
+![Figure 4. The Specify Product Subset window, Pixel Coordinates tab: a window from column 4300 to 4549 and from row 4756 to 5055, 250 × 300 pixels. Contains modified Copernicus Sentinel data (2026)](../../images/ch04-06-subset-pixels.jpg)
 
 5. The `Band Subset` tab. We click `Select none`, then tick `B1`, `B2`, `B3`, `B4`, `B5`, `B6`, `B7`, `B8`, `B8A`, `B9`, `B11`, `B12` and `quality_scene_classification` – that is SCL. We do not need the angles and the auxiliary layers.
 
@@ -155,7 +153,7 @@ The `BEAM-DIMAP` format is SNAP's own format: a `.dim` file with the metadata an
 1. In `Product Explorer` we open `[7]` → `Bands` and double-click `B8A_pre`. An image of the window opens. Then we double-click `B8A_post`: a second image opens.
 2. We switch between the two image tabs. Roads, field edges and ridges stay in the same places and do not jump. Only the burn scar changes: on `B8A_post` it is dark.
 
-![Figure 8. B8A_post (left) and B8A_pre (right) in one product: ridges and valleys in the same places, the burn scar dark only after the fire](../../images/ch04-06-pre-post.jpg)
+![Figure 8. B8A_post (left) and B8A_pre (right) in one product: ridges and valleys in the same places, the burn scar dark only after the fire. Contains modified Copernicus Sentinel data (2026)](../../images/ch04-06-pre-post.jpg)
 
 3. Menu `View` → `Tool Windows` → `Pixel Info`. A window opens with the sections `Position` and `Bands`.
 4. We move the mouse over the `B8A_post` image towards our burn scar pixel until the `Position` section shows `Map-X` near `688550` and `Map-Y` near `4802050`. At that moment, the `Image-X` and `Image-Y` rows show `127` and `142`.
@@ -164,7 +162,7 @@ The `BEAM-DIMAP` format is SNAP's own format: a `.dim` file with the metadata an
 
 Neighbouring burn scar pixels have their own numbers, but the picture is the same. For example, in pixel `Image-X` 130, `Image-Y` 103 (`Map-X` 688610, `Map-Y` 4802830), `Pixel Info` shows `B8A_pre` – `0.26490`, `B8A_post` – `0.05690` (figure 9): about 21% of the reflectance is left after the fire.
 
-![Figure 9. Pixel Info over burn scar pixel 130, 103: Map-X 688610, Map-Y 4802830; B8A_pre 0.26490, B8A_post 0.05690](../../images/ch04-06-pixel-info.jpg)
+![Figure 9. Pixel Info over burn scar pixel 130, 103: Map-X 688610, Map-Y 4802830; B8A_pre 0.26490, B8A_post 0.05690. Contains modified Copernicus Sentinel data (2026)](../../images/ch04-06-pixel-info.jpg)
 
 The pixel number matches too: in the tile it was column 4427 and row 4898, and the window starts at column 4300 and row 4756. 4427 − 4300 = 127, 4898 − 4756 = 142.
 

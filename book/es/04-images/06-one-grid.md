@@ -105,7 +105,7 @@ row of y = 4798900:    (4900020 - 4798900) / 20 = 5056, so the last row is 5055
 3. Pestaña `Spatial Subset` y, dentro, pestaña `Pixel Coordinates`. Escribimos: `Scene start X:`, `4300`; `Scene start Y:`, `4756`; `Scene end X:`, `4549`; `Scene end Y:`, `5055`. `Scene step X:` y `Scene step Y:` los dejamos en `1`.
 4. Debajo comprobamos: `Subset scene width:`, `250.0`; `Subset scene height:`, `300.0`.
 
-![Figura 4. Ventana Specify Product Subset, pestaña Pixel Coordinates: ventana de la columna 4300 a la 4549 y de la fila 4756 a la 5055, 250 × 300 píxeles](../../images/ch04-06-subset-pixels.jpg)
+![Figura 4. Ventana Specify Product Subset, pestaña Pixel Coordinates: ventana de la columna 4300 a la 4549 y de la fila 4756 a la 5055, 250 × 300 píxeles. Contains modified Copernicus Sentinel data (2026)](../../images/ch04-06-subset-pixels.jpg)
 
 5. Pestaña `Band Subset`. Pulsamos `Select none` y después marcamos `B1`, `B2`, `B3`, `B4`, `B5`, `B6`, `B7`, `B8`, `B8A`, `B9`, `B11`, `B12` y `quality_scene_classification`, que es la SCL. Los ángulos y las capas auxiliares no nos hacen falta.
 
@@ -155,7 +155,7 @@ El formato `BEAM-DIMAP` es el formato propio de SNAP: un fichero `.dim` con los 
 1. En `Product Explorer` desplegamos `[7]` → `Bands` y hacemos doble clic en `B8A_pre`. Se abre la imagen de la ventana. Después hacemos doble clic en `B8A_post`: se abre la segunda imagen.
 2. Pasamos de una pestaña de imagen a la otra. Los caminos, los bordes de los campos y las lomas están en los mismos sitios y no saltan. Solo cambia la zona quemada: en `B8A_post` es oscura.
 
-![Figura 8. B8A_post (a la izquierda) y B8A_pre (a la derecha) en un mismo producto: las lomas y los valles, en los mismos sitios; la zona quemada, oscura solo después del incendio](../../images/ch04-06-pre-post.jpg)
+![Figura 8. B8A_post (a la izquierda) y B8A_pre (a la derecha) en un mismo producto: las lomas y los valles, en los mismos sitios; la zona quemada, oscura solo después del incendio. Contains modified Copernicus Sentinel data (2026)](../../images/ch04-06-pre-post.jpg)
 
 3. Menú `View` → `Tool Windows` → `Pixel Info`. Se abre una ventana con los apartados `Position` y `Bands`.
 4. Movemos el ratón por la imagen `B8A_post` hacia nuestro píxel de la zona quemada, hasta que en el apartado `Position` aparezca `Map-X` cerca de `688550` y `Map-Y` cerca de `4802050`. En ese momento, en las filas `Image-X` e `Image-Y` pone `127` y `142`.
@@ -164,7 +164,7 @@ El formato `BEAM-DIMAP` es el formato propio de SNAP: un fichero `.dim` con los 
 
 En los píxeles vecinos de la zona quemada los números son otros, pero el cuadro es el mismo. Por ejemplo, en el píxel `Image-X` 130, `Image-Y` 103 (`Map-X` 688610, `Map-Y` 4802830), `Pixel Info` muestra `B8A_pre`, `0.26490`, y `B8A_post`, `0.05690` (figura 9): después del incendio quedó alrededor del 21 % de la reflectancia.
 
-![Figura 9. Pixel Info sobre el píxel 130, 103 de la zona quemada: Map-X 688610, Map-Y 4802830; B8A_pre 0.26490, B8A_post 0.05690](../../images/ch04-06-pixel-info.jpg)
+![Figura 9. Pixel Info sobre el píxel 130, 103 de la zona quemada: Map-X 688610, Map-Y 4802830; B8A_pre 0.26490, B8A_post 0.05690. Contains modified Copernicus Sentinel data (2026)](../../images/ch04-06-pixel-info.jpg)
 
 El número del píxel también cuadra: en la tesela era la columna 4427 y la fila 4898, y la ventana empieza en la columna 4300 y la fila 4756. 4427 − 4300 = 127; 4898 − 4756 = 142.
 
