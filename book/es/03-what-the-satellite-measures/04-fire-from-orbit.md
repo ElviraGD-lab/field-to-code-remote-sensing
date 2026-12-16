@@ -4,7 +4,7 @@ title: "3.4 Fuego desde la órbita: los puntos VIIRS"
 
 ## Dónde estamos
 
-Todo lo que hemos tomado hasta ahora de los satélites es luz solar reflejada. Con ella se ve la zona quemada: una ladera quemada refleja poco en el `NIR` y más en el `SWIR`, y sigue así durante semanas y años. Pero sabemos también otra cosa: todo cuerpo emite por sí mismo, y cuanto más caliente está, más corta es la longitud de onda en la que más emite. Una llama a 600–1000 K emite con más fuerza en 2,9–4,8 µm: lo calculamos con la ley de Wien. Es decir, mientras la ladera arde, emite ella misma en el `TIR`, y un satélite con la banda adecuada puede notarlo.
+Todo lo que hemos tomado hasta ahora de los satélites es luz solar reflejada. Con ella se ve la zona quemada: una ladera quemada refleja poco en el `NIR` y más en el `SWIR`, y sigue así durante semanas y años. Pero sabemos también otra cosa: todo cuerpo emite por sí mismo, y cuanto más caliente está, más corta es la longitud de onda en la que más emite. El fuego de un incendio forestal, a 600–1000 K, emite con más fuerza en 2,9–4,8 µm: lo calculamos con la ley de Wien. Es decir, mientras la ladera arde, emite ella misma en el `TIR`, y un satélite con la banda adecuada puede notarlo.
 
 Sobre la hora de nuestro incendio, de momento tenemos una sola línea: el registro de EFFIS, con inicio el 6 de abril de 2026 a la 01:30 y final el 7 de abril a las 04:04. De dónde salen esas horas, el registro no lo dice, y el propio sistema EFFIS advierte de que sus fechas pueden no coincidir con el inicio y el final reales del incendio. La pregunta de hoy: ¿cuándo hubo fuego en nuestra ladera, y cómo lo sabemos?
 
@@ -80,7 +80,7 @@ Pedimos de una vez toda España y todos los años. Para las horas del incendio d
 1. ¿Un cuerpo a qué temperatura emite con más fuerza en los extremos de la banda I4? Con la calculadora: 2898 / 3,93 = 737 K y 2898 / 3,55 = 816 K.
 2. Recordamos el suelo de la ladera: a 15 °C, es decir, 288 K, emite con más fuerza hacia 2898 / 288 = 10,06 µm.
 
-**Comprobación.** 737–816 K es el centro del intervalo de la llama, 600–1000 K. La banda I4 está colocada donde la llama emite con más fuerza. Y la banda I5 está junto a los 10 µm, donde emite con más fuerza el suelo normal. Por eso el fuego se delata en I4 y casi no cambia I5: si un píxel está igual de «caliente» en las dos bandas, es simplemente suelo templado; si solo en I4, algo arde en él.
+**Comprobación.** 737–816 K es el centro del intervalo de un incendio forestal, 600–1000 K. La banda I4 está colocada donde el fuego emite con más fuerza. Y la banda I5 está junto a los 10 µm, donde emite con más fuerza el suelo normal. Por eso el fuego se delata en I4 y casi no cambia I5: si un píxel está igual de «caliente» en las dos bandas, es simplemente suelo templado; si solo en I4, algo arde en él.
 
 ### Paso 2. Pedimos los puntos a FIRMS
 
@@ -461,7 +461,7 @@ Toma un incendio del que conozcas el lugar y el día aproximado. Si es en Españ
 3. (Sobre la ley de Wien.) El centro de la banda I4 está en 3,74 µm, y el de la banda I5, en 11,45 µm. ¿Un cuerpo a qué temperatura emite con más fuerza en cada una de estas longitudes de onda?
 
    :::{dropdown} Respuesta
-   2898 / 3,74 = 775 K, unos 500 °C: es la llama. 2898 / 11,45 = 253 K, unos −20 °C: suelo frío. El suelo de la ladera a 15 °C (288 K) emite con más fuerza hacia los 10 µm, cerca de la banda I5 y lejos de la banda I4. Por eso en I4 el fuego destaca, y en I5 casi no.
+   2898 / 3,74 = 775 K, unos 500 °C: es el fuego. 2898 / 11,45 = 253 K, unos −20 °C: suelo frío. El suelo de la ladera a 15 °C (288 K) emite con más fuerza hacia los 10 µm, cerca de la banda I5 y lejos de la banda I4. Por eso en I4 el fuego destaca, y en I5 casi no.
    :::
 
 ## Lo que ya sabemos hacer

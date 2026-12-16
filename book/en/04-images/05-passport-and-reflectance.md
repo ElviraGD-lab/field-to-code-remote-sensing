@@ -93,7 +93,7 @@ We convert the zenith angle into height: 90° − 40.7° = 49.3° on 3 April and
 
 An azimuth of 155° is south-south-east. That is the direction in which we looked for the sun when we told a cloud shadow from the burn scar.
 
-Why is the angle called the mean? The tile is a 110 × 110 km square, and the sun stands slightly differently over its different edges. The metadata records the mean over the whole tile. Over our slope the angle differs from the mean by about half a degree: we checked this with the grid of angles `Sun_Angles_Grid`, where the angles are recorded every 5 km. For our work, that is enough.
+Why is the angle called the mean? The tile is a 110 × 110 km square, and the sun stands slightly differently over its different edges. The metadata records the mean over the whole tile. Over our slope the angle may differ from the mean by a fraction of a degree; for precise work the metadata also holds the grid of angles `Sun_Angles_Grid`, with a step of 5 km. The mean is enough for us.
 
 ### Step 2. What the sun means for our slopes
 
@@ -115,7 +115,7 @@ Our cell faces south-west, 230°. It received 99% – almost the same as level g
 
 And one observation that is easy to miss. In the hillshade we put the "sun" in the north-west, and the western side of our ridge came out light and the eastern side dark. The real sun stood in the south-south-east, and everything was the other way round: the eastern side of the ridge received 104%, the western 76%. A hillshade is for seeing the shape of the terrain. To find out how much light a slope received on the day of the image, we need the real sun.
 
-Why does this matter for the study? The same heather on a north-facing slope received almost half as much light as on a south-facing one, and in the image it will be darker. Level L2A partly corrects for this: the Sen2Cor program takes the terrain into account using the Copernicus DEM elevation model with a 30 m grid. But a 30 m model cannot see the small steps that our 2 m model sees, and the difference is not fully removed. That is why we compare burnt with unburnt within the same aspect classes: north with north, south with south. This is written in our study plan.
+Why does this matter for the study? The same heather on a north-facing slope received almost half as much direct sunlight as on a south-facing one, and in the image it will be darker. Level L2A partly corrects for this: the Sen2Cor program takes the terrain into account using the Copernicus DEM elevation model with a 90 m grid [6]. But a 90 m model cannot see the small steps that our 2 m model sees, and the difference is not fully removed. That is why we compare burnt with unburnt within the same aspect classes: north with north, south with south. This is written in our study plan.
 
 ### Step 3. The conversion rule in the product metadata
 
@@ -377,3 +377,4 @@ Background reading [SN]: ESA. SNAP Help: the sections on product metadata and th
 3. ESA STEP Forum. [INFO] Introduction of additional Radiometric Offset in PB04.00 products: L2A offset of −1000; before baseline 04.00, negative values were clipped; in SNAP, conversion with the offset is switched on by the `Add negative radiometric offset` setting of `Sentinel-2 Reader`. <https://forum.step.esa.int/t/info-introduction-of-additional-radiometric-offset-in-pb04-00-products/35431> – accessed 14 December 2026. The name of the setting checked in SNAP 14.0.0.
 4. ESA, Copernicus SentiWiki. S2 Processing: the improvements of processing baselines up to 04.00 carried over to the historical archive. <https://sentiwiki.copernicus.eu/web/s2-processing> – accessed 14 December 2026.
 5. Copernicus Data Space Ecosystem, Sentinel-2 L2A, tile T29TPJ: the products of 3 April 2026 and 10 April 2026, metadata `MTD_MSIL2A.xml` (`Product_Image_Characteristics`) and `MTD_TL.xml` (`Mean_Sun_Angle`, `Sun_Angles_Grid`); bands `B8A` and `B12`, 20 m, points 688550, 4802050 and 688390, 4801970. Contains modified Copernicus Sentinel data (2026).
+6. ESA, STEP. Sen2Cor v2.9: table of differences between L2A products made by the user and ESA L2A products (`Core`): elevation model Copernicus DEM 90 m. <https://step.esa.int/main/snap-supported-plugins/sen2cor/sen2cor-v2-9/> – accessed 16 December 2026.

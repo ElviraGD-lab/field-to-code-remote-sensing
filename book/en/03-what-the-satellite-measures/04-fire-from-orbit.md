@@ -4,7 +4,7 @@ title: "3.4 Fire from orbit: VIIRS points"
 
 ## Where we are
 
-Everything we have taken from satellites so far has been reflected sunlight. It shows us the burn scar: a burnt slope reflects little in `NIR` and more in `SWIR`, and stays that way for weeks and years. But we also know something else: every body emits light itself, and the hotter it is, the shorter the wavelength at which it emits most strongly. A flame at 600–1000 K emits most strongly at 2.9–4.8 µm – we worked this out with Wien's law. So while the slope is burning, it shines in `TIR` itself, and a satellite with the right band can notice it.
+Everything we have taken from satellites so far has been reflected sunlight. It shows us the burn scar: a burnt slope reflects little in `NIR` and more in `SWIR`, and stays that way for weeks and years. But we also know something else: every body emits light itself, and the hotter it is, the shorter the wavelength at which it emits most strongly. The fire of a forest fire, at 600–1000 K, emits most strongly at 2.9–4.8 µm – we worked this out with Wien's law. So while the slope is burning, it shines in `TIR` itself, and a satellite with the right band can notice it.
 
 About the timing of our fire we have only one line so far: the EFFIS record, start on 6 April 2026 at 01:30, end on 7 April at 04:04. The record does not say where these hours come from, and EFFIS itself warns that its dates may not match the real start and end of a fire. The question of the lesson: when was the fire burning on our slope – and how do we know?
 
@@ -80,7 +80,7 @@ We order the whole of Spain for all years at once. For the hours of the 2026 fir
 1. A body at what temperature emits most strongly at the edges of band I4? On the calculator: 2898 / 3.93 = 737 K and 2898 / 3.55 = 816 K.
 2. We recall the ground of the slope: at 15 °C, that is 288 K, it emits most strongly at about 2898 / 288 = 10.06 µm.
 
-**Check.** 737–816 K is in the middle of the flame range, 600–1000 K. Band I4 is placed where a flame emits most strongly. And band I5 sits next to 10 µm, where ordinary ground emits most strongly. So a fire gives itself away in I4 and hardly changes I5: if a pixel is equally "hot" in both bands, it is just warm ground; if only in I4, something in it is burning.
+**Check.** 737–816 K is in the middle of the range of a forest fire, 600–1000 K. Band I4 is placed where fire emits most strongly. And band I5 sits next to 10 µm, where ordinary ground emits most strongly. So a fire gives itself away in I4 and hardly changes I5: if a pixel is equally "hot" in both bands, it is just warm ground; if only in I4, something in it is burning.
 
 ### Step 2. We order the points from FIRMS
 
@@ -461,7 +461,7 @@ Take a fire whose place and approximate day you know. If it is in Spain, your `v
 3. (On Wien's law.) The middle of band I4 is 3.74 µm, the middle of band I5 is 11.45 µm. A body at what temperature emits most strongly at each of these wavelengths?
 
    :::{dropdown} Answer
-   2898 / 3.74 = 775 K, about 500 °C: this is a flame. 2898 / 11.45 = 253 K, about −20 °C: cold ground. The ground of the slope at 15 °C (288 K) emits most strongly at about 10 µm – close to band I5 and far from band I4. That is why fire stands out in I4 and hardly at all in I5.
+   2898 / 3.74 = 775 K, about 500 °C: this is fire. 2898 / 11.45 = 253 K, about −20 °C: cold ground. The ground of the slope at 15 °C (288 K) emits most strongly at about 10 µm – close to band I5 and far from band I4. That is why fire stands out in I4 and hardly at all in I5.
    :::
 
 ## What we can do now

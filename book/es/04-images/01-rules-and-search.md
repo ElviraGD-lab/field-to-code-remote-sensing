@@ -308,7 +308,7 @@ Y una observación sobre la propia búsqueda: el porcentaje de nubes de la escen
 - **No se ha saltado ningún día.** El límite de nubosidad del calendario es del 100 %. Entre la imagen del 3 de abril y el incendio no hay otros días con imagen; entre el incendio y la imagen del 10 de abril hay uno, el 8 de abril, y está nombrado junto con el motivo del rechazo.
 - **La nubosidad de la escena sale de la ficha del producto**, no de la imagen en pantalla; el 43,2 % de la imagen del 10 de abril coincide con lo que leímos antes.
 - **Las horas del incendio salen de una fuente independiente.** Que el 3 de abril la ladera todavía no ardía y el 10 de abril ya no, no lo dicen las imágenes, sino los puntos VIIRS.
-- **El mapa de clases coincide con el ojo.** Según el mapa de clases de píxeles que viene en cada producto L2A, en el rectángulo «zona quemada y un kilómetro alrededor» no hay ni un píxel de la clase «nube» el 3 ni el 10 de abril, y el 8 de abril las nubes finas y las normales ocupan alrededor del 7 %. Cómo leer este mapa nosotros mismos lo veremos cuando descarguemos las imágenes.
+- **Lo que ve el ojo lo comprobaremos con números.** Cada producto L2A trae un mapa de clases de píxeles, nubes incluidas. Aprenderemos a leerlo cuando descarguemos las imágenes, y entonces comprobaremos con él lo que hemos visto a ojo.
 - **Qué no se ha comprobado.** Las nubes y las sombras en el `SWIR`. Cuánto se diferencian los sensores de los dos satélites en nuestra ladera.
 
 ## Dato curioso
@@ -383,7 +383,7 @@ Toma tu incendio. Apunta las reglas en tu diario antes de buscar: las mismas sie
 1. Supón que la mirada en el `SWIR` ha encontrado la sombra de una nube en la imagen del 10 de abril. ¿Qué imagen posterior al incendio dan las reglas? Abre en el calendario los días siguientes, uno por uno, y comprueba la zona del marco. ¿Cuántos días habrá entre las imágenes del par y cómo se llama eso en la regla 3?
 
    :::{dropdown} Respuesta
-   El día siguiente es el 13 de abril, y después el 18: los dos días la zona está bajo las nubes. El 20 de abril la escena tiene un 77,9 % de nubes, y una nube pequeña está justo sobre el centro de la zona quemada: unas 4 ha en el mapa de clasificación de la escena. La regla 4 no se cumple. Los siguientes días del calendario son el 23 y el 28 de abril, y hay que comprobarlos del mismo modo. Y cualquier par así sería más débil que el nuestro: cuantos más días entre las imágenes, más crece la hierba y más ceniza se lleva la lluvia.
+   El día siguiente es el 13 de abril, y después el 18: los dos días la zona está bajo las nubes. El 20 de abril la escena tiene un 77,9 % de nubes, y una nube pequeña está justo sobre el centro de la zona quemada. La regla 4 no se cumple. Los siguientes días del calendario son el 23 y el 28 de abril, y hay que comprobarlos del mismo modo. Y cualquier par así sería más débil que el nuestro: cuantos más días entre las imágenes, más crece la hierba y más ceniza se lleva la lluvia.
    :::
 
 2. (Sobre el tiempo universal.) En todas las imágenes de nuestra lista, la toma de la franja empieza hacia las 11:21 UTC. ¿Qué hora local es el 10 de abril? ¿Y qué hora sería el 24 de marzo?

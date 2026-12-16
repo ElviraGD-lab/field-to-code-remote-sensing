@@ -2,6 +2,18 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 16 December 2026 — engineering review before the burn map
+
+**Q1 is the reference, not the check of the history.** The 2026 map (Sentinel-2, 20 m, one pair) cannot validate a history built from Landsat mosaics at 30 m with another rule. Q1 now gives the outline that calibrates the history threshold, and the history has its own accuracy sample. The criterion of Q1 is the accuracy of the burnt class, not overall accuracy, which a window of mostly unburnt land would pass by itself.
+
+**The Landsat record is four instruments.** TM, ETM+, OLI and OLI-2 differ in band limits; the mosaics bring them together, the 2025–2026 scenes are another product. Clear observations per period and the mosaic–scene seam are checked before any threshold is fixed. Fires burn in February–April, the cloudiest months, so gaps are the main risk for small pasture burns.
+
+**Labels before maps.** The validation protocol already says so; the order of the book is changed to follow it.
+
+**Historical orthophotos 1956–57, 1968–70 and the slope chronicle withdrawn.** Descriptive, outside Q1–Q4, about a third of the labelling; the study has a hard end on 5 January 2027. The 2003 orthophoto stays (pre-fire state for 2004–2005).
+
+All changes: `analysis-plan.md`, *Changes* 16 December 2026.
+
 ## 13 December 2026 — three additions before any computation
 
 The plan gives a yes-or-no answer to whether fire leaves lasting grassland (Q3), but not how much grassland one fire gives. **Pasture-years per fire** is added as a secondary measure: the excess of grassland over unburnt land, summed over the first 9 years after a fire. It uses the same labels and links the study to the practical choice between burning and clearing; costs are not part of this study.
@@ -52,7 +64,7 @@ An internal review read the plan as a referee, a remote-sensing engineer, a scie
 
 **Two eyes.** Answers rest on orthophoto interpretation at random points, because shrub, grass and bare ground are seen directly at 25–50 cm. The IGN historical PNOA service returns imagery over the burn for 2006, 2009, 2011, 2014, 2017, 2020 and 2023, for SIGPAC (1997–2003) and the 1956–57 flight (checked 3 December 2026); the 2026 flight is pending. Satellites give the area and the years between flights: Sentinel-2 from 2017, and Landsat bi-monthly mosaics from 1997 to 2024 (30 m surface reflectance with a clear-sky mask, available in the Copernicus Data Space Ecosystem). Only clear-sky Landsat values are used, because about 40% of the mosaic values are filled by computation.
 
-**Burn map of 2026: two indices, not a classifier zoo.** The standard for burn mapping is a burn index with a threshold, checked against reference data. We compare dNBR and RBR and keep the better; RBR is designed for places with little pre-fire vegetation, which is the case of reburns. Unsupervised k-means is used only to explore which cover groups the slope shows.
+**Burn map of 2026: two indices, not a classifier zoo.** The standard for burn mapping is a burn index with a threshold, checked against reference data. We compare dNBR and RBR and keep the better; RBR is a robust alternative to dNBR and RdNBR (Parks et al. 2014), and a relative index depends less on sparse vegetation before the fire, which is our reasoning for reburns (wording corrected 16 December 2026). Unsupervised k-means is used only to explore which cover groups the slope shows.
 
 **Fire history beyond EFFIS.** EFFIS maps fires from MODIS and may miss small pasture burns. Our own outlines replace EFFIS for 2012 (Landsat), 2017 and 2022–2023 (Sentinel-2), and VIIRS active-fire points from 2012 are used to look for fires that EFFIS does not record. EFFIS records whose bounding boxes intersect the 2026 burn: 248890 (9 August 2005), 8736 (30 March 2012), 10242 (20 April 2017), 11461 (15 October 2017), 45519 (18 November 2020), 48042 and 48043 (24 March 2021), 48685 (3 April 2021), 201504 (2 January 2022), 201501 (7 May 2022), 214237 (29 March 2023) — candidates, checked against the outlines in the work.
 

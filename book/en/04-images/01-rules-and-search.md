@@ -308,7 +308,7 @@ And an observation about the search itself: the scene cloud percentage would hav
 - **No day was skipped.** The calendar's cloud limit is 100%. Between the image of 3 April and the fire there are no other days with images; between the fire and the image of 10 April there is one, 8 April, and it is named together with the reason it was rejected.
 - **The scene cloud cover comes from the product record**, not from the picture; the 43.2% for the image of 10 April matches what we read before.
 - **The hours of the fire come from an independent source.** That the slope was not yet burning on 3 April and was no longer burning on 10 April is shown not by the images but by the VIIRS points.
-- **The class map agrees with the eye.** According to the scene classification map that comes in every L2A product, in the rectangle "burn scar plus a kilometre" there is not a single pixel of the class "cloud" on 3 and 10 April, while on 8 April thin and ordinary clouds take up about 7%. How to read this map ourselves we will cover once we have downloaded the images.
+- **What the eye sees we will check with numbers.** Every L2A product carries a scene classification map, clouds included. We will learn to read it once we have downloaded the images, and then we will check what we saw by eye against it.
 - **What has not been checked.** Clouds and shadows in `SWIR`. How much the sensors of the two satellites differ on our slope.
 
 ## Worth knowing
@@ -383,7 +383,7 @@ Take your own fire. Write the rules in your log before the search – the same s
 1. Imagine that the look in `SWIR` found a cloud shadow on the image of 10 April. Which post-fire image do the rules give then? Open the following days in the calendar one by one and check the area inside the frame. How many days would there be between the images of the pair, and what does rule 3 call that?
 
    :::{dropdown} Answer
-   The next day is 13 April, then 18 April: on both days the area is under cloud. On 20 April the scene has 77.9% cloud, and one small cloud sits right over the middle of the burn scar – about 4 ha on the scene classification map. Rule 4 is not met. The next days in the calendar are 23 and 28 April, and they have to be checked in the same way. And any such pair would be weaker than ours: the more days between the images, the more the grass grows and the more ash the rain washes away.
+   The next day is 13 April, then 18 April: on both days the area is under cloud. On 20 April the scene has 77.9% cloud, and one small cloud sits right over the middle of the burn scar. Rule 4 is not met. The next days in the calendar are 23 and 28 April, and they have to be checked in the same way. And any such pair would be weaker than ours: the more days between the images, the more the grass grows and the more ash the rain washes away.
    :::
 
 2. (On universal time.) For all the images on our list, the strip starts at about 11:21 UTC. What local time is that on 10 April? And what would it have been on 24 March?

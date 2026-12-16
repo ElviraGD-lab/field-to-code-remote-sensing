@@ -292,7 +292,7 @@ Take the folders and the naming rule as they are: they do not depend on the plac
 2. (From the project specification.) Why will we build the fire history since 2000 from Landsat images and not from Sentinel-2, even though Sentinel-2 shows more detail?
 
    :::{dropdown} Answer
-   Sentinel-2 has only been imaging since 2015, while Landsat has imaged continuously since the 1980s. A history assembled with one instrument is equally accurate in every year.
+   Sentinel-2 has only been imaging since 2015, while Landsat has imaged continuously since the 1980s. A history since 2000 needs a series of images covering all those years, and only Landsat has one. The instruments on the Landsat satellites changed over that time, so we use mosaics in which they are brought to one scale, and we check the accuracy of the history year by year.
    :::
 
 3. (From the project specification.) Soon we will download an archive with the EFFIS fire database and cut the outline of our fire out of it. Where do the archive and the cut-out outline go? Why?

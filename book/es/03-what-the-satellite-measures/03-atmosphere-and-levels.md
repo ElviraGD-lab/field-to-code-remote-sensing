@@ -132,7 +132,7 @@ El paso de L1C a L2A lo hace el programa Sen2Cor de la ESA [S2, 1]. El espesor d
 
 **Para qué.** Comparar nuestros números con el cálculo exacto para la ventana y entender de dónde sale la diferencia.
 
-Para la ventana exacta hemos leído los dos productos píxel a píxel: 900 píxeles de 10 m, 225 de 20 m y 25 de 60 m (cómo se leen los archivos de los propios productos lo veremos cuando abramos las imágenes descargadas). Nuestras medias:
+Para comparar, estas son las medias de todos los píxeles de la misma ventana: 900 píxeles de 10 m, 225 de 20 m y 25 de 60 m. Son números ya hechos, para explicar; a leer los archivos de los productos píxel a píxel aprenderemos nosotros mismos cuando abramos las imágenes descargadas. Las medias:
 
 | Banda | Dónde | L1C | L2A | L1C − L2A |
 |---|---|---|---|---|
@@ -144,13 +144,13 @@ Para la ventana exacta hemos leído los dos productos píxel a píxel: 900 píxe
 | B10 | `SWIR`, 1,374 µm | 0,004 | — | — |
 | B12 | `SWIR`, 2,202 µm | 0,125 | 0,168 | −0,043 |
 
-![Espectro de la ventana dentro de la zona quemada, 10 de abril de 2026: en el techo de la atmósfera (L1C, rojo) y en la superficie (L2A, azul). Datos: Copernicus Sentinel-2 (2026), cálculo propio con los píxeles de la ventana](../../images/ch03-03-toa-surface.svg)
+![Espectro de la ventana dentro de la zona quemada, 10 de abril de 2026: en el techo de la atmósfera (L1C, rojo) y en la superficie (L2A, azul). Datos: Copernicus Sentinel-2 (2026), medias de los píxeles de la ventana](../../images/ch03-03-toa-surface.svg)
 
 1. Dividimos con la calculadora: B02 L1C / L2A = 0,090 / 0,039 ≈ 2,3. En el `blue`, el aire ha aportado más luz que la propia ladera.
 2. Dividimos igual nuestros números de Spectral Explorer. La relación debe ser del mismo orden: en torno a 2.
 3. Miramos B09 (0,945 µm): la L1C da 0,039, y la L2A, 0,104. Aquí absorbe el vapor de agua, y al satélite le llega menos de la mitad.
 4. Miramos B10 (1,374 µm): 0,004, casi cero. La luz de la ladera no llega hasta aquí, y sobre la zona quemada no hay cirros.
-5. El 10 de abril el Sol estaba a 52° de altura (38° desde la vertical) y venía del sur-sureste (acimut de 155°). Nuestra ladera mira al oeste (orientación media de la ventana, 262°; pendiente, 23°). Sobre el terreno llano cae la fracción cos 38° = 0,788 de la luz del Sol; sobre nuestra ladera, de media, 0,653 (calculado con el modelo del relieve de 2 m). 0,653 / 0,788 = 0,83: la ladera ha recibido un 17 % menos de luz. Sen2Cor también lo ha corregido, y de ahí sale parte del aumento en B08 y B12.
+5. El 10 de abril el Sol estaba a 52° de altura (38° desde la vertical) y venía del sur-sureste (acimut de 155°). Nuestra ladera mira al oeste (orientación media de la ventana, 262°; pendiente, 23°). Sobre el terreno llano cae la fracción cos 38° = 0,788 de la luz del Sol; sobre nuestra ladera, de media, 0,653 (media según el modelo del relieve de 2 m). 0,653 / 0,788 = 0,83: la ladera ha recibido un 17 % menos de luz. Sen2Cor también lo ha corregido, y de ahí sale parte del aumento en B08 y B12.
 
 **Comprobación.** En la L2A, la reflectancia en el `SWIR`, 2,202 µm (0,168), es mayor que en el `NIR`, 0,833 µm (0,091): casi el doble. Así se comporta la zona quemada en la curva del USGS. En la L1C la diferencia es menor (0,125 y 0,080): el aire desdibuja la huella del fuego.
 
@@ -199,7 +199,7 @@ El aire cambia los números en todas las bandas, y no siempre igual.
 
 ## Dato curioso
 
-Una misma imagen tiene dos porcentajes de nubes distintos: la L1C, un 65,7 %, y la L2A, un 43,2 % [2]. En estos productos las nubes las buscan algoritmos distintos, y cada uno da su propio porcentaje para toda la tesela. Y sobre nuestra zona quemada, el mapa de clases de la L2A no ha encontrado ni un píxel de nube: de los 225 píxeles de 20 m, 141 están en la clase `NOT_VEGETATED` (sin vegetación) y 84 en la clase `CAST_SHADOW`, sombras del relieve [S2]. En la ventana no hay sombra: la ladera está iluminada; lo que pasa es que la zona quemada es oscura. Para Sen2Cor, una zona quemada oscura se parece a una sombra; volveremos a esto cuando hagamos las máscaras de nubes. Una semana antes, el 3 de abril, 208 de esos mismos 225 píxeles estaban en la clase `VEGETATION`, vegetación.
+Una misma imagen tiene dos porcentajes de nubes distintos: la L1C, un 65,7 %, y la L2A, un 43,2 % [2]. En estos productos las nubes las buscan algoritmos distintos, y cada uno da su propio porcentaje para toda la tesela. Y sobre nuestra zona quemada, el mapa de clases de la L2A no ha encontrado ni un píxel de nube: la ha puesto en las clases `NOT_VEGETATED` (sin vegetación) y `CAST_SHADOW`, sombras del relieve [S2]. En la ventana no hay sombra: la ladera está iluminada; lo que pasa es que la zona quemada es oscura. Para Sen2Cor, una zona quemada oscura se parece a una sombra; volveremos a esto cuando hagamos las máscaras de nubes. Cómo leer nosotros mismos este mapa de clases lo veremos cuando hagamos las máscaras.
 
 ## Trucos de programador
 
@@ -262,7 +262,7 @@ Busca en Copernicus Browser tu ladera, tu campo o tu bosque un día despejado y 
 1. Abre en Copernicus Browser la misma ladera el 3 de abril de 2026, tres días antes del incendio, en el nivel L2A. Rodea la misma área y apunta la reflectancia en B08 y B12 que da Spectral Explorer. ¿Qué ha cambiado después del incendio?
 
    :::{dropdown} Respuesta
-   En la ventana exacta, el 3 de abril (imagen de Sentinel-2B), B08 da 0,23 y B12, 0,12: más en el `NIR` que en el `SWIR`, que es como refleja la vegetación viva. El 10 de abril es al revés: B08, 0,09; B12, 0,17. El fuego se ha llevado el verde: el `NIR` es ahora unas 2,6 veces menor y el `SWIR` ha subido. Tus números de Spectral Explorer serán parecidos, pero no iguales: el área está rodeada a ojo.
+   El 3 de abril (imagen de Sentinel-2B), B08 da más que B12: más en el `NIR` que en el `SWIR`, que es como refleja la vegetación viva. El 10 de abril es al revés; según las medias de la ventana de la tabla del paso 6, B08, 0,09; B12, 0,17. El fuego se ha llevado el verde: el `NIR` ha bajado y el `SWIR` ha subido. Tus números de Spectral Explorer serán parecidos, pero no iguales: el área está rodeada a ojo.
    :::
 
 2. Con la tabla del paso 6: ¿cuántas veces más refleja en el `NIR`, 0,833 µm, la hoja fresca de roble de la biblioteca del USGS que nuestra zona quemada en el nivel L2A?

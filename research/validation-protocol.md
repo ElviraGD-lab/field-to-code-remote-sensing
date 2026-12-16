@@ -6,7 +6,7 @@ The design follows Olofsson et al. (2014); the estimators follow Stehman (2014),
 
 ## 1. What is checked
 
-The two maps of the area burnt in the fire that started on 6 April 2026 near Bustantigo (Allande and Tineo, Asturias), made from the Sentinel-2 pair of 3 and 10 April 2026: the dNBR map and the RBR map (`analysis-plan.md`, 5.1).
+The two maps of the area burnt in the fire that started on 6 April 2026 near Bustantigo (Allande and Tineo, Asturias), made from the Sentinel-2 pair of 3 and 10 April 2026: the dNBR map and the RBR map (`analysis-plan.md`, 8.1).
 
 **Area checked:** the EFFIS burnt area 294223 with a buffer of 1 km.
 
@@ -51,7 +51,7 @@ The label of each unit comes from the best source available on the day labelling
 - Error matrix in proportions of area, with the estimators of Stehman (2014).
 - User's and producer's accuracy of the burnt class and overall accuracy, each with its standard error, for each map.
 - **Burnt area with a 95% confidence interval** for each map.
-- Pass criterion: overall accuracy at least 85% (`analysis-plan.md`, section 6); otherwise the causes are analysed and reported, nothing is tuned.
+- Pass criterion: user's and producer's accuracy of the burnt class, each at least 85% (`analysis-plan.md`, section 9); otherwise the causes are analysed and reported, nothing is tuned. Overall accuracy is reported but is not the criterion: most of the area checked is unburnt land that any map gets right.
 - Kappa is not reported.
 
 ## 7. Limits stated in advance
@@ -67,4 +67,4 @@ The label of each unit comes from the best source available on the day labelling
 
 ## Changes
 
-None after 4 December 2026.
+**16 December 2026** (before any map, sample or label exists). Pass criterion changed from overall accuracy to the accuracy of the burnt class; cross-references to the plan corrected (8.1, 9). Reason and the full list: `analysis-plan.md`, *Changes* 16 December 2026. The order in section 5 (labels before maps) is kept and the book now follows it.

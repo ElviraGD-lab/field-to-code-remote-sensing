@@ -132,7 +132,7 @@ The step from L1C to L2A is done by ESA's program Sen2Cor [S2, 1]. It estimates 
 
 **Why.** To compare our numbers with the exact calculation for the window and understand where the difference comes from.
 
-For the exact window we read both products pixel by pixel: 900 pixels of 10 m, 225 of 20 m and 25 of 60 m (how to read the product files themselves we will cover when we open the downloaded images). Our means:
+For comparison, here are the means over all pixels of the same window: 900 pixels of 10 m, 225 of 20 m and 25 of 60 m. These are ready-made numbers, for explanation; we will learn to read the product files pixel by pixel ourselves when we open the downloaded images. The means:
 
 | Band | Where | L1C | L2A | L1C − L2A |
 |---|---|---|---|---|
@@ -144,13 +144,13 @@ For the exact window we read both products pixel by pixel: 900 pixels of 10 m, 2
 | B10 | `SWIR`, 1.374 µm | 0.004 | — | — |
 | B12 | `SWIR`, 2.202 µm | 0.125 | 0.168 | −0.043 |
 
-![Spectrum of the window inside the burn scar, 10 April 2026: at the top of the atmosphere (L1C, red) and at the surface (L2A, blue). Data: Copernicus Sentinel-2 (2026), our calculation from the window's pixels](../../images/ch03-03-toa-surface.svg)
+![Spectrum of the window inside the burn scar, 10 April 2026: at the top of the atmosphere (L1C, red) and at the surface (L2A, blue). Data: Copernicus Sentinel-2 (2026), means over the window's pixels](../../images/ch03-03-toa-surface.svg)
 
 1. We divide on the calculator: B02 L1C / L2A = 0.090 / 0.039 ≈ 2.3. In `blue` the air contributed more light than the slope itself.
 2. We divide our own Spectral Explorer numbers the same way. The ratio should be of the same order – about 2.
 3. We look at B09 (0.945 µm): L1C 0.039, L2A 0.104. Water vapour absorbs here, and less than half the light reaches the satellite.
 4. We look at B10 (1.374 µm): 0.004, almost zero. Light from the slope does not reach this band, and there are no cirrus clouds over the burn scar.
-5. On 10 April the sun stood 52° above the horizon (38° from the vertical), in the south-south-east (azimuth 155°). Our slope faces west (mean aspect of the window 262°, slope 23°). Level ground receives a share cos 38° = 0.788 of the sunlight; our slope receives 0.653 on average (calculated from the 2 m terrain model). 0.653 / 0.788 = 0.83: the slope received 17% less light. Sen2Cor corrected this too, and that accounts for part of the gain in B08 and B12.
+5. On 10 April the sun stood 52° above the horizon (38° from the vertical), in the south-south-east (azimuth 155°). Our slope faces west (mean aspect of the window 262°, slope 23°). Level ground receives a share cos 38° = 0.788 of the sunlight; our slope receives 0.653 on average (mean from the 2 m terrain model). 0.653 / 0.788 = 0.83: the slope received 17% less light. Sen2Cor corrected this too, and that accounts for part of the gain in B08 and B12.
 
 **Check.** At L2A the reflectance in `SWIR`, 2.202 µm (0.168), is higher than in `NIR`, 0.833 µm (0.091), almost twice as high. This is how a burn scar behaves on the USGS curve. At L1C the difference is smaller (0.125 and 0.080): the air blurs the signature of the burn scar.
 
@@ -199,7 +199,7 @@ The air changes the numbers in every band, and in different ways.
 
 ## Worth knowing
 
-The same image has two different cloud percentages: L1C 65.7%, L2A 43.2% [2]. Clouds in these products are detected by different algorithms, and each writes its own percentage for the whole tile. Yet over our burn scar the L2A class map did not find a single cloud pixel: of the 225 pixels of 20 m, 141 are in the class `NOT_VEGETATED` (no vegetation) and 84 in the class `CAST_SHADOW`, terrain shadows [S2]. There is no shadow in the window: the slope is lit, the burn scar is simply dark. To Sen2Cor a dark burn scar looks like a shadow; we will come back to this when we make cloud masks. A week earlier, on 3 April, 208 of the same 225 pixels were in the class `VEGETATION`.
+The same image has two different cloud percentages: L1C 65.7%, L2A 43.2% [2]. Clouds in these products are detected by different algorithms, and each writes its own percentage for the whole tile. Yet over our burn scar the L2A class map did not find a single cloud pixel: it put the burn in the classes `NOT_VEGETATED` (no vegetation) and `CAST_SHADOW`, terrain shadows [S2]. There is no shadow in the window: the slope is lit, the burn scar is simply dark. To Sen2Cor a dark burn scar looks like a shadow; we will come back to this when we make cloud masks. How to read this class map ourselves we will cover when we make the masks.
 
 ## Programmer's tips
 
@@ -262,7 +262,7 @@ Find your own slope, field or forest in Copernicus Browser on a clear day and co
 1. Open the same slope in Copernicus Browser on 3 April 2026, three days before the fire, at level L2A. Draw the same area and write down the reflectance in B08 and B12 from Spectral Explorer. What changed after the fire?
 
    :::{dropdown} Answer
-   For the exact window on 3 April (a Sentinel-2B image), B08 is 0.23 and B12 is 0.12: more in `NIR` than in `SWIR`, which is how living vegetation reflects. On 10 April it is the other way round: B08 0.09, B12 0.17. The fire removed the green: `NIR` dropped by a factor of about 2.6, `SWIR` rose. Your numbers from Spectral Explorer will be close, but not the same: the area was drawn by eye.
+   On 3 April (a Sentinel-2B image) B08 is higher than B12: more in `NIR` than in `SWIR`, which is how living vegetation reflects. On 10 April it is the other way round; from the window means in the table of step 6, B08 0.09, B12 0.17. The fire removed the green: `NIR` dropped, `SWIR` rose. Your numbers from Spectral Explorer will be close, but not the same: the area was drawn by eye.
    :::
 
 2. Using the table in step 6: how many times more does a fresh oak leaf from the USGS library reflect in `NIR`, 0.833 µm, than our burn scar at level L2A?

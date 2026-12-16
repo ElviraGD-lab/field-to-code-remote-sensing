@@ -26,9 +26,9 @@ In plain words, three questions:
 
 1. **Do the shrubs come back – and in how many years?** That is the time it takes the slope to grow over again and be ready to burn again.
 2. **Does fire give pasture for long?** That is why people burn. We want to check whether grass really does take the place of the shrubs.
-3. **Does bare ground increase with each fire?** Bare ground on a steep slope means erosion.
+3. **Does bare ground increase with each fire?** Bare ground on a steep slope leaves the door open to erosion.
 
-And before them there is a fourth, working question: **how accurately can we find burnt ground in images at all?** Without that, nothing else can be trusted. We will test it on the 2026 fire.
+And before them there is a fourth, working question: **how accurately can we find burnt ground in images at all?** Without that, nothing else can be trusted. We will test it on the 2026 fire, and the history of earlier fires we will test separately.
 
 ## Why we cannot just go and look
 

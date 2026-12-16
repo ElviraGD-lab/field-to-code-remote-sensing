@@ -42,13 +42,13 @@ Dicho de forma sencilla, queremos saber tres cosas:
 
 La respuesta la buscamos con una comparación honesta. No miramos solo los sitios que ardieron, sino también los vecinos que no ardieron. El matorral crece también sin fuego, y sin esa comparación no se puede saber qué ha hecho el fuego y qué, simplemente, el paso del tiempo.
 
-Todo lo averiguamos con datos abiertos. Las imágenes Sentinel-2 sirven para el incendio de 2026; las imágenes Landsat, para la historia de incendios desde 2000, y las fotografías aéreas, para mirar la vegetación. Además, el 13 de diciembre de 2026 decidimos tomar las fotografías aéreas antiguas de Asturias de 1956–57, 1968–70 y 2003 y montar la **crónica de la ladera**: el mismo lugar en todas las imágenes, de las más antiguas a las de hoy, y con ella una película en la que la ladera cambia año tras año.
+Todo lo averiguamos con datos abiertos. Las imágenes Sentinel-2 sirven para el incendio de 2026; las imágenes Landsat, para la historia de incendios desde 2000, y las fotografías aéreas, para mirar la vegetación. La fotografía aérea de Asturias de 2003 muestra cómo era la ladera antes de los incendios de 2004–2005.
 
 ## Qué tendremos al final
 
 - Un mapa comprobado del incendio de 2026.
 - La historia de incendios de la zona: cuántas veces y cuándo ardió cada sitio.
-- La historia de la vegetación de la zona y la crónica de la ladera.
+- La historia de la vegetación de la zona.
 - Las respuestas a nuestras preguntas, o un honesto «con estos datos no se puede distinguir».
 - Una nota breve en español para la administración de Asturias.
 - Todos los datos y los cálculos, en abierto.

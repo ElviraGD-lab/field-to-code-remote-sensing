@@ -262,7 +262,7 @@ We round to hundredths:
 **Data**
 
 - Wien's law: the wavelength at which a body emits most strongly is ≈ 2898 / T µm [5].
-- Temperatures: the Sun – 5772 K [6]; the ground of the slope at 15 °C – 288 K; a flame – 600–1000 K [7].
+- Temperatures: the Sun – 5772 K [6]; the ground of the slope at 15 °C – 288 K; the fire of a forest fire – 600–1000 K [7].
 
 1. The Sun: 2898 / 5772 = 0.50 µm – `visible`.
 2. The ground: 2898 / 288 = 10.06 µm – `TIR`.

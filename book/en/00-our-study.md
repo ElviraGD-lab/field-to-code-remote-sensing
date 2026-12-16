@@ -42,13 +42,13 @@ In plain words, we want to find out three things:
 
 We look for the answer through a fair comparison. We look not only at the places that burned but also at neighbouring places that did not. Shrubs grow without fire too, and without such a comparison we cannot tell what the fire did and what was simply the work of time.
 
-We learn everything from open data. Sentinel-2 images are for the 2026 fire, Landsat images for the fire history since 2000, and aerial photographs for looking at the vegetation. In addition, on 13 December 2026 we decided to take the old aerial photographs of Asturias from 1956–57, 1968–70 and 2003 and put together a **chronicle of the slope**: the same place on every photograph, from the oldest to today's – and from it a film in which the slope changes year by year.
+We learn everything from open data. Sentinel-2 images are for the 2026 fire, Landsat images for the fire history since 2000, and aerial photographs for looking at the vegetation. The 2003 aerial photograph of Asturias shows what the slope was like before the fires of 2004–2005.
 
 ## What we will have at the end
 
 - A checked map of the 2026 fire.
 - The fire history of the study area: how many times and when each place burned.
-- The history of the vegetation in the study area, and the chronicle of the slope.
+- The history of the vegetation in the study area.
 - Answers to our questions – or an honest "these data cannot tell".
 - A short note in Spanish for the government of Asturias.
 - All the data and calculations openly available.

@@ -19,3 +19,13 @@ keywords:
   - orthophoto interpretation
   - Landsat
   - Asturias
+preferred-citation:
+  type: book
+  title: "From Field to Code: Remote Sensing from Scratch"
+  authors:
+    - family-names: Gayanova
+      given-names: Elvira
+      orcid: "https://orcid.org/0009-0002-4252-311X"
+  year: 2026
+  url: "https://elviragd-lab.github.io/field-to-code-remote-sensing/"
+  repository-code: "https://github.com/ElviraGD-lab/field-to-code-remote-sensing"

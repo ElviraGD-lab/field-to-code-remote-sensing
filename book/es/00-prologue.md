@@ -26,9 +26,9 @@ Dicho de forma sencilla, son tres preguntas:
 
 1. **¿Vuelve el matorral, y en cuántos años?** Es el tiempo que tarda la ladera en cerrarse de nuevo y en estar otra vez lista para arder.
 2. **¿Da el fuego pasto para mucho tiempo?** Para eso se quema. Queremos comprobar si de verdad, donde había matorral, se queda la hierba.
-3. **¿Hay más suelo desnudo con cada incendio?** El suelo desnudo en una ladera empinada es erosión.
+3. **¿Hay más suelo desnudo con cada incendio?** El suelo desnudo en una ladera empinada deja la puerta abierta a la erosión.
 
-Y antes de ellas, una cuarta pregunta, de trabajo: **¿con qué precisión sabemos encontrar lo quemado en las imágenes?** Sin eso no podemos fiarnos de nada más. Lo comprobaremos con el incendio de 2026.
+Y antes de ellas, una cuarta pregunta, de trabajo: **¿con qué precisión sabemos encontrar lo quemado en las imágenes?** Sin eso no podemos fiarnos de nada más. Lo comprobaremos con el incendio de 2026, y la historia de los incendios anteriores la comprobaremos aparte.
 
 ## Por qué no basta con subir a mirar
 

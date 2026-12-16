@@ -209,7 +209,7 @@ We look at a blue square on the screen. It holds a bush, grass, a patch of rock,
 | B11 | 1.614 | `SWIR` | 20 m | B6 | 1.57–1.65 |
 | B12 | 2.202 | `SWIR` | 20 m | B7 | 2.11–2.29 |
 
-For Landsat all these bands are 30 m. Landsat also has a panchromatic band, B8 (0.50–0.68 µm, 15 m), and two bands in `TIR`: B10 (10.6–11.19 µm) and B11 (11.50–12.51 µm), acquired at 100 m [3]. Sentinel-2 has no bands in `TIR`.
+For Landsat all these bands are 30 m. Landsat also has a panchromatic band, B8 (0.50–0.68 µm, 15 m), and two bands in `TIR`: B10 (10.6–11.19 µm) and B11 (11.50–12.51 µm), acquired at 100 m [3]. Sentinel-2 has no bands in `TIR`. On the earlier Landsat 5 and 7 the same parts of the spectrum carry other numbers: `NIR` is band B4, and `SWIR` around 2.2 µm is band B7 [7]. We will need this when we build the fire history since 2000.
 
 ![Where Sentinel-2 (top) and Landsat 8–9 (bottom) measure, on the curves of the fresh oak leaf and the burn scar surface. The colour of a strip shows the pixel size of the band. Curves: USGS Spectral Library v7 (Kokaly et al. 2017)](../../images/ch03-02-bands.svg)
 
@@ -380,3 +380,4 @@ Background reading [CC]: Natural Resources Canada, Canada Centre for Mapping and
 4. Instituto Geográfico Nacional. WMS "Ortofotos históricas de España y PNOA anual", <https://www.ign.es/wms/pnoa-historico> – the list of layers (`GetCapabilities`) and image requests over the window 688600–688900, 4801800–4802100 (EPSG:32629) for each year; the description of the layer `AMS_1956-1957` – accessed 10 December 2026.
 5. Instituto Geográfico Nacional. Condiciones de uso de los productos y servicios del IGN (CC BY 4.0, Orden FOM/2807/2015; credit formula "<product> <date> CC-BY 4.0 <producer>"). <https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf> – accessed 10 December 2026.
 6. Kokaly, R. F. et al. (2017). USGS Spectral Library Version 7 Data. U.S. Geological Survey data release, CC0 1.0. https://doi.org/10.5066/F7RR1WDJ
+7. U.S. Geological Survey. What are the band designations for the Landsat satellites? Landsat 4–5 TM and Landsat 7 ETM+: `NIR` is band 4, `SWIR` 2 is band 7. <https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites> – accessed 16 December 2026.

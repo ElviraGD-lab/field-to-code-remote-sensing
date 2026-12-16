@@ -93,7 +93,7 @@ Pasamos el ángulo cenital a altura: 90° − 40,7° = 49,3° el 3 de abril, y 9
 
 El acimut de 155° es el sur-sureste. En esa misma dirección buscamos el Sol cuando distinguíamos la sombra de una nube de la zona quemada.
 
-¿Por qué se llama ángulo medio? La tesela es un cuadrado de 110 × 110 km, y sobre sus distintos bordes el Sol está en una posición algo distinta. En los metadatos está la media de toda la tesela. Sobre nuestra ladera, el ángulo se aparta de la media alrededor de medio grado: lo hemos comprobado con la malla de ángulos `Sun_Angles_Grid`, donde los ángulos están anotados cada 5 km. Para nuestro trabajo, es suficiente.
+¿Por qué se llama ángulo medio? La tesela es un cuadrado de 110 × 110 km, y sobre sus distintos bordes el Sol está en una posición algo distinta. En los metadatos está la media de toda la tesela. Sobre nuestra ladera, el ángulo puede apartarse de la media en fracciones de grado; para un trabajo fino, los metadatos traen también la malla de ángulos `Sun_Angles_Grid`, con un paso de 5 km. A nosotros nos basta la media.
 
 ### Paso 2. Qué significa el Sol para nuestras laderas
 
@@ -115,7 +115,7 @@ Nuestra celda mira al suroeste, a 230°. Recibió el 99 %: casi como el terreno 
 
 Y una observación que es fácil pasar por alto. En el sombreado pusimos el «sol» al noroeste, y la vertiente oeste de nuestra loma salió clara, y la este, oscura. El Sol real estaba al sur-sureste, y todo es al revés: la vertiente este de la loma recibió el 104 %, y la oeste, el 76 %. El sombreado sirve para ver la forma del relieve. Para saber cuánta luz recibió una ladera el día de la imagen, hace falta el Sol real.
 
-¿Por qué importa esto para la investigación? El mismo brezo, en una ladera norte, recibió casi la mitad de luz que en una ladera sur, y en la imagen se verá más oscuro. El nivel L2A lo corrige en parte: el programa Sen2Cor tiene en cuenta el relieve con el modelo de elevaciones Copernicus DEM, con un paso de 30 m. Pero el modelo de 30 m no ve los pequeños escalones que ve nuestro modelo de 2 m, y la diferencia no se borra del todo. Por eso, lo quemado y lo no quemado los comparamos dentro de las mismas clases de orientación: norte con norte, sur con sur. Así está escrito en nuestro plan de investigación.
+¿Por qué importa esto para la investigación? El mismo brezo, en una ladera norte, recibió casi la mitad de luz solar directa que en una ladera sur, y en la imagen se verá más oscuro. El nivel L2A lo corrige en parte: el programa Sen2Cor tiene en cuenta el relieve con el modelo de elevaciones Copernicus DEM, con un paso de 90 m [6]. Pero el modelo de 90 m no ve los pequeños escalones que ve nuestro modelo de 2 m, y la diferencia no se borra del todo. Por eso, lo quemado y lo no quemado los comparamos dentro de las mismas clases de orientación: norte con norte, sur con sur. Así está escrito en nuestro plan de investigación.
 
 ### Paso 3. La regla de conversión en los metadatos del producto
 
@@ -377,3 +377,4 @@ Lectura de apoyo [SN]: ESA. SNAP Help: los apartados sobre los metadatos del pro
 3. ESA STEP Forum. [INFO] Introduction of additional Radiometric Offset in PB04.00 products: desplazamiento L2A de −1000; antes de la versión 04.00, los valores negativos se recortaban; en SNAP, la conversión con desplazamiento se activa con la opción `Add negative radiometric offset` de `Sentinel-2 Reader`. <https://forum.step.esa.int/t/info-introduction-of-additional-radiometric-offset-in-pb04-00-products/35431> — consultado el 14 de diciembre de 2026. Nombre de la opción cotejado en SNAP 14.0.0.
 4. ESA, Copernicus SentiWiki. S2 Processing: las mejoras de las versiones de procesamiento hasta la 04.00 se han trasladado al archivo histórico. <https://sentiwiki.copernicus.eu/web/s2-processing> — consultado el 14 de diciembre de 2026.
 5. Copernicus Data Space Ecosystem, Sentinel-2 L2A, tesela T29TPJ: productos del 3 y el 10 de abril de 2026, metadatos `MTD_MSIL2A.xml` (`Product_Image_Characteristics`) y `MTD_TL.xml` (`Mean_Sun_Angle`, `Sun_Angles_Grid`); bandas `B8A` y `B12`, de 20 m, en los puntos 688550, 4802050 y 688390, 4801970. Contains modified Copernicus Sentinel data (2026).
+6. ESA, STEP. Sen2Cor v2.9: tabla de diferencias entre los productos L2A que hace el usuario y los productos L2A de la ESA (`Core`): modelo de elevaciones Copernicus DEM de 90 m. <https://step.esa.int/main/snap-supported-plugins/sen2cor/sen2cor-v2-9/> — consultado el 16 de diciembre de 2026.

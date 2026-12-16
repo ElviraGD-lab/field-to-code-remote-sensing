@@ -262,7 +262,7 @@ Redondeamos a centésimas:
 **Data**
 
 - Ley de Wien: la longitud de onda en la que un cuerpo emite con más intensidad es ≈ 2898 / T µm [5].
-- Temperaturas: el Sol, 5772 K [6]; el suelo de la ladera a 15 °C, 288 K; las llamas, 600–1000 K [7].
+- Temperaturas: el Sol, 5772 K [6]; el suelo de la ladera a 15 °C, 288 K; el fuego de un incendio forestal, 600–1000 K [7].
 
 1. Sol: 2898 / 5772 = 0,50 µm, `visible`.
 2. Suelo: 2898 / 288 = 10,06 µm, `TIR`.

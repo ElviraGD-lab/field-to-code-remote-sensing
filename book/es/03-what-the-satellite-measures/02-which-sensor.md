@@ -209,7 +209,7 @@ Miramos el cuadrado azul en la pantalla. Dentro hay arbusto, hierba, una mancha 
 | B11 | 1,614 | `SWIR` | 20 m | B6 | 1,57–1,65 |
 | B12 | 2,202 | `SWIR` | 20 m | B7 | 2,11–2,29 |
 
-En Landsat todas estas bandas son de 30 m. Además, Landsat tiene la banda pancromática B8 (0,50–0,68 µm, 15 m) y dos bandas en el `TIR`, B10 (10,6–11,19 µm) y B11 (11,50–12,51 µm), que se toman a 100 m [3]. Sentinel-2 no tiene bandas en el `TIR`.
+En Landsat todas estas bandas son de 30 m. Además, Landsat tiene la banda pancromática B8 (0,50–0,68 µm, 15 m) y dos bandas en el `TIR`, B10 (10,6–11,19 µm) y B11 (11,50–12,51 µm), que se toman a 100 m [3]. Sentinel-2 no tiene bandas en el `TIR`. En los Landsat 5 y 7 anteriores, las mismas zonas del espectro tienen otros números: el `NIR` es la banda B4, y el `SWIR` hacia 2,2 µm, la banda B7 [7]. Nos hará falta cuando construyamos la historia de incendios desde 2000.
 
 ![Dónde miden Sentinel-2 (arriba) y Landsat 8–9 (abajo) sobre las curvas de la hoja fresca de roble y de la superficie quemada. El color de cada franja indica el tamaño de píxel de la banda. Curvas: USGS Spectral Library v7 (Kokaly et al. 2017)](../../images/ch03-02-bands.svg)
 
@@ -380,3 +380,4 @@ Lectura de apoyo [CC]: Natural Resources Canada, Canada Centre for Mapping and E
 4. Instituto Geográfico Nacional. WMS «Ortofotos históricas de España y PNOA anual», <https://www.ign.es/wms/pnoa-historico> — lista de capas (`GetCapabilities`) y peticiones de imagen sobre la ventana 688600–688900, 4801800–4802100 (EPSG:32629) para cada año; descripción de la capa `AMS_1956-1957` — consultado el 10 de diciembre de 2026.
 5. Instituto Geográfico Nacional. Condiciones de uso de los productos y servicios del IGN (CC BY 4.0, Orden FOM/2807/2015; fórmula de atribución «<producto> <fecha> CC-BY 4.0 <productor>»). <https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf> — consultado el 10 de diciembre de 2026.
 6. Kokaly, R. F. et al. (2017). USGS Spectral Library Version 7 Data. U.S. Geological Survey data release, CC0 1.0. https://doi.org/10.5066/F7RR1WDJ
+7. U.S. Geological Survey. What are the band designations for the Landsat satellites? Landsat 4–5 TM y Landsat 7 ETM+: `NIR`, banda 4; `SWIR` 2, banda 7. <https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites> — consultado el 16 de diciembre de 2026.
