@@ -4,7 +4,7 @@ Why the project is designed the way it is. Each entry states what was decided an
 
 ## 16 December 2026 — engineering review before the burn map
 
-**Q1 is the reference, not the check of the history.** The 2026 map (Sentinel-2, 20 m, one pair) cannot validate a history built from Landsat mosaics at 30 m with another rule. Q1 now gives the outline that calibrates the history threshold, and the history has its own accuracy sample. The criterion of Q1 is the accuracy of the burnt class, not overall accuracy, which a window of mostly unburnt land would pass by itself.
+**Q1 is the reference, not the check of the history.** The 2026 map (Sentinel-2, 20 m, one pair) cannot validate a history built from Landsat mosaics (about 30 m; a geographic grid of about 20 m × 28 m here) with another rule. Q1 now gives the outline that calibrates the history threshold, and the history has its own accuracy sample. The criterion of Q1 is the accuracy of the burnt class, not overall accuracy, which a window of mostly unburnt land would pass by itself.
 
 **The Landsat record is four instruments.** TM, ETM+, OLI and OLI-2 differ in band limits; the mosaics bring them together, the 2025–2026 scenes are another product. Clear observations per period and the mosaic–scene seam are checked before any threshold is fixed. Fires burn in February–April, the cloudiest months, so gaps are the main risk for small pasture burns.
 

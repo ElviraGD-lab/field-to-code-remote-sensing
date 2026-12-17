@@ -65,7 +65,7 @@ Some of this we already know from the name. But the name is built from the metad
 
 **Why.** To load the whole product into SNAP: all the bands and the metadata.
 
-A product is a folder, but SNAP opens a file. Which file should we choose? The one from which the program will find everything else. That is the metadata `MTD_MSIL2A.xml`: it records where every band and every mask is.
+A product is a folder, but SNAP opens a file. Which file should we choose? The one from which the program will find everything else. That is the metadata `MTD_MSIL2A.xml` [3]: it records where every band and every mask is.
 
 1. Menu `File` → `Open Product...`.
 2. In the `Open Product` window we go to `bustantigo/data/s2_<date>/` and into the folder `S2B_MSIL2A_20260403T112109_N0512_R037_T29TPJ_20260403T153931.SAFE`.

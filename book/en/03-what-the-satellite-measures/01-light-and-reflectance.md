@@ -47,9 +47,9 @@ We write a single wavelength like this: the name of the part of the spectrum and
 - **Water.** Water absorbs `red` and `NIR` more strongly than `blue` [CC].
 - **Burn scar.** After a fire, reflectance in `NIR` is low and in `SWIR` high [4].
 
-**Reflected and emitted.** The wavelength at which a body emits most strongly is ≈ 2898 / T µm, where T is the temperature in kelvins (Wien's law) [5]. The Sun (5772 K [6]) emits most strongly in `visible`, around 0.50 µm. The ground of the slope at 15 °C (288 K) emits most strongly in `TIR`, around 10 µm. The flames of a wildfire (600–1000 K [7]) peak around 2.9–4.8 µm. The bands of Sentinel-2 lie in `visible`, `NIR` and `SWIR`, from 0.44 to 2.2 µm: there the satellite measures reflected sunlight, not the heat of the surface.
+**Reflected and emitted.** The wavelength at which a body emits most strongly is ≈ 2898 / T µm, where T is the temperature in kelvins (Wien's law) [5]. The Sun (5772 K [6]) emits most strongly in `visible`, around 0.50 µm. The ground of the slope at 15 °C (288 K) emits most strongly in `TIR`, around 10 µm. A forest fire (600–1000 K [7]) peaks around 2.9–4.8 µm. The bands of Sentinel-2 lie in `visible`, `NIR` and `SWIR`, from 0.44 to 2.2 µm: there the satellite measures reflected sunlight, not the heat of the surface.
 
-![Reflected and emitted: the emission curves of the Sun (5772 K), a flame (1000 K) and the ground (288 K), each scaled to its own peak. The Sun emits most strongly around 0.5 µm (visible), a flame around 2.9 µm, the ground around 10 µm (TIR). The Sentinel-2 bands lie from 0.44 to 2.2 µm](../../images/ch03-01-sun-and-earth.svg)
+![Reflected and emitted: the emission curves of the Sun (5772 K), a forest fire (1000 K) and the ground (288 K), each scaled to its own peak. The Sun emits most strongly around 0.5 µm (visible), a forest fire around 2.9 µm, the ground around 10 µm (TIR). The Sentinel-2 bands lie from 0.44 to 2.2 µm](../../images/ch03-01-sun-and-earth.svg)
 
 **The options.** We need real reflectance curves for our surfaces.
 
@@ -257,16 +257,16 @@ We round to hundredths:
 
 ### Step 11. Reflected or emitted
 
-**Why.** To confirm by hand where the Sun emits, where the ground does and where a flame does.
+**Why.** To confirm by hand where the Sun emits, where the ground does and where a forest fire does.
 
 **Data**
 
 - Wien's law: the wavelength at which a body emits most strongly is ≈ 2898 / T µm [5].
-- Temperatures: the Sun – 5772 K [6]; the ground of the slope at 15 °C – 288 K; the fire of a forest fire – 600–1000 K [7].
+- Temperatures: the Sun – 5772 K [6]; the ground of the slope at 15 °C – 288 K; a forest fire – 600–1000 K [7].
 
 1. The Sun: 2898 / 5772 = 0.50 µm – `visible`.
 2. The ground: 2898 / 288 = 10.06 µm – `TIR`.
-3. A flame: 2898 / 1000 = 2.90 µm and 2898 / 600 = 4.83 µm.
+3. A forest fire: 2898 / 1000 = 2.90 µm and 2898 / 600 = 4.83 µm.
 
 **Check.** Your numbers match the peaks in the emission diagram in "The research": 0.5, 2.9 and 10.1 µm.
 

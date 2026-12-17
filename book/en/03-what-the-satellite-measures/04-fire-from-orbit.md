@@ -4,7 +4,7 @@ title: "3.4 Fire from orbit: VIIRS points"
 
 ## Where we are
 
-Everything we have taken from satellites so far has been reflected sunlight. It shows us the burn scar: a burnt slope reflects little in `NIR` and more in `SWIR`, and stays that way for weeks and years. But we also know something else: every body emits light itself, and the hotter it is, the shorter the wavelength at which it emits most strongly. The fire of a forest fire, at 600–1000 K, emits most strongly at 2.9–4.8 µm – we worked this out with Wien's law. So while the slope is burning, it shines in `TIR` itself, and a satellite with the right band can notice it.
+Everything we have taken from satellites so far has been reflected sunlight. It shows us the burn scar: a burnt slope reflects little in `NIR` and more in `SWIR`, and stays that way for weeks and years. But we also know something else: every body emits light itself, and the hotter it is, the shorter the wavelength at which it emits most strongly. A forest fire, at 600–1000 K, emits most strongly at 2.9–4.8 µm – we worked this out with Wien's law. So while the slope is burning, it shines in `TIR` itself, and a satellite with the right band can notice it.
 
 About the timing of our fire we have only one line so far: the EFFIS record, start on 6 April 2026 at 01:30, end on 7 April at 04:04. The record does not say where these hours come from, and EFFIS itself warns that its dates may not match the real start and end of a fire. The question of the lesson: when was the fire burning on our slope – and how do we know?
 

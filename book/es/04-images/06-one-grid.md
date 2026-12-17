@@ -184,13 +184,13 @@ Abrimos `bustantigo/log.txt` y añadimos al final:
 
 Tenemos un solo producto, `s2_pair_20m_window`, con las dos imágenes dentro. Todas las bandas de las dos fechas están en una sola malla de 20 m, en una ventana de 5 × 6 km alrededor de la zona quemada, y cada banda lleva la fecha en el nombre. Lo hemos comprobado en un píxel de la zona quemada: los números son los mismos que en los ficheros originales, y el píxel es el mismo.
 
-Para lo que viene, esto significa que cualquier fórmula aplicada a este producto compara el mismo sitio del terreno. Por él empezaremos: el espectro de un punto antes y después, las máscaras de nubes y sombras, el NBR y la diferencia.
+Para lo que viene, esto significa que cualquier fórmula aplicada a este producto compara el mismo sitio del terreno. Por él empezaremos: el espectro de un punto antes y después y las máscaras de nubes y sombras; después, la muestra para comprobar el mapa, y solo tras ella, el NBR y la diferencia.
 
 **Límites del resultado.** Las bandas de 10 m las hemos agregado a 20 m, y hemos perdido su detalle. Para la zona quemada no importa: `B8A` y `B12` ya son de 20 m. Las bandas de 60 m están desagregadas, pero siguen siendo bastas: para la zona quemada no las usamos. La ventana es de 5 × 6 km: todo lo que queda fuera de su borde no ha entrado en este producto.
 
 ## Por qué podemos fiarnos
 
-- **Una sola malla, según los metadatos.** Las dos imágenes son de la tesela T29TPJ, con la misma esquina de malla, 600 000 y 4 900 020, y el mismo sistema de coordenadas. No hemos movido nada: solo hemos agregado, desagregado y recortado.
+- **Una sola malla, según los metadatos [2].** Las dos imágenes son de la tesela T29TPJ, con la misma esquina de malla, 600 000 y 4 900 020, y el mismo sistema de coordenadas. No hemos movido nada: solo hemos agregado, desagregado y recortado.
 - **El píxel, comprobado con un número.** En el píxel de la zona quemada, el producto ha dado 0,2367 y 0,0461: exactamente lo que leímos la otra vez en los ficheros con QGIS.
 
 ## Dato curioso

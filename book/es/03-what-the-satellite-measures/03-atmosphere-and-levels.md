@@ -150,7 +150,7 @@ Para comparar, estas son las medias de todos los píxeles de la misma ventana: 9
 2. Dividimos igual nuestros números de Spectral Explorer. La relación debe ser del mismo orden: en torno a 2.
 3. Miramos B09 (0,945 µm): la L1C da 0,039, y la L2A, 0,104. Aquí absorbe el vapor de agua, y al satélite le llega menos de la mitad.
 4. Miramos B10 (1,374 µm): 0,004, casi cero. La luz de la ladera no llega hasta aquí, y sobre la zona quemada no hay cirros.
-5. El 10 de abril el Sol estaba a 52° de altura (38° desde la vertical) y venía del sur-sureste (acimut de 155°). Nuestra ladera mira al oeste (orientación media de la ventana, 262°; pendiente, 23°). Sobre el terreno llano cae la fracción cos 38° = 0,788 de la luz del Sol; sobre nuestra ladera, de media, 0,653 (media según el modelo del relieve de 2 m). 0,653 / 0,788 = 0,83: la ladera ha recibido un 17 % menos de luz. Sen2Cor también lo ha corregido, y de ahí sale parte del aumento en B08 y B12.
+5. El 10 de abril el Sol estaba a 52° de altura (38° desde la vertical) y venía del sur-sureste (acimut de 155°). Nuestra ladera mira al oeste (explicación, calculada con el modelo del relieve de 2 m: orientación media de la ventana, 262°; pendiente, 23°). Sobre el terreno llano cae la fracción cos 38° = 0,788 de la luz del Sol; sobre nuestra ladera, de media, 0,653 (también explicación, calculada con el modelo del relieve de 2 m). 0,653 / 0,788 = 0,83: la ladera ha recibido un 17 % menos de luz. Sen2Cor también lo ha corregido, y de ahí sale parte del aumento en B08 y B12.
 
 **Comprobación.** En la L2A, la reflectancia en el `SWIR`, 2,202 µm (0,168), es mayor que en el `NIR`, 0,833 µm (0,091): casi el doble. Así se comporta la zona quemada en la curva del USGS. En la L1C la diferencia es menor (0,125 y 0,080): el aire desdibuja la huella del fuego.
 
@@ -199,7 +199,7 @@ El aire cambia los números en todas las bandas, y no siempre igual.
 
 ## Dato curioso
 
-Una misma imagen tiene dos porcentajes de nubes distintos: la L1C, un 65,7 %, y la L2A, un 43,2 % [2]. En estos productos las nubes las buscan algoritmos distintos, y cada uno da su propio porcentaje para toda la tesela. Y sobre nuestra zona quemada, el mapa de clases de la L2A no ha encontrado ni un píxel de nube: la ha puesto en las clases `NOT_VEGETATED` (sin vegetación) y `CAST_SHADOW`, sombras del relieve [S2]. En la ventana no hay sombra: la ladera está iluminada; lo que pasa es que la zona quemada es oscura. Para Sen2Cor, una zona quemada oscura se parece a una sombra; volveremos a esto cuando hagamos las máscaras de nubes. Cómo leer nosotros mismos este mapa de clases lo veremos cuando hagamos las máscaras.
+Una misma imagen tiene dos porcentajes de nubes distintos: la L1C, un 65,7 %, y la L2A, un 43,2 % [2]. En estos productos las nubes las buscan algoritmos distintos, y cada uno da su propio porcentaje para toda la tesela. Y sobre nuestra zona quemada, el mapa de clases de la L2A no ha encontrado ni un píxel de nube: la ha puesto en las clases `NOT_VEGETATED` (sin vegetación) y `CAST_SHADOW`, sombras del relieve [S2]. En la ventana no hay sombra: la ladera está iluminada; lo que pasa es que la zona quemada es oscura. Para Sen2Cor, una zona quemada oscura se parece a una sombra; volveremos a esto cuando hagamos las máscaras de nubes y aprendamos a leer nosotros mismos este mapa de clases.
 
 ## Trucos de programador
 

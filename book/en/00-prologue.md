@@ -12,7 +12,7 @@ And this was not the first time the slope had burnt. The EFFIS map shows that fi
 
 ## Why the slopes burn
 
-In Asturias, spring fires are not caused by heat. Fire here is mainly the work of people. In 2024 the teams that investigate fires in Asturias looked into 86 cases. According to their data, 79% of the investigated burnt area came from deliberate fires. Almost a third of that area (29%) was burnt by shepherds and livestock farmers to bring fresh grass to the slope for their animals, and about another third (34%) by agricultural burns that were left to burn unattended [2]. The main fire season runs from January to mid-April, when there is little rain and the wind is dry; a second, smaller peak runs from July to October [2].
+In Asturias, spring fires are not caused by heat. Fire here is mainly the work of people. In 2024 the teams that investigate fires in Asturias looked into 86 cases. According to their data, 79% of these fires were deliberate. The most frequent were agricultural burns that were left to burn unattended (34% of the investigated fires) and burns by shepherds and livestock farmers to bring fresh grass to the slope for their animals (29%) [2]. The plan gives these percentages as shares of the burnt area, but each is a whole number of the 86 cases (1.16% is 1 case in 86), so we read them as shares of fires. The main fire season runs from January to mid-April, when there is little rain and the wind is dry; a second, smaller peak runs from July to October [2].
 
 This is a very old practice: fire and grazing have been shaping the mountains of northern Spain for about a thousand years [3]. In 2017 the law of Asturias stopped requiring burnt slopes to be closed to grazing – the ban remained only for forests with trees [4].
 

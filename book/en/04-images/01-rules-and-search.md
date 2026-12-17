@@ -265,7 +265,7 @@ Image records:
 | Cloud over the area | none | none |
 | Processing version | 05.12 | 05.12 |
 
-**Check.** Six rules out of seven are fully met, and the fourth halfway. We also record one circumstance that the rules do not forbid: the images were taken by different satellites.
+**Check.** Six rules out of seven are fully met, and the fourth halfway. We also record one circumstance that the rules do not forbid: the images were taken by different satellites. The sun's height and azimuth are also in the tile metadata: we will read them when we open the products.
 
 ### Step 10. We write it down
 

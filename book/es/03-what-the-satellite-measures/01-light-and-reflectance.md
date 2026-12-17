@@ -47,9 +47,9 @@ Una longitud de onda concreta la escribimos así: el nombre de la región y el n
 - **Agua.** El agua absorbe el `red` y el `NIR` más que el `blue` [CC].
 - **Zona quemada.** Después de un incendio, la reflectancia en el `NIR` es baja y en el `SWIR`, alta [4].
 
-**Reflejado y emitido.** La longitud de onda en la que un cuerpo emite con más intensidad es ≈ 2898 / T µm, donde T es la temperatura en kelvin (ley de Wien) [5]. El Sol (5772 K [6]) emite con más intensidad en el `visible`, hacia 0,50 µm. El suelo de la ladera a 15 °C (288 K), en el `TIR`, hacia 10 µm. Las llamas de un incendio forestal (600–1000 K [7]), hacia 2,9–4,8 µm. Las bandas de Sentinel-2 están en el `visible`, el `NIR` y el `SWIR`, de 0,44 a 2,2 µm: ahí el satélite mide la luz solar reflejada, no el calor de la superficie.
+**Reflejado y emitido.** La longitud de onda en la que un cuerpo emite con más intensidad es ≈ 2898 / T µm, donde T es la temperatura en kelvin (ley de Wien) [5]. El Sol (5772 K [6]) emite con más intensidad en el `visible`, hacia 0,50 µm. El suelo de la ladera a 15 °C (288 K), en el `TIR`, hacia 10 µm. El fuego de un incendio forestal (600–1000 K [7]), hacia 2,9–4,8 µm. Las bandas de Sentinel-2 están en el `visible`, el `NIR` y el `SWIR`, de 0,44 a 2,2 µm: ahí el satélite mide la luz solar reflejada, no el calor de la superficie.
 
-![Reflejado y emitido: curvas de emisión del Sol (5772 K), de las llamas (1000 K) y del suelo (288 K), cada una escalada a su propio pico. El Sol emite con más intensidad hacia 0,5 µm (visible), las llamas hacia 2,9 µm y el suelo hacia 10 µm (TIR). Las bandas de Sentinel-2 están entre 0,44 y 2,2 µm](../../images/ch03-01-sun-and-earth.svg)
+![Reflejado y emitido: curvas de emisión del Sol (5772 K), del fuego de un incendio forestal (1000 K) y del suelo (288 K), cada una escalada a su propio pico. El Sol emite con más intensidad hacia 0,5 µm (visible), el fuego hacia 2,9 µm y el suelo hacia 10 µm (TIR). Las bandas de Sentinel-2 están entre 0,44 y 2,2 µm](../../images/ch03-01-sun-and-earth.svg)
 
 **Qué opciones hay.** Necesitamos curvas de reflectancia reales de nuestras superficies.
 
@@ -257,7 +257,7 @@ Redondeamos a centésimas:
 
 ### Paso 11. ¿Reflejado o emitido?
 
-**Para qué.** Comprobar con nuestras propias cuentas dónde emiten el Sol, el suelo y las llamas.
+**Para qué.** Comprobar con nuestras propias cuentas dónde emiten el Sol, el suelo y el fuego de un incendio forestal.
 
 **Data**
 
@@ -266,7 +266,7 @@ Redondeamos a centésimas:
 
 1. Sol: 2898 / 5772 = 0,50 µm, `visible`.
 2. Suelo: 2898 / 288 = 10,06 µm, `TIR`.
-3. Llamas: 2898 / 1000 = 2,90 µm y 2898 / 600 = 4,83 µm.
+3. Fuego de un incendio forestal: 2898 / 1000 = 2,90 µm y 2898 / 600 = 4,83 µm.
 
 **Comprobación.** Tus números coinciden con los picos del esquema de emisión de la sección «Investigación»: 0,5, 2,9 y 10,1 µm.
 

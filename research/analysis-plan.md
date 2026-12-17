@@ -11,7 +11,7 @@ Version 2.1, 7 December 2026. Version 1 (4 December 2026) was revised after an i
 
 ## 1. The problem
 
-**Fire as a way to make pasture.** In Asturias most of the burnt area comes from fires set on purpose. In 2024 the regional fire investigation teams wrote 86 reports; 79% of the investigated burnt area came from intentional fires, and of that area 29% was burnt by shepherds and livestock farmers to renew pasture and 33.7% by agricultural burns left to spread [1]. Fire is used in winter and spring: of the 2,693 burnt areas of Asturias in the EFFIS database (2000 to October 2026), 64% of the burnt area burned in February, March and April [2]. Pastoral fire has shaped these mountains for about a thousand years [3].
+**Fire as a way to make pasture.** In Asturias most investigated fires are set on purpose. In 2024 the regional fire investigation teams wrote 86 reports; 79% of them were intentional fires, 29% were set by shepherds and livestock farmers to renew pasture and 33.7% were agricultural burns left to spread [1]. The plan gives these percentages as shares of the investigated burnt area, but each is a whole number of the 86 reports (1.16% is 1 of 86, 33.72% is 29 of 86), so we read them as shares of fires. Fire is used in winter and spring: of the 2,693 burnt areas of Asturias in the EFFIS database (2000 to October 2026), 64% of the burnt area burned in February, March and April [2]. Pastoral fire has shaped these mountains for about a thousand years [3].
 
 **The rules changed.** Since 2017 the regional forest law no longer requires burnt land to be closed to grazing, except wooded land [4].
 
@@ -78,9 +78,9 @@ Any outcome is a result: lasting grassland, no lasting grassland, or "cannot be 
 | Data | Source | Use |
 |---|---|---|
 | Sentinel-2 L2A, tile T29TPJ, relative orbit R037 | Copernicus Data Space Ecosystem | burn map 2026 (Q1); check of the fire history from 2017 |
-| Landsat bi-monthly mosaics, 30 m, surface reflectance with a clear-sky mask, 1997–2024 [14] | Copernicus Data Space Ecosystem | fire history 2000–2024; trajectories at sample points |
+| Landsat bi-monthly mosaics, about 30 m (geographic grid of 0.00025°, about 20 m × 28 m here; see *Changes* 16 December 2026, evening), surface reflectance with a clear-sky mask, 1997–2024 [14] | Copernicus Data Space Ecosystem | fire history 2000–2024; trajectories at sample points |
 | Landsat 8–9 surface reflectance (Collection 2 Level-2), 2025–2026 | U.S. Geological Survey (USGS EarthExplorer) | fire history 2025–2026, processed like the mosaics |
-| PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023 (25–50 cm) and 2026 (flown 5 July – 19 September 2026, pending); SIGPAC 1997–2003 and the 1956–57 flight as context | IGN, historical PNOA service | reference cover at the sample points |
+| PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023 (25–50 cm), the orthophoto of Asturias 2003 (0.5 m, *Changes* 13 and 16 December 2026) and 2026 (flown 5 July – 19 September 2026, pending); SIGPAC 1997–2003 and the 1956–57 flight as context | IGN, historical PNOA service | reference cover at the sample points |
 | PNOA-LiDAR point clouds, 1st (2008–2015), 2nd (2015–2021) and 3rd (2022–2025) national coverages; flight years over the study area read from the CNIG metadata before use [17] | CNIG | independent check of the cover labels (vegetation height) |
 | EFFIS burnt areas 2016–2026 (downloadable database) | European Forest Fire Information System | calibration and check of the fire history; not used to define strata |
 | VIIRS active fires (375 m), 2012–2026 | NASA FIRMS | date of the 2026 fire; fires missing from the history |
@@ -122,7 +122,7 @@ Fires before 2000 are not known and are reported as a limit.
 
 **Sample.** Points drawn at random in the study area, stratified by the number of fires since 2000 (0, 1, 2, 3 or more, or merged by rule 6.4) and, for burnt strata, by years since the last fire; at least 100 m apart; spread over as many patches as possible; random seed recorded. Sample size per stratum is computed from the patch inventory (6) and recorded with the sample. The sample file (coordinates and stratum, no labels) is committed and registered on OSF as the second registration (see the start of this plan) before any point is labelled. Plot-years are shown for labelling in random order of place and year.
 
-**Plot.** A square of 30 m × 30 m centred on the point, aligned with the Landsat grid, so that labels and satellite values describe the same ground.
+**Plot.** A square of 30 m × 30 m centred on the point, aligned with the Landsat grid, so that labels and satellite values describe the same ground. (16 December 2026: the mosaics are on a geographic grid of about 20 m × 28 m, not the 30 m Landsat grid; the rule that carries their values to plots is written in `decisions.md` before extraction, see *Changes*.)
 
 **Labelling.** On each plot and orthophoto year: cover of shrub, herbaceous, bare soil, rock, trees and other, in steps of 10%; the dominant class is the largest. An interpretation key with examples of each class on each orthophoto year is written before labelling. Labelling is blind: the interpreter does not see the fire history or the stratum, and plots are shown in random order of place and year. The flight date of each orthophoto over the area is recorded, because grass looks different in spring and in late summer.
 
@@ -231,6 +231,8 @@ Image processing in SNAP 14 (one grid, two dates in one product, spectra, indice
 References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs are checked before any result is written up.
 
 ## Changes
+
+**17 December 2026 (wording corrected after a check of the sources; no computation, no change of a question, a stratum, a threshold or a criterion).** (1) Section 2: the percentages of the Plan anual 2025–2026 for 2024 (79%, 29%, 33.7%) are called shares of the investigated burnt area in the plan, but each is a whole number of the 86 investigation reports (1.16% = 1/86, 4.65% = 4/86, 13.95% = 12/86, 33.72% = 29/86); they are now reported as shares of fires. (2) Section 7, data table: the mosaic grid and the 2003 orthophoto are named as in *Changes* of 13 and 16 December; 8.3, *Plot*: a note on the mosaic grid.
 
 **16 December 2026, evening (availability of data checked before any computation; one addition to step 1 of 8.2, no change of a question, a stratum, a threshold or a criterion).** (1) *Landsat bi-monthly mosaics.* The CDSE STAC collection `opengeohub-landsat-bimonthly-mosaic-v1.0.1` holds 1997–2025 over the study area: six periods a year, 174 items on tile 43N006W. The mosaics are on a geographic grid (EPSG:4326, cells of 0.00025°): about 20 m east–west and 28 m north–south at the study area, not 30 m squares. Values are 8-bit with scale 0.004 and nodata 255. The history still uses the mosaics for 1997–2024 and Collection 2 scenes for 2025–2026, as registered; the 2025 mosaics are added to the seam comparison of 8.2, step 1. Plots (30 m × 30 m, EPSG:25829) do not coincide with mosaic cells, so the rule that carries mosaic values to plots is written in `decisions.md` before any value is extracted, and repeated in the second registration. (2) *PNOA orthophoto of 2026.* Not published, not even as a provisional orthophoto: the IGN status page marks every product of the 2026 Asturias lot as pending, and the WMS of provisional orthophotos has no image over the burn. Results without it follow the rule already set in "Start and stop" (8.6). (3) *PlanetScope.* No access was requested; it is not used. The consequence for the reference of the burn map is written in `validation-protocol.md`, section 7.
 

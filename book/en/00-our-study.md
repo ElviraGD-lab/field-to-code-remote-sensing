@@ -42,7 +42,7 @@ In plain words, we want to find out three things:
 
 We look for the answer through a fair comparison. We look not only at the places that burned but also at neighbouring places that did not. Shrubs grow without fire too, and without such a comparison we cannot tell what the fire did and what was simply the work of time.
 
-We learn everything from open data. Sentinel-2 images are for the 2026 fire, Landsat images for the fire history since 2000, and aerial photographs for looking at the vegetation. The 2003 aerial photograph of Asturias shows what the slope was like before the fires of 2004–2005.
+We learn everything from open data. Sentinel-2 images are for the 2026 fire, Landsat images for the fire history since 2000, and aerial photographs for looking at the vegetation. The 2003 aerial photograph of Asturias shows what the slope was like before any fires of 2004–2005.
 
 ## What we will have at the end
 

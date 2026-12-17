@@ -65,7 +65,7 @@ Parte de esto ya lo sabemos por el nombre. Pero el nombre se forma a partir de l
 
 **Para qué.** Cargar en SNAP el producto entero: todas las bandas y los metadatos.
 
-El producto es una carpeta, y SNAP abre un fichero. ¿Qué fichero elegimos? Aquel a partir del cual el programa encontrará todo lo demás: los metadatos, `MTD_MSIL2A.xml`. Ahí está escrito dónde está cada banda y cada máscara.
+El producto es una carpeta, y SNAP abre un fichero. ¿Qué fichero elegimos? Aquel a partir del cual el programa encontrará todo lo demás: los metadatos, `MTD_MSIL2A.xml` [3]. Ahí está escrito dónde está cada banda y cada máscara.
 
 1. Menú `File` → `Open Product...`.
 2. En la ventana `Open Product` vamos a `bustantigo/data/s2_<date>/` y entramos en la carpeta `S2B_MSIL2A_20260403T112109_N0512_R037_T29TPJ_20260403T153931.SAFE`.

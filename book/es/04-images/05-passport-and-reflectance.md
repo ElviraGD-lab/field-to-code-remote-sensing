@@ -103,7 +103,7 @@ Aquí no hay que pulsar nada: miramos y pensamos.
 
 Cuando hicimos el sombreado, vimos de qué depende la iluminación de una ladera: de lo de frente que le lleguen los rayos. La ladera vuelta hacia el Sol recibe los rayos casi de frente. La que le da la espalda, de refilón. Lo calculamos para el Sol real del 10 de abril y para una ladera de 26° de pendiente, como nuestra celda del relieve, orientada sucesivamente hacia los ocho rumbos (figura 3). Cada orientación la comparamos con el terreno llano de al lado: su iluminación la tomamos como el 100 %.
 
-![Figura 3. Cuánta luz solar recibe una ladera de 26° de pendiente según hacia dónde mira; 10 de abril de 2026, 11:29 UTC; el 100 % es el terreno llano de al lado. Las laderas orientadas al sur y al sureste reciben alrededor del 120 %; al este, el 104 %; al suroeste, el 102 %; al oeste, el 76 %; al norte y al noroeste, el 58–59 %](../../images/ch04-05-sun-on-slopes.svg)
+![Figura 3 (explicación, calculada con el modelo del relieve). Cuánta luz solar recibe una ladera de 26° de pendiente según hacia dónde mira; 10 de abril de 2026, 11:29 UTC; el 100 % es el terreno llano de al lado. Las laderas orientadas al sur y al sureste reciben alrededor del 120 %; al este, el 104 %; al suroeste, el 102 %; al oeste, el 76 %; al norte y al noroeste, el 58–59 %](../../images/ch04-05-sun-on-slopes.svg)
 
 Qué se ve en la figura:
 
@@ -111,11 +111,11 @@ Qué se ve en la figura:
 - **La ladera de lado al Sol** (este, suroeste) recibe más o menos lo mismo que el terreno llano.
 - **La ladera de espaldas al Sol** (norte, noroeste), algo más de la mitad.
 
-Nuestra celda mira al suroeste, a 230°. Recibió el 99 %: casi como el terreno llano.
+Nuestra celda mira al suroeste, a 230°. Recibió el 99 %: casi como el terreno llano (explicación, calculada con el modelo del relieve).
 
-Y una observación que es fácil pasar por alto. En el sombreado pusimos el «sol» al noroeste, y la vertiente oeste de nuestra loma salió clara, y la este, oscura. El Sol real estaba al sur-sureste, y todo es al revés: la vertiente este de la loma recibió el 104 %, y la oeste, el 76 %. El sombreado sirve para ver la forma del relieve. Para saber cuánta luz recibió una ladera el día de la imagen, hace falta el Sol real.
+Y una observación que es fácil pasar por alto. En el sombreado pusimos el «sol» al noroeste, y la vertiente oeste de nuestra loma salió clara, y la este, oscura. El Sol real estaba al sur-sureste, y todo es al revés: la vertiente este de la loma recibió el 104 %, y la oeste, el 76 % (explicación, calculada con el modelo del relieve). El sombreado sirve para ver la forma del relieve. Para saber cuánta luz recibió una ladera el día de la imagen, hace falta el Sol real.
 
-¿Por qué importa esto para la investigación? El mismo brezo, en una ladera norte, recibió casi la mitad de luz solar directa que en una ladera sur, y en la imagen se verá más oscuro. El nivel L2A lo corrige en parte: el programa Sen2Cor tiene en cuenta el relieve con el modelo de elevaciones Copernicus DEM, con un paso de 90 m [6]. Pero el modelo de 90 m no ve los pequeños escalones que ve nuestro modelo de 2 m, y la diferencia no se borra del todo. Por eso, lo quemado y lo no quemado los comparamos dentro de las mismas clases de orientación: norte con norte, sur con sur. Así está escrito en nuestro plan de investigación.
+¿Por qué importa esto para la investigación? El mismo brezo, en una ladera norte, recibió casi la mitad de luz solar directa que en una ladera sur, y en la imagen se verá más oscuro. El nivel L2A lo corrige en parte: el programa Sen2Cor tiene en cuenta el relieve con el modelo de elevaciones Copernicus DEM, con un paso de 30 m: así está escrito en los metadatos de nuestros productos, campo `PRODUCTION_DEM_TYPE` = `CopernicusDEM30` [5, 6]. Pero el modelo de 30 m no ve los pequeños escalones que ve nuestro modelo de 2 m, y la diferencia no se borra del todo. Por eso, lo quemado y lo no quemado los comparamos dentro de las mismas clases de orientación: norte con norte, sur con sur. Así está escrito en nuestro plan de investigación.
 
 ### Paso 3. La regla de conversión en los metadatos del producto
 
@@ -263,7 +263,7 @@ Hemos leído en los metadatos dos cosas en las que nos apoyaremos a partir de ah
 ## Por qué podemos fiarnos
 
 - **La regla está en dos sitios.** Los metadatos (−1000, ÷ 10 000) y SNAP (× 0,0001 − 0,1) dan, con el número 3367, el mismo resultado: 0,2367.
-- **La iluminación de las laderas está calculada con la misma fórmula que el sombreado.** Esa fórmula la comprobamos cuando calculamos la pendiente y la orientación: para nuestra celda y el «sol» del sombreado, el cálculo dio 170, y QGIS mostró 170.
+- **La iluminación de las laderas es una explicación, no una comprobación nuestra.** Los porcentajes de las ocho orientaciones no los calculamos nosotros; están calculados con la misma fórmula que el sombreado, y esa fórmula sí la comprobamos cuando calculamos la pendiente y la orientación: para nuestra celda y el «sol» del sombreado, el cálculo dio 170, y QGIS mostró 170.
 - **La reflectancia es razonable.** Está entre 0 y 1, y después del incendio cayó en el `NIR`, como tiene que pasar en una zona quemada.
 
 ## Dato curioso
@@ -272,7 +272,7 @@ El satélite de la órbita 37 pasa sobre nuestra ladera siempre a la misma hora,
 
 Tomemos una ladera norte de 26° de pendiente (figura 5). En junio y en abril, los rayos le llegan desde arriba. En diciembre, el Sol está a 22°, más bajo de lo inclinada que está la ladera. Los rayos pasan por encima, y la ladera entera queda en su propia sombra. La regla es sencilla: **si el Sol está más bajo que la pendiente de la ladera, la ladera que le da la espalda no recibe ni un rayo de luz directa.**
 
-![Figura 5. Altura del Sol a las 11:29 UTC y una ladera norte de 26° de pendiente: el 21 de junio (67°) y el 10 de abril (52°), los rayos llegan a la ladera; el 21 de diciembre (22°), el rayo pasa por encima, y la ladera queda en su propia sombra. Figura aproximada: el 21 de diciembre, el acimut del Sol es de 166°](../../images/ch04-05-sun-seasons.svg)
+![Figura 5 (explicación). Altura del Sol a las 11:29 UTC y una ladera norte de 26° de pendiente: el 21 de junio (67°) y el 10 de abril (52°), los rayos llegan a la ladera; el 21 de diciembre (22°), el rayo pasa por encima, y la ladera queda en su propia sombra. Figura aproximada: el 21 de diciembre, el acimut del Sol es de 166°](../../images/ch04-05-sun-seasons.svg)
 
 Por eso, para la historia de la ladera compararemos imágenes de la misma época del año. Una imagen de invierno de una ladera norte habla más de la sombra que de la vegetación.
 
@@ -377,4 +377,4 @@ Lectura de apoyo [SN]: ESA. SNAP Help: los apartados sobre los metadatos del pro
 3. ESA STEP Forum. [INFO] Introduction of additional Radiometric Offset in PB04.00 products: desplazamiento L2A de −1000; antes de la versión 04.00, los valores negativos se recortaban; en SNAP, la conversión con desplazamiento se activa con la opción `Add negative radiometric offset` de `Sentinel-2 Reader`. <https://forum.step.esa.int/t/info-introduction-of-additional-radiometric-offset-in-pb04-00-products/35431> — consultado el 14 de diciembre de 2026. Nombre de la opción cotejado en SNAP 14.0.0.
 4. ESA, Copernicus SentiWiki. S2 Processing: las mejoras de las versiones de procesamiento hasta la 04.00 se han trasladado al archivo histórico. <https://sentiwiki.copernicus.eu/web/s2-processing> — consultado el 14 de diciembre de 2026.
 5. Copernicus Data Space Ecosystem, Sentinel-2 L2A, tesela T29TPJ: productos del 3 y el 10 de abril de 2026, metadatos `MTD_MSIL2A.xml` (`Product_Image_Characteristics`) y `MTD_TL.xml` (`Mean_Sun_Angle`, `Sun_Angles_Grid`); bandas `B8A` y `B12`, de 20 m, en los puntos 688550, 4802050 y 688390, 4801970. Contains modified Copernicus Sentinel data (2026).
-6. ESA, STEP. Sen2Cor v2.9: tabla de diferencias entre los productos L2A que hace el usuario y los productos L2A de la ESA (`Core`): modelo de elevaciones Copernicus DEM de 90 m. <https://step.esa.int/main/snap-supported-plugins/sen2cor/sen2cor-v2-9/> — consultado el 16 de diciembre de 2026.
+6. Copernicus Data Space Ecosystem. Imminent deployment of Copernicus DEM at 30m resolution for Sentinel-2 products, 6 de diciembre de 2023: desde la versión de procesamiento 05.10, los productos L1C y L2A se hacen con el Copernicus DEM de 30 m. <https://dataspace.copernicus.eu/node/909> — consultado el 17 de diciembre de 2026.

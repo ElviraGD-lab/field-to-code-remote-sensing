@@ -21,7 +21,7 @@ The question of the lesson: **where was the sun when our slope was imaged, and h
 
 ## Before we start
 
-- SNAP with the products `[1]` (3 April) and `[2]` (10 April) open. If SNAP is closed, open them again as last time: `File` → `Open Product...` → the file `MTD_MSIL2A.xml` in the product folder.
+- SNAP with the products `[1]` (3 April) and `[2]` (10 April) open. If SNAP is closed, we open them again as last time: `File` → `Open Product...` → the file `MTD_MSIL2A.xml` in the product folder.
 - The project `bustantigo.qgz` in QGIS.
 - A calculator.
 - The file `bustantigo/log.txt`.
@@ -103,7 +103,7 @@ There is nothing to click here: we look and think.
 
 When we made the hillshade, we learned what the illumination of a slope depends on: how squarely the rays strike it. A slope turned towards the sun takes the rays almost head-on. A slope turned away from the sun gets them at a glancing angle. We work this out for the real sun of 10 April and for a slope as steep as our terrain cell, 26°, turned in each of the eight directions in turn (figure 3). We compare each direction with level ground nearby: we take its illumination as 100%.
 
-![Figure 3. How much sunlight a 26° slope receives depending on which way it faces; 10 April 2026, 11:29 UTC; 100% is level ground nearby. Slopes facing south and south-east receive about 120%, east 104%, south-west 102%, west 76%, north and north-west 58–59%](../../images/ch04-05-sun-on-slopes.svg)
+![Figure 3 (explanation, calculated from the terrain model). How much sunlight a 26° slope receives depending on which way it faces; 10 April 2026, 11:29 UTC; 100% is level ground nearby. Slopes facing south and south-east receive about 120%, east 104%, south-west 102%, west 76%, north and north-west 58–59%](../../images/ch04-05-sun-on-slopes.svg)
 
 What the figure shows:
 
@@ -111,11 +111,11 @@ What the figure shows:
 - **A slope side-on to the sun** (east, south-west) receives about the same as level ground.
 - **A slope with its back to the sun** (north, north-west) receives a little over half.
 
-Our cell faces south-west, 230°. It received 99% – almost the same as level ground.
+Our cell faces south-west, 230°. It received 99% – almost the same as level ground (explanation, calculated from the terrain model).
 
-And one observation that is easy to miss. In the hillshade we put the "sun" in the north-west, and the western side of our ridge came out light and the eastern side dark. The real sun stood in the south-south-east, and everything was the other way round: the eastern side of the ridge received 104%, the western 76%. A hillshade is for seeing the shape of the terrain. To find out how much light a slope received on the day of the image, we need the real sun.
+And one observation that is easy to miss. In the hillshade we put the "sun" in the north-west, and the western side of our ridge came out light and the eastern side dark. The real sun stood in the south-south-east, and everything was the other way round: the eastern side of the ridge received 104%, the western 76% (explanation, calculated from the terrain model). A hillshade is for seeing the shape of the terrain. To find out how much light a slope received on the day of the image, we need the real sun.
 
-Why does this matter for the study? The same heather on a north-facing slope received almost half as much direct sunlight as on a south-facing one, and in the image it will be darker. Level L2A partly corrects for this: the Sen2Cor program takes the terrain into account using the Copernicus DEM elevation model with a 90 m grid [6]. But a 90 m model cannot see the small steps that our 2 m model sees, and the difference is not fully removed. That is why we compare burnt with unburnt within the same aspect classes: north with north, south with south. This is written in our study plan.
+Why does this matter for the study? The same heather on a north-facing slope received almost half as much direct sunlight as on a south-facing one, and in the image it will be darker. Level L2A partly corrects for this: the Sen2Cor program takes the terrain into account using the Copernicus DEM elevation model with a 30 m grid: that is what the metadata of our products record, field `PRODUCTION_DEM_TYPE` = `CopernicusDEM30` [5, 6]. But a 30 m model cannot see the small steps that our 2 m model sees, and the difference is not fully removed. That is why we compare burnt with unburnt within the same aspect classes: north with north, south with south. This is written in our study plan.
 
 ### Step 3. The conversion rule in the product metadata
 
@@ -263,7 +263,7 @@ We read two things in the metadata that we will rely on from now on.
 ## Why we can trust it
 
 - **The rule was found in two places.** The metadata (−1000, ÷ 10,000) and SNAP (× 0.0001 − 0.1) give the same result on the number 3367: 0.2367.
-- **The illumination of the slopes was calculated with the same formula as the hillshade.** We checked that formula in the lesson on slope: for our cell and the hillshade "sun", the calculation gave 170, and QGIS showed 170.
+- **The illumination of the slopes is an explanation, not our own check.** We did not calculate the percentages for the eight directions ourselves; they come from the same formula as the hillshade, and that formula we did check when we calculated slope and aspect: for our cell and the hillshade "sun", the calculation gave 170, and QGIS showed 170.
 - **The reflectance is reasonable.** It lies between 0 and 1, and after the fire it fell in `NIR`, as it should for a burn scar.
 
 ## Worth knowing
@@ -272,7 +272,7 @@ The satellite on orbit 37 passes over our slope at the same time every time, aro
 
 We take a north-facing slope of 26° (figure 5). In June and April the rays fall on it from above. In December the sun stands at 22°, lower than the slope is inclined. The rays pass over it, and the whole slope is in its own shadow. The rule is simple: **if the sun is lower than the steepness of the slope, a slope turned away from the sun receives no direct light at all.**
 
-![Figure 5. Sun height at 11:29 UTC and a north-facing slope of 26°: on 21 June (67°) and 10 April (52°) the rays fall on the slope; on 21 December (22°) the ray passes over the slope, and the slope is in its own shadow. The figure is approximate: on 21 December the sun's azimuth is 166°](../../images/ch04-05-sun-seasons.svg)
+![Figure 5 (explanation). Sun height at 11:29 UTC and a north-facing slope of 26°: on 21 June (67°) and 10 April (52°) the rays fall on the slope; on 21 December (22°) the ray passes over the slope, and the slope is in its own shadow. The figure is approximate: on 21 December the sun's azimuth is 166°](../../images/ch04-05-sun-seasons.svg)
 
 So for the history of the slope we will compare images from the same time of year. A winter image of a north-facing slope will tell us more about shadow than about vegetation.
 
@@ -377,4 +377,4 @@ Background reading [SN]: ESA. SNAP Help: the sections on product metadata and th
 3. ESA STEP Forum. [INFO] Introduction of additional Radiometric Offset in PB04.00 products: L2A offset of −1000; before baseline 04.00, negative values were clipped; in SNAP, conversion with the offset is switched on by the `Add negative radiometric offset` setting of `Sentinel-2 Reader`. <https://forum.step.esa.int/t/info-introduction-of-additional-radiometric-offset-in-pb04-00-products/35431> – accessed 14 December 2026. The name of the setting checked in SNAP 14.0.0.
 4. ESA, Copernicus SentiWiki. S2 Processing: the improvements of processing baselines up to 04.00 carried over to the historical archive. <https://sentiwiki.copernicus.eu/web/s2-processing> – accessed 14 December 2026.
 5. Copernicus Data Space Ecosystem, Sentinel-2 L2A, tile T29TPJ: the products of 3 April 2026 and 10 April 2026, metadata `MTD_MSIL2A.xml` (`Product_Image_Characteristics`) and `MTD_TL.xml` (`Mean_Sun_Angle`, `Sun_Angles_Grid`); bands `B8A` and `B12`, 20 m, points 688550, 4802050 and 688390, 4801970. Contains modified Copernicus Sentinel data (2026).
-6. ESA, STEP. Sen2Cor v2.9: table of differences between L2A products made by the user and ESA L2A products (`Core`): elevation model Copernicus DEM 90 m. <https://step.esa.int/main/snap-supported-plugins/sen2cor/sen2cor-v2-9/> – accessed 16 December 2026.
+6. Copernicus Data Space Ecosystem. Imminent deployment of Copernicus DEM at 30m resolution for Sentinel-2 products, 6 December 2023: from processing baseline 05.10, L1C and L2A products are made with the 30 m Copernicus DEM. <https://dataspace.copernicus.eu/node/909> – accessed 17 December 2026.

@@ -12,12 +12,12 @@ Open an issue: <https://github.com/ElviraGD-lab/field-to-code-remote-sensing/iss
 
 Please include:
 
-1. **The page:** the link to the lesson, and the language (Spanish or English).
+1. **The page:** the link to the lesson, and the language (Spanish, English or Russian).
 2. **What is wrong:** quote the sentence, the number or the line of code.
 3. **What it should be,** if you know.
 4. **For a step that does not work:** what you did, the full error message, your operating system, and the program and its version (for example SNAP 14, QGIS 4.4, or Copernicus Browser).
 
-**Corrections go through issues, not pull requests.** Both language versions of the book are kept in step from one source text. If we change the source, the Spanish and the English pages stay the same. A pull request to one page would make them drift apart.
+**Corrections go through issues, not pull requests.** The three language versions of the book are kept in step from one source text. If we change the source, the Spanish, English and Russian pages stay the same. A pull request to one page would make them drift apart.
 
 Questions about the content and ideas for the book are welcome as issues too.
 

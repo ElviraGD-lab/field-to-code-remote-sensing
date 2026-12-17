@@ -20,7 +20,7 @@ The question of the lesson: **how do we make two images comparable pixel by pixe
 
 ## Before we start
 
-- SNAP with the products `[1]` (3 April) and `[2]` (10 April) open. If SNAP is closed, open them again: `File` → `Open Product...` → `MTD_MSIL2A.xml` in the product folder.
+- SNAP with the products `[1]` (3 April) and `[2]` (10 April) open. If SNAP is closed, we open them again: `File` → `Open Product...` → `MTD_MSIL2A.xml` in the product folder.
 - About 50 MB of free space in `bustantigo/work/`.
 - The file `bustantigo/log.txt`.
 
@@ -184,13 +184,13 @@ We open `bustantigo/log.txt` and add at the end:
 
 We have one product, `s2_pair_20m_window`, holding both images. All the bands of both dates are on one 20 m grid, in a 5 × 6 km window around the burn scar, and each band is labelled with its date. We checked on a burn scar pixel: the numbers are the same as in the source files, and the pixel is the same.
 
-For the work ahead, this means that any formula applied to this product compares the same place on the ground. This is where we will start: the spectrum of a point before and after, the cloud and shadow masks, NBR and the difference.
+For the work ahead, this means that any formula applied to this product compares the same place on the ground. This is where we will start: the spectrum of a point before and after, and the cloud and shadow masks; then the sample for checking the map, and only after it NBR and the difference.
 
 **The limits of the result.** We downsampled the 10 m bands to 20 m and lost their detail. For the burn scar this does not matter: `B8A` and `B12` are 20 m anyway. The 60 m bands have been upsampled but are still coarse: we do not use them for the burn scar. The window is 5 × 6 km: anything beyond its edge is not in this product.
 
 ## Why we can trust it
 
-- **One grid, according to the metadata.** Both images are tile T29TPJ, with the same grid corner, 600,000 and 4,900,020, and the same coordinate reference system. We shifted nothing; we only downsampled, upsampled and cut.
+- **One grid, according to the metadata [2].** Both images are tile T29TPJ, with the same grid corner, 600,000 and 4,900,020, and the same coordinate reference system. We shifted nothing; we only downsampled, upsampled and cut.
 - **The pixel was checked with a number.** In the burn scar pixel, the product gave 0.2367 and 0.0461 – exactly what we read from the files in QGIS in the previous lesson.
 
 ## Worth knowing

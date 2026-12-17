@@ -1,5 +1,7 @@
 ---
 title: "Del campo al código: teledetección desde cero"
+site:
+  hide_footer_links: true
 ---
 
 Trabajamos con imágenes de satélite reales y aprendemos a pensar como un ingeniero.

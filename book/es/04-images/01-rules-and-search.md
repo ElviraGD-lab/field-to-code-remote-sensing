@@ -265,7 +265,7 @@ Fichas:
 | Nubes sobre la zona de interés | ninguna | ninguna |
 | Versión de procesamiento | 05.12 | 05.12 |
 
-**Comprobación.** Seis de las siete reglas se cumplen del todo; la cuarta, a medias. Apuntamos una circunstancia, aunque las reglas no la prohíben: las imágenes son de satélites distintos.
+**Comprobación.** Seis de las siete reglas se cumplen del todo; la cuarta, a medias. Apuntamos una circunstancia, aunque las reglas no la prohíben: las imágenes son de satélites distintos. La altura y el acimut del Sol también están en los metadatos de la tesela: los leeremos cuando abramos los productos.
 
 ### Paso 10. Lo apuntamos
 
