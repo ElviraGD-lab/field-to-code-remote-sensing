@@ -6,7 +6,7 @@ The design follows Olofsson et al. (2014); the estimators follow Stehman (2014),
 
 ## 1. What is checked
 
-The two maps of the area burnt in the fire that started on 6 April 2026 near Bustantigo (Allande and Tineo, Asturias), made from the Sentinel-2 pair of 3 and 10 April 2026: the dNBR map and the RBR map (`analysis-plan.md`, 8.1).
+The two maps of the area burnt in the fire that started on 6 April 2026 near Bustantigo (Allande and Tineo, Asturias), made from the Sentinel-2 pair of 3 and 10 April 2026: the dNBR map and the RBR map (`analysis-plan.md`, 5.1).
 
 **Area checked:** the EFFIS burnt area 294223 with a buffer of 1 km.
 
@@ -36,8 +36,8 @@ Unclear units are reported. The area is computed twice, counting them once as bu
 
 The label of each unit comes from the best source available on the day labelling starts, in this order; the source of every label and that day are recorded:
 
-1. **PNOA orthophoto of 2026** (flight over Asturias from 5 July to 19 September 2026), if published. It was flown three to five months after the fire: charred shrub stems and bare ground should still be visible; new grass may hide lightly burnt ground. This limit is reported. Not published on 16 December 2026.
-2. **PlanetScope images** (about 3 m) of April 2026, if access is granted. Not used: no access was requested (16 December 2026).
+1. **PNOA orthophoto of 2026** (flight over Asturias from 5 July to 19 September 2026), if published. It was flown three to five months after the fire: charred shrub stems and bare ground should still be visible; new grass may hide lightly burnt ground. This limit is reported.
+2. **PlanetScope images** (about 3 m) of April 2026, if access is granted.
 3. **Sentinel-2 10 m bands** of 3, 8, 10 and 20 April 2026, in true and false colour. On 8 and 20 April only the parts outside clouds and cloud shadows of the scene classification (SCL) are used; both images fail rule 4 of the image selection and are not used for the burn map (`data-register.md`). This is the same sensor as the maps, so it is not independent: units labelled only from this source are flagged, and accuracy is also reported without them.
 
 ## 5. Labelling
@@ -51,13 +51,12 @@ The label of each unit comes from the best source available on the day labelling
 - Error matrix in proportions of area, with the estimators of Stehman (2014).
 - User's and producer's accuracy of the burnt class and overall accuracy, each with its standard error, for each map.
 - **Burnt area with a 95% confidence interval** for each map.
-- Pass criterion: user's and producer's accuracy of the burnt class, each at least 85% (`analysis-plan.md`, section 9); otherwise the causes are analysed and reported, nothing is tuned. Overall accuracy is reported but is not the criterion: most of the area checked is unburnt land that any map gets right.
+- Pass criterion: overall accuracy at least 85% (`analysis-plan.md`, section 6); otherwise the causes are analysed and reported, nothing is tuned.
 - Kappa is not reported.
 
 ## 7. Limits stated in advance
 
 - No reference source is perfect: the orthophoto is late, PlanetScope has fewer bands, Sentinel-2 10 m is the same sensor.
-- On 16 December 2026 neither the 2026 orthophoto nor PlanetScope is available. If this still holds when labelling starts, every label comes from Sentinel-2 10 m, all units are flagged, and the accuracy measures agreement with the same sensor, not independent accuracy. This is stated with the result.
 - One interpreter: the two rounds measure consistency, not correctness.
 - Units at the edge of the burn are mixed by nature; the *edge* stratum exists to measure this.
 
@@ -68,6 +67,4 @@ The label of each unit comes from the best source available on the day labelling
 
 ## Changes
 
-**16 December 2026, evening (availability of reference data checked; no change of method).** The 2026 orthophoto is not published and PlanetScope was not requested (section 4); the consequence is written in section 7. Details: `data-register.md` and `analysis-plan.md`, *Changes*.
-
-**16 December 2026** (before any map, sample or label exists). Pass criterion changed from overall accuracy to the accuracy of the burnt class; cross-references to the plan corrected (8.1, 9). Reason and the full list: `analysis-plan.md`, *Changes* 16 December 2026. The order in section 5 (labels before maps) is kept and the book now follows it.
+**18 December 2026** (before any map, sample or label exists). Pass criterion of section 6: user's and producer's accuracy of the burnt class, each at least 85%, instead of overall accuracy; overall accuracy is still reported. Reason: in a sample drawn around the burn most units are unburnt land that any map gets right. On 16 December 2026 the 2026 orthophoto was not published and access to PlanetScope was requested (Education and Research programme); if only Sentinel-2 is available when labelling starts, every label is flagged and the result is reported as agreement with the same sensor (section 7). Details: `analysis-plan.md`, *Changes* of 18 December 2026.

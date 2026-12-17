@@ -199,7 +199,7 @@ The air changes the numbers in every band, and in different ways.
 
 ## Worth knowing
 
-The same image has two different cloud percentages: L1C 65.7%, L2A 43.2% [2]. Clouds in these products are detected by different algorithms, and each writes its own percentage for the whole tile. Yet over our burn scar the L2A class map did not find a single cloud pixel: it put the burn in the classes `NOT_VEGETATED` (no vegetation) and `CAST_SHADOW`, terrain shadows [S2]. There is no shadow in the window: the slope is lit, the burn scar is simply dark. To Sen2Cor a dark burn scar looks like a shadow; we will come back to this when we make cloud masks and learn to read this class map ourselves.
+The same image has two different cloud percentages: L1C 65.7%, L2A 43.2% [2]. Clouds in these products are detected by different algorithms, and each writes its own percentage for the whole tile. Yet over our burn scar the L2A class map did not find a single cloud pixel: it put the burn in the classes `NOT_VEGETATED` (no vegetation) and `CAST_SHADOWS`, terrain shadows [S2]. There is no shadow in the window: the slope is lit, the burn scar is simply dark. To Sen2Cor a dark burn scar looks like a shadow; we will come back to this when we make cloud masks and learn to read this class map ourselves.
 
 ## Programmer's tips
 

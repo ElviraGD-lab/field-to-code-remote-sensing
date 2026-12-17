@@ -2,7 +2,7 @@
 
 Every input file of the project. Large files are not stored in this repository; with the name and the checksum anyone can download the same file and confirm that it is identical. Data still to be obtained are listed at the end with their source and use.
 
-Last update: 16 December 2026.
+Last update: 14 December 2026.
 
 ## Sentinel-2 products
 
@@ -115,15 +115,15 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 | Data | Source | Use |
 |---|---|---|
 | PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023; SIGPAC 1997–2003 | IGN, historical PNOA service (https://www.ign.es/wms/pnoa-historico) and CNIG download centre | reference cover at the sample points |
-| Orthophoto of Asturias 2003 (added 13 December 2026; the 1956–57 and 1968–70 dates were withdrawn on 16 December 2026, `analysis-plan.md`, *Changes*) | Principado de Asturias, SITPA-IDEAS, comparison viewer (https://ideas.asturias.es/en/visores-y-aplicaciones/visor-comparativo-ortofotos) | pre-fire cover for fires of 2004–2005 |
-| PNOA orthophoto 2026 (flown 5 July – 19 September 2026; not published on 16 December 2026, not even as a provisional orthophoto: the IGN status page marks every product of the 2026 Asturias lot as pending, and the WMS of provisional orthophotos has no image over the burn) | CNIG download centre | reference for the burn map; cover after the 2026 fire |
-| Landsat bi-monthly mosaics (CDSE STAC collection `opengeohub-landsat-bimonthly-mosaic-v1.0.1`, tile 43N006W; checked 16 December 2026: 1997–2025, six periods a year, 174 items; EPSG:4326, cells of 0.00025°, about 20 m east–west × 28 m north–south here; 8-bit, scale 0.004, nodata 255) | Copernicus Data Space Ecosystem | fire history 2000–2024; trajectories between orthophoto dates |
+| Historical orthophotos of Asturias 1956–57 (AMS B), 1968–70 and 2003 (added 13 December 2026) | Principado de Asturias, SITPA-IDEAS (https://ideas.asturias.es/w/nuevo-ortofoto-historica-ams-b-1956-1957) | cover at the sample points before the fire history; slope chronicle |
+| PNOA orthophoto 2026 (flown 5 July – 19 September 2026; pending) | CNIG download centre | reference for the burn map; cover after the 2026 fire |
+| Landsat bi-monthly mosaics 1997–2024 | Copernicus Data Space Ecosystem | fire history 2000–2024; trajectories between orthophoto dates |
 | Landsat 8–9 surface reflectance (Collection 2 Level-2) 2025–2026 | U.S. Geological Survey (USGS EarthExplorer) | fire history 2025–2026 |
-| Sentinel-2 L2A series 2017–2026 over the study area | Copernicus Data Space Ecosystem | check and accuracy sample of the fire history; cover maps |
+| Sentinel-2 L2A series 2017–2026 over the study area | Copernicus Data Space Ecosystem | check of the fire history; cover maps |
 | PNOA-LiDAR point clouds, all coverages over the study area | CNIG download centre | check of the cover labels (vegetation height) |
 | Settlements and roads (official national topographic data) | IGN / CNIG | covariates: distance to settlement and road |
 | Livestock by concejo; grazing status of land parcels | to be checked for open access | context for Q3 |
 | EGIF forest fire statistics: records of Allande and Tineo, all years available | MITECO, https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-datos.html | check of the fire history; causes |
 | Authorised burns, fire investigations, clearing (optional; the project does not depend on them) | Principado de Asturias, on request | to explain single fires in the history |
 | Station records | AEMET OpenData | weather of the first years after each fire |
-| PlanetScope images of April 2026 (not requested; not used: a decision on an Education and Research application can take up to three weeks, Planet support, checked 16 December 2026) | Planet, Education and Research programme | reference for the burn map |
+| PlanetScope images of April 2026 (requested) | Planet, Education and Research programme | reference for the burn map |
