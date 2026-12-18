@@ -62,6 +62,7 @@ project:
             - file: es/04-images/04-snap-open-product.md
             - file: es/04-images/05-passport-and-reflectance.md
             - file: es/04-images/06-one-grid.md
+            - file: es/04-images/07-spectrum-of-one-point.md
     - title: English
       children:
         - file: en/index.md
@@ -97,6 +98,7 @@ project:
             - file: en/04-images/04-snap-open-product.md
             - file: en/04-images/05-passport-and-reflectance.md
             - file: en/04-images/06-one-grid.md
+            - file: en/04-images/07-spectrum-of-one-point.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -132,6 +134,7 @@ project:
             - file: ru/04-images/04-snap-open-product.md
             - file: ru/04-images/05-passport-and-reflectance.md
             - file: ru/04-images/06-one-grid.md
+            - file: ru/04-images/07-spectrum-of-one-point.md
 site:
   template: book-theme
   options:

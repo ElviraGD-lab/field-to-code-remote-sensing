@@ -348,5 +348,5 @@ hillshade = 1 + 254 * 0.6647 = 169.8, rounded to 170
 1. GDAL. gdaldem: Tools to analyze and visualize DEMs (slope, aspect, hillshade; формулы Horn и Zevenbergen–Thorne; рамка без значения по краю; −9999 для ровных мест). <https://gdal.org/en/stable/programs/gdaldem.html> — проверено 09.12.2026.
 2. GDAL. Исходный код `apps/gdaldem_lib.cpp`: формула Хорна по умолчанию, отмывка 1 + 254 · cos(i). <https://github.com/OSGeo/gdal/blob/master/apps/gdaldem_lib.cpp> — проверено 09.12.2026.
 3. QGIS Documentation. Processing algorithms, GDAL: Raster analysis → Aspect, Hillshade, Slope. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/gdal/rasteranalysis.html> — проверено 09.12.2026.
-4. Horn, B. K. P. (1981). Hill shading and the reflectance map. *Proceedings of the IEEE* 69(1): 14–47. https://doi.org/10.1109/PROC.1981.11918
+4. Horn, B. K. P. (1981). Hill shading and the reflectance map. *Proceedings of the IEEE* 69(1): 14–47.
 5. План исследования, версия 2.1: классы экспозиции и уклона; освещённость склона cos(i). Репозиторий проекта, `research/analysis-plan.md`. https://doi.org/10.17605/OSF.IO/7MDUA

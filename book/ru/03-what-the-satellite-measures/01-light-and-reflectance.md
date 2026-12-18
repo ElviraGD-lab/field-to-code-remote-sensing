@@ -426,11 +426,11 @@ title: "3.1 Свет, длина волны, отражение"
 
 1. Kokaly, R. F., Clark, R. N., Swayze, G. A., Livo, K. E., Hoefen, T. M., Pearson, N. C., Wise, R. A., Benzel, W. M., Lowers, H. A., Driscoll, R. L., Klein, A. J. (2017). USGS Spectral Library Version 7. U.S. Geological Survey Data Series 1035. https://doi.org/10.3133/ds1035
 2. Kokaly, R. F. и др. (2017). USGS Spectral Library Version 7 Data. U.S. Geological Survey data release, CC0 1.0. https://doi.org/10.5066/F7RR1WDJ — файл `ASCIIdata_splib07a.zip`: <https://www.sciencebase.gov/catalog/item/586e8c88e4b0f5ce109fccae> — проверено 10.12.2026.
-3. Carter, G. A. (1991). Primary and secondary effects of water content on the spectral reflectance of leaves. *American Journal of Botany* 78(7): 916–924. https://doi.org/10.1002/j.1537-2197.1991.tb14495.x
+3. Carter, G. A. (1991). Primary and secondary effects of water content on the spectral reflectance of leaves. *American Journal of Botany* 78(7): 916–924.
 4. USGS, Burned Area Emergency Response imagery support. FAQs. <https://burnseverity.cr.usgs.gov/baer/faqs> — проверено 10.12.2026.
 5. NIST. CODATA Value: Wien wavelength displacement law constant, b = 2.897 771 955… × 10⁻³ m K. <https://physics.nist.gov/cgi-bin/cuu/Value?bwien> — проверено 10.12.2026.
 6. Prša, A. и др. (2016). Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3. *The Astronomical Journal* 152(2): 41. https://doi.org/10.3847/0004-6256/152/2/41
 7. EUMeTrain. Forest Fires, print version, раздел 5 (рис. 5.5: Солнце, поверхность Земли и лесные пожары, 600–1000 K). <https://resources.eumetrain.org/data/3/30/print_5.htm> — проверено 10.12.2026.
-8. Meerdink, S. K., Hook, S. J., Roberts, D. A., Abbott, E. A. (2019). The ECOSTRESS spectral library version 1.0. *Remote Sensing of Environment* 230: 111196. https://doi.org/10.1016/j.rse.2019.05.015 — библиотека: <https://speclib.jpl.nasa.gov> — проверено 10.12.2026.
+8. Meerdink, S. K., Hook, S. J., Roberts, D. A., Abbott, E. A. (2019). The ECOSTRESS spectral library version 1.0. *Remote Sensing of Environment* 230: 111196. — библиотека: <https://speclib.jpl.nasa.gov> — проверено 10.12.2026.
 9. ESA, Copernicus SentiWiki. Sentinel-2 Mission: MSI band specifications (центральные длины волн каналов). <https://sentiwiki.copernicus.eu/web/s2-mission> — проверено 10.12.2026. Значения 0,665, 0,833 и 2,203 мкм — центры каналов B4, B8 и B12 по файлу длин волн Sentinel-2 библиотеки USGS [2].
 10. ESA, Copernicus SentiWiki. Sentinel-2 Mission (каналы 60 м — для облаков и атмосферы; B10, около 1374 нм, — для перистых облаков). <https://sentiwiki.copernicus.eu/web/s2-mission> — проверено 10.12.2026.

@@ -1,7 +1,5 @@
 ---
 title: "4.6 Una sola malla"
-site:
-  hide_footer_links: true
 ---
 
 > **Ruta de la investigación.** Etapa 4 de 8: imágenes comparables. Sabemos leer la reflectancia. Hoy ponemos todas las bandas de las dos fechas en una sola malla. Solo después se puede restar el «después» del «antes» píxel a píxel.

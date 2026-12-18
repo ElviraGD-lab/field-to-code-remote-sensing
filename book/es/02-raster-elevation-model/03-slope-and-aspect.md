@@ -348,5 +348,5 @@ Lectura de apoyo: QGIS Documentation. QGIS Training Manual, 7.3 Lesson: Terrain 
 1. GDAL. gdaldem: Tools to analyze and visualize DEMs (slope, aspect, hillshade; fórmulas de Horn y Zevenbergen–Thorne; marco sin valor en el borde; −9999 para los sitios llanos). <https://gdal.org/en/stable/programs/gdaldem.html> — consultado el 9 de diciembre de 2026.
 2. GDAL. Código fuente `apps/gdaldem_lib.cpp`: fórmula de Horn por defecto, sombreado 1 + 254 · cos(i). <https://github.com/OSGeo/gdal/blob/master/apps/gdaldem_lib.cpp> — consultado el 9 de diciembre de 2026.
 3. QGIS Documentation. Processing algorithms, GDAL: Raster analysis → Aspect, Hillshade, Slope. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/gdal/rasteranalysis.html> — consultado el 9 de diciembre de 2026.
-4. Horn, B. K. P. (1981). Hill shading and the reflectance map. *Proceedings of the IEEE* 69(1): 14–47. https://doi.org/10.1109/PROC.1981.11918
+4. Horn, B. K. P. (1981). Hill shading and the reflectance map. *Proceedings of the IEEE* 69(1): 14–47.
 5. Plan de la investigación, versión 2.1: clases de orientación y de pendiente; iluminación de la ladera cos(i). Repositorio del proyecto, `research/analysis-plan.md`. https://doi.org/10.17605/OSF.IO/7MDUA

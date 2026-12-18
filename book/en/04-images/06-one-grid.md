@@ -1,7 +1,5 @@
 ---
 title: "4.6 One grid"
-site:
-  hide_footer_links: true
 ---
 
 > **Research route.** Stage 4 of 8 – comparable images. We can read reflectance. Today we put all the bands of both dates on one grid. Only then can "after" be subtracted from "before" pixel by pixel.

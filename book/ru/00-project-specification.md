@@ -111,8 +111,8 @@ title: "Техническое задание проекта"
 5. Huerta S., Marcos E., Fernández-García V., Calvo L. 2022. Resilience of Mediterranean communities to fire depends on burn severity and type of ecosystem. *Fire Ecology* 18: 28. https://doi.org/10.1186/s42408-022-00156-1
 6. Alados C. L. et al. 2019. Clearing vs. burning for restoring Pyrenean grasslands after shrub encroachment. *Cuadernos de Investigación Geográfica* 45(2): 441–468. https://doi.org/10.18172/cig.3589
 7. García-Redondo C., Díaz-Raviña M., Regos A. 2024. Long-term cumulative effects of wildfires on soil-vegetation dynamics in the "Baixa Limia–Serra do Xurés" Natural Park. *Spanish Journal of Soil Science* 14: 13103. https://doi.org/10.3389/sjss.2024.13103
-8. Fernández C. 2023. Soil fire severity is more relevant than fire frequency in explaining soil, carbon and nitrogen losses and vegetation recovery after wildfire in NW Spain. *Journal of Environmental Management* 327: 116876. https://doi.org/10.1016/j.jenvman.2022.116876
-9. González Díaz J. A. et al. 2019. Dynamics of rural landscapes in marginal areas of northern Spain: past, present, and future. *Land Degradation & Development* 30(2): 141–150. https://doi.org/10.1002/ldr.3201
+8. Fernández C. 2023. Soil fire severity is more relevant than fire frequency in explaining soil, carbon and nitrogen losses and vegetation recovery after wildfire in NW Spain. *Journal of Environmental Management* 327: 116876.
+9. González Díaz J. A. et al. 2019. Dynamics of rural landscapes in marginal areas of northern Spain: past, present, and future. *Land Degradation & Development* 30(2): 141–150.
 10. Instituto Geográfico Nacional. PNOA-LiDAR. <https://pnoa.ign.es/>
 11. EFFIS. Data and services: как составляется база гарей. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services>
 12. Parks S. A., Dillon G. K., Miller C. 2014. A new metric for quantifying burn severity: the relativized burn ratio. *Remote Sensing* 6(3): 1827–1844. https://doi.org/10.3390/rs6031827

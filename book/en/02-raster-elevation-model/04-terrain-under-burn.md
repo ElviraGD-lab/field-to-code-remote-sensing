@@ -357,4 +357,4 @@ Background reading: QGIS Documentation. QGIS Training Manual, 7.3 Lesson: Terrai
 2. QGIS Documentation. Processing algorithms, GDAL: Raster miscellaneous → Raster calculator. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/gdal/rastermiscellaneous.html> – accessed 9 December 2026.
 3. GDAL. gdal_calc: command line raster calculator with numpy syntax. <https://gdal.org/en/stable/programs/gdal_calc.html> – accessed 9 December 2026.
 4. Research plan, version 2.1: aspect and slope classes. Project repository, `research/analysis-plan.md`. https://doi.org/10.17605/OSF.IO/7MDUA
-5. Simmons, J. P., Nelson, L. D., Simonsohn, U. (2011). False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant. *Psychological Science* 22(11): 1359–1366. https://doi.org/10.1177/0956797611417632
+5. Simmons, J. P., Nelson, L. D., Simonsohn, U. (2011). False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant. *Psychological Science* 22(11): 1359–1366.
