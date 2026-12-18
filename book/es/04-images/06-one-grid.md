@@ -4,6 +4,8 @@ site:
   hide_footer_links: true
 ---
 
+> **Ruta de la investigación.** Etapa 4 de 8: imágenes comparables. Sabemos leer la reflectancia. Hoy ponemos todas las bandas de las dos fechas en una sola malla. Solo después se puede restar el «después» del «antes» píxel a píxel.
+
 ## Dónde estamos
 
 Tenemos un par de imágenes, del 3 y del 10 de abril, y sabemos leer en ellas la reflectancia. Pero de momento cada imagen va por su cuenta, y en cada una hay bandas de tres tamaños: 10, 20 y 60 m. Y a partir de ahora vamos a calcular con fórmulas en las que las bandas aparecen juntas. El NBR, por ejemplo, toma `B8A` y `B12` de una misma imagen, y la diferencia, un mismo píxel en dos fechas.
@@ -188,6 +190,26 @@ Para lo que viene, esto significa que cualquier fórmula aplicada a este product
 
 **Límites del resultado.** Las bandas de 10 m las hemos agregado a 20 m, y hemos perdido su detalle. Para la zona quemada no importa: `B8A` y `B12` ya son de 20 m. Las bandas de 60 m están desagregadas, pero siguen siendo bastas: para la zona quemada no las usamos. La ventana es de 5 × 6 km: todo lo que queda fuera de su borde no ha entrado en este producto.
 
+## Tres preguntas
+
+1. ¿Para qué llevar las bandas a una sola malla, si las dos imágenes son de la misma tesela?
+
+   :::{dropdown} Respuesta
+   Las esquinas de sus mallas coinciden, pero dentro de cada imagen hay bandas de tres tamaños: 10, 20 y 60 m. Las fórmulas calculan píxel con píxel, así que todas las bandas tienen que tener el mismo tamaño, y las dos fechas tienen que estar en un mismo producto.
+   :::
+
+2. ¿Por qué las bandas de 10 m se agregan con la media y las de 60 m se desagregan con el más próximo?
+
+   :::{dropdown} Respuesta
+   La media de cuatro píxeles de 10 m es lo que vería un instrumento con un píxel de 20 m. Al desagregar no hay de dónde sacar detalles nuevos, así que cada píxel pequeño recibe el número de su píxel grande.
+   :::
+
+3. ¿Por qué la ventana se da con números de píxel y no con coordenadas del mapa?
+
+   :::{dropdown} Respuesta
+   El número de píxel es siempre entero, y la ventana encaja exactamente en la malla. Una coordenada puede caer en el centro de un píxel, y el programa redondeará la ventana a su manera.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Una sola malla, según los metadatos [2].** Las dos imágenes son de la tesela T29TPJ, con la misma esquina de malla, 600 000 y 4 900 020, y el mismo sistema de coordenadas. No hemos movido nada: solo hemos agregado, desagregado y recortado.
@@ -234,26 +256,6 @@ Junto a `B8A`, en el producto está `B8`, también del infrarrojo cercano: 842 n
 ## Pruébalo con tus datos
 
 Hagan un producto igual para el par de su incendio. Si las imágenes de antes y de después son de teselas distintas, las mallas no coincidirán por sí solas: entonces las ajustará en `Collocation` el producto de referencia, y habrá que comprobarlo con un camino o con el borde de un campo. Comparen el número de un píxel del producto con el número del fichero.
-
-## Tres preguntas
-
-1. ¿Para qué llevar las bandas a una sola malla, si las dos imágenes son de la misma tesela?
-
-   :::{dropdown} Respuesta
-   Las esquinas de sus mallas coinciden, pero dentro de cada imagen hay bandas de tres tamaños: 10, 20 y 60 m. Las fórmulas calculan píxel con píxel, así que todas las bandas tienen que tener el mismo tamaño, y las dos fechas tienen que estar en un mismo producto.
-   :::
-
-2. ¿Por qué las bandas de 10 m se agregan con la media y las de 60 m se desagregan con el más próximo?
-
-   :::{dropdown} Respuesta
-   La media de cuatro píxeles de 10 m es lo que vería un instrumento con un píxel de 20 m. Al desagregar no hay de dónde sacar detalles nuevos, así que cada píxel pequeño recibe el número de su píxel grande.
-   :::
-
-3. ¿Por qué la ventana se da con números de píxel y no con coordenadas del mapa?
-
-   :::{dropdown} Respuesta
-   El número de píxel es siempre entero, y la ventana encaja exactamente en la malla. Una coordenada puede caer en el centro de un píxel, y el programa redondeará la ventana a su manera.
-   :::
 
 ## Tres ejercicios
 

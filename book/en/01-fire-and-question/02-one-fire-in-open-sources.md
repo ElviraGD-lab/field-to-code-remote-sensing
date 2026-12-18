@@ -2,6 +2,8 @@
 title: "1.2 One fire in open sources"
 ---
 
+> **Research route.** Stage 1 of 8 – the place and the question. The working project is ready. Today we take the official outline of the 2026 fire and measure it. We will compare our own burn scar map with this outline when we check the method.
+
 ## Where we are
 
 We have the project folder `bustantigo`, a QGIS project in the coordinate reference system EPSG:32629 and a basemap on which our slope is visible. There is not a single piece of data about the fire in the project yet. Today the first data arrive: the burn scar outline from the European system EFFIS and its description. And with them comes the question of the lesson: what does the official "700 hectares" really mean?
@@ -268,6 +270,26 @@ band_ha = perimeter_m × shift_m / 10000
 
 **The slope had burnt before.** The outline of the 2017 fire covered almost half of our burn scar. This is the first thing we have learnt about its history.
 
+## Three questions
+
+1. The EFFIS area and ours match to the hectare. Why does this not yet mean that 700 hectares burnt?
+
+   :::{dropdown} Answer
+   We measured the outline EFFIS drew and checked only that we made no mistake in the measurement. The outline itself may take in too much or miss part of the burn scar: it has no holes, although green islands are visible inside, and its edge is uncertain by about a pixel. To know how much burnt, we need our own map and a check of it.
+   :::
+
+2. Why did we download the database as a file instead of just looking at the outline on the EFFIS map?
+
+   :::{dropdown} Answer
+   With the file we have the description of the data, all the fields of the record and the exact date of our copy. The outline can be measured and saved, and a month later we can get the same numbers – or explain why they have changed.
+   :::
+
+3. Why do we calculate the area on the ellipsoid and keep the plane area as a check?
+
+   :::{dropdown} Answer
+   The ellipsoid is a model of the whole Earth, with no projection distortion. The plane area depends on where the site lies in its UTM zone. If the two methods agree, we can rest easy; if they disagree, we look for the reason.
+   :::
+
 ## Why we can trust it
 
 - **Data.** The outline comes from the official EFFIS database; our dated copy is in `data/`, unchanged, and we have read its description.
@@ -331,26 +353,6 @@ Find your own fire in the same database. If you know the municipality and the mo
 ```
 
 `AND` means both conditions at once; `LIKE '2023-03%'` means the text begins with `2023-03`, and the `%` sign means "anything after that". Put in your own municipality and month. Select your burn scar, save it in your coordinate reference system and compare its EFFIS area with the two QGIS areas.
-
-## Three questions
-
-1. The EFFIS area and ours match to the hectare. Why does this not yet mean that 700 hectares burnt?
-
-   :::{dropdown} Answer
-   We measured the outline EFFIS drew and checked only that we made no mistake in the measurement. The outline itself may take in too much or miss part of the burn scar: it has no holes, although green islands are visible inside, and its edge is uncertain by about a pixel. To know how much burnt, we need our own map and a check of it.
-   :::
-
-2. Why did we download the database as a file instead of just looking at the outline on the EFFIS map?
-
-   :::{dropdown} Answer
-   With the file we have the description of the data, all the fields of the record and the exact date of our copy. The outline can be measured and saved, and a month later we can get the same numbers – or explain why they have changed.
-   :::
-
-3. Why do we calculate the area on the ellipsoid and keep the plane area as a check?
-
-   :::{dropdown} Answer
-   The ellipsoid is a model of the whole Earth, with no projection distortion. The plane area depends on where the site lies in its UTM zone. If the two methods agree, we can rest easy; if they disagree, we look for the reason.
-   :::
 
 ## Three exercises
 

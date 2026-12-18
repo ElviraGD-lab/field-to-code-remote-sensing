@@ -2,6 +2,8 @@
 title: "4.4 SNAP: abrir el producto"
 ---
 
+> **Ruta de la investigación.** Etapa 4 de 8: imágenes comparables. Los productos están en el disco. Hoy los abrimos en SNAP y leemos los metadatos de cada imagen. En ellos se ve si estas dos imágenes se pueden comparar.
+
 ## Dónde estamos
 
 Las dos imágenes del par están en nuestro disco, en `bustantigo/data/s2_<date>/`: la del 3 de abril, antes del incendio, y la del 10 de abril, después. Sabemos qué hay dentro de la carpeta `.SAFE`: las bandas en tres tamaños de píxel, las máscaras, los metadatos del producto, `MTD_MSIL2A.xml`, y los metadatos de la tesela, `MTD_TL.xml`.
@@ -226,6 +228,26 @@ Hay una diferencia: las tomaron satélites distintos, Sentinel-2B y Sentinel-2A.
 
 **Límites.** Los metadatos dicen cómo se tomó la imagen. Si sobre la ladera estaba despejado, no lo dicen: eso lo comprobamos a ojo. Y cómo el número guardado en el fichero de una banda se convierte en reflectancia, lo veremos aparte.
 
+## Tres preguntas
+
+1. ¿Para qué leer los metadatos, si casi todo lo principal está en el nombre del producto?
+
+:::{dropdown} Respuesta
+El nombre se forma a partir de los metadatos, y los metadatos son la fuente original. Además, en ellos hay cosas que no están en el nombre: la dirección de vuelo, la hora de la toma de nuestra tesela, el sistema de coordenadas, el tamaño y la posición de la tesela.
+:::
+
+2. ¿Por qué decimos que la hora de la toma son las 11:29, y no las 11:21 que aparecen en el nombre?
+
+:::{dropdown} Respuesta
+Las 11:21 son el inicio de la toma continua con la que el satélite toma toda la franja. Nuestra tesela la tomó ocho minutos después, a las 11:29; esa hora está en los metadatos de la tesela.
+:::
+
+3. La nubosidad de la escena del 10 de abril es del 43 %. ¿Por qué sirve igualmente esta imagen?
+
+:::{dropdown} Respuesta
+Esa proporción está calculada sobre toda la escena, de unos 110 × 110 km. Sobre nuestra ladera no había nubes: lo comprobamos a ojo en color natural y en `SWIR`.
+:::
+
 ## Por qué podemos fiarnos
 
 - **La información sale de la fuente original.** Hemos leído los metadatos de los propios productos y teselas, no las etiquetas que los acompañan.
@@ -267,26 +289,6 @@ Miremos la hora de la toma de nuestra tesela: el 3 de abril, las 11:29:12; el 10
 ## Pruébalo con tus datos
 
 Abran en SNAP los productos de su incendio y reúnan sus metadatos en una tabla como esta. Si las órbitas son distintas, apúntenlo: las imágenes de órbitas distintas miran la ladera con ángulos distintos. Si las versiones de procesamiento son distintas, apúntenlo también: los números de las bandas se han calculado de forma distinta.
-
-## Tres preguntas
-
-1. ¿Para qué leer los metadatos, si casi todo lo principal está en el nombre del producto?
-
-:::{dropdown} Respuesta
-El nombre se forma a partir de los metadatos, y los metadatos son la fuente original. Además, en ellos hay cosas que no están en el nombre: la dirección de vuelo, la hora de la toma de nuestra tesela, el sistema de coordenadas, el tamaño y la posición de la tesela.
-:::
-
-2. ¿Por qué decimos que la hora de la toma son las 11:29, y no las 11:21 que aparecen en el nombre?
-
-:::{dropdown} Respuesta
-Las 11:21 son el inicio de la toma continua con la que el satélite toma toda la franja. Nuestra tesela la tomó ocho minutos después, a las 11:29; esa hora está en los metadatos de la tesela.
-:::
-
-3. La nubosidad de la escena del 10 de abril es del 43 %. ¿Por qué sirve igualmente esta imagen?
-
-:::{dropdown} Respuesta
-Esa proporción está calculada sobre toda la escena, de unos 110 × 110 km. Sobre nuestra ladera no había nubes: lo comprobamos a ojo en color natural y en `SWIR`.
-:::
 
 ## Tres ejercicios
 

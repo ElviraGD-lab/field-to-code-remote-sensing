@@ -2,6 +2,8 @@
 title: "4.1 Selection rules and the search"
 ---
 
+> **Research route.** Stage 4 of 8 – comparable images. We know what a satellite measures. Today we write down the rules for choosing images and find the "before and after" pair for the 2026 fire. On this pair we will learn to see the burn scar and check the method.
+
 ## Where we are
 
 We know what the satellite measures and that there is air between it and the slope. We know the image comparability rule: we may compare only L2A images from the same season, and we judge clouds over the slope, not by the percentage for the scene. We know the hours of the fire: satellites with the VIIRS sensor saw fire from 01:29 UTC on 6 April to 02:51 UTC on 7 April 2026, and there was no other fire near the burn scar in 2026. Now we need two Sentinel-2 images from which the burn scar map will come: one before the fire, one after it. There are dozens of images over the slope. The question of the lesson: which two of them will do – and how do we choose them so that the choice can be defended?
@@ -302,6 +304,26 @@ And an observation about the search itself: the scene cloud percentage would hav
 
 **The limits of the result.** We looked at the slope by eye, in true colour and on a screen. The eye misses thin haze and shadows on a dark burn scar. We drew the frame of the area by eye, with the scale bar: it is not an exact kilometre from the burn scar outline. So two more checks will follow: the look in `SWIR` and the scene classification map that comes with every L2A image.
 
+## Three questions
+
+1. Why are selection rules written before the search and not after?
+
+   :::{dropdown} Answer
+   After the search we have already seen the images, and it is easy to bend the rules to suit the ones we liked. Written in advance, with a date, the rules prevent this: anyone can check that the choice follows from the rules, and not the rules from the choice.
+   :::
+
+2. The image of 8 April is closer to the fire, and the burn scar shows on it. Why did we take 10 April?
+
+   :::{dropdown} Answer
+   On 8 April there are thin clouds over the north-eastern part of the burn scar. Under them the reflectance is different, and the burn scar map would be wrong in that place. Rule 2 asks for the first clear image, not just the first one.
+   :::
+
+3. Why can we not choose images by the cloud percentage in the record?
+
+   :::{dropdown} Answer
+   It is the share of cloud over the whole 110 × 110 km tile. 10 April has 43.2%, 20 April has 77.9% – over our slope 10 April is clear, while on 20 April there is one small cloud. 8 April has 52.9% – and the clouds are right over the burn scar. This percentage says nothing about the slope.
+   :::
+
 ## Why we can trust it
 
 - **The rules were written before the choice.** In the project repository, on 10 November 2026 [1]; in yours, in `log.txt`, as the first step of the lesson.
@@ -357,26 +379,6 @@ We look again at the last row of the table: 20 April, 77.9% cloud over the scene
 ## Try it on your own data
 
 Take your own fire. Write the rules in your log before the search – the same seven, or your own if your task is different. Find in the calendar all the days with L2A images for three weeks before the fire and two weeks after. Open the products of two or three days: how many tiles and how many orbits are there over your place? Which pre-fire and post-fire images do the rules give – and how many days apart are they? If more than two weeks, record it as a weakness.
-
-## Three questions
-
-1. Why are selection rules written before the search and not after?
-
-   :::{dropdown} Answer
-   After the search we have already seen the images, and it is easy to bend the rules to suit the ones we liked. Written in advance, with a date, the rules prevent this: anyone can check that the choice follows from the rules, and not the rules from the choice.
-   :::
-
-2. The image of 8 April is closer to the fire, and the burn scar shows on it. Why did we take 10 April?
-
-   :::{dropdown} Answer
-   On 8 April there are thin clouds over the north-eastern part of the burn scar. Under them the reflectance is different, and the burn scar map would be wrong in that place. Rule 2 asks for the first clear image, not just the first one.
-   :::
-
-3. Why can we not choose images by the cloud percentage in the record?
-
-   :::{dropdown} Answer
-   It is the share of cloud over the whole 110 × 110 km tile. 10 April has 43.2%, 20 April has 77.9% – over our slope 10 April is clear, while on 20 April there is one small cloud. 8 April has 52.9% – and the clouds are right over the burn scar. This percentage says nothing about the slope.
-   :::
 
 ## Three exercises
 

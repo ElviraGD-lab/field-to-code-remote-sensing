@@ -2,6 +2,8 @@
 title: "2.4 The terrain under the burn scar"
 ---
 
+> **Research route.** Stage 2 of 8 – the terrain. We have slope and aspect. Today we work out what land lies under the burn scar and under the earlier fires. This is the first table of the study about the slope itself.
+
 ## Where we are
 
 We have a slope layer and an aspect layer for the whole working window. And earlier, when we looked for this slope's past fires, we divided the 2026 burn scar into pieces by the last fire before it: burnt in 2022–2023, burnt in 2017, and not burnt according to the EFFIS database since 2016. That is a first look based on coarse EFFIS outlines, not the classes of the study itself. But it already raises an important question: if pieces with different histories lie on different land, any difference in vegetation between them could be wrongly put down to fire. The question of the lesson: what kind of land lies under the burn scar, and under each last-fire class?
@@ -241,6 +243,26 @@ The main thing is that pieces with different histories lie on different land. Th
 
 The limit of the result: the pieces were built from EFFIS outlines – this is a first look, not the classes of the study. The numbers describe these outlines. We will build the fire history of the slope anew from Landsat images and then calculate the terrain for the real classes.
 
+## Three questions
+
+1. Why did we not calculate the mean aspect of each piece of the burn scar?
+
+   :::{dropdown} Answer
+   Aspect is an angle on a circle. The average of 350° and 10° is 180°, south, although both directions are northern. So we calculate the shares of classes.
+   :::
+
+2. Why is the "flat" class defined by slope and not by aspect?
+
+   :::{dropdown} Answer
+   A gentle place has an aspect, but it hardly affects the sun, water and fire. The research plan separates such places by a slope of under 5°, whichever way they face.
+   :::
+
+3. Why does the difference in terrain between the last-fire classes matter for the study?
+
+   :::{dropdown} Answer
+   If pieces with different histories lie on different slopes, the terrain rather than fire may produce a difference in vegetation. So we compare within the same slope class.
+   :::
+
 ## Why we can trust it
 
 - **The classes were written down in advance.** The class boundaries come from the research plan, registered before any calculations. We did not choose them to suit the numbers.
@@ -288,26 +310,6 @@ Looking at these tables, it is tempting to move the class boundaries. Almost hal
 ## Try it on your own data
 
 Turn the slope and aspect of your own site into classes and run `Zonal histogram` under your own outlines. Compare the area by cells with the area of the outlines. See whether the land is the same under the parts of the site you intend to compare.
-
-## Three questions
-
-1. Why did we not calculate the mean aspect of each piece of the burn scar?
-
-   :::{dropdown} Answer
-   Aspect is an angle on a circle. The average of 350° and 10° is 180°, south, although both directions are northern. So we calculate the shares of classes.
-   :::
-
-2. Why is the "flat" class defined by slope and not by aspect?
-
-   :::{dropdown} Answer
-   A gentle place has an aspect, but it hardly affects the sun, water and fire. The research plan separates such places by a slope of under 5°, whichever way they face.
-   :::
-
-3. Why does the difference in terrain between the last-fire classes matter for the study?
-
-   :::{dropdown} Answer
-   If pieces with different histories lie on different slopes, the terrain rather than fire may produce a difference in vegetation. So we compare within the same slope class.
-   :::
 
 ## Three exercises
 

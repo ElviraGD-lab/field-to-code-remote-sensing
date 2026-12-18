@@ -2,6 +2,8 @@
 title: "3.2 Which sensor for which question"
 ---
 
+> **Research route.** Stage 3 of 8 – what a satellite measures. We know that a satellite measures reflected light. Today we compare sensors and decide which one each question needs. This gives our two sources: aerial photographs for vegetation and satellites for fires.
+
 ## Where we are
 
 We know why a leaf, dry grass, bare ground and a burn scar give the satellite different numbers. A leaf reflects a lot in `NIR`; a burn scar reflects more in `SWIR` than in `NIR`. Dry grass and ground are the hardest to tell apart. But a satellite measures not a point but a square on the ground, and not the whole curve but a few pieces of it. And we have a second eye – the PNOA aerial photographs. The official vegetation map we have already opened was drawn from such photographs. The question of the lesson: how do sensors differ from each other, and which one do we need for which of our questions?
@@ -262,6 +264,26 @@ Hence the "two eyes" of the research plan: from the aerial photographs we will n
 
 **The limits of the result.** Our grid is a model of pixels, not the real pixels of an image: the size is the same, the position of the corners may differ. For now we speak about how a pixel mixes surfaces only in words; we will calculate the numbers of the mixture when we open an image.
 
+## Three questions
+
+1. Why are 25 cm aerial photographs not enough to answer our questions about the slope?
+
+   :::{dropdown} Answer
+   They are in `visible`, while the burn scar, dry grass and bare ground differ in `NIR` and `SWIR`. And there is a photograph only every 2–3 years: from it we cannot see in which month and year the vegetation came back.
+   :::
+
+2. If a Landsat pixel is 30 m, can a path 1 m wide be seen in a Landsat image?
+
+   :::{dropdown} Answer
+   As a separate object, no: the path takes up a small share of a 30 × 30 m square, and the pixel reflects the mixture. There is an exception: if a small object reflects much more strongly than everything around it, it can noticeably raise the number of the pixel [CC].
+   :::
+
+3. What matters more for the question "in how many years do the shrubs come back" – spatial or temporal resolution?
+
+   :::{dropdown} Answer
+   Both are needed, but in different ways. Temporal – to see the course year by year. Spatial – so that the pixel is smaller than the patches of shrubs and grass on the slope. That is why the plan takes the satellite for the course over time, and the aerial photographs to know what lies in a pixel.
+   :::
+
 ## Why we can trust it
 
 - **The sensor numbers come from the original sources:** ESA for Sentinel-2 [2], USGS for Landsat [3], Spain's open data catalogue for PNOA 2023 [1].
@@ -311,26 +333,6 @@ Besides the yearly PNOA photographs, the same IGN service has orthophotos from t
 ## Try it on your own data
 
 Build a 10 m grid over 300 × 300 m in a place of your own – one where you know the ground: a field, the edge of a wood, a yard. Take an extent in your project's coordinate reference system, a multiple of 10 m. How many different surfaces fall into one square? Would a Sentinel-2 pixel there be "pure"?
-
-## Three questions
-
-1. Why are 25 cm aerial photographs not enough to answer our questions about the slope?
-
-   :::{dropdown} Answer
-   They are in `visible`, while the burn scar, dry grass and bare ground differ in `NIR` and `SWIR`. And there is a photograph only every 2–3 years: from it we cannot see in which month and year the vegetation came back.
-   :::
-
-2. If a Landsat pixel is 30 m, can a path 1 m wide be seen in a Landsat image?
-
-   :::{dropdown} Answer
-   As a separate object, no: the path takes up a small share of a 30 × 30 m square, and the pixel reflects the mixture. There is an exception: if a small object reflects much more strongly than everything around it, it can noticeably raise the number of the pixel [CC].
-   :::
-
-3. What matters more for the question "in how many years do the shrubs come back" – spatial or temporal resolution?
-
-   :::{dropdown} Answer
-   Both are needed, but in different ways. Temporal – to see the course year by year. Spatial – so that the pixel is smaller than the patches of shrubs and grass on the slope. That is why the plan takes the satellite for the course over time, and the aerial photographs to know what lies in a pixel.
-   :::
 
 ## Three exercises
 

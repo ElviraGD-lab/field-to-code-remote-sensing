@@ -2,6 +2,8 @@
 title: "1.4 What grew on the slope before the fire"
 ---
 
+> **Research route.** Stage 1 of 8 – the place and the question. We have the outline and the boundaries. Today we look at what grew on the slope according to the official forest map. This is the starting state of the slope and the limit of open mountain land, inside which all the comparison will be made.
+
 ## Where we are
 
 We have the outline of the burn scar of 6 April 2026, `work/effis_294223.gpkg`, 700.18 ha, and we know that it lies in two concejos, Allande and Tineo. Our main question is what repeated fires do to the slope: do the shrubs come back, does the pasture stay or is bare ground exposed. Every part of this question is a comparison: we can say "it came back" only if we know what was there before. The question of the lesson: what grew on the slope before the fires, according to the official forest map – and how much detail does that map have about our slope?
@@ -278,6 +280,26 @@ We save the project: menu `Project` → `Save` (macOS – `Cmd+S`, Windows and L
 
 And the layer `MFE_12` will be useful again: according to the project specification it will show where on the land of Allande and Tineo the open mountain land lies – shrubland, pasture, rock – among which we will look for places to compare.
 
+## Three questions
+
+1. Why can the figures of 65% shrubs and 20% grass not be taken as a measurement of our slope?
+
+   :::{dropdown} Answer
+   They are the interpreter's estimate for the whole of tesela 260372, and it is 25 times larger than the burn scar – 17,627 ha on the ellipsoid. The map distinguishes nothing inside a tesela: where the shrubs were denser and where sparser, it does not know. It is an average over a huge territory.
+   :::
+
+2. Why did we take MFE25, even though SIOSE has several dates?
+
+   :::{dropdown} Answer
+   The fields of MFE25 describe exactly what we are asking about: the shares of shrubs, grass and vegetation, and the shrub height. The several dates of SIOSE are tempting, but its editions were made in different ways, and comparing editions would measure the change in method and the change in the land at the same time. One official date with its limits honestly stated is better than a series in which one cannot be separated from the other.
+   :::
+
+3. Why did we repair the geometry of the whole map if no invalid tesela touches the burn scar, and why is the repaired layer temporary?
+
+   :::{dropdown} Answer
+   By default `Intersection` checks the whole layer and stops at the first invalid geometry, wherever it is. The repaired layer is an intermediate step needed only for the intersection: the source stays in `data/` unchanged, the result of the intersection is saved in `work/`, and the intermediate layer takes no space on disk.
+   :::
+
 ## Why we can trust it
 
 - **Data.** The map is official, from the original source; our dated copy is in `data/`, unchanged. What the fields mean and what time the map shows, we took from its description and from the metadata catalogue, not from guesswork.
@@ -333,26 +355,6 @@ Every tesela in MFE25 has one more field – `ModeloComb`, the **fuel model**: h
 ## Try it on your own data
 
 MFE25 exists for the whole of Spain: on the same MITECO page, choose your own autonomous community. Find the tesela under your site, look at its type, land use, cover fractions and area on the ellipsoid, and then find in the metadata catalogue which year's images the map of your province was made from. Outside Spain, look for a national forest map or vegetation map; for the whole of Europe there is CORINE Land Cover – but its smallest unit is 25 ha [7], and for one slope it is even coarser.
-
-## Three questions
-
-1. Why can the figures of 65% shrubs and 20% grass not be taken as a measurement of our slope?
-
-   :::{dropdown} Answer
-   They are the interpreter's estimate for the whole of tesela 260372, and it is 25 times larger than the burn scar – 17,627 ha on the ellipsoid. The map distinguishes nothing inside a tesela: where the shrubs were denser and where sparser, it does not know. It is an average over a huge territory.
-   :::
-
-2. Why did we take MFE25, even though SIOSE has several dates?
-
-   :::{dropdown} Answer
-   The fields of MFE25 describe exactly what we are asking about: the shares of shrubs, grass and vegetation, and the shrub height. The several dates of SIOSE are tempting, but its editions were made in different ways, and comparing editions would measure the change in method and the change in the land at the same time. One official date with its limits honestly stated is better than a series in which one cannot be separated from the other.
-   :::
-
-3. Why did we repair the geometry of the whole map if no invalid tesela touches the burn scar, and why is the repaired layer temporary?
-
-   :::{dropdown} Answer
-   By default `Intersection` checks the whole layer and stops at the first invalid geometry, wherever it is. The repaired layer is an intermediate step needed only for the intersection: the source stays in `data/` unchanged, the result of the intersection is saved in `work/`, and the intermediate layer takes no space on disk.
-   :::
 
 ## Three exercises
 

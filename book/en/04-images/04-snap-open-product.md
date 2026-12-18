@@ -2,6 +2,8 @@
 title: "4.4 SNAP: open the product"
 ---
 
+> **Research route.** Stage 4 of 8 – comparable images. The products are on the disk. Today we open them in SNAP and read the metadata of each image. The metadata show whether these two images can be compared.
+
 ## Where we are
 
 Both images of the pair are on our disk, in `bustantigo/data/s2_<date>/`: 3 April, before the fire, and 10 April, after it. We know what is inside a `.SAFE` folder: bands at three pixel sizes, masks, the product metadata `MTD_MSIL2A.xml` and the tile metadata `MTD_TL.xml`.
@@ -226,6 +228,26 @@ There is one difference: the images were taken by different satellites, Sentinel
 
 **Limits.** The metadata tells us how the image was made. Whether the sky was clear over the slope it does not say – that we checked by eye. And how a number stored in a band file becomes reflectance, we will look at separately.
 
+## Three questions
+
+1. Why read the metadata if almost everything important is in the product name?
+
+:::{dropdown} Answer
+The name is built from the metadata, and the metadata is the primary source. And it holds things the name does not: the flight direction, the time our tile was imaged, the coordinate reference system, the size and position of the tile.
+:::
+
+2. Why do we call 11:29 the acquisition time, and not 11:21, which is in the name?
+
+:::{dropdown} Answer
+11:21 is the start of the datatake from which the satellite images the whole strip. It imaged our tile eight minutes later, at 11:29; that time is recorded in the tile metadata.
+:::
+
+3. The scene cloud cover on 10 April is 43%. Why is this image still usable?
+
+:::{dropdown} Answer
+This share is calculated over the whole scene of about 110 × 110 km. There were no clouds over our slope – we checked this by eye in true colour and in `SWIR`.
+:::
+
 ## Why we can trust it
 
 - **The information comes from the primary source.** We read the metadata of the products and tiles themselves, not the labels attached to them.
@@ -267,26 +289,6 @@ Look at the times our tile was imaged: 11:29:12 on 3 April and 11:29:33 on 10 Ap
 ## Try it on your own data
 
 Open the products of your own fire in SNAP and bring their metadata together in the same kind of table. If the orbits differ, record it: images from different orbits look at the slope at different angles. If the processing baselines differ, record that too: the numbers in the bands were calculated differently.
-
-## Three questions
-
-1. Why read the metadata if almost everything important is in the product name?
-
-:::{dropdown} Answer
-The name is built from the metadata, and the metadata is the primary source. And it holds things the name does not: the flight direction, the time our tile was imaged, the coordinate reference system, the size and position of the tile.
-:::
-
-2. Why do we call 11:29 the acquisition time, and not 11:21, which is in the name?
-
-:::{dropdown} Answer
-11:21 is the start of the datatake from which the satellite images the whole strip. It imaged our tile eight minutes later, at 11:29; that time is recorded in the tile metadata.
-:::
-
-3. The scene cloud cover on 10 April is 43%. Why is this image still usable?
-
-:::{dropdown} Answer
-This share is calculated over the whole scene of about 110 × 110 km. There were no clouds over our slope – we checked this by eye in true colour and in `SWIR`.
-:::
 
 ## Three exercises
 

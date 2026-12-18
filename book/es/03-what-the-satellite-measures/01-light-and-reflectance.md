@@ -2,6 +2,8 @@
 title: "3.1 Luz, longitud de onda, reflectancia"
 ---
 
+> **Ruta de la investigación.** Etapa 3 de 8: qué mide el satélite. El lugar y el relieve están descritos. Hoy vemos cómo reflejan la luz la hoja, el carbón, el suelo y el agua. En esta física se apoyan tanto el mapa de la zona quemada como la diferencia entre hierba y matorral.
+
 ## Dónde estamos
 
 Hasta ahora hemos trabajado con la forma del terreno: el perímetro de la zona quemada, los parches según el último incendio, las altitudes, la pendiente y la orientación. Entendemos un ráster como una malla de medidas en la que cada celda tiene un número; en el modelo del relieve, ese número es la altitud. En una imagen de satélite las celdas también tienen números, pero ya no son altitudes, sino la fracción de la luz solar que la superficie ha reflejado hacia el satélite. Al principio del libro vimos la zona quemada de Bustantigo en una imagen Sentinel-2: en pantalla, lo quemado sale pardo oscuro y la vegetación viva, verde. ¿Por qué? Para leer las imágenes en lugar de adivinar, necesitamos física. La pregunta de hoy: ¿por qué una hoja, la zona quemada, el suelo y el agua dan al satélite números distintos?
@@ -301,6 +303,26 @@ Y lo principal para todo el libro: todo esto es luz solar reflejada. Estas curva
 
 **Límites del resultado.** Las muestras son de Estados Unidos, no de Asturias: nuestros arbustos, hierbas y suelos darán las mismas formas de curva, pero otros números. Cada superficie es una sola curva de una sola muestra, sin variabilidad entre muestras. Entre el satélite y el suelo está además el aire, que todavía no hemos tenido en cuenta.
 
+## Tres preguntas
+
+1. ¿Por qué vemos la hoja verde, si donde más refleja no es en el `green`, sino en el `NIR`?
+
+   :::{dropdown} Respuesta
+   El ojo solo ve el `visible`, 0,4–0,7 µm. Dentro de él, lo que más refleja la hoja es el `green` (0,18 a 0,555 µm), porque la clorofila absorbe el `blue` y el `red`. Pero en el `NIR` las células de la hoja reflejan 0,85, más que en cualquier color del `visible`. El ojo no ve el `NIR`; el satélite lo mide.
+   :::
+
+2. ¿Por qué de noche Sentinel-2 no ve el suelo y un satélite con una banda en el `TIR` hacia 10 µm sí lo ve?
+
+   :::{dropdown} Respuesta
+   Las bandas de Sentinel-2 están en el `visible`, el `NIR` y el `SWIR`: ahí el satélite mide luz solar reflejada, y de noche no hay nada que reflejar. En el `TIR`, hacia 10 µm, emite el propio suelo (2898 / 288 ≈ 10 µm), de día y de noche.
+   :::
+
+3. ¿Por qué el arbusto en el campo refleja en el `NIR` tres veces menos que la hoja en el laboratorio?
+
+   :::{dropdown} Respuesta
+   En el laboratorio el espectrómetro mide una sola hoja. En el campo, el arbusto entero: las sombras entre las ramas, los tallos, el suelo de debajo. Todo eso refleja menos, y la curva del arbusto es una mezcla. Además, son plantas distintas.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **La fuente.** Las curvas las midió y describió el laboratorio de espectroscopía del USGS, y los métodos están publicados [1]; los datos son abiertos (CC0), y cada archivo tiene su número de registro en la biblioteca.
@@ -362,26 +384,6 @@ Los huecos más anchos de las curvas de campo, hacia 1,4 y 1,9 µm, están donde
 ## Pruébalo con tus datos
 
 La biblioteca del USGS tiene cientos de curvas. Busca en la carpeta `ChapterV_Vegetation` algo más parecido a tu zona —por ejemplo, acículas de pino (`Lodgepole-Pine_LP-Needles`) o un liquen (`Lichen`)— y añádelo en la columna `H` igual que en el paso 3. ¿Tiene la curva borde rojo? ¿Dónde están los valles en los que absorbe el agua? ¿Refleja más en el `NIR` o en el `SWIR`?
-
-## Tres preguntas
-
-1. ¿Por qué vemos la hoja verde, si donde más refleja no es en el `green`, sino en el `NIR`?
-
-   :::{dropdown} Respuesta
-   El ojo solo ve el `visible`, 0,4–0,7 µm. Dentro de él, lo que más refleja la hoja es el `green` (0,18 a 0,555 µm), porque la clorofila absorbe el `blue` y el `red`. Pero en el `NIR` las células de la hoja reflejan 0,85, más que en cualquier color del `visible`. El ojo no ve el `NIR`; el satélite lo mide.
-   :::
-
-2. ¿Por qué de noche Sentinel-2 no ve el suelo y un satélite con una banda en el `TIR` hacia 10 µm sí lo ve?
-
-   :::{dropdown} Respuesta
-   Las bandas de Sentinel-2 están en el `visible`, el `NIR` y el `SWIR`: ahí el satélite mide luz solar reflejada, y de noche no hay nada que reflejar. En el `TIR`, hacia 10 µm, emite el propio suelo (2898 / 288 ≈ 10 µm), de día y de noche.
-   :::
-
-3. ¿Por qué el arbusto en el campo refleja en el `NIR` tres veces menos que la hoja en el laboratorio?
-
-   :::{dropdown} Respuesta
-   En el laboratorio el espectrómetro mide una sola hoja. En el campo, el arbusto entero: las sombras entre las ramas, los tallos, el suelo de debajo. Todo eso refleja menos, y la curva del arbusto es una mezcla. Además, son plantas distintas.
-   :::
 
 ## Tres ejercicios
 

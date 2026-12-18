@@ -2,6 +2,8 @@
 title: "4.5 Los metadatos de la imagen: el Sol y el número en reflectancia"
 ---
 
+> **Ruta de la investigación.** Etapa 4 de 8: imágenes comparables. Los metadatos están leídos. Hoy pasamos del número del fichero a la reflectancia. Todos los índices que vienen después se calculan a partir de la reflectancia.
+
 ## Dónde estamos
 
 Hemos abierto en SNAP las dos imágenes del par y hemos leído en sus metadatos cómo se tomaron. Se pueden comparar: coinciden el nivel, el procesamiento, la órbita y la malla.
@@ -260,6 +262,26 @@ Hemos leído en los metadatos dos cosas en las que nos apoyaremos a partir de ah
 
 **Límites del resultado.** La luz por orientaciones la hemos calculado para una ladera de una sola pendiente, 26°, y para un solo momento: el 10 de abril a las 11:29. La reflectancia está calculada para un píxel y una banda. Qué dice ese píxel de la vegetación todavía no lo sabemos.
 
+## Tres preguntas
+
+1. La altura del Sol es de 52°. ¿Cuánto vale el ángulo cenital?
+
+   :::{dropdown} Respuesta
+   90° − 52° = 38°. La altura se cuenta desde el horizonte, y el ángulo cenital, desde el punto que está sobre nuestra cabeza; juntos suman 90°.
+   :::
+
+2. ¿Por qué en el fichero hay 3367, y no 0,2367?
+
+   :::{dropdown} Respuesta
+   En el fichero, un número entero ocupa 2 bytes, y uno decimal, 4. Por eso la reflectancia se guarda como entero: se multiplica por 10 000 y la escala se desplaza 1000 para que quepan también los valores negativos. La regla inversa está en los metadatos.
+   :::
+
+3. ¿Por qué una ladera norte se ve en la imagen más oscura que una sur, aunque en las dos crezca lo mismo?
+
+   :::{dropdown} Respuesta
+   En el momento de la toma, el Sol estaba al sur. La ladera sur recibía los rayos casi de frente y estaba mejor iluminada; la norte, de refilón. El 10 de abril, una ladera de 26° orientada al sur recibió alrededor del 120 % de la luz del terreno llano, y una orientada al norte, alrededor del 59 %.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **La regla está en dos sitios.** Los metadatos (−1000, ÷ 10 000) y SNAP (× 0,0001 − 0,1) dan, con el número 3367, el mismo resultado: 0,2367.
@@ -312,26 +334,6 @@ Por eso, para la historia de la ladera compararemos imágenes de la misma época
 ## Pruébalo con tus datos
 
 Abran los metadatos del producto de su incendio. Busquen el ángulo del Sol y miren qué laderas de su zona quemada miraban ese día al Sol y cuáles le daban la espalda. Busquen en `Product_Image_Characteristics` la fila `BOA_ADD_OFFSET_VALUES_LIST`. Si no está, la imagen se procesó con una versión antigua, y no hay que restar el desplazamiento.
-
-## Tres preguntas
-
-1. La altura del Sol es de 52°. ¿Cuánto vale el ángulo cenital?
-
-   :::{dropdown} Respuesta
-   90° − 52° = 38°. La altura se cuenta desde el horizonte, y el ángulo cenital, desde el punto que está sobre nuestra cabeza; juntos suman 90°.
-   :::
-
-2. ¿Por qué en el fichero hay 3367, y no 0,2367?
-
-   :::{dropdown} Respuesta
-   En el fichero, un número entero ocupa 2 bytes, y uno decimal, 4. Por eso la reflectancia se guarda como entero: se multiplica por 10 000 y la escala se desplaza 1000 para que quepan también los valores negativos. La regla inversa está en los metadatos.
-   :::
-
-3. ¿Por qué una ladera norte se ve en la imagen más oscura que una sur, aunque en las dos crezca lo mismo?
-
-   :::{dropdown} Respuesta
-   En el momento de la toma, el Sol estaba al sur. La ladera sur recibía los rayos casi de frente y estaba mejor iluminada; la norte, de refilón. El 10 de abril, una ladera de 26° orientada al sur recibió alrededor del 120 % de la luz del terreno llano, y una orientada al norte, alrededor del 59 %.
-   :::
 
 ## Tres ejercicios
 

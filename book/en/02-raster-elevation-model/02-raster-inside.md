@@ -2,6 +2,8 @@
 title: "2.2 Inside the raster"
 ---
 
+> **Research route.** Stage 2 of 8 – the terrain. The sheets of the terrain model are downloaded. Today we read what the raster file says about itself, join the sheets into one layer and cut out a window. We will repeat these three techniques with every image.
+
 ## Where we are
 
 On disk we have four sheets of the MDT02 elevation model – the heights of the ground on our slope with a 2 m grid, from the 2020 laser survey. In the project they lie under the burn scar, each in its own shade of grey, with steps at the joins. We cannot go on working with them like this. Slope and aspect in a cell are calculated from its neighbours, and for cells at the edge of a sheet some of the neighbours are in another file. Terrain statistics under the burn scar also have to be gathered from one layer, while the burn scar lies on four. We need one continuous surface of heights, cut to fit our slope. The question of the lesson: what is inside an elevation model file, and how do we make one working layer out of four sheets?
@@ -188,6 +190,26 @@ For the study this is a ready basis for the terrain. From the window we will cal
 
 The limit of the result: the window covers the burn scar and its surroundings, but not the whole future study area. We will define that later, and if necessary enlarge the window in the same way.
 
+## Three questions
+
+1. Why do we join the sheets with a virtual raster rather than saving one large file?
+
+   :::{dropdown} Answer
+   A virtual raster is a table of contents: it gives one surface without a copy of the data, weighs kilobytes and is read by the tools as one raster. A large file would repeat the same heights once more – more than half a gigabyte uncompressed.
+   :::
+
+2. Why do the edges of the window coincide with cell borders?
+
+   :::{dropdown} Answer
+   A cell cannot be cut in half. If an edge of the window lies inside a cell, the program expands the window to the cell's border, and the window size is not what was intended. With the edges on cell borders the window is exactly 2,500 × 3,000 cells, and every cell of the window is the same cell as in the sheet, without recalculation.
+   :::
+
+3. Why did we not transform the terrain into the project's system, `EPSG:32629`?
+
+   :::{dropdown} Answer
+   Both systems are UTM, zone 29, in metres; the difference between the ETRS89 and WGS 84 datums today is of the order of a metre, less than one cell, and QGIS aligns the layers itself. Reprojecting would recalculate the grid: each height would be derived from its neighbours, and the terrain would shift and smooth slightly.
+   :::
+
 ## Why we can trust it
 
 - **The metadata are checked with arithmetic.** The origin, the cell size and the number of cells give the same corners as recorded in `Extent` – for the sheet, for the virtual raster and for the window.
@@ -244,26 +266,6 @@ The sheet's metadata contain the line `AREA_OR_POINT=Point`. It is a small but h
 ## Try it on your own data
 
 Open the metadata of your own sheet and check it with arithmetic: the origin plus the number of cells times the cell size should give the opposite corner. Find a point in the overlap strip between two of your sheets and compare the heights. Build a virtual raster and cut a window around your site with its edges on cell borders.
-
-## Three questions
-
-1. Why do we join the sheets with a virtual raster rather than saving one large file?
-
-   :::{dropdown} Answer
-   A virtual raster is a table of contents: it gives one surface without a copy of the data, weighs kilobytes and is read by the tools as one raster. A large file would repeat the same heights once more – more than half a gigabyte uncompressed.
-   :::
-
-2. Why do the edges of the window coincide with cell borders?
-
-   :::{dropdown} Answer
-   A cell cannot be cut in half. If an edge of the window lies inside a cell, the program expands the window to the cell's border, and the window size is not what was intended. With the edges on cell borders the window is exactly 2,500 × 3,000 cells, and every cell of the window is the same cell as in the sheet, without recalculation.
-   :::
-
-3. Why did we not transform the terrain into the project's system, `EPSG:32629`?
-
-   :::{dropdown} Answer
-   Both systems are UTM, zone 29, in metres; the difference between the ETRS89 and WGS 84 datums today is of the order of a metre, less than one cell, and QGIS aligns the layers itself. Reprojecting would recalculate the grid: each height would be derived from its neighbours, and the terrain would shift and smooth slightly.
-   :::
 
 ## Three exercises
 

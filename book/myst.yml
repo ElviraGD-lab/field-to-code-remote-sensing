@@ -34,6 +34,7 @@ project:
         - file: es/00-our-study.md
         - file: es/00-how-to-work.md
         - file: es/00-project-specification.md
+        - file: es/00-research-route.md
         - title: "1. El incendio y la pregunta"
           children:
             - file: es/01-fire-and-question/01-workplace.md
@@ -68,6 +69,7 @@ project:
         - file: en/00-our-study.md
         - file: en/00-how-to-work.md
         - file: en/00-project-specification.md
+        - file: en/00-research-route.md
         - title: "1. The fire and the question"
           children:
             - file: en/01-fire-and-question/01-workplace.md
@@ -102,6 +104,7 @@ project:
         - file: ru/00-our-study.md
         - file: ru/00-how-to-work.md
         - file: ru/00-project-specification.md
+        - file: ru/00-research-route.md
         - title: "1. Пожар и вопрос"
           children:
             - file: ru/01-fire-and-question/01-workplace.md

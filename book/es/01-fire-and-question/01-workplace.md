@@ -2,6 +2,8 @@
 title: "1.1 El puesto de trabajo"
 ---
 
+> **Ruta de la investigación.** Etapa 1 de 8: el lugar y la pregunta. De momento solo tenemos la pregunta y el plan. Hoy preparamos el lugar de trabajo: el proyecto, el sistema de coordenadas y el orden de los ficheros. Sobre él se apoya todo el trabajo: sin coordenadas en metros no se puede medir ni la zona quemada ni una parcela.
+
 ## Dónde estamos
 
 Tenemos una pregunta (qué hacen los incendios recurrentes con la ladera de Bustantigo) y una especificación técnica: qué datos vamos a usar y por qué camino vamos a ir. Pero todavía no tenemos nada con qué trabajar: ni programa, ni carpetas, ni proyecto. Por ahí empezamos. La pregunta de la lección: ¿dónde y en qué coordenadas trabajar para que los metros sean metros y, después de un mes de trabajo, todo se pueda seguir encontrando y comprobando?
@@ -213,6 +215,26 @@ Tenemos un puesto de trabajo en el que se puede llevar la investigación durante
 
 El límite de este paso: hemos elegido el sistema de coordenadas de trabajo, pero los datos llegarán en sistemas distintos: en grados, en el huso 30, en el huso 29. Cada vez que abramos una capa nueva, comprobaremos en qué sistema está.
 
+## Tres preguntas
+
+1. ¿Por qué hemos elegido para el proyecto el sistema de coordenadas de las imágenes y no el sistema oficial en el que publican sus mapas los servicios de Asturias?
+
+   :::{dropdown} Respuesta
+   Una imagen es una malla de píxeles. Si el proyecto está en otro sistema, QGIS recalcula la malla al vuelo y los píxeles de la pantalla dejan de coincidir con los píxeles del fichero. Las capas vectoriales se recalculan sin pérdidas, así que son ellas las que adaptamos a las imágenes. Además, el sistema oficial de Asturias es el huso 30, y nuestra ladera está en el huso 29.
+   :::
+
+2. ¿Por qué no se puede medir una superficie en el sistema «latitud y longitud en grados»?
+
+   :::{dropdown} Respuesta
+   Un grado no tiene una longitud constante: el grado de longitud se acorta hacia los polos. Una superficie en «grados cuadrados» no se pasa a hectáreas con un solo factor. Hace falta un sistema en metros o un cálculo sobre el elipsoide.
+   :::
+
+3. ¿Para qué separarlo todo en `data/` y `work/`?
+
+   :::{dropdown} Respuesta
+   En `data/`, solo lo descargado, sin cambios; en `work/`, todo lo que hemos calculado nosotros. Así `work/` se puede borrar y obtener de nuevo a partir de los datos de partida. Si eso sale, el trabajo es reproducible, y cualquiera puede comprobarlo.
+   :::
+
 ## Por qué podemos fiarnos
 
 El número de huso lo hemos obtenido por dos caminos independientes: con la fórmula a partir de la longitud, 29, y con el nombre del cuadrado de imágenes Sentinel-2 `T29TPJ`, cuyas dos primeras cifras son el número de huso [4], también 29. El número `EPSG:32629` está tomado del registro internacional [1]. El punto en metros ha caído en el mapa donde el mapa base muestra las montañas del occidente de Asturias y nombres conocidos: el sistema está bien fijado.
@@ -260,26 +282,6 @@ El límite entre husos UTM pasa justo por Asturias. El huso 29 termina en el mer
 Coge el lugar de tu incendio y calcula el huso con la fórmula del paso 5. Para el hemisferio norte el código es `32600 + zone`; para el sur, `32700 + zone`. Compruébalo con el nombre del cuadrado de imágenes Sentinel-2 de tu zona: las dos primeras cifras después de la letra `T` son el número de huso. Si tu área cae en el límite entre dos husos, elige el huso en el que está la mayor parte y anota esa decisión en el diario.
 
 Las carpetas y la regla de nombres, cógelas tal cual: no dependen del lugar.
-
-## Tres preguntas
-
-1. ¿Por qué hemos elegido para el proyecto el sistema de coordenadas de las imágenes y no el sistema oficial en el que publican sus mapas los servicios de Asturias?
-
-   :::{dropdown} Respuesta
-   Una imagen es una malla de píxeles. Si el proyecto está en otro sistema, QGIS recalcula la malla al vuelo y los píxeles de la pantalla dejan de coincidir con los píxeles del fichero. Las capas vectoriales se recalculan sin pérdidas, así que son ellas las que adaptamos a las imágenes. Además, el sistema oficial de Asturias es el huso 30, y nuestra ladera está en el huso 29.
-   :::
-
-2. ¿Por qué no se puede medir una superficie en el sistema «latitud y longitud en grados»?
-
-   :::{dropdown} Respuesta
-   Un grado no tiene una longitud constante: el grado de longitud se acorta hacia los polos. Una superficie en «grados cuadrados» no se pasa a hectáreas con un solo factor. Hace falta un sistema en metros o un cálculo sobre el elipsoide.
-   :::
-
-3. ¿Para qué separarlo todo en `data/` y `work/`?
-
-   :::{dropdown} Respuesta
-   En `data/`, solo lo descargado, sin cambios; en `work/`, todo lo que hemos calculado nosotros. Así `work/` se puede borrar y obtener de nuevo a partir de los datos de partida. Si eso sale, el trabajo es reproducible, y cualquiera puede comprobarlo.
-   :::
 
 ## Tres ejercicios
 

@@ -2,6 +2,8 @@
 title: "1.3 Whose land is it"
 ---
 
+> **Research route.** Stage 1 of 8 – the place and the question. We have the project and the outline of the fire. Today we find out whose land burnt and split the burn scar between Allande and Tineo. Inside these two municipalities we will look for the fire history.
+
 ## Where we are
 
 We have a QGIS project in the coordinate reference system EPSG:32629 and the outline of the burn scar of 6 April 2026 from EFFIS, `work/effis_294223.gpkg`. We measured its area ourselves: 700.18 ha on the ellipsoid. In the EFFIS record the fire has one municipality, Allande. But the fire burnt along the boundary between two municipalities, and according to the project specification the whole study is carried out inside these two municipalities, Allande and Tineo. Before we build anything more on this land, we need to know where it ends and where the boundary between them runs. The question of the lesson: what part of the burn scar lies in Allande and what part in Tineo – and how much does this answer depend on how accurately the boundary is drawn?
@@ -277,6 +279,26 @@ We save the project: menu `Project` → `Save` (macOS – `Cmd+S`, Windows and L
 
 **For the study.** The `concejos` layer is now the outer frame of the study area. We will look for places to compare only inside Allande and Tineo, and for every patch of burn scar we will know which concejo it is in – by the INE code, not by name.
 
+## Three questions
+
+1. Why did we not trust the `COMMUNE` field in the EFFIS record?
+
+   :::{dropdown} Answer
+   The field can hold only one name, but a burn scar can lie in several municipalities. This is a claim that has to be checked against an independent official source. We checked it against the IDEAS boundaries: there are two concejos, Allande and Tineo, and more than two fifths of the burn scar is in Tineo.
+   :::
+
+2. Why did we cut the burn scar with `Intersection` and not with `Clip`?
+
+   :::{dropdown} Answer
+   `Clip` would also cut the burn scar along the boundaries, but the pieces would keep only the attributes of the burn scar, and we would not know which piece is in which concejo. `Intersection` gives each piece the attributes of both layers: the burn scar number and the concejo code and name.
+   :::
+
+3. Why did we measure the length of the boundary inside the burn scar when the areas had already been calculated?
+
+   :::{dropdown} Answer
+   To find out how much the answer depends on the accuracy of the boundary itself. The line is drawn to an accuracy of metres and could have been disputed. A length of 4.34 km means that a metre of shift moves 0.43 ha, and 10 m moves 0.6% of the burn scar. The answer is robust, and now we know this rather than assume it.
+   :::
+
 ## Why we can trust it
 
 - **Data.** The boundaries come from the official layer of the government of Asturias. Our dated copy is in `data/`, unchanged; all 78 concejos arrived.
@@ -336,26 +358,6 @@ The boundary we used today to cut the burn scar is not just a line on a map. Fro
 ## Try it on your own data
 
 Take your own outline – a burn scar, a plot, a forest compartment – and the municipal boundaries of your region. In Spain every region has its own spatial data infrastructure with WFS services; the National Geographic Institute has the boundaries for the whole country. Intersect the outline with the boundaries, calculate the areas of the pieces on the ellipsoid and check that their sum equals the area of the whole. Then measure the length of the boundary inside the outline from the perimeters and calculate how many hectares a 10 m shift of the boundary moves.
-
-## Three questions
-
-1. Why did we not trust the `COMMUNE` field in the EFFIS record?
-
-   :::{dropdown} Answer
-   The field can hold only one name, but a burn scar can lie in several municipalities. This is a claim that has to be checked against an independent official source. We checked it against the IDEAS boundaries: there are two concejos, Allande and Tineo, and more than two fifths of the burn scar is in Tineo.
-   :::
-
-2. Why did we cut the burn scar with `Intersection` and not with `Clip`?
-
-   :::{dropdown} Answer
-   `Clip` would also cut the burn scar along the boundaries, but the pieces would keep only the attributes of the burn scar, and we would not know which piece is in which concejo. `Intersection` gives each piece the attributes of both layers: the burn scar number and the concejo code and name.
-   :::
-
-3. Why did we measure the length of the boundary inside the burn scar when the areas had already been calculated?
-
-   :::{dropdown} Answer
-   To find out how much the answer depends on the accuracy of the boundary itself. The line is drawn to an accuracy of metres and could have been disputed. A length of 4.34 km means that a metre of shift moves 0.43 ha, and 10 m moves 0.6% of the burn scar. The answer is robust, and now we know this rather than assume it.
-   :::
 
 ## Three exercises
 

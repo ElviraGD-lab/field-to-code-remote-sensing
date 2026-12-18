@@ -2,6 +2,8 @@
 title: "4.2 El color en la pantalla"
 ---
 
+> **Ruta de la investigación.** Etapa 4 de 8: imágenes comparables. La pareja de imágenes está elegida. Hoy aprendemos a ver la zona quemada a ojo con distintas combinaciones de bandas. El ojo hará falta para la comprobación: la verdad para el mapa de la zona quemada la etiquetaremos nosotros sobre las imágenes.
+
 ## Dónde estamos
 
 Tenemos un par de imágenes para el mapa de la zona quemada: el 3 y el 10 de abril de 2026. De momento es provisional. La regla 4 pide mirar la zona de interés a ojo dos veces: en color natural y en el `SWIR`. La primera mirada ya la hicimos; la segunda la dejamos para más adelante. Y no por casualidad: antes de mirar en el `SWIR`, hay que entender qué vamos a ver ahí. Una imagen L2A guarda la ladera en doce bandas, y la pantalla solo tiene tres colores. Alguien decide qué banda se muestra con qué color, y de esa decisión depende que veamos la zona quemada o que se nos pase. La pregunta de hoy: ¿cómo se convierten las bandas de una imagen en los colores de la pantalla, y cómo se distingue por el color una zona quemada de una sombra o de una nube?
@@ -197,6 +199,26 @@ Lo más útil para el trabajo que viene es la forma de distinguir la zona quemad
 
 **Límites del resultado.** Los números son medias de rectángulos puestos a ojo; otro rectángulo dará números algo distintos. La sombra la hemos medido en dos sitios, sobre la zona quemada y sobre la ladera; la sombra sobre la zona quemada movió bastante la relación entre las bandas, y la de la ladera, casi nada. Y el color en pantalla depende del realce de la capa: no se puede medir sobre la imagen, solo con `Spectral Explorer`.
 
+## Tres preguntas
+
+1. ¿Qué es una composición de bandas, y por qué el satélite puede tener muchas bandas mientras la pantalla tiene solo tres colores?
+
+   :::{dropdown} Respuesta
+   La pantalla hace el color con tres luces: roja, verde y azul. Una composición es la elección de tres bandas de la imagen para esas tres luces. Un producto L2A tiene doce bandas, así que hay muchos tríos posibles, y cada uno enseña algo distinto.
+   :::
+
+2. ¿Por qué en la capa `SWIR` la zona quemada se ve pardo rojiza y la ladera viva, verde?
+
+   :::{dropdown} Respuesta
+   En la luz roja está el `SWIR` (B12), y en la verde, el `NIR` (B8A). En la zona quemada, la reflectancia en el `SWIR` es mayor que en el `NIR` (en nuestro caso, 0,139 y 0,067), así que brilla la roja. En la ladera viva es al revés (0,141 y 0,341), y brilla la verde.
+   :::
+
+3. La sombra de una nube y la zona quemada son oscuras las dos. ¿Cómo se distinguen por el color, y por qué funciona este método?
+
+   :::{dropdown} Respuesta
+   La sombra quita luz en todas las bandas, pero no cambia la proporción principal: en la ladera verde, el `NIR` sigue siendo mayor que el `SWIR`, y la sombra se ve verde oscura; en la zona quemada, el `SWIR` sigue siendo mayor que el `NIR`, y la sombra se ve parda oscura. La zona quemada, en cambio, cambia ella misma la proporción: el `SWIR` pasa a ser mayor que el `NIR`, y en `SWIR` se ve pardo rojiza. La segunda comprobación: la nube al lado, del lado del Sol.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Las bandas y la regla de la capa salen del propio programa.** El rótulo de la capa `SWIR` en la lista es `Based on bands B12, B8A, B4`; en su regla, que se abre con el icono `</>`, están las mismas bandas y un realce de 0 a 0,4. Nuestra propia composición, con esas mismas bandas, dio la misma imagen.
@@ -247,26 +269,6 @@ La sombra de una nube no apaga la ladera del todo: la ilumina el cielo. Pero el 
 ## Pruébalo con tus datos
 
 Abran su incendio en la primera imagen despejada después del fuego. Mírenlo en `True color`, `False color` y `SWIR`. ¿En qué capa se ve la zona quemada con más nitidez? Busquen en cualquier imagen nublada de fechas cercanas la sombra de una nube —sobre la ladera y, con suerte, sobre la zona quemada— y pongan un rectángulo en ella. Tomen el mismo sitio un día despejado. ¿Se queda `B12` / `B8A` del mismo lado de 1?
-
-## Tres preguntas
-
-1. ¿Qué es una composición de bandas, y por qué el satélite puede tener muchas bandas mientras la pantalla tiene solo tres colores?
-
-   :::{dropdown} Respuesta
-   La pantalla hace el color con tres luces: roja, verde y azul. Una composición es la elección de tres bandas de la imagen para esas tres luces. Un producto L2A tiene doce bandas, así que hay muchos tríos posibles, y cada uno enseña algo distinto.
-   :::
-
-2. ¿Por qué en la capa `SWIR` la zona quemada se ve pardo rojiza y la ladera viva, verde?
-
-   :::{dropdown} Respuesta
-   En la luz roja está el `SWIR` (B12), y en la verde, el `NIR` (B8A). En la zona quemada, la reflectancia en el `SWIR` es mayor que en el `NIR` (en nuestro caso, 0,139 y 0,067), así que brilla la roja. En la ladera viva es al revés (0,141 y 0,341), y brilla la verde.
-   :::
-
-3. La sombra de una nube y la zona quemada son oscuras las dos. ¿Cómo se distinguen por el color, y por qué funciona este método?
-
-   :::{dropdown} Respuesta
-   La sombra quita luz en todas las bandas, pero no cambia la proporción principal: en la ladera verde, el `NIR` sigue siendo mayor que el `SWIR`, y la sombra se ve verde oscura; en la zona quemada, el `SWIR` sigue siendo mayor que el `NIR`, y la sombra se ve parda oscura. La zona quemada, en cambio, cambia ella misma la proporción: el `SWIR` pasa a ser mayor que el `NIR`, y en `SWIR` se ve pardo rojiza. La segunda comprobación: la nube al lado, del lado del Sol.
-   :::
 
 ## Tres ejercicios
 

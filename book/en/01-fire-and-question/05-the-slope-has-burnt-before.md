@@ -2,6 +2,8 @@
 title: "1.5 The slope has burnt before"
 ---
 
+> **Research route.** Stage 1 of 8 – the place and the question. We know where the burn scar is, whose land it is and what grew on it. Today we collect the earlier fires of the slope from a ready-made database. This is a draft history: later we will tune and check our own fire calendar against it.
+
 ## Where we are
 
 We have the burn scar of 6 April 2026, `work/effis_294223.gpkg`, 700.18 ha. We know which concejos it is in and what grew on the slope before the series of fires, according to the official forest map. When we selected our burn scar in the EFFIS database, we saw outlines of past fires lying on top of it: the 2017 fire covered almost half of it. Today we deal with them. The question of the lesson: which fires have already passed over the slope, and when did each place in the 2026 burn scar last burn – and how much can we learn about this from the data we already have?
@@ -272,6 +274,26 @@ In place of `<date>` and `<today's date>` we put our own dates. We save the proj
 
 So we will build the groups of places to compare from our own fire history – since 2000, with one method, from Landsat images – and EFFIS will serve as a check on it. The rules by which we will answer the study's questions were written down in the project specification before any calculation; today's map does not change them. What it gives is something else: confidence that the slope has places with different histories, and the chain logic we will need for the real fire history.
 
+## Three questions
+
+1. Why do the rounds of the chain go from newer fires to older ones?
+
+   :::{dropdown} Answer
+   We are looking for the last fire. If the newer fires are cut out first, each place falls into the class of the newest fire it had, and only what had no newer fires goes into the remainder. If we start with the older ones, a place that burnt in 2017 and again in 2022 would wrongly end up in the 2017 class.
+   :::
+
+2. What does the class `no_fire_since_2016` mean, and what does it not mean?
+
+   :::{dropdown} Answer
+   It means that the downloaded EFFIS database has no fires that reached this place. It does not mean that it did not burn here: the database starts in 2016, and EFFIS may miss small fires, under about 30 ha.
+   :::
+
+3. Why can the EFFIS last-fire classes not be used as the groups to compare in the study?
+
+   :::{dropdown} Answer
+   They are valid only from 2016, the outlines were drawn with a 250 m pixel, small fires may have been missed, and since 2018 the system itself has become sharper-sighted – fires from different years were mapped with different "eyes". The groups to compare must be built from a history assembled with one method over all the years. We will build such a history ourselves from Landsat images.
+   :::
+
 ## Why we can trust it
 
 - **Data.** The outlines come from the official EFFIS database; our dated copy is in `data/`, unchanged. We checked for ourselves, from the table, which year it starts in.
@@ -329,26 +351,6 @@ We look at the months in the table of fires: April, October, January, March – 
 ## Try it on your own data
 
 Take your own burn scar from EFFIS and use selection by location to find all the fires that touched it. Sort them by `FIREDATE` from newest to oldest and divide your burn scar into last-fire classes with the same chain: as many rounds as there are periods. Check by the sum, and do not forget to name the limit: the downloadable database starts in 2016.
-
-## Three questions
-
-1. Why do the rounds of the chain go from newer fires to older ones?
-
-   :::{dropdown} Answer
-   We are looking for the last fire. If the newer fires are cut out first, each place falls into the class of the newest fire it had, and only what had no newer fires goes into the remainder. If we start with the older ones, a place that burnt in 2017 and again in 2022 would wrongly end up in the 2017 class.
-   :::
-
-2. What does the class `no_fire_since_2016` mean, and what does it not mean?
-
-   :::{dropdown} Answer
-   It means that the downloaded EFFIS database has no fires that reached this place. It does not mean that it did not burn here: the database starts in 2016, and EFFIS may miss small fires, under about 30 ha.
-   :::
-
-3. Why can the EFFIS last-fire classes not be used as the groups to compare in the study?
-
-   :::{dropdown} Answer
-   They are valid only from 2016, the outlines were drawn with a 250 m pixel, small fires may have been missed, and since 2018 the system itself has become sharper-sighted – fires from different years were mapped with different "eyes". The groups to compare must be built from a history assembled with one method over all the years. We will build such a history ourselves from Landsat images.
-   :::
 
 ## Three exercises
 

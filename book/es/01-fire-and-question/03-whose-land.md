@@ -2,6 +2,8 @@
 title: "1.3 De quién es esta tierra"
 ---
 
+> **Ruta de la investigación.** Etapa 1 de 8: el lugar y la pregunta. Tenemos el proyecto y el contorno del incendio. Hoy averiguamos de quién es la tierra quemada y la repartimos entre Allande y Tineo. Dentro de esos dos municipios buscaremos la historia de incendios.
+
 ## Dónde estamos
 
 Tenemos un proyecto de QGIS en el sistema de coordenadas EPSG:32629 y el perímetro de la zona quemada del 6 de abril de 2026 de EFFIS, `work/effis_294223.gpkg`. Su superficie la hemos medido nosotros: 700,18 ha sobre el elipsoide. En el registro de EFFIS el incendio tiene un solo municipio, Allande. Pero el incendio recorrió el límite entre dos municipios, y según la especificación técnica toda la investigación se hace dentro de esos dos municipios, Allande y Tineo. Antes de seguir construyendo nada sobre esta tierra, hay que saber dónde termina y por dónde pasa el límite entre ellos. La pregunta de la lección: ¿qué parte de la zona quemada está en Allande y qué parte en Tineo, y cuánto depende esta respuesta de que el límite esté bien dibujado?
@@ -277,6 +279,26 @@ Guardamos el proyecto: menú `Project` → `Save` (macOS, `Cmd+S`; Windows y Lin
 
 **Para la investigación.** La capa `concejos` es ahora el marco exterior del área de estudio. Los sitios para comparar los buscaremos solo dentro de Allande y Tineo, y de cada parche quemado sabremos en qué concejo está, por el código INE, no por el nombre.
 
+## Tres preguntas
+
+1. ¿Por qué no nos fiamos del campo `COMMUNE` del registro de EFFIS?
+
+   :::{dropdown} Respuesta
+   En el campo solo cabe un nombre, y una zona quemada puede estar en varios municipios. Es una afirmación que hay que comprobar con una fuente oficial independiente. La comprobamos con los límites de IDEAS: los concejos son dos, Allande y Tineo, y en Tineo están más de dos quintos de la zona quemada.
+   :::
+
+2. ¿Por qué hemos cortado la zona quemada con la herramienta `Intersection` y no con `Clip`?
+
+   :::{dropdown} Respuesta
+   `Clip` también habría cortado la zona quemada por los límites, pero los trozos habrían conservado solo los atributos de la zona quemada, y no sabríamos qué trozo está en qué concejo. `Intersection` da a cada trozo los atributos de las dos capas: el número de la zona quemada y el código y el nombre del concejo.
+   :::
+
+3. ¿Para qué hemos medido la longitud del límite dentro de la zona quemada, si las superficies ya estaban calculadas?
+
+   :::{dropdown} Respuesta
+   Para saber cuánto depende la respuesta de la precisión del propio límite. La línea está dibujada con una precisión de metros y podría estar en disputa. Una longitud de 4,34 km significa que un metro de desplazamiento pasa 0,43 ha de un lado a otro, y 10 m, el 0,6 % de la zona quemada. La respuesta es estable, y ahora lo sabemos, no lo suponemos.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Los datos.** Los límites vienen de la capa oficial del Gobierno de Asturias. La copia con fecha está en nuestra carpeta `data/` sin cambios; han llegado los 78 concejos.
@@ -336,26 +358,6 @@ El límite con el que hoy hemos cortado la zona quemada no es solo una línea en
 ## Pruébalo con tus datos
 
 Coge tu propio perímetro (una zona quemada, una parcela, un cuartel forestal) y los límites municipales de tu región. En España, cada comunidad autónoma tiene su infraestructura de datos con servicios WFS; los límites de todo el país los tiene el Instituto Geográfico Nacional. Interseca el perímetro con los límites, calcula las superficies de los trozos sobre el elipsoide y comprueba que su suma es igual a la superficie del total. Después mide, con los perímetros, la longitud del límite dentro del perímetro y calcula cuántas hectáreas pasa de un lado a otro un desplazamiento del límite de 10 m.
-
-## Tres preguntas
-
-1. ¿Por qué no nos fiamos del campo `COMMUNE` del registro de EFFIS?
-
-   :::{dropdown} Respuesta
-   En el campo solo cabe un nombre, y una zona quemada puede estar en varios municipios. Es una afirmación que hay que comprobar con una fuente oficial independiente. La comprobamos con los límites de IDEAS: los concejos son dos, Allande y Tineo, y en Tineo están más de dos quintos de la zona quemada.
-   :::
-
-2. ¿Por qué hemos cortado la zona quemada con la herramienta `Intersection` y no con `Clip`?
-
-   :::{dropdown} Respuesta
-   `Clip` también habría cortado la zona quemada por los límites, pero los trozos habrían conservado solo los atributos de la zona quemada, y no sabríamos qué trozo está en qué concejo. `Intersection` da a cada trozo los atributos de las dos capas: el número de la zona quemada y el código y el nombre del concejo.
-   :::
-
-3. ¿Para qué hemos medido la longitud del límite dentro de la zona quemada, si las superficies ya estaban calculadas?
-
-   :::{dropdown} Respuesta
-   Para saber cuánto depende la respuesta de la precisión del propio límite. La línea está dibujada con una precisión de metros y podría estar en disputa. Una longitud de 4,34 km significa que un metro de desplazamiento pasa 0,43 ha de un lado a otro, y 10 m, el 0,6 % de la zona quemada. La respuesta es estable, y ahora lo sabemos, no lo suponemos.
-   :::
 
 ## Tres ejercicios
 

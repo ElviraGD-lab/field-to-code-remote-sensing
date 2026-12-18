@@ -2,6 +2,8 @@
 title: "2.1 El ráster y el modelo del relieve"
 ---
 
+> **Ruta de la investigación.** Etapa 2 de 8: el relieve. El lugar y la pregunta están descritos. Hoy conocemos el ráster con el modelo del relieve y descargamos sus hojas. Todas las imágenes que vienen después también son rásteres, y el relieve hace falta para comparar laderas iguales.
+
 ## Dónde estamos
 
 Hasta ahora solo hemos trabajado con perímetros: la zona quemada del 6 de abril de 2026, de 700,18 ha, los límites de los concejos, las teselas del mapa forestal, los perímetros de los incendios anteriores de EFFIS. Un perímetro dice dónde está cada cosa, pero no dice nada del propio terreno: a qué altitud está, cuánta pendiente tiene y hacia dónde mira. Y sin eso la investigación no puede seguir. En el plan que escribimos y registramos antes de los cálculos, los sitios de la ladera solo se comparan dentro de las mismas clases de orientación y de pendiente, y la altitud y la iluminación de la ladera se anotan en cada punto de la muestra. Todos esos números se calculan a partir de las altitudes del terreno. Las altitudes no llegan como un perímetro, sino como una malla de números: un ráster. La pregunta de la lección: ¿qué es un ráster y qué modelo del relieve necesita nuestra ladera?
@@ -246,6 +248,26 @@ Para la investigación, esta es la base del relieve. Con estas altitudes calcula
 
 El resultado tiene un límite, y lo tenemos presente: el modelo muestra el terreno de 2020, y bajo el matorral denso es menos fiable.
 
+## Tres preguntas
+
+1. ¿Por qué, para la pendiente de la ladera, necesitamos un modelo del terreno y no un modelo de superficies como el Copernicus DEM?
+
+   :::{dropdown} Respuesta
+   En un modelo de superficies está el límite superior de todo lo que hay sobre el suelo: en un bosque, las copas; en un pueblo, los tejados. La pendiente calculada con él es la del dosel, y depende de la altura de los árboles. Necesitamos la ladera por la que corre el agua y sobre la que cae la luz: el suelo, es decir, un MDT.
+   :::
+
+2. ¿Por qué cogemos la variante `ETRS89-HU29` y no `WGS84`, si las altitudes son las mismas?
+
+   :::{dropdown} Respuesta
+   La pendiente es la diferencia de altitud dividida entre la distancia horizontal. En `ETRS89-HU29`, tanto la altitud como la distancia están en metros, y la división da la inclinación correcta. En `WGS84`, la distancia entre celdas está en grados, y metros divididos entre grados no tienen sentido.
+   :::
+
+3. ¿Por qué hemos buscado las hojas con el perímetro de la zona quemada y no con un solo punto de su centro?
+
+   :::{dropdown} Respuesta
+   La zona quemada está en la junta de cuatro hojas. Un punto siempre cae en una sola hoja, y las otras tres no las habríamos encontrado: parte de la zona quemada se habría quedado sin altitudes. El perímetro toca las cuatro hojas, y el catálogo devuelve las cuatro.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Los datos.** El modelo del relieve es un producto oficial del Instituto Geográfico Nacional, hecho con escaneo láser y con licencia abierta. En `data/` está lo que hemos descargado, sin cambios.
@@ -255,7 +277,7 @@ El resultado tiene un límite, y lo tenemos presente: el modelo muestra el terre
 
 ## Dato curioso
 
-El láser sobrevoló nuestra ladera en 2020: después de los incendios de 2017 y antes de los de 2022–2023. La nube de puntos de ese escaneo no guarda solo el suelo: los puntos reflejados en los matorrales están guardados en clases de vegetación aparte [2]. Es decir, con el mismo escaneo se puede saber qué altura tenía el matorral de la ladera en 2020. Esta posibilidad la usaremos cuando comprobemos nuestro etiquetado de las parcelas en las fotografías aéreas.
+El láser sobrevoló nuestra ladera en 2020: después de los incendios de 2017 y antes de los de 2022–2023. La nube de puntos de ese escaneo no guarda solo el suelo: los puntos reflejados en los matorrales están guardados en clases de vegetación aparte [2]. Es decir, con el mismo escaneo se puede saber qué altura tenía el matorral de la ladera en 2020. Esta posibilidad la usaremos cuando comprobemos nuestro etiquetado de las parcelas en las fotografías aéreas: tomaremos el mapa ya hecho de altura de la vegetación, elaborado con esos puntos.
 
 ## Trucos de programador
 
@@ -307,26 +329,6 @@ El láser sobrevoló nuestra ladera en 2020: después de los incendios de 2017 y
 En España: guarda tu perímetro en GeoJSON en `EPSG:4326`, cárgalo con `Cargar fichero` y elige `MDT02 - 2ª cobertura`. Coge la variante de tu huso UTM: en el oeste de Asturias, el 29; en el este, el 30. Compara el tamaño de cada fichero con el catálogo.
 
 Fuera de España, el modelo del relieve lo da el servicio cartográfico nacional. Si no lo hay, existe el modelo mundial abierto Copernicus DEM, con un paso de 30 m [4]. Pero recuerda: es un modelo de superficies, y en un bosque mide las copas de los árboles, no el suelo.
-
-## Tres preguntas
-
-1. ¿Por qué, para la pendiente de la ladera, necesitamos un modelo del terreno y no un modelo de superficies como el Copernicus DEM?
-
-   :::{dropdown} Respuesta
-   En un modelo de superficies está el límite superior de todo lo que hay sobre el suelo: en un bosque, las copas; en un pueblo, los tejados. La pendiente calculada con él es la del dosel, y depende de la altura de los árboles. Necesitamos la ladera por la que corre el agua y sobre la que cae la luz: el suelo, es decir, un MDT.
-   :::
-
-2. ¿Por qué cogemos la variante `ETRS89-HU29` y no `WGS84`, si las altitudes son las mismas?
-
-   :::{dropdown} Respuesta
-   La pendiente es la diferencia de altitud dividida entre la distancia horizontal. En `ETRS89-HU29`, tanto la altitud como la distancia están en metros, y la división da la inclinación correcta. En `WGS84`, la distancia entre celdas está en grados, y metros divididos entre grados no tienen sentido.
-   :::
-
-3. ¿Por qué hemos buscado las hojas con el perímetro de la zona quemada y no con un solo punto de su centro?
-
-   :::{dropdown} Respuesta
-   La zona quemada está en la junta de cuatro hojas. Un punto siempre cae en una sola hoja, y las otras tres no las habríamos encontrado: parte de la zona quemada se habría quedado sin altitudes. El perímetro toca las cuatro hojas, y el catálogo devuelve las cuatro.
-   :::
 
 ## Tres ejercicios
 

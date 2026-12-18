@@ -2,6 +2,8 @@
 title: "4.5 Image metadata: the sun and the number as reflectance"
 ---
 
+> **Research route.** Stage 4 of 8 – comparable images. The metadata are read. Today we turn the number in the file into reflectance. All the indices that follow are calculated from reflectance.
+
 ## Where we are
 
 We have opened both images of the pair in SNAP and read in their metadata how they were taken. They can be compared: the level, the processing, the orbit and the grid all match.
@@ -260,6 +262,26 @@ We read two things in the metadata that we will rely on from now on.
 
 **The limits of the result.** We calculated the light on each side for a slope of one steepness, 26°, and for one moment – 10 April at 11:29. The reflectance was calculated for one pixel in one band. What this pixel tells us about the vegetation, we do not know yet.
 
+## Three questions
+
+1. The sun height is 52°. What is the zenith angle?
+
+   :::{dropdown} Answer
+   90° − 52° = 38°. The height is measured from the horizon, the zenith angle from the point overhead; together they make 90°.
+   :::
+
+2. Why does the file hold 3367 and not 0.2367?
+
+   :::{dropdown} Answer
+   A whole number takes 2 bytes in the file, a fraction 4. So reflectance is stored as a whole number: multiplied by 10,000 and shifted by 1000 on the scale, so that negative values fit too. The reverse rule is in the metadata.
+   :::
+
+3. Why is a north-facing slope darker in the image than a south-facing one, even if the same thing grows on both?
+
+   :::{dropdown} Answer
+   At the moment of acquisition the sun stood in the south. The south-facing slope took the rays almost head-on and was better lit; the north-facing one got them at a glancing angle. On 10 April a 26° slope facing south received about 120% of the light of level ground, one facing north about 59%.
+   :::
+
 ## Why we can trust it
 
 - **The rule was found in two places.** The metadata (−1000, ÷ 10,000) and SNAP (× 0.0001 − 0.1) give the same result on the number 3367: 0.2367.
@@ -312,26 +334,6 @@ So for the history of the slope we will compare images from the same time of yea
 ## Try it on your own data
 
 Open the product metadata for your own fire. Find the sun angle and see which slopes of your burn scar faced the sun on that day and which faced away from it. In `Product_Image_Characteristics`, find the row `BOA_ADD_OFFSET_VALUES_LIST`. If it is not there, the image was processed with an old baseline, and there is no offset to subtract.
-
-## Three questions
-
-1. The sun height is 52°. What is the zenith angle?
-
-   :::{dropdown} Answer
-   90° − 52° = 38°. The height is measured from the horizon, the zenith angle from the point overhead; together they make 90°.
-   :::
-
-2. Why does the file hold 3367 and not 0.2367?
-
-   :::{dropdown} Answer
-   A whole number takes 2 bytes in the file, a fraction 4. So reflectance is stored as a whole number: multiplied by 10,000 and shifted by 1000 on the scale, so that negative values fit too. The reverse rule is in the metadata.
-   :::
-
-3. Why is a north-facing slope darker in the image than a south-facing one, even if the same thing grows on both?
-
-   :::{dropdown} Answer
-   At the moment of acquisition the sun stood in the south. The south-facing slope took the rays almost head-on and was better lit; the north-facing one got them at a glancing angle. On 10 April a 26° slope facing south received about 120% of the light of level ground, one facing north about 59%.
-   :::
 
 ## Three exercises
 

@@ -48,18 +48,19 @@ Una lección, un tema, tratado entero. Cada lección se puede leer por separado:
 
 Cada lección es un trozo de la investigación, no el manual de un programa. Por eso primero viene el razonamiento, después el trabajo con las manos y al final la conclusión:
 
+- **Ruta de la investigación**: un bloque corto al principio: en qué etapa de la investigación estamos, qué está ya construido y qué construimos hoy. El camino completo está en la página «Ruta de la investigación».
 - **Dónde estamos**: qué hay ya en el proyecto y qué pregunta resolvemos ahora.
 - **Qué tendremos al final**: el resultado: un fichero, un mapa, una tabla o un número.
 - **Investigación**: para qué necesita el proyecto este paso, qué se sabe ya de él, qué formas hay de hacerlo, cuál elegimos y por qué, y qué nos puede engañar.
 - **Cómo se hace**: instrucciones detalladas, paso a paso, sin saltos. Antes de cada cálculo se anotan los datos que entran en él. Después de cada paso, una comprobación: qué tiene que salir.
 - **Qué ha salido y qué significa**: el resultado, qué dice de nuestra pregunta y dónde están sus límites.
+- **Tres preguntas**: justo después del resultado, mientras lo tenemos delante: por qué lo hemos hecho así y qué habría pasado de otra manera.
 - **Por qué podemos fiarnos**: de dónde salen los datos, con qué hemos comprobado el resultado y qué falta por comprobar.
 - **Dato curioso**: una historia o un hecho sobre el tema.
 - **Trucos de programador**: recursos que ahorran tiempo y evitan perder el trabajo.
 - **Términos nuevos**: cada palabra con una explicación sencilla.
 - **Errores posibles**: qué suele fallar y cómo arreglarlo.
 - **Pruébalo con tus datos**: dónde poner en esa lección tu incendio y tu imagen.
-- **Tres preguntas**: para pensar por qué lo hemos hecho así y qué habría pasado de otra manera.
 - **Tres ejercicios**: uno sobre el tema de la lección y dos sobre las anteriores, para que no se olviden.
 - **Lo que ya sabemos hacer**, **Qué hemos guardado**, **Fuentes**.
 

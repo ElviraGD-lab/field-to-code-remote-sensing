@@ -2,6 +2,8 @@
 title: "1.4 Qué crecía en la ladera antes del fuego"
 ---
 
+> **Ruta de la investigación.** Etapa 1 de 8: el lugar y la pregunta. Tenemos el contorno y los límites. Hoy miramos qué crecía en la ladera según el mapa forestal oficial. Es el estado de partida de la ladera y el límite de los terrenos abiertos de montaña, dentro del cual haremos toda la comparación.
+
 ## Dónde estamos
 
 Tenemos el perímetro de la zona quemada del 6 de abril de 2026, `work/effis_294223.gpkg`, 700,18 ha, y sabemos que está en dos concejos, Allande y Tineo. Nuestra pregunta principal es qué hacen los incendios recurrentes con la ladera: si vuelve el matorral, si se queda el pasto o si se abre el suelo desnudo. Cada parte de esta pregunta es una comparación: solo se puede decir «ha vuelto» si se sabe qué había antes. La pregunta de la lección: ¿qué crecía en la ladera antes de los incendios según el mapa forestal oficial, y con qué detalle conoce ese mapa nuestra ladera?
@@ -278,6 +280,26 @@ Guardamos el proyecto: menú `Project` → `Save` (macOS, `Cmd+S`; Windows y Lin
 
 Y la capa `MFE_12` todavía nos servirá: según la especificación técnica, mostrará dónde están, en Allande y Tineo, las tierras de montaña abiertas (matorral, pastizales, roquedo) entre las que buscaremos los sitios para comparar.
 
+## Tres preguntas
+
+1. ¿Por qué los números del 65 % de matorral y el 20 % de hierba no se pueden tomar como una medición de nuestra ladera?
+
+   :::{dropdown} Respuesta
+   Son la estimación del intérprete para toda la tesela 260372, que es 25 veces mayor que la zona quemada: 17 627 ha sobre el elipsoide. Dentro de la tesela el mapa no distingue nada: no sabe dónde era más denso el matorral y dónde más claro. Es una media de un territorio enorme.
+   :::
+
+2. ¿Por qué hemos elegido el MFE25, si el SIOSE tiene varias fechas?
+
+   :::{dropdown} Respuesta
+   Los campos del MFE25 describen justo lo que preguntamos: las proporciones de matorral, de hierba y de vegetación, y la altura del matorral. Las varias fechas del SIOSE son tentadoras, pero sus ediciones están hechas de formas distintas, y comparar ediciones mediría a la vez el cambio de método y el cambio del terreno. Una sola fecha oficial, con sus límites dichos con honestidad, es mejor que una serie en la que no se puede separar una cosa de la otra.
+   :::
+
+3. ¿Para qué hemos reparado la geometría de todo el mapa si ninguna tesela no válida toca la zona quemada, y por qué la capa reparada es temporal?
+
+   :::{dropdown} Respuesta
+   `Intersection` revisa por defecto toda la capa y se detiene en la primera geometría no válida, esté donde esté. La capa reparada es un paso intermedio que solo hace falta para la intersección: el original se queda en `data/` sin cambios, el resultado de la intersección se guarda en `work/`, y lo intermedio no ocupa espacio en el disco.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Los datos.** El mapa es oficial, de la fuente original; la copia con fecha está en nuestra carpeta `data/` sin cambios. Qué significan los campos y qué momento muestra el mapa lo hemos sacado de su ficha y del catálogo de metadatos, no lo hemos adivinado.
@@ -333,26 +355,6 @@ Cada tesela del MFE25 tiene un campo más, `ModeloComb`, el **modelo de combusti
 ## Pruébalo con tus datos
 
 El MFE25 existe para toda España: en la misma página del MITECO elige tu comunidad autónoma. Busca la tesela que hay bajo tu zona, mira su tipo, su uso, sus fracciones de cabida cubierta y su superficie sobre el elipsoide, y después busca en el catálogo de metadatos con imágenes de qué año se hizo el mapa de tu provincia. Fuera de España, busca el mapa forestal nacional o un mapa de vegetación; para toda Europa está CORINE Land Cover, pero su unidad mínima es de 25 ha [7], y para una sola ladera es todavía más grosero.
-
-## Tres preguntas
-
-1. ¿Por qué los números del 65 % de matorral y el 20 % de hierba no se pueden tomar como una medición de nuestra ladera?
-
-   :::{dropdown} Respuesta
-   Son la estimación del intérprete para toda la tesela 260372, que es 25 veces mayor que la zona quemada: 17 627 ha sobre el elipsoide. Dentro de la tesela el mapa no distingue nada: no sabe dónde era más denso el matorral y dónde más claro. Es una media de un territorio enorme.
-   :::
-
-2. ¿Por qué hemos elegido el MFE25, si el SIOSE tiene varias fechas?
-
-   :::{dropdown} Respuesta
-   Los campos del MFE25 describen justo lo que preguntamos: las proporciones de matorral, de hierba y de vegetación, y la altura del matorral. Las varias fechas del SIOSE son tentadoras, pero sus ediciones están hechas de formas distintas, y comparar ediciones mediría a la vez el cambio de método y el cambio del terreno. Una sola fecha oficial, con sus límites dichos con honestidad, es mejor que una serie en la que no se puede separar una cosa de la otra.
-   :::
-
-3. ¿Para qué hemos reparado la geometría de todo el mapa si ninguna tesela no válida toca la zona quemada, y por qué la capa reparada es temporal?
-
-   :::{dropdown} Respuesta
-   `Intersection` revisa por defecto toda la capa y se detiene en la primera geometría no válida, esté donde esté. La capa reparada es un paso intermedio que solo hace falta para la intersección: el original se queda en `data/` sin cambios, el resultado de la intersección se guarda en `work/`, y lo intermedio no ocupa espacio en el disco.
-   :::
 
 ## Tres ejercicios
 

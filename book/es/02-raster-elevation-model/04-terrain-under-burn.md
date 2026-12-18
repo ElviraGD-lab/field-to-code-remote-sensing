@@ -2,6 +2,8 @@
 title: "2.4 El relieve bajo la zona quemada"
 ---
 
+> **Ruta de la investigación.** Etapa 2 de 8: el relieve. Tenemos la pendiente y la orientación. Hoy calculamos qué terreno hay bajo la zona quemada y bajo los incendios anteriores. Es la primera tabla de la investigación sobre la propia ladera.
+
 ## Dónde estamos
 
 Tenemos la capa de pendiente y la capa de orientación de toda la ventana de trabajo. Y antes, cuando buscamos los incendios anteriores de esta ladera, dividimos la zona quemada de 2026 en trozos según el último incendio anterior: lo que ardió en 2022–2023, lo que ardió en 2017 y lo que, según la base de EFFIS, no ha ardido desde 2016. Es un primer vistazo con los perímetros groseros de EFFIS, no las clases de la propia investigación. Pero ya plantea una pregunta importante: si los trozos con historias distintas están sobre terrenos distintos, cualquier diferencia de vegetación entre ellos se puede atribuir al fuego por error. La pregunta de la lección: ¿qué terreno hay bajo la zona quemada y bajo cada clase de último incendio?
@@ -241,6 +243,26 @@ Lo principal: los trozos con historias distintas están sobre terrenos distintos
 
 El límite del resultado: los trozos están hechos con los perímetros de EFFIS; es un primer vistazo, no las clases de la investigación. Los números describen esos perímetros. La historia de incendios de la ladera la construiremos de nuevo con imágenes Landsat, y entonces calcularemos el relieve con las clases de verdad.
 
+## Tres preguntas
+
+1. ¿Por qué no hemos calculado la orientación media de cada trozo de la zona quemada?
+
+   :::{dropdown} Respuesta
+   La orientación es un ángulo en un círculo. La media de 350° y 10° es 180°, el sur, aunque las dos direcciones son del norte. Por eso calculamos las proporciones de las clases.
+   :::
+
+2. ¿Por qué la clase «llano» se define con la pendiente y no con la orientación?
+
+   :::{dropdown} Respuesta
+   Un sitio suave tiene orientación, pero casi no influye en el sol, el agua y el fuego. El plan de la investigación separa estos sitios por una pendiente menor de 5°, miren hacia donde miren.
+   :::
+
+3. ¿Por qué es importante para la investigación la diferencia de relieve entre las clases de último incendio?
+
+   :::{dropdown} Respuesta
+   Si los trozos con historias distintas están sobre laderas distintas, la diferencia de vegetación la puede dar el relieve y no el fuego. Por eso comparamos dentro de una misma clase de ladera.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Las clases están escritas de antemano.** Los límites de las clases vienen del plan de la investigación, registrado antes de los cálculos. No los hemos ajustado a los números.
@@ -288,26 +310,6 @@ Al mirar estas tablas, es fácil tener ganas de mover los límites de las clases
 ## Pruébalo con tus datos
 
 Pasa la pendiente y la orientación de tu zona a clases y calcula `Zonal histogram` bajo tus perímetros. Compara la superficie por celdas con la superficie de los perímetros. Mira si el terreno es igual bajo las partes de la zona que vas a comparar.
-
-## Tres preguntas
-
-1. ¿Por qué no hemos calculado la orientación media de cada trozo de la zona quemada?
-
-   :::{dropdown} Respuesta
-   La orientación es un ángulo en un círculo. La media de 350° y 10° es 180°, el sur, aunque las dos direcciones son del norte. Por eso calculamos las proporciones de las clases.
-   :::
-
-2. ¿Por qué la clase «llano» se define con la pendiente y no con la orientación?
-
-   :::{dropdown} Respuesta
-   Un sitio suave tiene orientación, pero casi no influye en el sol, el agua y el fuego. El plan de la investigación separa estos sitios por una pendiente menor de 5°, miren hacia donde miren.
-   :::
-
-3. ¿Por qué es importante para la investigación la diferencia de relieve entre las clases de último incendio?
-
-   :::{dropdown} Respuesta
-   Si los trozos con historias distintas están sobre laderas distintas, la diferencia de vegetación la puede dar el relieve y no el fuego. Por eso comparamos dentro de una misma clase de ladera.
-   :::
 
 ## Tres ejercicios
 

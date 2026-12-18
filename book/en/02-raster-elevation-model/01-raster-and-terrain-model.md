@@ -2,6 +2,8 @@
 title: "2.1 Raster and terrain model"
 ---
 
+> **Research route.** Stage 2 of 8 – the terrain. The place and the question are described. Today we meet the raster through the terrain model and download its sheets. All the images that follow are rasters too, and we need the terrain to compare like slopes with like.
+
 ## Where we are
 
 So far we have worked only with outlines: the burn scar of 6 April 2026 with an area of 700.18 ha, the concejo boundaries, the units of the forest map, the outlines of past EFFIS fires. An outline tells us where things are, but nothing about the land itself: how high it is, how steep, and which way it faces. Without that the study cannot go further. In the plan we wrote down and registered before any calculations, places on the slope are compared only within the same aspect and slope classes, and the elevation and slope illumination are recorded at every sample point. All these numbers are calculated from the heights of the ground. Heights do not come as an outline but as a grid of numbers – a raster. The question of the lesson: what is a raster, and which elevation model does our slope need?
@@ -246,6 +248,26 @@ For the study this is the basis of the terrain. From these heights we will calcu
 
 There is one limit to the result, and we keep it in mind: the model shows the ground as it was in 2020, and under dense shrubs it is less reliable.
 
+## Three questions
+
+1. Why do we need a ground model for the steepness of the slope, and not a surface model like Copernicus DEM?
+
+   :::{dropdown} Answer
+   A surface model records the top of everything standing on the ground: in a forest, the crowns; in a village, the roofs. Steepness from it is the steepness of the canopy, and it depends on the height of the trees. We need the slope that water flows over and light falls on – that is the ground, the MDT.
+   :::
+
+2. Why do we take the `ETRS89-HU29` version and not `WGS84`, even though the heights in them are the same?
+
+   :::{dropdown} Answer
+   Steepness is the change in height divided by the horizontal distance. In `ETRS89-HU29` both height and distance are in metres, and the division gives the correct slope. In `WGS84` the distance between cells is in degrees, and metres divided by degrees are nonsense.
+   :::
+
+3. Why did we search for the sheets using the burn scar outline and not a single point at its centre?
+
+   :::{dropdown} Answer
+   The burn scar lies where four sheets meet. A point always falls in one sheet, and we would not have found the other three – part of the burn scar would have been left without heights. The outline touches all four sheets, and the catalogue returns all four.
+   :::
+
 ## Why we can trust it
 
 - **Data.** The elevation model is an official product of the Instituto Geográfico Nacional, from a laser survey, with an open licence. `data/` holds what we downloaded, unchanged.
@@ -255,7 +277,7 @@ There is one limit to the result, and we keep it in mind: the model shows the gr
 
 ## Worth knowing
 
-The laser flew over our slope in 2020 – after the 2017 fires and before the 2022–2023 fires. The point cloud from that survey holds more than the ground: points reflected from bushes are recorded in separate vegetation classes [2]. So the same survey can tell us how tall the shrubs on the slope were in 2020. We will use this when we check our labelling of plots on the aerial photographs.
+The laser flew over our slope in 2020 – after the 2017 fires and before the 2022–2023 fires. The point cloud from that survey holds more than the ground: points reflected from bushes are recorded in separate vegetation classes [2]. So the same survey can tell us how tall the shrubs on the slope were in 2020. We will use this when we check our labelling of plots on the aerial photographs: we will take the ready-made map of vegetation height built from these points.
 
 ## Programmer's tips
 
@@ -307,26 +329,6 @@ The laser flew over our slope in 2020 – after the 2017 fires and before the 20
 In Spain: save your outline as GeoJSON in `EPSG:4326`, upload it through `Cargar fichero` and choose `MDT02 - 2ª cobertura`. Take the version for your UTM zone: in the west of Asturias, 29; in the east, 30. Compare the size of each file with the catalogue.
 
 Outside Spain, an elevation model comes from the national mapping agency. If there is none, there is the open global Copernicus DEM with a 30 m grid [4]. But remember: it is a surface model, and in a forest it measures the tops of the trees, not the ground.
-
-## Three questions
-
-1. Why do we need a ground model for the steepness of the slope, and not a surface model like Copernicus DEM?
-
-   :::{dropdown} Answer
-   A surface model records the top of everything standing on the ground: in a forest, the crowns; in a village, the roofs. Steepness from it is the steepness of the canopy, and it depends on the height of the trees. We need the slope that water flows over and light falls on – that is the ground, the MDT.
-   :::
-
-2. Why do we take the `ETRS89-HU29` version and not `WGS84`, even though the heights in them are the same?
-
-   :::{dropdown} Answer
-   Steepness is the change in height divided by the horizontal distance. In `ETRS89-HU29` both height and distance are in metres, and the division gives the correct slope. In `WGS84` the distance between cells is in degrees, and metres divided by degrees are nonsense.
-   :::
-
-3. Why did we search for the sheets using the burn scar outline and not a single point at its centre?
-
-   :::{dropdown} Answer
-   The burn scar lies where four sheets meet. A point always falls in one sheet, and we would not have found the other three – part of the burn scar would have been left without heights. The outline touches all four sheets, and the catalogue returns all four.
-   :::
 
 ## Three exercises
 

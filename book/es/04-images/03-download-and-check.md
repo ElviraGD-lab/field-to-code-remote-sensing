@@ -2,6 +2,8 @@
 title: "4.3 Descargar y mirar por dentro"
 ---
 
+> **Ruta de la investigación.** Etapa 4 de 8: imágenes comparables. Sabemos mirar las imágenes en el navegador. Hoy descargamos los dos productos y vemos qué llevan dentro. A partir de aquí trabajamos con números, no con un dibujo.
+
 ## Dónde estamos
 
 El par de imágenes para el mapa de la zona quemada ya está elegido: el 3 y el 10 de abril de 2026, tesela `T29TPJ`. Hasta ahora las hemos mirado en Copernicus Browser, y los datos propiamente dichos estaban en el servidor. A partir de aquí vamos a calcular nosotros, en nuestro ordenador. Así que necesitamos las imágenes en nuestro disco. La pregunta de hoy: ¿cómo descargamos justo nuestro producto y qué hay dentro?
@@ -181,6 +183,26 @@ Los dos productos del par están en nuestro disco. Sabemos que son exactamente e
 
 **Límites.** La comprobación por descompresión nos dice que los ficheros han llegado sin daños. De la calidad de la propia imagen —nubes, sombras, bruma— no dice nada. Eso lo comprobamos a ojo y con el mapa de clasificación de la escena.
 
+## Tres preguntas
+
+1. ¿Por qué hemos pasado el ratón por las fichas en lugar de descargar sin más el primer producto de la lista?
+
+:::{dropdown} Respuesta
+Nuestra zona de interés la tocan dos teselas, y la primera de la lista es la vecina, `T29TPH`, que solo roza el extremo sur del marco. La huella en el mapa muestra al momento qué tesela cubre la zona entera.
+:::
+
+2. ¿Cómo hemos sabido que el archivo comprimido se descargó sin daños, sin calcular nada nosotros?
+
+:::{dropdown} Respuesta
+En el archivo comprimido, cada fichero lleva apuntada su suma de verificación. El programa de descompresión la recalcula y la coteja él solo. Si se ha descomprimido sin errores, los ficheros están enteros.
+:::
+
+3. ¿Por qué para la ladera nos bastan las bandas de 20 m?
+
+:::{dropdown} Respuesta
+La ladera son unos pocos kilómetros cuadrados, y a 20 m eso son miles de píxeles. Todas las bandas que necesitamos (`B8A`, `B11`, `B12`, `SCL`) están a 20 m, y los ficheros son mucho más ligeros: en nuestro caso, `B04` a 10 m ocupa 93 MB, y a 20 m, 26 MB.
+:::
+
 ## Por qué podemos fiarnos
 
 - **El producto es el que buscábamos.** El nombre, la hora de la toma y la tesela los hemos leído en la ficha del producto, y la huella la ha mostrado en el mapa el propio Copernicus Browser.
@@ -225,26 +247,6 @@ Miremos los tamaños de las carpetas: 566, 303 y 44 MB. La carpeta `R60m` tiene 
 ## Pruébalo con tus datos
 
 Para su incendio, elijan el día según sus reglas, busquen los productos con `Find products for current view`, pasen el ratón por cada ficha y encuentren aquella cuya huella cubre su zona de interés. Si la zona queda en el límite entre dos teselas, necesitarán las dos.
-
-## Tres preguntas
-
-1. ¿Por qué hemos pasado el ratón por las fichas en lugar de descargar sin más el primer producto de la lista?
-
-:::{dropdown} Respuesta
-Nuestra zona de interés la tocan dos teselas, y la primera de la lista es la vecina, `T29TPH`, que solo roza el extremo sur del marco. La huella en el mapa muestra al momento qué tesela cubre la zona entera.
-:::
-
-2. ¿Cómo hemos sabido que el archivo comprimido se descargó sin daños, sin calcular nada nosotros?
-
-:::{dropdown} Respuesta
-En el archivo comprimido, cada fichero lleva apuntada su suma de verificación. El programa de descompresión la recalcula y la coteja él solo. Si se ha descomprimido sin errores, los ficheros están enteros.
-:::
-
-3. ¿Por qué para la ladera nos bastan las bandas de 20 m?
-
-:::{dropdown} Respuesta
-La ladera son unos pocos kilómetros cuadrados, y a 20 m eso son miles de píxeles. Todas las bandas que necesitamos (`B8A`, `B11`, `B12`, `SCL`) están a 20 m, y los ficheros son mucho más ligeros: en nuestro caso, `B04` a 10 m ocupa 93 MB, y a 20 m, 26 MB.
-:::
 
 ## Tres ejercicios
 

@@ -2,6 +2,8 @@
 title: "3.2 Qué sensor para qué pregunta"
 ---
 
+> **Ruta de la investigación.** Etapa 3 de 8: qué mide el satélite. Sabemos que el satélite mide la luz reflejada. Hoy comparamos sensores y decidimos cuál hace falta para cada pregunta. De aquí salen nuestras dos fuentes: fotografías aéreas para la vegetación y satélites para los incendios.
+
 ## Dónde estamos
 
 Ya sabemos por qué una hoja, la hierba seca, el suelo desnudo y la zona quemada dan al satélite números distintos. La hoja refleja mucho en el `NIR`; la zona quemada, más en el `SWIR` que en el `NIR`. Lo más difícil es distinguir la hierba seca del suelo. Pero el satélite no mide un punto, sino un cuadrado sobre el terreno, y no mide la curva entera, sino unos pocos trozos. Además, tenemos un segundo ojo: las fotografías aéreas del PNOA. Con fotografías así se dibujó el mapa oficial de la vegetación que ya hemos abierto. La pregunta de hoy: ¿en qué se diferencian los sensores y cuál necesitamos para cada una de nuestras preguntas?
@@ -262,6 +264,26 @@ De aquí salen los «dos ojos» del plan de investigación: con las fotografías
 
 **Límites del resultado.** Nuestra malla es un modelo de los píxeles, no los píxeles reales de la imagen: el tamaño es el mismo, pero la posición de las esquinas puede ser otra. De cómo mezcla el píxel las superficies, de momento solo hablamos con palabras; los números de la mezcla los calcularemos cuando abramos la imagen.
 
+## Tres preguntas
+
+1. ¿Por qué no bastan las fotografías aéreas de 25 cm para responder a nuestras preguntas sobre la ladera?
+
+   :::{dropdown} Respuesta
+   Están en el `visible`, y la zona quemada, la hierba seca y el suelo desnudo se distinguen en el `NIR` y el `SWIR`. Y hay una imagen cada 2–3 años: con ellas no se puede ver en qué mes y en qué año volvió el verde.
+   :::
+
+2. Si el píxel de Landsat mide 30 m, ¿se puede ver en una imagen Landsat una senda de 1 m de ancho?
+
+   :::{dropdown} Respuesta
+   Como objeto separado, no: la senda ocupa una fracción pequeña del cuadrado de 30 × 30 m, y el píxel refleja la mezcla. Hay una excepción: si un objeto pequeño refleja mucho más que todo lo que lo rodea, puede subir de forma apreciable el número del píxel [CC].
+   :::
+
+3. ¿Qué importa más para la pregunta «en cuántos años vuelve el matorral»: la resolución espacial o la temporal?
+
+   :::{dropdown} Respuesta
+   Hacen falta las dos, pero para cosas distintas. La temporal, para ver la evolución año tras año. La espacial, para que el píxel sea más pequeño que las manchas de matorral y de hierba de la ladera. Por eso el plan usa el satélite para seguir la evolución en el tiempo y las fotografías aéreas para saber qué hay dentro del píxel.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Los números de los sensores vienen de las fuentes originales:** la ESA para Sentinel-2 [2], el USGS para Landsat [3] y el catálogo de datos abiertos de España para el PNOA 2023 [1].
@@ -311,26 +333,6 @@ En el mismo servicio del IGN, además de las ortofotos anuales del PNOA, está l
 ## Pruébalo con tus datos
 
 Construye una malla de 10 m sobre 300 × 300 m en un sitio cuyo terreno conozcas: un campo, el borde de un bosque, un patio. Toma la extensión en el sistema de coordenadas de tu proyecto, en múltiplos de 10 m. ¿Cuántas superficies distintas caen en un cuadrado? ¿Sería «puro» ahí un píxel de Sentinel-2?
-
-## Tres preguntas
-
-1. ¿Por qué no bastan las fotografías aéreas de 25 cm para responder a nuestras preguntas sobre la ladera?
-
-   :::{dropdown} Respuesta
-   Están en el `visible`, y la zona quemada, la hierba seca y el suelo desnudo se distinguen en el `NIR` y el `SWIR`. Y hay una imagen cada 2–3 años: con ellas no se puede ver en qué mes y en qué año volvió el verde.
-   :::
-
-2. Si el píxel de Landsat mide 30 m, ¿se puede ver en una imagen Landsat una senda de 1 m de ancho?
-
-   :::{dropdown} Respuesta
-   Como objeto separado, no: la senda ocupa una fracción pequeña del cuadrado de 30 × 30 m, y el píxel refleja la mezcla. Hay una excepción: si un objeto pequeño refleja mucho más que todo lo que lo rodea, puede subir de forma apreciable el número del píxel [CC].
-   :::
-
-3. ¿Qué importa más para la pregunta «en cuántos años vuelve el matorral»: la resolución espacial o la temporal?
-
-   :::{dropdown} Respuesta
-   Hacen falta las dos, pero para cosas distintas. La temporal, para ver la evolución año tras año. La espacial, para que el píxel sea más pequeño que las manchas de matorral y de hierba de la ladera. Por eso el plan usa el satélite para seguir la evolución en el tiempo y las fotografías aéreas para saber qué hay dentro del píxel.
-   :::
 
 ## Tres ejercicios
 

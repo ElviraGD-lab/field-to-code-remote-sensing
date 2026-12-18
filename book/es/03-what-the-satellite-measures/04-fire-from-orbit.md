@@ -2,6 +2,8 @@
 title: "3.4 Fuego desde la órbita: los puntos VIIRS"
 ---
 
+> **Ruta de la investigación.** Etapa 3 de 8: qué mide el satélite. Sabemos qué mide el satélite y cómo. Hoy miramos el fuego desde la órbita: los puntos de fuego activo. Dan la hora del incendio y una comprobación independiente para el futuro calendario del fuego.
+
 ## Dónde estamos
 
 Todo lo que hemos tomado hasta ahora de los satélites es luz solar reflejada. Con ella se ve la zona quemada: una ladera quemada refleja poco en el `NIR` y más en el `SWIR`, y sigue así durante semanas y años. Pero sabemos también otra cosa: todo cuerpo emite por sí mismo, y cuanto más caliente está, más corta es la longitud de onda en la que más emite. El fuego de un incendio forestal, a 600–1000 K, emite con más fuerza en 2,9–4,8 µm: lo calculamos con la ley de Wien. Es decir, mientras la ladera arde, emite ella misma en el `TIR`, y un satélite con la banda adecuada puede notarlo.
@@ -363,6 +365,26 @@ Qué se deduce de todo esto. No en vano llamamos con tanta cautela a la clase «
 - En los ficheros solo hay hallazgos. De las horas en que los satélites pasaron y no vieron nada no sabemos nada.
 - 375 m es una elección nuestra. Para el incendio de 2026 la respuesta no depende de ella; lo comprobarás en el primer ejercicio. Para años anteriores sí depende: cuanto más ancha es la franja alrededor de la zona quemada, más incendios ajenos entran en ella.
 
+## Tres preguntas
+
+1. ¿Por qué la zona quemada se ve en la imagen una semana después del incendio y, en cambio, una semana después ya no hay puntos de fuego?
+
+   :::{dropdown} Respuesta
+   La zona quemada es una superficie que ha cambiado: refleja la luz del sol de otra manera hasta que vuelve a cubrirse de vegetación. El punto de fuego es lo que emite la propia llama: solo existe mientras arde, y solo en el minuto en que pasa el satélite.
+   :::
+
+2. ¿Por qué hemos buscado puntos también fuera del perímetro de la zona quemada, hasta 375 m de él?
+
+   :::{dropdown} Respuesta
+   El punto es el centro del píxel, y el fuego puede estar en cualquier parte del píxel. Si arde junto al borde de la zona quemada, el centro del píxel puede quedar fuera del perímetro. A nosotros nos ha pasado con cinco puntos de 49, y entre ellos está el primero de todos.
+   :::
+
+3. La zona quemada del 15 de octubre de 2017, que conoce EFFIS, no tiene ni un punto VIIRS. ¿Significa eso que EFFIS se equivocó?
+
+   :::{dropdown} Respuesta
+   No. El satélite solo ve el fuego en el minuto de la pasada, solo sin nubes y solo si es lo bastante fuerte. El incendio pudo pasar entre dos pasadas o bajo las nubes y el humo. La zona quemada queda durante semanas, y EFFIS la dibujó con imágenes. Que no haya punto no demuestra nada; lo único que demuestra algo es que lo haya.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **La hora sale de la propia medida.** `ACQ_TIME` es la hora de la pasada del satélite [VI], no lo que alguien ha contado.
@@ -423,26 +445,6 @@ Siete puntos de nuestro incendio tienen `h` en el campo `CONFIDENCE`, confianza 
 ## Pruébalo con tus datos
 
 Toma un incendio del que conozcas el lugar y el día aproximado. Si es en España, tu capa `viirs_spain` ya lo tiene todo; si no, pide a FIRMS tu país. Selecciona los puntos junto a tu perímetro y repártelos por años y por pasadas. Compara la primera pasada con fuego con lo que se dijo sobre el inicio del incendio, y la tabla de años, con las zonas quemadas de EFFIS en ese lugar. ¿Cuál de las dos fuentes vio más?
-
-## Tres preguntas
-
-1. ¿Por qué la zona quemada se ve en la imagen una semana después del incendio y, en cambio, una semana después ya no hay puntos de fuego?
-
-   :::{dropdown} Respuesta
-   La zona quemada es una superficie que ha cambiado: refleja la luz del sol de otra manera hasta que vuelve a cubrirse de vegetación. El punto de fuego es lo que emite la propia llama: solo existe mientras arde, y solo en el minuto en que pasa el satélite.
-   :::
-
-2. ¿Por qué hemos buscado puntos también fuera del perímetro de la zona quemada, hasta 375 m de él?
-
-   :::{dropdown} Respuesta
-   El punto es el centro del píxel, y el fuego puede estar en cualquier parte del píxel. Si arde junto al borde de la zona quemada, el centro del píxel puede quedar fuera del perímetro. A nosotros nos ha pasado con cinco puntos de 49, y entre ellos está el primero de todos.
-   :::
-
-3. La zona quemada del 15 de octubre de 2017, que conoce EFFIS, no tiene ni un punto VIIRS. ¿Significa eso que EFFIS se equivocó?
-
-   :::{dropdown} Respuesta
-   No. El satélite solo ve el fuego en el minuto de la pasada, solo sin nubes y solo si es lo bastante fuerte. El incendio pudo pasar entre dos pasadas o bajo las nubes y el humo. La zona quemada queda durante semanas, y EFFIS la dibujó con imágenes. Que no haya punto no demuestra nada; lo único que demuestra algo es que lo haya.
-   :::
 
 ## Tres ejercicios
 

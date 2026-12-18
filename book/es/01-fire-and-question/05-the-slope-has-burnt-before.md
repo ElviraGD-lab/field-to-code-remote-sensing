@@ -2,6 +2,8 @@
 title: "1.5 Esta ladera ya había ardido"
 ---
 
+> **Ruta de la investigación.** Etapa 1 de 8: el lugar y la pregunta. Sabemos dónde está la zona quemada, de quién es la tierra y qué crecía en ella. Hoy reunimos, a partir de una base ya hecha, los incendios anteriores de la ladera. Es una historia provisional: con ella ajustaremos y comprobaremos más adelante nuestro propio calendario del fuego.
+
 ## Dónde estamos
 
 Tenemos la zona quemada del 6 de abril de 2026, `work/effis_294223.gpkg`, 700,18 ha. Sabemos en qué concejos está y qué crecía en la ladera, según el mapa forestal oficial, antes de la serie de incendios. Cuando elegimos nuestra zona quemada en la base de EFFIS, vimos que encima había perímetros de incendios anteriores: el de 2017 tapaba casi la mitad. Hoy nos ocupamos de ellos. La pregunta de la lección: ¿qué incendios han pasado ya por la ladera y cuándo ardió por última vez cada sitio de la zona quemada de 2026, y cuánto se puede saber de esto con los datos que ya tenemos?
@@ -272,6 +274,26 @@ En lugar de `<date>` y `<today's date>` ponemos nuestras fechas. Guardamos el pr
 
 Por eso los grupos de comparación los construiremos con nuestra propia historia de incendios (desde 2000, con un solo método, con imágenes Landsat), y EFFIS servirá para comprobarla. Las reglas con las que responderemos a las preguntas de la investigación están escritas en la especificación técnica antes de todos los cálculos; el mapa de hoy no las cambia. Lo que nos da es otra cosa: la seguridad de que en la ladera hay sitios con historias distintas, y la lógica de la cadena, que necesitaremos para la historia de incendios de verdad.
 
+## Tres preguntas
+
+1. ¿Por qué las vueltas de la cadena van de los incendios nuevos a los viejos?
+
+   :::{dropdown} Respuesta
+   Buscamos el último incendio. Si recortamos primero los incendios nuevos, cada sitio cae en la clase del incendio más reciente que hubo allí, y al resto solo pasa lo que no tuvo incendios nuevos. Si empezamos por los viejos, un sitio que ardió en 2017 y otra vez en 2022 caerá por error en la clase 2017.
+   :::
+
+2. ¿Qué significa la clase `no_fire_since_2016` y qué no significa?
+
+   :::{dropdown} Respuesta
+   Significa que en la base de EFFIS descargada no hay incendios que entren en ese sitio. No significa que no haya ardido: la base empieza en 2016, y los incendios pequeños, de menos de unas 30 ha, EFFIS puede no detectarlos.
+   :::
+
+3. ¿Por qué no se pueden usar las clases de último incendio de EFFIS como grupos de comparación en la investigación?
+
+   :::{dropdown} Respuesta
+   Solo valen desde 2016, los perímetros están dibujados con un píxel de 250 m, pueden faltar incendios pequeños, y el propio sistema ve mejor desde 2018: los incendios de años distintos están dibujados con «ojos» distintos. Los grupos de comparación hay que construirlos con una historia hecha con un solo método para todos los años. Esa historia la construiremos nosotros con imágenes Landsat.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Los datos.** Los perímetros vienen de la base oficial de EFFIS; la copia con fecha está en nuestra carpeta `data/` sin cambios. En qué año empieza lo hemos comprobado nosotros, en la tabla.
@@ -329,26 +351,6 @@ Miramos los meses de la tabla de incendios: abril, octubre, enero, marzo, y abri
 ## Pruébalo con tus datos
 
 Coge tu propia zona quemada de EFFIS y busca con la selección por posición todos los incendios que la tocaron. Ordénalos por `FIREDATE` de los nuevos a los viejos y divide tu zona quemada en clases de último incendio con la misma cadena: tantas vueltas como periodos. Compruébalo con la suma y no te olvides de decir cuál es el límite: la base que se descarga empieza en 2016.
-
-## Tres preguntas
-
-1. ¿Por qué las vueltas de la cadena van de los incendios nuevos a los viejos?
-
-   :::{dropdown} Respuesta
-   Buscamos el último incendio. Si recortamos primero los incendios nuevos, cada sitio cae en la clase del incendio más reciente que hubo allí, y al resto solo pasa lo que no tuvo incendios nuevos. Si empezamos por los viejos, un sitio que ardió en 2017 y otra vez en 2022 caerá por error en la clase 2017.
-   :::
-
-2. ¿Qué significa la clase `no_fire_since_2016` y qué no significa?
-
-   :::{dropdown} Respuesta
-   Significa que en la base de EFFIS descargada no hay incendios que entren en ese sitio. No significa que no haya ardido: la base empieza en 2016, y los incendios pequeños, de menos de unas 30 ha, EFFIS puede no detectarlos.
-   :::
-
-3. ¿Por qué no se pueden usar las clases de último incendio de EFFIS como grupos de comparación en la investigación?
-
-   :::{dropdown} Respuesta
-   Solo valen desde 2016, los perímetros están dibujados con un píxel de 250 m, pueden faltar incendios pequeños, y el propio sistema ve mejor desde 2018: los incendios de años distintos están dibujados con «ojos» distintos. Los grupos de comparación hay que construirlos con una historia hecha con un solo método para todos los años. Esa historia la construiremos nosotros con imágenes Landsat.
-   :::
 
 ## Tres ejercicios
 

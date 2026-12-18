@@ -2,6 +2,8 @@
 title: "4.2 Colour on the screen"
 ---
 
+> **Research route.** Stage 4 of 8 – comparable images. The pair of images is chosen. Today we learn to see the burn scar by eye in different band combinations. We will need the eye for the check: we will label the truth for the burn scar map on the images ourselves.
+
 ## Where we are
 
 We have a pair of images for the burn scar map: 3 April and 10 April 2026. For now it is provisional. Rule 4 asks us to look at the area twice: in true colour and in `SWIR`. We have done the first look and put off the second. We put it off for a reason: before looking in `SWIR`, we need to understand what we will see there. An L2A image holds the slope in twelve bands, but the screen has only three colours. Someone decides which band to show in which colour – and that decision determines whether we see the burn scar or miss it. The question of the lesson: how do the bands of an image become the colours on the screen – and how can we tell a burn scar from a shadow or a cloud by its colour?
@@ -197,6 +199,26 @@ The most useful thing for the work ahead is the way to tell a burn scar from a s
 
 **The limits of the result.** The numbers are means over rectangles we placed by eye; another rectangle would give slightly different numbers. We measured shadow in two places, on the burn scar and on the slope; the shadow on the burn scar shifted the band ratio noticeably, the shadow on the slope hardly at all. And the colour on the screen depends on the layer's stretch: we cannot measure from the picture, only from `Spectral Explorer`.
 
+## Three questions
+
+1. What is a band composite, and why can a satellite have many bands while a screen has three colours?
+
+   :::{dropdown} Answer
+   A screen makes colour with three lights – red, green and blue. A composite is the choice of three bands of the image for these three lights. An L2A product has twelve bands, so there are many possible threes; each shows something different.
+   :::
+
+2. Why is the burn scar red-brown and the living slope green in the `SWIR` layer?
+
+   :::{dropdown} Answer
+   The red light gets `SWIR` (B12) and the green light `NIR` (B8A). The burn scar reflects more in `SWIR` than in `NIR` (0.139 and 0.067 for us), so the red light shines. For the living slope it is the other way round (0.141 and 0.341), so the green light shines.
+   :::
+
+3. A cloud shadow and a burn scar are both dark. How can we tell them apart by colour – and why does this work?
+
+   :::{dropdown} Answer
+   A shadow reduces the light in every band but does not change the main balance: on the green slope `NIR` stays greater than `SWIR`, and the shadow is dark green; on the burn scar `SWIR` stays greater than `NIR`, and the shadow is dark brown. A burn scar, on the other hand, changes the balance itself: `SWIR` becomes greater than `NIR`, and in `SWIR` it is red-brown. The second check is the cloud nearby, on the side towards the sun.
+   :::
+
 ## Why we can trust it
 
 - **The bands and the layer rule come from the program itself.** The `SWIR` layer is labelled `Based on bands B12, B8A, B4` in the list; its rule, which opens with the `</>` icon, has the same bands and a stretch from 0 to 0.4. Our own composite from the same bands gave the same picture.
@@ -247,26 +269,6 @@ A cloud shadow does not black out the slope completely: the sky lights it. But t
 ## Try it on your own data
 
 Open your own fire on the first clear image after the fire. Look at it in `True color`, `False color` and `SWIR`. In which layer does the burn scar show most sharply? On any cloudy image nearby, find a cloud shadow – on the slope and, if you are lucky, on the burn scar – and place a rectangle in it. Take the same place on a clear day. Does `B12` / `B8A` stay on the same side of 1?
-
-## Three questions
-
-1. What is a band composite, and why can a satellite have many bands while a screen has three colours?
-
-   :::{dropdown} Answer
-   A screen makes colour with three lights – red, green and blue. A composite is the choice of three bands of the image for these three lights. An L2A product has twelve bands, so there are many possible threes; each shows something different.
-   :::
-
-2. Why is the burn scar red-brown and the living slope green in the `SWIR` layer?
-
-   :::{dropdown} Answer
-   The red light gets `SWIR` (B12) and the green light `NIR` (B8A). The burn scar reflects more in `SWIR` than in `NIR` (0.139 and 0.067 for us), so the red light shines. For the living slope it is the other way round (0.141 and 0.341), so the green light shines.
-   :::
-
-3. A cloud shadow and a burn scar are both dark. How can we tell them apart by colour – and why does this work?
-
-   :::{dropdown} Answer
-   A shadow reduces the light in every band but does not change the main balance: on the green slope `NIR` stays greater than `SWIR`, and the shadow is dark green; on the burn scar `SWIR` stays greater than `NIR`, and the shadow is dark brown. A burn scar, on the other hand, changes the balance itself: `SWIR` becomes greater than `NIR`, and in `SWIR` it is red-brown. The second check is the cloud nearby, on the side towards the sun.
-   :::
 
 ## Three exercises
 

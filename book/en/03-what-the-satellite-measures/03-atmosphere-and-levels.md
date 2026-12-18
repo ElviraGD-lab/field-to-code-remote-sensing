@@ -2,6 +2,8 @@
 title: "3.3 The atmosphere and processing levels"
 ---
 
+> **Research route.** Stage 3 of 8 – what a satellite measures. The sensors are chosen. Today we see what stands between the pixel and the surface: the atmosphere and the processing levels. Without this two images cannot be compared, and the whole study is a comparison.
+
 ## Where we are
 
 We know how differently a leaf, grass, bare ground and a burn scar reflect light. We know that a Sentinel-2 pixel is a 10 or 20 m square and that the satellite measures the slope once every few days. But between the slope and the satellite lie almost 800 km, and part of that path is air. Light crosses it twice: from the sun to the slope, and from the slope to the satellite. The question of the lesson: what stands between the pixel and the surface, and how do we get the reflectance of the slope itself, not of the slope together with the air?
@@ -189,6 +191,26 @@ The air changes the numbers in every band, and in different ways.
 
 **The limits of the result.** One image and one window. We have not checked how wrong Sen2Cor is on our steep slopes: for that we would need measurements on the ground on the day of acquisition. Sen2Cor's terrain model is 30 m, ours is 2 m, so on the small folds of the slope its illumination correction will be coarser.
 
+## Three questions
+
+1. Why can we not use L1C to compare two dates, even when there are no clouds over the slope?
+
+   :::{dropdown} Answer
+   In L1C every pixel holds both the slope and the air. The air differs from day to day: haze, water vapour. The difference between two L1C images mixes a change on the slope with a change in the weather.
+   :::
+
+2. Why is the difference L1C − L2A largest in `blue` and not in `red`?
+
+   :::{dropdown} Answer
+   The air scatters short wavelengths most. In `blue` a lot of the air's own light reaches the satellite – in our case more than the light of the slope.
+   :::
+
+3. Why is the L1C reflectance in `NIR` and `SWIR` lower than L2A, when the air seems only to add light?
+
+   :::{dropdown} Answer
+   At long wavelengths the air scatters little, but it absorbs – water vapour, especially around 0.94 µm. And our slope is turned away from the sun: it received 17% less light than level ground. Sen2Cor corrected both the absorption and the illumination.
+   :::
+
 ## Why we can trust it
 
 - **The numbers come from ESA's products themselves.** Both levels are the same image; the file values are converted to reflectance as the product metadata prescribes (an offset of −1000, then division by 10,000) [2].
@@ -236,26 +258,6 @@ The same image has two different cloud percentages: L1C 65.7%, L2A 43.2% [2]. Cl
 ## Try it on your own data
 
 Find your own slope, field or forest in Copernicus Browser on a clear day and compare L1C and L2A in `Split` mode. Draw an area for Spectral Explorer. How many times higher is L1C than L2A in `blue`? Try a day with haze in the mountains, or with smoke after a forest fire: the difference will be larger.
-
-## Three questions
-
-1. Why can we not use L1C to compare two dates, even when there are no clouds over the slope?
-
-   :::{dropdown} Answer
-   In L1C every pixel holds both the slope and the air. The air differs from day to day: haze, water vapour. The difference between two L1C images mixes a change on the slope with a change in the weather.
-   :::
-
-2. Why is the difference L1C − L2A largest in `blue` and not in `red`?
-
-   :::{dropdown} Answer
-   The air scatters short wavelengths most. In `blue` a lot of the air's own light reaches the satellite – in our case more than the light of the slope.
-   :::
-
-3. Why is the L1C reflectance in `NIR` and `SWIR` lower than L2A, when the air seems only to add light?
-
-   :::{dropdown} Answer
-   At long wavelengths the air scatters little, but it absorbs – water vapour, especially around 0.94 µm. And our slope is turned away from the sun: it received 17% less light than level ground. Sen2Cor corrected both the absorption and the illumination.
-   :::
 
 ## Three exercises
 

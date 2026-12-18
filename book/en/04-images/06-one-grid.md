@@ -4,6 +4,8 @@ site:
   hide_footer_links: true
 ---
 
+> **Research route.** Stage 4 of 8 – comparable images. We can read reflectance. Today we put all the bands of both dates on one grid. Only then can "after" be subtracted from "before" pixel by pixel.
+
 ## Where we are
 
 We have a pair of images, 3 and 10 April, and we can read reflectance in them. But for now each image lives on its own, and each has bands of three sizes: 10, 20 and 60 m. From here on we will calculate with formulas in which bands come together. NBR, for example, takes `B8A` and `B12` from one image, and a difference takes the same pixel on two dates.
@@ -188,6 +190,26 @@ For the work ahead, this means that any formula applied to this product compares
 
 **The limits of the result.** We downsampled the 10 m bands to 20 m and lost their detail. For the burn scar this does not matter: `B8A` and `B12` are 20 m anyway. The 60 m bands have been upsampled but are still coarse: we do not use them for the burn scar. The window is 5 × 6 km: anything beyond its edge is not in this product.
 
+## Three questions
+
+1. Why bring the bands onto one grid if both images are the same tile?
+
+   :::{dropdown} Answer
+   Their grid corners match, but within each image the bands come in three sizes – 10, 20 and 60 m. Formulas calculate pixel by pixel, so all the bands must be the same size, and the two dates must be in one product.
+   :::
+
+2. Why do we downsample the 10 m bands with the mean, and upsample the 60 m bands with the nearest?
+
+   :::{dropdown} Answer
+   The mean of four 10 m pixels is what an instrument with a 20 m pixel would see. When upsampling, there is nowhere to get new detail from, so each small pixel gets the number of its large one.
+   :::
+
+3. Why do we give the window as pixel numbers rather than coordinates on the map?
+
+   :::{dropdown} Answer
+   A pixel number is always whole, and the window fits the grid exactly. A coordinate may fall in the middle of a pixel, and the program will round the window its own way.
+   :::
+
 ## Why we can trust it
 
 - **One grid, according to the metadata [2].** Both images are tile T29TPJ, with the same grid corner, 600,000 and 4,900,020, and the same coordinate reference system. We shifted nothing; we only downsampled, upsampled and cut.
@@ -234,26 +256,6 @@ Next to `B8A` in the product is `B8` – also near infrared, 842 nm instead of 8
 ## Try it on your own data
 
 Make the same kind of product for the pair of images of your own fire. If your "before" and "after" images come from different tiles, the grids will not match by themselves: then the reference product in `Collocation` will bring them together, and you need to check this against a road or a field edge. Compare the number in one pixel of the product with the number from the file.
-
-## Three questions
-
-1. Why bring the bands onto one grid if both images are the same tile?
-
-   :::{dropdown} Answer
-   Their grid corners match, but within each image the bands come in three sizes – 10, 20 and 60 m. Formulas calculate pixel by pixel, so all the bands must be the same size, and the two dates must be in one product.
-   :::
-
-2. Why do we downsample the 10 m bands with the mean, and upsample the 60 m bands with the nearest?
-
-   :::{dropdown} Answer
-   The mean of four 10 m pixels is what an instrument with a 20 m pixel would see. When upsampling, there is nowhere to get new detail from, so each small pixel gets the number of its large one.
-   :::
-
-3. Why do we give the window as pixel numbers rather than coordinates on the map?
-
-   :::{dropdown} Answer
-   A pixel number is always whole, and the window fits the grid exactly. A coordinate may fall in the middle of a pixel, and the program will round the window its own way.
-   :::
 
 ## Three exercises
 

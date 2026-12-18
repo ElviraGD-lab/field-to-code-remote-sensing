@@ -2,6 +2,8 @@
 title: "3.4 Fire from orbit: VIIRS points"
 ---
 
+> **Research route.** Stage 3 of 8 – what a satellite measures. We know what a satellite measures and how. Today we look at fire from orbit: active fire points. They give the time of the fire and an independent check for the future fire calendar.
+
 ## Where we are
 
 Everything we have taken from satellites so far has been reflected sunlight. It shows us the burn scar: a burnt slope reflects little in `NIR` and more in `SWIR`, and stays that way for weeks and years. But we also know something else: every body emits light itself, and the hotter it is, the shorter the wavelength at which it emits most strongly. A forest fire, at 600–1000 K, emits most strongly at 2.9–4.8 µm – we worked this out with Wien's law. So while the slope is burning, it shines in `TIR` itself, and a satellite with the right band can notice it.
@@ -363,6 +365,26 @@ What follows from this. We were right to name the class "no EFFIS fire since 201
 - The files hold only detections. About the hours when the satellites passed over and saw nothing, we know nothing.
 - 375 m is our choice. For the 2026 fire the answer does not depend on it; you will check this in the first exercise. For past years it does: the wider the strip around the burn scar, the more other fires fall into it.
 
+## Three questions
+
+1. Why is a burn scar visible on an image a week after the fire, while a week later there are no fire points any more?
+
+   :::{dropdown} Answer
+   A burn scar is a changed surface: it reflects sunlight differently until it grows over. A fire point is the emission of the flame itself: it exists only while something is burning, and only in the minute of the satellite overpass.
+   :::
+
+2. Why did we look for points outside the burn scar outline too, up to 375 m from it?
+
+   :::{dropdown} Answer
+   A point is the centre of a pixel, and the fire may be anywhere in the pixel. If something burns at the edge of the burn scar, the centre of the pixel may fall outside the outline. For us, five points out of 49 fell this way, including the very first one.
+   :::
+
+3. The burn scar of 15 October 2017, which EFFIS knows, has not a single VIIRS point. Does that mean EFFIS was wrong?
+
+   :::{dropdown} Answer
+   No. The satellite sees fire only in the minute of the overpass, only without clouds, and only if it is strong enough. The fire may have passed between overpasses or under cloud and smoke. A burn scar stays for weeks, and EFFIS drew it from images. The absence of a point proves nothing; only its presence does.
+   :::
+
 ## Why we can trust it
 
 - **The time comes from the measurement itself.** `ACQ_TIME` is the time of the satellite overpass [VI], not someone's report.
@@ -423,26 +445,6 @@ Seven points of our fire have `h`, high confidence, in the `CONFIDENCE` field. L
 ## Try it on your own data
 
 Take a fire whose place and approximate day you know. If it is in Spain, your `viirs_spain` layer already has everything; if not, order your own country from FIRMS. Select the points near your outline, and sort them by year and by overpass. Compare the first overpass with fire with what was reported about the start of the fire, and the table of years with the EFFIS burn scars in that place. Which of the two sources saw more?
-
-## Three questions
-
-1. Why is a burn scar visible on an image a week after the fire, while a week later there are no fire points any more?
-
-   :::{dropdown} Answer
-   A burn scar is a changed surface: it reflects sunlight differently until it grows over. A fire point is the emission of the flame itself: it exists only while something is burning, and only in the minute of the satellite overpass.
-   :::
-
-2. Why did we look for points outside the burn scar outline too, up to 375 m from it?
-
-   :::{dropdown} Answer
-   A point is the centre of a pixel, and the fire may be anywhere in the pixel. If something burns at the edge of the burn scar, the centre of the pixel may fall outside the outline. For us, five points out of 49 fell this way, including the very first one.
-   :::
-
-3. The burn scar of 15 October 2017, which EFFIS knows, has not a single VIIRS point. Does that mean EFFIS was wrong?
-
-   :::{dropdown} Answer
-   No. The satellite sees fire only in the minute of the overpass, only without clouds, and only if it is strong enough. The fire may have passed between overpasses or under cloud and smoke. A burn scar stays for weeks, and EFFIS drew it from images. The absence of a point proves nothing; only its presence does.
-   :::
 
 ## Three exercises
 

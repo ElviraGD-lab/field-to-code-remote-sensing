@@ -2,6 +2,8 @@
 title: "2.3 Slope and aspect"
 ---
 
+> **Research route.** Stage 2 of 8 – the terrain. The terrain model is one layer. Today we derive slope and aspect from the heights. With them we will compare burnt and unburnt places on like slopes.
+
 ## Where we are
 
 We have the working terrain window `work/dem_2m_window.tif`: 2,500 × 3,000 cells of 2 m, the whole burn scar and about a kilometre of slope around it. Each cell holds the height of the ground. But the research plan does not ask about height. We will compare burnt and unburnt places within similar slopes: equally steep and facing the same way. Fire, water, sun and shrubs behave differently on a steep south-facing slope than on a gentle north-facing one. The question of the lesson: how do we get the steepness of a slope and the direction it faces from heights?
@@ -226,6 +228,26 @@ For the study these are ready layers for the classes of the plan. Sorting the bu
 
 The limit of the result: slope belongs to a 2 × 2 m cell. A rock wall or the edge of a track gives a very steep slope in its own cell, even if the slope as a whole is gentle. Slope always depends on the cell size of the grid it was calculated from.
 
+## Three questions
+
+1. Why is slope calculated from eight neighbours and not from the difference between two neighbouring cells?
+
+   :::{dropdown} Answer
+   The difference between two cells includes only two heights, and an error in one of them passes entirely into the slope. With Horn's method each difference is taken over three rows or columns, and an error in one height is damped by the others.
+   :::
+
+2. Why can aspect not be averaged like height?
+
+   :::{dropdown} Answer
+   It is an angle on a circle. 359° and 1° are almost the same direction, but their average, 180°, is the opposite one. So aspect is sorted into classes.
+   :::
+
+3. Why is a hillshade not used as data for analysis?
+
+   :::{dropdown} Answer
+   Its sun is a convention – in the north-west, 45° above the horizon. The real sun on the day of an image stands somewhere else. A hillshade is for the eye; illumination for images is calculated from the real sun.
+   :::
+
 ## Why we can trust it
 
 - **Two independent routes gave the same number.** The paper calculation with the formula from the documentation and the tool agreed: slope 26.0° against 25.998°, aspect 230.5° against 230.44°.
@@ -275,26 +297,6 @@ Horn's formula does not use the height of the cell itself. The slope of a cell i
 ## Try it on your own data
 
 Choose a cell on your own slope, write out the heights of its eight neighbours and calculate the slope and aspect with Horn's formula. Compare with the tool at a scale of `1:2000`. Look at the hillshade and find which slopes your site lies on.
-
-## Three questions
-
-1. Why is slope calculated from eight neighbours and not from the difference between two neighbouring cells?
-
-   :::{dropdown} Answer
-   The difference between two cells includes only two heights, and an error in one of them passes entirely into the slope. With Horn's method each difference is taken over three rows or columns, and an error in one height is damped by the others.
-   :::
-
-2. Why can aspect not be averaged like height?
-
-   :::{dropdown} Answer
-   It is an angle on a circle. 359° and 1° are almost the same direction, but their average, 180°, is the opposite one. So aspect is sorted into classes.
-   :::
-
-3. Why is a hillshade not used as data for analysis?
-
-   :::{dropdown} Answer
-   Its sun is a convention – in the north-west, 45° above the horizon. The real sun on the day of an image stands somewhere else. A hillshade is for the eye; illumination for images is calculated from the real sun.
-   :::
 
 ## Three exercises
 

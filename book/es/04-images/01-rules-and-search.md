@@ -2,6 +2,8 @@
 title: "4.1 Reglas de selección y búsqueda"
 ---
 
+> **Ruta de la investigación.** Etapa 4 de 8: imágenes comparables. Sabemos qué mide el satélite. Hoy escribimos las reglas para elegir imágenes y encontramos la pareja «antes y después» del incendio de 2026. Con esa pareja aprenderemos a ver la zona quemada y comprobaremos el método.
+
 ## Dónde estamos
 
 Sabemos qué mide el satélite y que entre él y la ladera hay aire. Conocemos la condición de comparabilidad: solo se pueden comparar imágenes de nivel L2A, de la misma estación, y las nubes hay que mirarlas sobre la ladera, no por el porcentaje de la escena. Sabemos las horas del incendio: los satélites con el sensor VIIRS vieron fuego desde la 01:29 UTC del 6 de abril hasta las 02:51 UTC del 7 de abril de 2026, y en 2026 no hubo otro fuego junto a la zona quemada. Ahora necesitamos dos imágenes Sentinel-2 de las que saldrá el mapa de la zona quemada: una anterior al incendio y otra posterior. Imágenes sobre la ladera hay decenas. La pregunta de hoy: ¿qué dos sirven, y cómo elegirlas de forma que la elección se pueda defender?
@@ -302,6 +304,26 @@ Y una observación sobre la propia búsqueda: el porcentaje de nubes de la escen
 
 **Límites del resultado.** Hemos mirado la ladera a ojo, en color natural y en pantalla. El ojo deja pasar la bruma fina y las sombras sobre la zona quemada, que es oscura. El marco de la zona de interés lo hemos dibujado a ojo, con la escala: no es un kilómetro exacto desde el perímetro de la zona quemada. Por eso vendrán dos comprobaciones más: la mirada en el `SWIR` y el mapa de clases de píxeles que llega con la imagen L2A.
 
+## Tres preguntas
+
+1. ¿Por qué las reglas de selección se apuntan antes de buscar, y no después?
+
+   :::{dropdown} Respuesta
+   Después de buscar ya hemos visto las imágenes, y es fácil ajustar las reglas a lo que nos ha gustado. Apuntadas de antemano, con fecha, no lo permiten: cualquiera puede comprobar que la elección sale de las reglas, y no las reglas de la elección.
+   :::
+
+2. La imagen del 8 de abril está más cerca del incendio, y en ella se ve la zona quemada. ¿Por qué hemos tomado la del 10 de abril?
+
+   :::{dropdown} Respuesta
+   El 8 de abril hay nubes finas sobre la parte nordeste de la zona quemada. Debajo, la reflectancia es otra, y el mapa de la zona quemada saldría mal en ese sitio. La regla 2 pide la primera imagen despejada, no simplemente la primera.
+   :::
+
+3. ¿Por qué no se pueden elegir las imágenes por el porcentaje de nubes de la ficha?
+
+   :::{dropdown} Respuesta
+   Es la proporción de nubes en toda la tesela de 110 × 110 km. El 10 de abril tiene un 43,2 %, y el 20 de abril, un 77,9 %, y sobre nuestra ladera el 10 de abril está despejado, mientras que el 20 de abril hay una nube pequeña. El 8 de abril tiene un 52,9 %, y las nubes están justo sobre la zona quemada. De la ladera, este porcentaje no dice nada.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Las reglas están escritas antes de la elección.** En el repositorio del proyecto, el 10 de noviembre de 2026 [1]; en el tuyo, en `log.txt`, en el primer paso de hoy.
@@ -357,26 +379,6 @@ Miramos otra vez la última fila de la tabla: 20 de abril, 77,9 % de nubes en la
 ## Pruébalo con tus datos
 
 Toma tu incendio. Apunta las reglas en tu diario antes de buscar: las mismas siete u otras, si tu tarea es distinta. Busca en el calendario todos los días con imágenes L2A en las tres semanas anteriores al incendio y en las dos posteriores. Abre los productos de dos o tres días: ¿cuántas teselas y cuántas órbitas hay sobre tu lugar? ¿Qué imágenes anterior y posterior dan las reglas, y cuántos días hay entre ellas? Si son más de dos semanas, apúntalo como punto débil.
-
-## Tres preguntas
-
-1. ¿Por qué las reglas de selección se apuntan antes de buscar, y no después?
-
-   :::{dropdown} Respuesta
-   Después de buscar ya hemos visto las imágenes, y es fácil ajustar las reglas a lo que nos ha gustado. Apuntadas de antemano, con fecha, no lo permiten: cualquiera puede comprobar que la elección sale de las reglas, y no las reglas de la elección.
-   :::
-
-2. La imagen del 8 de abril está más cerca del incendio, y en ella se ve la zona quemada. ¿Por qué hemos tomado la del 10 de abril?
-
-   :::{dropdown} Respuesta
-   El 8 de abril hay nubes finas sobre la parte nordeste de la zona quemada. Debajo, la reflectancia es otra, y el mapa de la zona quemada saldría mal en ese sitio. La regla 2 pide la primera imagen despejada, no simplemente la primera.
-   :::
-
-3. ¿Por qué no se pueden elegir las imágenes por el porcentaje de nubes de la ficha?
-
-   :::{dropdown} Respuesta
-   Es la proporción de nubes en toda la tesela de 110 × 110 km. El 10 de abril tiene un 43,2 %, y el 20 de abril, un 77,9 %, y sobre nuestra ladera el 10 de abril está despejado, mientras que el 20 de abril hay una nube pequeña. El 8 de abril tiene un 52,9 %, y las nubes están justo sobre la zona quemada. De la ladera, este porcentaje no dice nada.
-   :::
 
 ## Tres ejercicios
 

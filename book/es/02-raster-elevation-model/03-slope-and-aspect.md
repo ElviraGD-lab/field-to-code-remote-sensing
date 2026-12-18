@@ -2,6 +2,8 @@
 title: "2.3 Pendiente y orientación"
 ---
 
+> **Ruta de la investigación.** Etapa 2 de 8: el relieve. El modelo del relieve está en una sola capa. Hoy obtenemos de las alturas la pendiente y la orientación. Con ellas compararemos sitios quemados y no quemados en laderas iguales.
+
 ## Dónde estamos
 
 Tenemos la ventana de trabajo del relieve `work/dem_2m_window.tif`: 2500 × 3000 celdas de 2 m, toda la zona quemada y alrededor de un kilómetro de ladera a su alrededor. En cada celda está la altitud del terreno. Pero el plan de la investigación no pregunta por la altitud. Los sitios quemados y los no quemados los compararemos dentro de laderas iguales: igual de empinadas y orientadas hacia el mismo lado. El fuego, el agua, el sol y el matorral se comportan de otra manera en una ladera empinada orientada al sur que en una suave orientada al norte. La pregunta de la lección: ¿cómo se saca, a partir de las altitudes, la pendiente de la ladera y el lado hacia el que mira?
@@ -226,6 +228,26 @@ Para la investigación, son las capas listas para las clases del plan. Repartir 
 
 El límite del resultado: la pendiente se refiere a una celda de 2 × 2 m. Un muro de piedra o el borde de un camino dan en su celda una pendiente muy fuerte, aunque la ladera en conjunto sea suave. La pendiente siempre depende del paso de la malla con la que se ha calculado.
 
+## Tres preguntas
+
+1. ¿Por qué la pendiente se calcula con ocho vecinas y no con la diferencia entre dos celdas vecinas?
+
+   :::{dropdown} Respuesta
+   En la diferencia de dos celdas solo entran dos altitudes, y el error de una de ellas pasa entero a la pendiente. Con Horn, cada diferencia se toma con tres filas o tres columnas, y el error de una altitud lo amortiguan las demás.
+   :::
+
+2. ¿Por qué la orientación no se puede promediar como la altitud?
+
+   :::{dropdown} Respuesta
+   Es un ángulo en un círculo. 359° y 1° son casi la misma dirección, y su media, 180°, es la opuesta. Por eso la orientación se reparte en clases.
+   :::
+
+3. ¿Por qué el sombreado no se usa como dato para el análisis?
+
+   :::{dropdown} Respuesta
+   Su sol es convencional: al noroeste, a 45° sobre el horizonte. El sol de verdad el día de la imagen está en otro sitio. El sombreado es para el ojo; la iluminación de las imágenes se calcula con el sol de verdad.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Dos caminos independientes han dado el mismo número.** El papel, con la fórmula de la documentación, y la herramienta coinciden: pendiente de 26,0° frente a 25,998°, orientación de 230,5° frente a 230,44°.
@@ -275,26 +297,6 @@ En la fórmula de Horn no está la altitud de la propia celda. La pendiente de u
 ## Pruébalo con tus datos
 
 Elige una celda de tu ladera, anota las altitudes de sus ocho vecinas y calcula la pendiente y la orientación con la fórmula de Horn. Compáralas con la herramienta a escala `1:2000`. Mira el sombreado y busca en qué laderas está tu zona.
-
-## Tres preguntas
-
-1. ¿Por qué la pendiente se calcula con ocho vecinas y no con la diferencia entre dos celdas vecinas?
-
-   :::{dropdown} Respuesta
-   En la diferencia de dos celdas solo entran dos altitudes, y el error de una de ellas pasa entero a la pendiente. Con Horn, cada diferencia se toma con tres filas o tres columnas, y el error de una altitud lo amortiguan las demás.
-   :::
-
-2. ¿Por qué la orientación no se puede promediar como la altitud?
-
-   :::{dropdown} Respuesta
-   Es un ángulo en un círculo. 359° y 1° son casi la misma dirección, y su media, 180°, es la opuesta. Por eso la orientación se reparte en clases.
-   :::
-
-3. ¿Por qué el sombreado no se usa como dato para el análisis?
-
-   :::{dropdown} Respuesta
-   Su sol es convencional: al noroeste, a 45° sobre el horizonte. El sol de verdad el día de la imagen está en otro sitio. El sombreado es para el ojo; la iluminación de las imágenes se calcula con el sol de verdad.
-   :::
 
 ## Tres ejercicios
 

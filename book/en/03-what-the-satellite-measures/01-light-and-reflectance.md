@@ -2,6 +2,8 @@
 title: "3.1 Light, wavelength, reflectance"
 ---
 
+> **Research route.** Stage 3 of 8 – what a satellite measures. The place and the terrain are described. Today we see how a leaf, charcoal, soil and water reflect light. Both the burn scar map and the difference between grass and shrub rest on this physics.
+
 ## Where we are
 
 So far we have worked with the shape of the land: the burn scar outline, the pieces by last fire, heights, slope and aspect. We understand a raster as a grid of measurements in which each cell holds one number; in an elevation model that number is height. In a satellite image the cells also hold numbers, but they are no longer heights: they are the share of sunlight that the surface reflected towards the satellite. At the very start of the book we saw the burn scar near Bustantigo in a Sentinel-2 image: on screen the burnt ground is dark brown and the live vegetation green. Why is that? To read images rather than guess at them, we need physics. The question of the lesson: why do a leaf, a burn scar, bare ground and water give the satellite different numbers?
@@ -301,6 +303,26 @@ And the main thing for the whole book: all of this is reflected sunlight. These 
 
 **The limits of the result.** The samples are from the USA, not from Asturias: our shrubs, grasses and soils will give the same shapes of curve but different numbers. Each surface is one curve of one sample, with no spread. And between the satellite and the ground there is still the air, which we have not yet taken into account.
 
+## Three questions
+
+1. Why does a leaf look green to the eye, when its reflectance is greatest not in `green` but in `NIR`?
+
+   :::{dropdown} Answer
+   The eye sees only `visible`, 0.4–0.7 µm. Within it, the leaf reflects `green` most (0.18 at 0.555 µm): chlorophyll absorbs `blue` and `red`. But in `NIR` the cells of the leaf reflect 0.85 – more than any colour in `visible`. The eye does not see `NIR`; the satellite measures it.
+   :::
+
+2. Why can Sentinel-2 not see the ground at night, while a satellite with a `TIR` band around 10 µm can?
+
+   :::{dropdown} Answer
+   The bands of Sentinel-2 lie in `visible`, `NIR` and `SWIR` – there the satellite measures reflected sunlight, and at night there is nothing to reflect. In `TIR` around 10 µm the ground itself emits (2898 / 288 ≈ 10 µm), by day and by night.
+   :::
+
+3. Why does a bush in the field reflect three times less in `NIR` than a leaf in the laboratory?
+
+   :::{dropdown} Answer
+   In the laboratory the spectrometer measures one leaf. In the field it measures the whole bush: the shadows between the branches, the small stems, the ground under the bush. Their reflectance is lower, and the curve of the bush is a mixture. Besides, these are different plants.
+   :::
+
 ## Why we can trust it
 
 - **The source.** The curves were measured and described by the USGS spectroscopy laboratory, and the methods are published [1]; the data are open (CC0), and every file has its record number in the library.
@@ -362,26 +384,6 @@ The widest gaps in the field curves – around 1.4 and 1.9 µm – are where the
 ## Try it on your own data
 
 The USGS library has hundreds of curves. Find in the folder `ChapterV_Vegetation` something closer to your own site – for example, pine needles (`Lodgepole-Pine_LP-Needles`) or lichen (`Lichen`) – and add it in column `H` in the same way as in step 3. Does the curve have a red edge? Where are its dips, where water absorbs? Is its reflectance greater in `NIR` or in `SWIR`?
-
-## Three questions
-
-1. Why does a leaf look green to the eye, when its reflectance is greatest not in `green` but in `NIR`?
-
-   :::{dropdown} Answer
-   The eye sees only `visible`, 0.4–0.7 µm. Within it, the leaf reflects `green` most (0.18 at 0.555 µm): chlorophyll absorbs `blue` and `red`. But in `NIR` the cells of the leaf reflect 0.85 – more than any colour in `visible`. The eye does not see `NIR`; the satellite measures it.
-   :::
-
-2. Why can Sentinel-2 not see the ground at night, while a satellite with a `TIR` band around 10 µm can?
-
-   :::{dropdown} Answer
-   The bands of Sentinel-2 lie in `visible`, `NIR` and `SWIR` – there the satellite measures reflected sunlight, and at night there is nothing to reflect. In `TIR` around 10 µm the ground itself emits (2898 / 288 ≈ 10 µm), by day and by night.
-   :::
-
-3. Why does a bush in the field reflect three times less in `NIR` than a leaf in the laboratory?
-
-   :::{dropdown} Answer
-   In the laboratory the spectrometer measures one leaf. In the field it measures the whole bush: the shadows between the branches, the small stems, the ground under the bush. Their reflectance is lower, and the curve of the bush is a mixture. Besides, these are different plants.
-   :::
 
 ## Three exercises
 

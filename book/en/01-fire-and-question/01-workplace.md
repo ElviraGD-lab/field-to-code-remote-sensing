@@ -2,6 +2,8 @@
 title: "1.1 Workplace"
 ---
 
+> **Research route.** Stage 1 of 8 – the place and the question. So far we have only the question and the plan. Today we set up the workplace: the project, the coordinate system and the order of files. All the work stands on it: without coordinates in metres we can measure neither the burn scar nor a plot.
+
 ## Where we are
 
 We have a question – what repeated fires do to the slope near Bustantigo – and a project specification: which data we will take and which route we will follow. But so far we have nothing to work with: no program, no folders, no project. That is where we start. The question of the lesson: where, and in which coordinates, do we work so that metres are metres, and so that a month into the work everything can still be found and checked?
@@ -213,6 +215,26 @@ We have a workplace where the study can be carried on for years: a project in th
 
 The limit of this step: we have chosen the coordinate reference system for the work, but data will arrive in different systems – in degrees, in zone 30, in zone 29. Every time we open a new layer, we will check which system it is in.
 
+## Three questions
+
+1. Why did we choose the coordinate reference system of the images for the project, and not the official system in which the services of Asturias publish their maps?
+
+   :::{dropdown} Answer
+   An image is a grid of pixels. If the project is in another system, QGIS recalculates the grid on the fly, and the pixels on screen stop matching the pixels in the file. Vector layers are recalculated without loss, so we fit them to the images. Besides, the official system of Asturias is zone 30, and our slope lies in zone 29.
+   :::
+
+2. Why can area not be measured in the "latitude and longitude in degrees" system?
+
+   :::{dropdown} Answer
+   A degree is not a fixed length: a degree of longitude gets shorter towards the poles. An area in "square degrees" cannot be converted to hectares with a single factor. We need a system in metres, or a calculation on the ellipsoid.
+   :::
+
+3. Why split everything into `data/` and `work/`?
+
+   :::{dropdown} Answer
+   `data/` holds only what was downloaded, unchanged; `work/` holds everything we calculated. Then `work/` can be deleted and obtained again from the source data. If that works, the work is reproducible, and anyone can check it.
+   :::
+
 ## Why we can trust it
 
 We got the zone number in two independent ways: from the longitude with the formula – 29, and from the name of the Sentinel-2 image tile `T29TPJ`, where the first two digits are the zone number [4] – also 29. The number `EPSG:32629` is taken from the international registry [1]. The point in metres landed on the map where the basemap shows the mountains of western Asturias and familiar names – so the system is set correctly.
@@ -260,26 +282,6 @@ The boundary between UTM zones runs right through Asturias. Zone 29 ends at the 
 Take the place of your own fire and calculate the zone with the formula from step 5. For the northern hemisphere the code is `32600 + zone`, for the southern `32700 + zone`. Check yourself against the name of the Sentinel-2 image tile over your place: the first two digits after the letter `T` are the zone number. If your site falls on the boundary between two zones, choose the zone in which most of it lies, and write this decision in the diary.
 
 Take the folders and the naming rule as they are: they do not depend on the place.
-
-## Three questions
-
-1. Why did we choose the coordinate reference system of the images for the project, and not the official system in which the services of Asturias publish their maps?
-
-   :::{dropdown} Answer
-   An image is a grid of pixels. If the project is in another system, QGIS recalculates the grid on the fly, and the pixels on screen stop matching the pixels in the file. Vector layers are recalculated without loss, so we fit them to the images. Besides, the official system of Asturias is zone 30, and our slope lies in zone 29.
-   :::
-
-2. Why can area not be measured in the "latitude and longitude in degrees" system?
-
-   :::{dropdown} Answer
-   A degree is not a fixed length: a degree of longitude gets shorter towards the poles. An area in "square degrees" cannot be converted to hectares with a single factor. We need a system in metres, or a calculation on the ellipsoid.
-   :::
-
-3. Why split everything into `data/` and `work/`?
-
-   :::{dropdown} Answer
-   `data/` holds only what was downloaded, unchanged; `work/` holds everything we calculated. Then `work/` can be deleted and obtained again from the source data. If that works, the work is reproducible, and anyone can check it.
-   :::
 
 ## Three exercises
 

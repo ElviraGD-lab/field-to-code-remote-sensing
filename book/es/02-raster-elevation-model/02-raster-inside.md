@@ -2,6 +2,8 @@
 title: "2.2 El ráster por dentro"
 ---
 
+> **Ruta de la investigación.** Etapa 2 de 8: el relieve. Las hojas del modelo del relieve están descargadas. Hoy leemos la ficha del ráster, unimos las hojas en una sola capa y recortamos una ventana. Estos tres recursos los repetiremos con cada imagen.
+
 ## Dónde estamos
 
 En el disco tenemos cuatro hojas del modelo del relieve MDT02: las altitudes del terreno de nuestra ladera con un paso de 2 m, a partir del escaneo láser de 2020. En el proyecto están bajo la zona quemada, cada una con su tono de gris y con escalones en las juntas. Así no se puede seguir trabajando con ellas. La pendiente y la orientación de una celda se calculan con sus vecinas, y en las celdas del borde de una hoja parte de las vecinas está en otro fichero. Las estadísticas del relieve bajo la zona quemada también hay que sacarlas de una sola capa, y la zona quemada está sobre cuatro. Necesitamos una sola superficie continua de altitudes, justo para nuestra ladera. La pregunta de la lección: ¿qué hay dentro de un fichero de modelo del relieve y cómo se hace, con cuatro hojas, una sola capa de trabajo?
@@ -188,6 +190,26 @@ Para la investigación, es la base del relieve ya preparada. Con la ventana calc
 
 El límite del resultado: la ventana abarca la zona quemada con sus alrededores, pero no toda la futura área de estudio. Esa la definiremos más adelante, y si hace falta ampliaremos la ventana del mismo modo.
 
+## Tres preguntas
+
+1. ¿Por qué juntamos las hojas con un ráster virtual y no guardamos un solo fichero grande?
+
+   :::{dropdown} Respuesta
+   El ráster virtual es un índice: da una sola superficie sin copiar los datos, pesa kilobytes y las herramientas lo leen como un solo ráster. Un fichero grande repetiría las mismas altitudes otra vez: más de medio gigabyte sin comprimir.
+   :::
+
+2. ¿Para qué hacemos coincidir los bordes de la ventana con los límites de celda?
+
+   :::{dropdown} Respuesta
+   Una celda no se puede cortar por la mitad. Si el borde de la ventana cae dentro de una celda, el programa amplía la ventana hasta su límite, y el tamaño de la ventana no sale como lo habíamos pensado. Con los bordes sobre límites de celda, la ventana tiene exactamente 2500 × 3000 celdas, y cada celda de la ventana es la misma celda de la hoja, sin recalcular.
+   :::
+
+3. ¿Por qué no hemos pasado el relieve al sistema del proyecto, `EPSG:32629`?
+
+   :::{dropdown} Respuesta
+   Los dos sistemas son UTM, huso 29, en metros; la diferencia entre las bases ETRS89 y WGS 84 es hoy del orden de un metro, menos que una celda, y QGIS superpone las capas solo. En cambio, reproyectar recalcularía la malla: cada altitud saldría de las vecinas, y el relieve se desplazaría y se suavizaría un poco.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **La ficha está comprobada con aritmética.** El origen, el paso y el número de celdas dan las mismas esquinas que figuran en `Extent`: en la hoja, en el ráster virtual y en la ventana.
@@ -244,26 +266,6 @@ En la ficha de la hoja está la línea `AREA_OR_POINT=Point`. Es una pequeña pe
 ## Pruébalo con tus datos
 
 Abre la ficha de tu hoja y compruébala con aritmética: el origen más el número de celdas por el paso tiene que dar la esquina opuesta. Busca un punto en la franja de solape de dos de tus hojas y compara las altitudes. Construye un ráster virtual y recorta una ventana alrededor de tu zona con los bordes sobre límites de celda.
-
-## Tres preguntas
-
-1. ¿Por qué juntamos las hojas con un ráster virtual y no guardamos un solo fichero grande?
-
-   :::{dropdown} Respuesta
-   El ráster virtual es un índice: da una sola superficie sin copiar los datos, pesa kilobytes y las herramientas lo leen como un solo ráster. Un fichero grande repetiría las mismas altitudes otra vez: más de medio gigabyte sin comprimir.
-   :::
-
-2. ¿Para qué hacemos coincidir los bordes de la ventana con los límites de celda?
-
-   :::{dropdown} Respuesta
-   Una celda no se puede cortar por la mitad. Si el borde de la ventana cae dentro de una celda, el programa amplía la ventana hasta su límite, y el tamaño de la ventana no sale como lo habíamos pensado. Con los bordes sobre límites de celda, la ventana tiene exactamente 2500 × 3000 celdas, y cada celda de la ventana es la misma celda de la hoja, sin recalcular.
-   :::
-
-3. ¿Por qué no hemos pasado el relieve al sistema del proyecto, `EPSG:32629`?
-
-   :::{dropdown} Respuesta
-   Los dos sistemas son UTM, huso 29, en metros; la diferencia entre las bases ETRS89 y WGS 84 es hoy del orden de un metro, menos que una celda, y QGIS superpone las capas solo. En cambio, reproyectar recalcularía la malla: cada altitud saldría de las vecinas, y el relieve se desplazaría y se suavizaría un poco.
-   :::
 
 ## Tres ejercicios
 

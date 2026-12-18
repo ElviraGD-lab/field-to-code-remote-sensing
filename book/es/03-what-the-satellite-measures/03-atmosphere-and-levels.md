@@ -2,6 +2,8 @@
 title: "3.3 La atmósfera y los niveles de procesamiento"
 ---
 
+> **Ruta de la investigación.** Etapa 3 de 8: qué mide el satélite. Los sensores están elegidos. Hoy vemos qué hay entre el píxel y la superficie: la atmósfera y los niveles de procesado. Sin esto no se pueden comparar dos imágenes, y toda la investigación es una comparación.
+
 ## Dónde estamos
 
 Sabemos que la hoja, la hierba, el suelo y la zona quemada reflejan la luz de forma distinta. Sabemos que un píxel de Sentinel-2 es un cuadrado de 10 o 20 m y que el satélite toma imagen de la ladera cada pocos días. Pero entre la ladera y el satélite hay casi 800 km de camino, y una parte de ese camino es aire. La luz lo atraviesa dos veces: del Sol a la ladera y de la ladera al satélite. La pregunta de hoy: ¿qué hay entre el píxel y la superficie, y cómo obtenemos la reflectancia de la propia ladera, y no la de la ladera junto con el aire?
@@ -189,6 +191,26 @@ El aire cambia los números en todas las bandas, y no siempre igual.
 
 **Límites del resultado.** Una sola imagen y una sola ventana. No hemos comprobado cuánto se equivoca Sen2Cor en nuestras laderas empinadas: para eso hacen falta medidas en el terreno el mismo día de la toma. El modelo del relieve de Sen2Cor es de 30 m y el nuestro, de 2 m, así que en los pliegues pequeños de la ladera la corrección de la iluminación será más burda.
 
+## Tres preguntas
+
+1. ¿Por qué no se puede usar la L1C para comparar dos fechas, aunque sobre la ladera no haya nubes?
+
+   :::{dropdown} Respuesta
+   En la L1C cada píxel contiene la ladera y también el aire. Y el aire cambia de un día a otro: bruma, vapor de agua. La diferencia entre dos L1C mezclará el cambio en la ladera con el cambio del tiempo atmosférico.
+   :::
+
+2. ¿Por qué la diferencia L1C − L2A es mayor en el `blue` que en el `red`?
+
+   :::{dropdown} Respuesta
+   El aire dispersa sobre todo las ondas cortas. En el `blue` al satélite le llega mucha luz del propio aire; en nuestro caso, más que luz de la ladera.
+   :::
+
+3. ¿Por qué la L1C da menos reflectancia que la L2A en el `NIR` y el `SWIR`, si en principio el aire solo añade luz?
+
+   :::{dropdown} Respuesta
+   En las ondas largas el aire dispersa poco, pero absorbe: el vapor de agua, sobre todo hacia 0,94 µm. Y nuestra ladera está de espaldas al Sol: ha recibido un 17 % menos de luz que el terreno llano. Sen2Cor ha corregido tanto la absorción como la iluminación.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Los números salen de los propios productos de la ESA.** Los dos niveles son la misma imagen; los números del archivo se pasan a reflectancia según la ficha del producto (aplicando el desplazamiento de −1000 y dividiendo entre 10 000) [2].
@@ -236,26 +258,6 @@ Una misma imagen tiene dos porcentajes de nubes distintos: la L1C, un 65,7 %, y 
 ## Pruébalo con tus datos
 
 Busca en Copernicus Browser tu ladera, tu campo o tu bosque un día despejado y compara la L1C y la L2A en modo `Split`. Rodea un área con Spectral Explorer. ¿Cuántas veces es mayor la L1C que la L2A en el `blue`? Prueba un día con bruma en la montaña o con humo después de un incendio forestal: la diferencia será mayor.
-
-## Tres preguntas
-
-1. ¿Por qué no se puede usar la L1C para comparar dos fechas, aunque sobre la ladera no haya nubes?
-
-   :::{dropdown} Respuesta
-   En la L1C cada píxel contiene la ladera y también el aire. Y el aire cambia de un día a otro: bruma, vapor de agua. La diferencia entre dos L1C mezclará el cambio en la ladera con el cambio del tiempo atmosférico.
-   :::
-
-2. ¿Por qué la diferencia L1C − L2A es mayor en el `blue` que en el `red`?
-
-   :::{dropdown} Respuesta
-   El aire dispersa sobre todo las ondas cortas. En el `blue` al satélite le llega mucha luz del propio aire; en nuestro caso, más que luz de la ladera.
-   :::
-
-3. ¿Por qué la L1C da menos reflectancia que la L2A en el `NIR` y el `SWIR`, si en principio el aire solo añade luz?
-
-   :::{dropdown} Respuesta
-   En las ondas largas el aire dispersa poco, pero absorbe: el vapor de agua, sobre todo hacia 0,94 µm. Y nuestra ladera está de espaldas al Sol: ha recibido un 17 % menos de luz que el terreno llano. Sen2Cor ha corregido tanto la absorción como la iluminación.
-   :::
 
 ## Tres ejercicios
 

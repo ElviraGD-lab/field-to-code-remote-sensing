@@ -2,6 +2,8 @@
 title: "1.2 Un incendio en las fuentes abiertas"
 ---
 
+> **Ruta de la investigación.** Etapa 1 de 8: el lugar y la pregunta. El proyecto de trabajo está listo. Hoy tomamos el contorno oficial del incendio de 2026 y lo medimos. Con ese contorno compararemos nuestro mapa de la zona quemada cuando comprobemos el método.
+
 ## Dónde estamos
 
 Tenemos la carpeta del proyecto `bustantigo`, un proyecto de QGIS en el sistema de coordenadas EPSG:32629 y un mapa base en el que se ve nuestra ladera. Datos del incendio en el proyecto todavía no hay ni uno. Hoy llegan los primeros: el perímetro de la zona quemada del sistema europeo EFFIS y su ficha. Y con ellos, la pregunta de la lección: ¿qué significa de verdad el «700 hectáreas» oficial?
@@ -268,6 +270,26 @@ band_ha = perimeter_m × shift_m / 10000
 
 **La ladera ya había ardido.** El perímetro del incendio de 2017 tapaba casi la mitad de nuestra zona quemada. Es lo primero que hemos sabido de su historia.
 
+## Tres preguntas
+
+1. La superficie de EFFIS y la nuestra coinciden hasta la hectárea. ¿Por qué eso todavía no quiere decir que se quemaran 700 hectáreas?
+
+   :::{dropdown} Respuesta
+   Hemos medido el perímetro que dibujó EFFIS y solo hemos comprobado que no nos hemos equivocado al medir. El propio perímetro puede haber incluido de más o haberse dejado parte de la zona quemada: no tiene huecos, aunque dentro se ven islas verdes, y su borde tiene una incertidumbre de alrededor de un píxel. Para saber cuánto se quemó hace falta un mapa propio y su comprobación.
+   :::
+
+2. ¿Por qué hemos descargado la base en un fichero en lugar de limitarnos a mirar el perímetro en el mapa de EFFIS?
+
+   :::{dropdown} Respuesta
+   Con el fichero tenemos la ficha de los datos, todos los campos del registro y la fecha exacta de la copia. El perímetro se puede medir, guardar y, dentro de un mes, volver a obtener los mismos números, o explicar por qué han cambiado.
+   :::
+
+3. ¿Por qué calculamos la superficie sobre el elipsoide y guardamos la plana como comprobación?
+
+   :::{dropdown} Respuesta
+   El elipsoide es un modelo de toda la Tierra, sin las deformaciones de la proyección. La superficie plana depende de en qué parte del huso UTM está la zona. Si los dos métodos coinciden, estamos tranquilos; si no, buscamos la causa.
+   :::
+
 ## Por qué podemos fiarnos
 
 - **Los datos.** El perímetro viene de la base oficial de EFFIS; la copia con fecha está en nuestra carpeta `data/` sin cambios, y hemos leído su ficha.
@@ -331,26 +353,6 @@ Busca tu incendio en la misma base. Si sabes el municipio y el mes, la expresió
 ```
 
 `AND` significa las dos condiciones a la vez; `LIKE '2023-03%'`, que el texto empieza por `2023-03`, y el signo `%`, «y después cualquier cosa». Pon tu municipio y tu mes. Selecciona tu zona quemada, guárdala en tu sistema de coordenadas y compara su superficie en EFFIS con las dos superficies de QGIS.
-
-## Tres preguntas
-
-1. La superficie de EFFIS y la nuestra coinciden hasta la hectárea. ¿Por qué eso todavía no quiere decir que se quemaran 700 hectáreas?
-
-   :::{dropdown} Respuesta
-   Hemos medido el perímetro que dibujó EFFIS y solo hemos comprobado que no nos hemos equivocado al medir. El propio perímetro puede haber incluido de más o haberse dejado parte de la zona quemada: no tiene huecos, aunque dentro se ven islas verdes, y su borde tiene una incertidumbre de alrededor de un píxel. Para saber cuánto se quemó hace falta un mapa propio y su comprobación.
-   :::
-
-2. ¿Por qué hemos descargado la base en un fichero en lugar de limitarnos a mirar el perímetro en el mapa de EFFIS?
-
-   :::{dropdown} Respuesta
-   Con el fichero tenemos la ficha de los datos, todos los campos del registro y la fecha exacta de la copia. El perímetro se puede medir, guardar y, dentro de un mes, volver a obtener los mismos números, o explicar por qué han cambiado.
-   :::
-
-3. ¿Por qué calculamos la superficie sobre el elipsoide y guardamos la plana como comprobación?
-
-   :::{dropdown} Respuesta
-   El elipsoide es un modelo de toda la Tierra, sin las deformaciones de la proyección. La superficie plana depende de en qué parte del huso UTM está la zona. Si los dos métodos coinciden, estamos tranquilos; si no, buscamos la causa.
-   :::
 
 ## Tres ejercicios
 

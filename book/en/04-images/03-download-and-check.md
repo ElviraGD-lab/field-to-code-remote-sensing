@@ -2,6 +2,8 @@
 title: "4.3 Download and look inside"
 ---
 
+> **Research route.** Stage 4 of 8 – comparable images. We can look at images in the browser. Today we download both products and see what is inside. From here on we work with numbers, not with a picture.
+
 ## Where we are
 
 The pair of images for the burn scar map is chosen: 3 and 10 April 2026, tile `T29TPJ`. So far we have looked at them in Copernicus Browser, while the data themselves stayed on the server. From now on we will do the calculations ourselves, on our own computer. So we need the images on our own disk. The question of the lesson: how do we download exactly our product, and what is inside it?
@@ -181,6 +183,26 @@ Both products of the pair are on our disk. We know they are the right ones: the 
 
 **Limits.** The unzipping check tells us that the files arrived undamaged. It says nothing about the quality of the image itself – clouds, shadows, haze. We check that by eye and with the scene classification map.
 
+## Three questions
+
+1. Why did we move the mouse over the card, rather than just downloading the first product in the list?
+
+:::{dropdown} Answer
+Two tiles touch the area, and the first in the list is the neighbouring `T29TPH`, which touches only the southern end of the frame. The footprint on the map shows at once which tile covers the whole area.
+:::
+
+2. How did we know the archive downloaded undamaged, without calculating anything ourselves?
+
+:::{dropdown} Answer
+The archive records a checksum for each file. The unzipping program recalculates it and compares the two by itself. If it unzips without errors, the files are complete.
+:::
+
+3. Why are the 20 m bands enough for the slope?
+
+:::{dropdown} Answer
+The slope is a few square kilometres, which at 20 m is thousands of pixels. All the bands we need (`B8A`, `B11`, `B12`, `SCL`) come at 20 m, and the files are much lighter: our `B04` at 10 m is 93 MB, and at 20 m, 26 MB.
+:::
+
 ## Why we can trust it
 
 - **It is the right product.** The name, acquisition time and tile were read on the product card, and the product footprint was shown on the map by Copernicus Browser itself.
@@ -225,26 +247,6 @@ Look at the folder sizes: 566, 303 and 44 MB. The `R60m` folder holds more files
 ## Try it on your own data
 
 For your own fire, choose a day by your own rules, find the products with the `Find products for current view` link, move the mouse over each card and find the one whose footprint covers your area. If your area lies on the border between two tiles, you will need both.
-
-## Three questions
-
-1. Why did we move the mouse over the card, rather than just downloading the first product in the list?
-
-:::{dropdown} Answer
-Two tiles touch the area, and the first in the list is the neighbouring `T29TPH`, which touches only the southern end of the frame. The footprint on the map shows at once which tile covers the whole area.
-:::
-
-2. How did we know the archive downloaded undamaged, without calculating anything ourselves?
-
-:::{dropdown} Answer
-The archive records a checksum for each file. The unzipping program recalculates it and compares the two by itself. If it unzips without errors, the files are complete.
-:::
-
-3. Why are the 20 m bands enough for the slope?
-
-:::{dropdown} Answer
-The slope is a few square kilometres, which at 20 m is thousands of pixels. All the bands we need (`B8A`, `B11`, `B12`, `SCL`) come at 20 m, and the files are much lighter: our `B04` at 10 m is 93 MB, and at 20 m, 26 MB.
-:::
 
 ## Three exercises
 

@@ -48,18 +48,19 @@ One lesson is one topic, covered in full. A lesson can be read on its own: every
 
 Each lesson is a piece of the study, not a manual for a program. So it starts with reasoning, then comes the hands-on work, then the conclusion:
 
+- **Research route** – a short block at the very start: which stage of the study we are at, what is already built and what we build today. The whole way is on the page "The research route".
 - **Where we are** – what the project already has and which question we are tackling now.
 - **What we will have at the end** – the result: a file, a map, a table or a number.
 - **Research** – why the project needs this step, what is already known about it, what ways there are to do it, which one we choose and why, and what could mislead us.
 - **How to do it** – detailed instructions, step by step, with nothing skipped. Before a calculation, the data that go into it are written out. After every step comes a check: what the result should be.
 - **What we got and what it means** – the result, what it tells us about our question and where its limits are.
+- **Three questions** – right after the result, while it is still in front of us: why we did it this way and what would happen otherwise.
 - **Why we can trust it** – where the data come from, how we checked the result and what has not been checked yet.
 - **Worth knowing** – a story or a fact on the topic.
 - **Programmer's tips** – techniques that save time and protect against losing work.
 - **New terms** – every word with a simple explanation.
 - **Possible mistakes** – what usually goes wrong and how to fix it.
 - **Try it on your own data** – where in this lesson to put in your own fire and your own image.
-- **Three questions** – to think over: why we did it this way and what would happen otherwise.
 - **Three exercises** – one on the topic of the lesson and two on earlier ones, so that nothing is forgotten.
 - **What we can do now**, **What we saved**, **Sources**.
 
