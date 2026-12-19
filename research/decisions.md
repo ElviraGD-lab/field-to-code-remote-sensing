@@ -2,6 +2,16 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 19 December 2026 — sample for the check of the 2026 burn map
+
+Recorded before any burn index, map or label exists (`validation-protocol.md`, section 3).
+
+**Strata** from the EFFIS outline 294223 (QGIS 4.4, buffers of -60 m and +60 m, differences; areas on the WGS 84 ellipsoid): inside 609.40 ha (W = 0.281), edge 181.61 ha (W = 0.084), outside 1374.21 ha (W = 0.635); total 2165.22 ha = area checked (outline plus 1 km).
+
+**Assumed shares of the dominant class** (only for the sample size): inside 0.95 burnt, edge 0.50, outside 0.98 unburnt; standard deviations 0.218, 0.500, 0.140. Target standard error of overall accuracy 0.02. Olofsson et al. (2014), eq. 13: n = (0.192 / 0.02)^2 = 93. The minimum of 75 units per stratum decides: **225 units, 75 per stratum**.
+
+**Draw.** QGIS `Random points in polygons`, one run per stratum, 75 points, minimum distance 30 m (more than the 28.3 m diagonal of a 20 m pixel), random seed 20260406. No two units fall in the same 20 m pixel. Unit = the Sentinel-2 20 m pixel containing the point (grid origin x 686000, y 4798900, EPSG:32629). File: `results/reference_sample_2026-12-19.csv` (unit centres and stratum, no labels). The sample is not redrawn.
+
 ## 18 December 2026 — refinements before any computation
 
 **Q1 stays the check of the method; its criterion is the burnt class.** The 2026 burn map checks that burnt land can be found on these slopes and how far the mapping errs; it is not a result. User's and producer's accuracy of the burnt class, each at least 85%, decide it, because overall accuracy is inflated by the unburnt land around any burn.
