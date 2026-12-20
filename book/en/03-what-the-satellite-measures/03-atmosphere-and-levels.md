@@ -152,7 +152,7 @@ For comparison, here are the means over all pixels of the same window: 900 pixel
 2. We divide our own Spectral Explorer numbers the same way. The ratio should be of the same order – about 2.
 3. We look at B09 (0.945 µm): L1C 0.039, L2A 0.104. Water vapour absorbs here, and less than half the light reaches the satellite.
 4. We look at B10 (1.374 µm): 0.004, almost zero. Light from the slope does not reach this band, and there are no cirrus clouds over the burn scar.
-5. On 10 April the sun stood 52° above the horizon (38° from the vertical), in the south-south-east (azimuth 155°). Our slope faces west (explanation, calculated from the 2 m terrain model: mean aspect of the window 262°, slope 23°). Level ground receives a share cos 38° = 0.788 of the sunlight; our slope receives 0.653 on average (also an explanation, calculated from the 2 m terrain model). 0.653 / 0.788 = 0.83: the slope received 17% less light. Sen2Cor corrected this too, and that accounts for part of the gain in B08 and B12.
+5. On 10 April the sun stood 52° above the horizon (38° from the vertical), in the south-south-east (azimuth 155°). The west-facing slopes of our window are turned away from that sun and receive less light than level ground; exactly how much we will work out ourselves when we read the image metadata. Sen2Cor corrected this too, and that accounts for part of the gain in B08 and B12.
 
 **Check.** At L2A the reflectance in `SWIR`, 2.202 µm (0.168), is higher than in `NIR`, 0.833 µm (0.091), almost twice as high. This is how a burn scar behaves on the USGS curve. At L1C the difference is smaller (0.125 and 0.080): the air blurs the signature of the burn scar.
 

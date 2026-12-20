@@ -101,11 +101,21 @@ Why is the angle called the mean? The tile is a 110 × 110 km square, and the su
 
 **Why.** To understand which slopes were better lit on the day of the image, and which worse.
 
-There is nothing to click here: we look and think.
+There is nothing to click here: we calculate on a calculator.
 
-When we made the hillshade, we learned what the illumination of a slope depends on: how squarely the rays strike it. A slope turned towards the sun takes the rays almost head-on. A slope turned away from the sun gets them at a glancing angle. We work this out for the real sun of 10 April and for a slope as steep as our terrain cell, 26°, turned in each of the eight directions in turn (figure 3). We compare each direction with level ground nearby: we take its illumination as 100%.
+When we made the hillshade, we learned what the illumination of a slope depends on: how squarely the rays strike it. A slope turned towards the sun takes the rays almost head-on. A slope turned away from the sun gets them at a glancing angle. We work this out for the real sun of 10 April and for a slope as steep as our terrain cell, 26°. We compare each direction with level ground nearby: we take its illumination as 100%.
 
-![Figure 3 (explanation, calculated from the terrain model). How much sunlight a 26° slope receives depending on which way it faces; 10 April 2026, 11:29 UTC; 100% is level ground nearby. Slopes facing south and south-east receive about 120%, east 104%, south-west 102%, west 76%, north and north-west 58–59%](../../images/ch04-05-sun-on-slopes.svg)
+We already know the formula from the hillshade: cos(i) = sin(h) · cos(s) + cos(h) · sin(s) · cos(a − e). Here h is the sun's height, a its azimuth, s the steepness of the slope and e its aspect. In the hillshade we used a conventional sun; now we use the real one: h = 52.0°, a = 155.4° (tile metadata, 10 April). The steepness is s = 26°.
+
+1. Two numbers that do not depend on the direction: sin(52.0°) · cos(26°) = 0.788 · 0.899 = 0.708 and cos(52.0°) · sin(26°) = 0.616 · 0.438 = 0.270.
+2. Level ground: steepness 0, and cos(i) = sin(52.0°) = 0.788. That is our 100%.
+3. A slope facing south, e = 180°: cos(155.4° − 180°) = cos(−24.6°) = 0.909. cos(i) = 0.708 + 0.270 · 0.909 = 0.954. Compared with level ground: 0.954 / 0.788 = 1.21, that is, 121%.
+4. A slope facing north, e = 0°: cos(155.4°) = −0.909. cos(i) = 0.708 − 0.270 · 0.909 = 0.463; 0.463 / 0.788 = 0.59, that is, 59%.
+5. Our cell, e = 230°: cos(155.4° − 230°) = cos(−74.6°) = 0.266. cos(i) = 0.708 + 0.270 · 0.266 = 0.780; 0.780 / 0.788 = 0.99, that is, 99%.
+
+The other directions are worked out the same way; all eight are gathered in figure 3.
+
+![Figure 3 (the same formula for all eight directions). How much sunlight a 26° slope receives depending on which way it faces; 10 April 2026, 11:29 UTC; 100% is level ground nearby. Slopes facing south and south-east receive about 120%, east 104%, south-west 102%, west 76%, north and north-west 58–59%](../../images/ch04-05-sun-on-slopes.svg)
 
 What the figure shows:
 
@@ -113,9 +123,9 @@ What the figure shows:
 - **A slope side-on to the sun** (east, south-west) receives about the same as level ground.
 - **A slope with its back to the sun** (north, north-west) receives a little over half.
 
-Our cell faces south-west, 230°. It received 99% – almost the same as level ground (explanation, calculated from the terrain model).
+Our cell faces south-west, 230°. It received 99% – almost the same as level ground.
 
-And one observation that is easy to miss. In the hillshade we put the "sun" in the north-west, and the western side of our ridge came out light and the eastern side dark. The real sun stood in the south-south-east, and everything was the other way round: the eastern side of the ridge received 104%, the western 76% (explanation, calculated from the terrain model). A hillshade is for seeing the shape of the terrain. To find out how much light a slope received on the day of the image, we need the real sun.
+And one observation that is easy to miss. In the hillshade we put the "sun" in the north-west, and the western side of our ridge came out light and the eastern side dark. The real sun stood in the south-south-east, and everything was the other way round: the eastern side of the ridge received 104%, the western 76% (the same formula with e = 90° and e = 270°). A hillshade is for seeing the shape of the terrain. To find out how much light a slope received on the day of the image, we need the real sun.
 
 Why does this matter for the study? The same heather on a north-facing slope received almost half as much direct sunlight as on a south-facing one, and in the image it will be darker. Level L2A partly corrects for this: the Sen2Cor program takes the terrain into account using the Copernicus DEM elevation model with a 30 m grid: that is what the metadata of our products record, field `PRODUCTION_DEM_TYPE` = `CopernicusDEM30` [5, 6]. But a 30 m model cannot see the small steps that our 2 m model sees, and the difference is not fully removed. That is why we compare burnt with unburnt within the same aspect classes: north with north, south with south. This is written in our study plan.
 
@@ -285,16 +295,16 @@ We read two things in the metadata that we will rely on from now on.
 ## Why we can trust it
 
 - **The rule was found in two places.** The metadata (−1000, ÷ 10,000) and SNAP (× 0.0001 − 0.1) give the same result on the number 3367: 0.2367.
-- **The illumination of the slopes is an explanation, not our own check.** We did not calculate the percentages for the eight directions ourselves; they come from the same formula as the hillshade, and that formula we did check when we calculated slope and aspect: for our cell and the hillshade "sun", the calculation gave 170, and QGIS showed 170.
+- **The illumination of the slopes comes from the same formula as the hillshade.** We worked out south, north and our cell on a calculator; the other directions in the figure come from the same formula. We checked the formula itself when we made the hillshade: for our cell and the hillshade "sun", the calculation gave 170, and QGIS showed 170.
 - **The reflectance is reasonable.** It lies between 0 and 1, and after the fire it fell in `NIR`, as it should for a burn scar.
 
 ## Worth knowing
 
-The satellite on orbit 37 passes over our slope at the same time every time, around 11:29 UTC. But at that moment the sun stands very differently in different months. On 21 June it rises to 67°, on 10 April to 52°, on 21 December to only 22°.
+The satellite on orbit 37 passes over our slope at the same time every time, around 11:29 UTC. But at that moment the sun stands very differently in different months. On 21 June it rises to 67°, on 10 April to 52°, on 21 December to only 22° [7].
 
 We take a north-facing slope of 26° (figure 5). In June and April the rays fall on it from above. In December the sun stands at 22°, lower than the slope is inclined. The rays pass over it, and the whole slope is in its own shadow. The rule is simple: **if the sun is lower than the steepness of the slope, a slope turned away from the sun receives no direct light at all.**
 
-![Figure 5 (explanation). Sun height at 11:29 UTC and a north-facing slope of 26°: on 21 June (67°) and 10 April (52°) the rays fall on the slope; on 21 December (22°) the ray passes over the slope, and the slope is in its own shadow. The figure is approximate: on 21 December the sun's azimuth is 166°](../../images/ch04-05-sun-seasons.svg)
+![Figure 5 (sun heights from the NOAA Solar Calculator [7]). Sun height at 11:29 UTC and a north-facing slope of 26°: on 21 June (67°) and 10 April (52°) the rays fall on the slope; on 21 December (22°) the ray passes over the slope, and the slope is in its own shadow. The figure is approximate: on 21 December the sun's azimuth is 166°](../../images/ch04-05-sun-seasons.svg)
 
 So for the history of the slope we will compare images from the same time of year. A winter image of a north-facing slope will tell us more about shadow than about vegetation.
 
@@ -380,3 +390,4 @@ Background reading [SN]: ESA. SNAP Help: the sections on product metadata and th
 4. ESA, Copernicus SentiWiki. S2 Processing: the improvements of processing baselines up to 04.00 carried over to the historical archive. <https://sentiwiki.copernicus.eu/web/s2-processing> – accessed 14 December 2026.
 5. Copernicus Data Space Ecosystem, Sentinel-2 L2A, tile T29TPJ: the products of 3 April 2026 and 10 April 2026, metadata `MTD_MSIL2A.xml` (`Product_Image_Characteristics`) and `MTD_TL.xml` (`Mean_Sun_Angle`, `Sun_Angles_Grid`); bands `B8A` and `B12`, 20 m, points 688550, 4802050 and 688390, 4801970. Contains modified Copernicus Sentinel data (2026).
 6. Copernicus Data Space Ecosystem. Imminent deployment of Copernicus DEM at 30m resolution for Sentinel-2 products, 6 December 2023: from processing baseline 05.10, L1C and L2A products are made with the 30 m Copernicus DEM. <https://dataspace.copernicus.eu/node/909> – accessed 17 December 2026.
+7. NOAA Global Monitoring Laboratory. Solar Calculator: sun height and azimuth for 43.35° N, 6.67° W, 11:29 UTC – 21 June 2026, 67°; 10 April, 52°; 21 December, 22° (azimuth 166°). <https://gml.noaa.gov/grad/solcalc/> – accessed 20 December 2026.
