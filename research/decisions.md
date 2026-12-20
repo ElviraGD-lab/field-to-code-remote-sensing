@@ -2,6 +2,14 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 20 December 2026, evening — source of the reference labels
+
+Recorded before the first label (`validation-protocol.md`, sections 4 and 5).
+
+**Source.** On 20 December 2026 the PNOA orthophoto of 2026 is not published (PNOA status page: the Asturias 2026 flight is marked "producción en espera"; the orthophoto table ends with 2023), and there is no access to PlanetScope. The best available source is item 3 of section 4: Sentinel-2 L2A 10 m bands of 3 and 10 April 2026, in true colour (TCI) and false colour (B8, B4, B3) with the same display limits on both dates. The images of 8 and 20 April are not used (clouds over part of the window). Every label is flagged as coming from the same sensor as the map; accuracy is reported as agreement with the same sensor, not as independent accuracy.
+
+**Procedure.** Unit = the 20 m pixel of each sample point (2 × 2 pixels of 10 m). Burnt if more than half of the unit was burnt by this fire, read as three or four of the four 10 m pixels; exactly two of four that cannot be decided is *unclear*. The EFFIS outline and the strata are hidden during labelling. Round 1 on 20 December 2026 in random order (seed 20261220 + unit id); round 2 on a later day in another random order (seed 9100000 + 13 × unit id), round 1 hidden; disagreements looked at a third time. The labels are committed to `results/` before any burn index is computed.
+
 ## 20 December 2026 — corrections to the record of 19 December and to the plan
 
 Made before any label of the reference sample, before any index or map of the 2026 fire and before the fire history. The same corrections are listed under *Changes* of 20 December 2026 in `analysis-plan.md` and `validation-protocol.md`.
