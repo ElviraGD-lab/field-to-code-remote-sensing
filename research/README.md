@@ -15,6 +15,6 @@ Everything needed to check and repeat the research behind the book.
 Rules:
 
 1. A criterion, a threshold or a sample is committed before the result it judges.
-2. Every published number comes from the steps of the book, done in QGIS, SNAP and Copernicus Browser on the files listed in `data-register.md`.
+2. Every number of the study comes from the steps of the book, done in QGIS, SNAP and Copernicus Browser on the files listed in `data-register.md`. The one exception is the exploratory test of 18 December 2026, recorded under *Changes* in `analysis-plan.md`; it decided a simplification of the method and is not a result.
 3. Satellite images and other large files are not stored here; the register says how to download them again and how to check that they are the same files.
 4. A change of plan is never silent: it is added under *Changes* in the file it changes and in `decisions.md`, with the date and the reason.

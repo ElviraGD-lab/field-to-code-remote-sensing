@@ -2,9 +2,23 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 20 December 2026 — corrections to the record of 19 December and to the plan
+
+Made before any label of the reference sample, before any index or map of the 2026 fire and before the fire history. The same corrections are listed under *Changes* of 20 December 2026 in `analysis-plan.md` and `validation-protocol.md`.
+
+**Order of the reference sample.** The sample was drawn on the evening of 19 December 2026 and recorded here after midnight, on 20 December 2026, not before the draw as section 3 of the validation protocol requires. All its parameters were fixed in advance by the protocol and the plan (strata, target standard error, at least 75 units per stratum, unit and grid), and the draw is reproduced exactly with seed 20260406 (225 of 225 units).
+
+**What existed before the sample.** The entry of 19 December said "recorded before any burn index, map or label exists". Before it, the exploratory test of 18 December 2026 had computed NBR from Landsat scenes of 1999–2025 and a draft yearly map (`analysis-plan.md`, *Changes* of 18 December, evening). No index or map of the 2026 fire and no label existed, and none exists today.
+
+**Assumed accuracy.** The sample-size formula takes the expected accuracy in each stratum. It was taken as the expected share of the dominant class of the stratum: the map is assumed to label each stratum with its dominant class, and 0.5 at the edge is the most cautious value. The size is n = (0.192 / 0.02)^2 = 92.2, rounded up to 93; the minimum of 75 units per stratum decides (225).
+
+**Column names.** In `results/reference_sample_2026-12-19.csv` the columns `stratum`, `pixel_centre_x` and `pixel_centre_y` are the fields `layer`, `x_px` and `y_px` of the sample layer in the book.
+
+**Plan corrected** (*Changes* of 20 December 2026): the recovery threshold of Q2 did change on 18 December (one point of nine instead of 10 percentage points); the threshold of the fire history is calibrated on EFFIS outlines of 2017 and 2022–2023, not on the 2026 burn, which is outside the mosaics; Q1 checks the detection principle and the 2026 step, and the history keeps its own accuracy sample, fixed and committed before its labelling; the percentages of the Plan anual are shares of 86 investigated fires. The reason for RBR in the entry of 4 December and vegetation height from PNOA-LiDAR in the entry of 6 December are superseded by *Changes* of 18 December (item 5, and item 4 of the evening entry).
+
 ## 19 December 2026 — sample for the check of the 2026 burn map
 
-Recorded before any burn index, map or label exists (`validation-protocol.md`, section 3).
+Recorded before any burn index, map or label exists (`validation-protocol.md`, section 3). *Corrected on 20 December 2026: see above.*
 
 **Strata** from the EFFIS outline 294223 (QGIS 4.4, buffers of -60 m and +60 m, differences; areas on the WGS 84 ellipsoid): inside 609.40 ha (W = 0.281), edge 181.61 ha (W = 0.084), outside 1374.21 ha (W = 0.635); total 2165.22 ha = area checked (outline plus 1 km).
 

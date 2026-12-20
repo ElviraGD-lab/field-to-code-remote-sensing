@@ -2,7 +2,7 @@
 
 Every input file of the project. Large files are not stored in this repository; with the name and the checksum anyone can download the same file and confirm that it is identical. Data still to be obtained are listed at the end with their source and use.
 
-Last update: 14 December 2026.
+Last update: 20 December 2026.
 
 ## Sentinel-2 products
 
@@ -110,20 +110,46 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 | `MFE_12.shp` | `79130930ec84166b2781a840574c46ea78ce9494158ee82964dcf1f457753875` |
 | `MFE_12.dbf` | `62346c1a4f10d46e25e243fadf7c360b1164148cedf4717df0a7b9ae4731dc7f` |
 
+## Vegetation height (MDSnV2.5)
+
+Source: CNIG download centre, Modelo Digital de Superficies Vegetación MDSnV2,5, first coverage (https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-vegetacion-mdsnv2_5-primera-cobertura) and second coverage (https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-vegetacion-segunda-cobertura). Downloaded 18 December 2026. Licence CC BY 4.0. Attribution: "MDSNV 2008-2015 CC-BY 4.0 scne.es" (first coverage) and "MDSnVegetación2,5 2015-2021 CC-BY 4.0 scne.es" (second coverage). Use: check of the plot labels (`analysis-plan.md`, *Changes* of 18 December 2026, evening, item 4).
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `NDSM-Vegetacion-ETRS89-H29-0026-COB1.tif` | 160553798 | `cc9e958ecee2ca404f8c192262ce9509bbfc1c1d8dd0cb3e2dcad4fb543fdfbb` |
+| `NDSM-Vegetacion-ETRS89-H29-0050-COB1.tif` | 140751113 | `316946c29c35f43da64ae850af2b3ac4dd69e7eafff49b08c7f497ed90ae0008` |
+| `NDSM-VEGETACION-H29-0011-COB2.tif` | 44944224 | `178d535a746ac09a500abe589be909a42544f06693a6cd11eafef6110a9f3248` |
+| `NDSM-VEGETACION-H29-0025-COB2.tif` | 162591404 | `4f2becb33a0c2b4f0fe367e6ef665bf70d525cf277620fbaba03809e9e24906e` |
+| `NDSM-VEGETACION-H29-0026-COB2.tif` | 152915237 | `15f3c9c2129bd0cd6162d6c642a73ff2c3d8df65c1940f6e2f14a01752659bad` |
+| `NDSM-VEGETACION-H29-0027-COB2.tif` | 153651892 | `5286b40ee0e1a81ab5fdc9dfc2818883197c20758a2d7a011436d95ba9a9241a` |
+| `NDSM-VEGETACION-H29-0050-COB2.tif` | 137231254 | `6526764ed36c5eba6e579a6ade5ed63c1b3cf7195bc2c9ca0804025b4aad12e1` |
+
+## Forest map of 1862 (context only)
+
+Source: Torrente, J. P., Quevedo, M. (2025). Digitalización y vectorizado del mapa de formaciones vegetales de Asturias de 1862: el Bosquejo Dasográfico [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.15548737. Downloaded 18 December 2026. Licence CC BY 4.0. Use: description of the wider area (`analysis-plan.md`, *Changes* of 18 December 2026, evening, item 6); not used in any answer.
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `bosquejo_web.gpkg` | 774144 | `2c1eda62569c423a716fc20831671fac78fb5c21ed8ff064a07a89c829de8eac` |
+
+## Used only in the exploratory test of 18 December 2026
+
+Landsat Collection 2 Level-2 scenes (U.S. Geological Survey), 1999–2025, read through the Microsoft Planetary Computer for the window of 13 km × 13 km around the 2026 burn (`analysis-plan.md`, *Changes* of 18 December 2026, evening). Not used for any result; the fire history is built from the mosaics. Landsat data courtesy of the U.S. Geological Survey. All scenes over the window were used (clear pixels only); the query and the test records are kept and published with the data.
+
 ## To be obtained
+
+Landsat 8–9 scenes of 2025–2026 and PNOA-LiDAR point clouds were dropped on 18 December 2026 (`analysis-plan.md`, *Changes*, evening, items 2 and 4).
 
 | Data | Source | Use |
 |---|---|---|
 | PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023; SIGPAC 1997–2003 | IGN, historical PNOA service (https://www.ign.es/wms/pnoa-historico) and CNIG download centre | reference cover at the sample points |
 | Historical orthophotos of Asturias 1956–57 (AMS B), 1968–70 and 2003 (added 13 December 2026) | Principado de Asturias, SITPA-IDEAS (https://ideas.asturias.es/w/nuevo-ortofoto-historica-ams-b-1956-1957) | cover at the sample points before the fire history; slope chronicle |
 | PNOA orthophoto 2026 (flown 5 July – 19 September 2026; pending) | CNIG download centre | reference for the burn map; cover after the 2026 fire |
-| Landsat bi-monthly mosaics 1997–2024 | Copernicus Data Space Ecosystem | fire history 2000–2024; trajectories between orthophoto dates |
-| Landsat 8–9 surface reflectance (Collection 2 Level-2) 2025–2026 | U.S. Geological Survey (USGS EarthExplorer) | fire history 2025–2026 |
-| Sentinel-2 L2A series 2017–2026 over the study area | Copernicus Data Space Ecosystem | check of the fire history; cover maps |
-| PNOA-LiDAR point clouds, all coverages over the study area | CNIG download centre | check of the cover labels (vegetation height) |
+| Landsat bi-monthly mosaics 1997–2025 (`opengeohub-landsat-bimonthly-mosaic-v1.0.1`; geographic grid of 0.00025°) | Copernicus Data Space Ecosystem | fire history 2000–2025; trajectories between orthophoto dates |
+| Sentinel-2 L2A: summer 2025 and summer 2026 over the study area; series 2017–2026 for the check of the history; 2023 for the cover map | Copernicus Data Space Ecosystem | burns after the summer of 2025; check of the fire history; cover map 2023 |
 | Settlements and roads (official national topographic data) | IGN / CNIG | covariates: distance to settlement and road |
 | Livestock by concejo; grazing status of land parcels | to be checked for open access | context for Q3 |
 | EGIF forest fire statistics: records of Allande and Tineo, all years available | MITECO, https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-datos.html | check of the fire history; causes |
 | Authorised burns, fire investigations, clearing (optional; the project does not depend on them) | Principado de Asturias, on request | to explain single fires in the history |
 | Station records | AEMET OpenData | weather of the first years after each fire |
-| PlanetScope images of April 2026 (requested) | Planet, Education and Research programme | reference for the burn map |
+| PlanetScope images of April 2026 (requested on 16 December 2026, Education and Research programme) | Planet, Education and Research programme | reference for the burn map |
