@@ -63,6 +63,10 @@ project:
             - file: es/04-images/05-passport-and-reflectance.md
             - file: es/04-images/06-one-grid.md
             - file: es/04-images/07-spectrum-of-one-point.md
+        - title: "5. Comprobación del método"
+          children:
+            - file: es/05-method-check/01-how-a-map-is-checked.md
+            - file: es/05-method-check/02-sample-for-the-check.md
     - title: English
       children:
         - file: en/index.md
@@ -99,6 +103,10 @@ project:
             - file: en/04-images/05-passport-and-reflectance.md
             - file: en/04-images/06-one-grid.md
             - file: en/04-images/07-spectrum-of-one-point.md
+        - title: "5. Checking the method"
+          children:
+            - file: en/05-method-check/01-how-a-map-is-checked.md
+            - file: en/05-method-check/02-sample-for-the-check.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -135,6 +143,10 @@ project:
             - file: ru/04-images/05-passport-and-reflectance.md
             - file: ru/04-images/06-one-grid.md
             - file: ru/04-images/07-spectrum-of-one-point.md
+        - title: "5. Проверка метода"
+          children:
+            - file: ru/05-method-check/01-how-a-map-is-checked.md
+            - file: ru/05-method-check/02-sample-for-the-check.md
 site:
   template: book-theme
   options:

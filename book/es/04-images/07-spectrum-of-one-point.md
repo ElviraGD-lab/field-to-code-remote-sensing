@@ -1,7 +1,5 @@
 ---
 title: "4.7 El espectro de un punto, antes y después"
-site:
-  hide_footer_links: true
 ---
 
 > **Ruta de la investigación.** Etapa 4 de 8: imágenes comparables. Las imágenes están en una sola malla. Hoy miramos el espectro de un punto antes y después del incendio. De él saldrá la fórmula con la que buscaremos la zona quemada.

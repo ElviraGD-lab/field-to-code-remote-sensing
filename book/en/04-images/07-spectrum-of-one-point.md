@@ -1,7 +1,5 @@
 ---
 title: "4.7 The spectrum of one point before and after"
-site:
-  hide_footer_links: true
 ---
 
 > **Research route.** Stage 4 of 8 – comparable images. The images lie on one grid. Today we look at the spectrum of one point before and after the fire. From it will grow the formula we will use to find the burn scar.
