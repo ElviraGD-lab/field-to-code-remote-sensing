@@ -120,6 +120,7 @@ project:
             - file: ru/01-fire-and-question/01-workplace.md
             - file: ru/01-fire-and-question/02-one-fire-in-open-sources.md
             - file: ru/01-fire-and-question/03-whose-land.md
+            - file: ru/01-fire-and-question/04-what-grew-before-fire.md
             - file: ru/01-fire-and-question/05-the-slope-has-burnt-before.md
         - title: "2. Растр: модель рельефа"
           children:
@@ -129,11 +130,18 @@ project:
             - file: ru/02-raster-elevation-model/04-terrain-under-burn.md
         - title: "3. Что измеряет спутник"
           children:
+            - file: ru/03-what-the-satellite-measures/01-light-and-reflectance.md
             - file: ru/03-what-the-satellite-measures/02-which-sensor.md
             - file: ru/03-what-the-satellite-measures/03-atmosphere-and-levels.md
             - file: ru/03-what-the-satellite-measures/04-fire-from-orbit.md
         - title: "4. Снимки"
           children:
+            - file: ru/04-images/01-rules-and-search.md
+            - file: ru/04-images/02-colour-on-screen.md
+            - file: ru/04-images/03-download-and-check.md
+            - file: ru/04-images/04-snap-open-product.md
+            - file: ru/04-images/05-passport-and-reflectance.md
+            - file: ru/04-images/06-one-grid.md
             - file: ru/04-images/07-spectrum-of-one-point.md
         - title: "5. Проверка метода"
           children:
