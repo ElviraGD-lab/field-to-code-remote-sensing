@@ -414,4 +414,4 @@ Los números dependen de la forma de la zona quemada. Una zona quemada alargada 
 1. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. https://doi.org/10.1016/j.rse.2014.02.015
 2. Repositorio del proyecto: protocolo de comprobación del mapa de la zona quemada, `research/validation-protocol.md`, apartado 3.
 3. Lohr S. L., Brick J. M. 2017. Roosevelt Predicted to Win: Revisiting the 1936 Literary Digest Poll. *Statistics, Politics and Policy* 8(1): 65–84.
-4. The Literary Digest, 31 de octubre de 1936: Landon, 1,293,669; Roosevelt, 972,897. Texto en la web History Matters, George Mason University. <https://historymatters.gmu.edu/d/5168>
+4. The Literary Digest, 31 de octubre de 1936: Landon, 1,293,669; Roosevelt, 972,897. Texto en la web History Matters, George Mason University (página cerrada; copia de Internet Archive del 13 de marzo de 2026). <https://web.archive.org/web/20260313230915/https://historymatters.gmu.edu/d/5168/>

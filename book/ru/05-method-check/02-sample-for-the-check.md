@@ -412,4 +412,4 @@ title: "5.2 Выборка для проверки"
 1. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. https://doi.org/10.1016/j.rse.2014.02.015
 2. Репозиторий проекта: протокол проверки карты гари, `research/validation-protocol.md`, раздел 3.
 3. Lohr S. L., Brick J. M. 2017. Roosevelt Predicted to Win: Revisiting the 1936 Literary Digest Poll. *Statistics, Politics and Policy* 8(1): 65–84.
-4. The Literary Digest, 31 октября 1936 года: Landon, 1,293,669; Roosevelt, 972,897. Текст на сайте History Matters, George Mason University. <https://historymatters.gmu.edu/d/5168>
+4. The Literary Digest, 31 октября 1936 года: Landon, 1,293,669; Roosevelt, 972,897. Текст на сайте History Matters, George Mason University (страница закрыта; копия Internet Archive от 13.03.2026). <https://web.archive.org/web/20260313230915/https://historymatters.gmu.edu/d/5168/>
