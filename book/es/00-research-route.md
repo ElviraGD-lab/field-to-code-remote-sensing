@@ -24,7 +24,7 @@ Todo lo demás del libro sirve para construir esos dos calendarios y para que po
 | 2. El relieve | el modelo del relieve, la pendiente, la orientación | qué terreno hay bajo la zona quemada | solo se pueden comparar laderas iguales |
 | 3. Qué mide el satélite | la luz, las bandas, los sensores, la atmósfera | entender qué hay detrás del número de un píxel | sin ello no se puede ni elegir una imagen ni leer un índice |
 | 4. Imágenes comparables | una pareja de imágenes «antes y después» en una sola malla | dos imágenes que se pueden restar | toda la investigación es una comparación |
-| 5. Comprobación del método | el mapa de la zona quemada de 2026 y su exactitud | un método del que podemos fiarnos y la superficie quemada con su «entre tanto y tanto» | con el mismo método construimos la historia |
+| 5. Comprobación del método | el mapa de la zona quemada de 2026 y su exactitud | un método del que podemos fiarnos y la superficie quemada con su «entre tanto y tanto» | sobre el mismo principio construimos la historia, que tiene su propia comprobación |
 | 6. Calendario del fuego | los incendios del área desde 2000 | cuántas veces y cuándo ardió cada sitio | la primera mitad de la respuesta |
 | 7. Calendario de la vegetación | parcelas sobre fotografías aéreas desde 1956 | qué crecía en cada sitio, año a año | la segunda mitad de la respuesta |
 | 8. Las respuestas | la comparación de los calendarios con los sitios no quemados | las respuestas a la pregunta y una nota para Asturias | aquello para lo que se hizo todo |

@@ -29,7 +29,7 @@ La pregunta de hoy: **¿cuántos puntos hacen falta y cómo repartirlos para que
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** Con estos puntos decidiremos si nos fiamos del método con el que después dibujaremos los incendios de 26 años. Si los puntos están elegidos de forma deshonesta, la respuesta será deshonesta, por muy cuidadosos que seamos al calcular.
+**Para qué lo necesita el proyecto.** Con estos puntos decidiremos si nos fiamos del método. Su principio, lo quemado por el cambio entre fechas, servirá después para el calendario del fuego de 26 años. Si los puntos están elegidos de forma deshonesta, la respuesta será deshonesta, por muy cuidadosos que seamos al calcular.
 
 **Qué se sabe ya.** La comprobación de mapas tiene tres reglas sencillas [1].
 
@@ -65,7 +65,7 @@ Con nuestros estratos pasa lo mismo:
 
 Y hay otro lado: un estrato grande pesa más en la respuesta general que uno pequeño, sencillamente porque ocupa más sitio.
 
-**Ahora, lo mismo con números.** La variabilidad de un estrato se mide con un solo número. Tomamos la proporción de la clase principal en el estrato, *p*: dentro, es la proporción esperada de zona quemada, 0,95. La variabilidad es la raíz cuadrada de *p* × (1 − *p*). Lo comprobamos en tres casos; con la calculadora es fácil:
+**Ahora, lo mismo con números.** La variabilidad de un estrato se mide con un solo número. En la regla de Olofsson y sus coautores entra la exactitud esperada en el estrato: qué proporción de los sitios del estrato nombrará bien el mapa [1]. El mapa todavía no existe, así que la exactitud la suponemos. Un buen mapa llamará quemado al centro de la zona quemada y no quemado a la tierra de alrededor. Se equivocará donde la tierra no es como la mayor parte del estrato: en un islote sin quemar dentro de la zona quemada o en una quema antigua ajena fuera. Es decir, la exactitud esperada en un estrato es igual a la proporción de su clase principal. La llamamos *p*. Dentro, es la proporción esperada de zona quemada, 0,95. En el borde, donde la mitad ardió y la mitad no, de verdad no sabemos qué dirá el mapa, y tomamos el número más prudente: 0,5. La variabilidad es la raíz cuadrada de *p* × (1 − *p*). Lo comprobamos en tres casos; con la calculadora es fácil:
 
 - *p* = 0,5: 0,5 × 0,5 = 0,25, raíz, **0,5**. La mayor variabilidad posible;
 - *p* = 0,95: 0,95 × 0,05 = 0,0475, raíz, **0,218**;
@@ -82,7 +82,9 @@ Después viene la regla del trabajo de Olofsson y sus coautores [1], en cuatro o
 
 ¿Por qué al cuadrado? La precisión crece más despacio que el número de pruebas. Para equivocarnos la mitad, no hacen falta el doble de pruebas, sino el cuádruple. El cuadrado de la regla refleja ese precio.
 
-El error estándar está escrito en el protocolo: 0,02; es decir, queremos conocer la exactitud global con un margen de unos dos puntos porcentuales [2]. Ahí mismo está el límite inferior: al menos 75 puntos en cada estrato. Hace falta para que la exactitud se calcule de forma fiable también en el estrato más pequeño.
+El error estándar está escrito en el protocolo: 0,02 [2]. ¿Qué significa? Imaginemos que lanzamos los puntos muchas veces de nuevo y cada vez calculamos la exactitud global. Las respuestas se diferenciarían un poco entre sí y de la verdad. El error estándar es cuánto se aparta normalmente una de esas respuestas de la verdad: en nuestro caso, unos dos puntos porcentuales. Y con una probabilidad del 95 %, no más de dos errores estándar, es decir, cuatro puntos.
+
+Ahí mismo está el límite inferior: al menos 75 puntos en cada estrato. ¿Para qué, si la regla ya calcula el número de puntos? La regla calcula la exactitud global, pero decidimos por la exactitud de la clase «zona quemada», y esa la regla no la calculaba. El mapa se equivocará sobre todo en el borde estrecho. Si repartiéramos los puntos según la superficie de los estratos, al borde le tocarían muy pocos: ocupa menos de una décima parte del área. Con unos pocos puntos no se entiende cómo se equivoca el mapa allí donde más se equivoca. Por eso, al menos 75 en cada estrato.
 
 Las proporciones esperadas, 0,95, 0,5 y 0,98, las fijamos ahora, antes de los puntos. Son suposiciones nuestras, no mediciones. De ellas depende solo el número de puntos, no la respuesta: la verdad de cada punto la veremos después nosotros mismos.
 
@@ -259,7 +261,7 @@ El número `20260406` es la fecha del incendio escrita de corrido. Sirve cualqui
 
 ![Figura 1. Los tres estratos del área de comprobación y los 225 puntos aleatorios: azul oscuro dentro de la zona quemada, azul claro a lo largo del borde del perímetro, amarillo alrededor, en la franja hasta el límite del área.](../../images/ch05-02-strata-and-points.jpg)
 
-*Figura 1. Los estratos del área de comprobación y los puntos de la muestra. Captura de pantalla de la autora, QGIS.*
+*Figura 1. Los estratos del área de comprobación y los puntos de la muestra. Captura de pantalla de la autora, QGIS. Perímetro © European Union, EFFIS; fondo: contains modified Copernicus Sentinel data (2026).*
 
 ### Paso 8. Un solo fichero de puntos
 
@@ -310,6 +312,8 @@ La expresión de abajo hace esas mismas cuatro operaciones para cada punto. `$x`
 
 **Comprobación.** Cerramos la tabla y la volvemos a abrir: las columnas `x_px` e `y_px` siguen ahí. Todos los valores terminan en 10, 30, 50, 70 o 90. Son los centros de los píxeles, no sus bordes.
 
+¿Hay dos puntos en el mismo píxel? La distancia de 30 m solo la fijamos dentro de cada estrato, y los puntos de estratos vecinos podían caer juntos. Abrimos `Open Field Calculator` sin marcar nada, escribimos en el campo de expresión `count_distinct(concat("x_px", ' ', "y_px"))` y miramos `Preview`: `225`. La función `concat` une los dos centros en una sola cadena, y `count_distinct` cuenta cuántas cadenas distintas hay en la capa. 225 cadenas distintas para 225 puntos: cada punto está en su propio píxel. Cerramos la ventana con `Cancel`: la columna no hace falta.
+
 ![Figura 2. Tabla de la capa check_points: 225 puntos, la columna layer con el nombre del estrato de la muestra y la columna x_px con el centro del píxel.](../../images/ch05-02-check-points-table.jpg)
 
 *Figura 2. La tabla de los puntos de la muestra. Captura de pantalla de la autora, QGIS.*
@@ -352,7 +356,7 @@ Una muestra así tiene un precio. Los puntos ya no representan el área por igua
 2. La fórmula ha dado 93 puntos, y tomamos 225. ¿No es trabajo de más?
 
    :::{dropdown} Respuesta
-   Con 93 puntos bastaría para la exactitud global. Pero nuestro criterio es la exactitud de la clase «zona quemada», y hay que conocerla de forma fiable en cada estrato. Para eso el protocolo fija al menos 75 por estrato.
+   Con 93 puntos bastaría para conocer la exactitud global con un error estándar de 0,02. Pero decidimos por la exactitud de la clase «zona quemada», y esa fórmula no la calculaba. Por eso el protocolo exige al menos 75 puntos en cada estrato: así, también en el borde estrecho, donde el mapa más se equivoca, habrá puntos suficientes para ver cómo se equivoca.
    :::
 
 3. ¿Para qué apuntar la semilla (`seed`)?
@@ -364,8 +368,8 @@ Una muestra así tiene un precio. Los puntos ya no representan el área por igua
 ## Por qué podemos fiarnos
 
 - **Los estratos están construidos con un perímetro ajeno.** El perímetro de EFFIS no lo hemos hecho nosotros ni está hecho con nuestro mapa.
-- **Comprobaciones sobre la marcha.** Los tres estratos han sumado la superficie del área. En el fichero común hay 225 puntos, 75 en cada estrato. Los centros de los píxeles terminan en decenas.
-- **Qué no se ha comprobado.** Que ningún par de puntos de estratos distintos haya caído en el mismo píxel: la distancia de 30 m solo la hemos fijado dentro de cada estrato. Lo veremos al etiquetar: dos centros iguales se notan enseguida en la tabla.
+- **Comprobaciones sobre la marcha.** Los tres estratos han sumado la superficie del área. En el fichero común hay 225 puntos, 75 en cada estrato. Los centros de los píxeles terminan en decenas, y hay 225 centros distintos: ningún par de puntos cayó en el mismo píxel.
+- **Qué no se ha comprobado.** Las proporciones esperadas 0,95, 0,5 y 0,98 son suposiciones nuestras. Cuánta zona quemada hay de verdad en los estratos lo dirá el etiquetado.
 
 ## Dato curioso
 
@@ -379,7 +383,7 @@ En 1936, la revista estadounidense *Literary Digest* hizo la mayor encuesta ante
 | estrato (stratum) | parte del área en la que esperamos más o menos lo mismo |
 | muestreo aleatorio estratificado (stratified random sampling) | puntos aleatorios lanzados por separado en cada estrato |
 | semilla (seed) | número con el que empieza la serie de números aleatorios; con el mismo número, el reparto se repite |
-| error estándar (standard error) | cuánto puede apartarse de la verdad una estimación hecha con una muestra |
+| error estándar (standard error) | cuánto se aparta normalmente de la verdad una estimación hecha con una muestra; con una probabilidad del 95 %, no más de dos errores estándar |
 
 ## Errores posibles
 
@@ -411,7 +415,9 @@ Los números dependen de la forma de la zona quemada. Una zona quemada alargada 
 
 ## Fuentes
 
-1. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. https://doi.org/10.1016/j.rse.2014.02.015
+Lectura de apoyo: QGIS Documentation. User Manual, Processing algorithms: Vector creation → Random points in polygons; Vector general → Merge vector layers; Working with the Attribute Table → Field Calculator. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorcreation.html> — consultado el 20 de diciembre de 2026.
+
+1. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. DOI 10.1016/j.rse.2014.02.015. Manuscrito abierto: <https://nottingham-repository.worktribe.com/output/728216>
 2. Repositorio del proyecto: protocolo de comprobación del mapa de la zona quemada, `research/validation-protocol.md`, apartado 3.
 3. Lohr S. L., Brick J. M. 2017. Roosevelt Predicted to Win: Revisiting the 1936 Literary Digest Poll. *Statistics, Politics and Policy* 8(1): 65–84.
 4. The Literary Digest, 31 de octubre de 1936: Landon, 1,293,669; Roosevelt, 972,897. Texto en la web History Matters, George Mason University (página cerrada; copia de Internet Archive del 13 de marzo de 2026). <https://web.archive.org/web/20260313230915/https://historymatters.gmu.edu/d/5168/>

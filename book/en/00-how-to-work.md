@@ -60,8 +60,8 @@ Each lesson is a piece of the study, not a manual for a program. So it starts wi
 - **Programmer's tips** – techniques that save time and protect against losing work.
 - **New terms** – every word with a simple explanation.
 - **Possible mistakes** – what usually goes wrong and how to fix it.
-- **Try it on your own data** – where in this lesson to put in your own fire and your own image.
-- **Three exercises** – one on the topic of the lesson and two on earlier ones, so that nothing is forgotten.
+- **Try it on your own data** and **Three exercises** – in the lessons of parts 1–4: where to put in your own fire and your own image, and exercises on the topic of the lesson and on earlier ones, so that nothing is forgotten.
+- **Exercise** – from part 5 on: a single one, the main skill of the lesson on your own data.
 - **What we can do now**, **What we saved**, **Sources**.
 
 The answers to the questions and exercises are hidden under a button. Try on your own first.

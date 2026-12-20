@@ -2,13 +2,13 @@
 title: "5.1 How a map is checked"
 ---
 
-> **Research route.** Stage 5 of 8 – method check. The "before" and "after" images lie on one grid, and we know which bands to use to find the burn scar. Today we write down the rule by which we will decide whether our burn scar map can be trusted. With this same method we will later map every fire on the slope since 2000.
+> **Research route.** Stage 5 of 8 – method check. The "before" and "after" images lie on one grid, and we know which bands to use to find the burn scar. Today we write down the rule by which we will decide whether our burn scar map can be trusted. On the same principle – burnt ground from the change between dates – we will later build the fire calendar of the slope since 2000.
 
 ## Where we are
 
 We chose a pair of Sentinel-2 images, 3 and 10 April, brought them onto one 20 m grid and looked at what the fire did to reflectance. At the burn scar point `NIR` fell fivefold, `B12` hardly changed, and the unburnt slope nearby stayed as it was. We have to look for the burn scar by the change between dates.
 
-In a few steps we will have a map of the 2026 fire: every 20 m pixel will get the answer "burnt" or "not burnt". But we do not need this map for the area of one fire. It is the check of the method. With the same method we will draw the fire calendar, and the whole answer of the study rests on that.
+In a few steps we will have a map of the 2026 fire: every 20 m pixel will get the answer "burnt" or "not burnt". But we do not need this map for the area of one fire. It is the check of the method: whether we can find burnt ground from the change between images, and how far we go wrong. The same principle will go into the fire calendar, and the whole answer of the study rests on that. The calendar will also get its own check with points.
 
 The rule for "what counts as a good map" has to be written down before the map exists. Otherwise any map can easily be called good.
 
@@ -29,7 +29,7 @@ The question of the lesson: **what does "the map is accurate" mean – and why i
 
 ## Research
 
-**Why the project needs this.** The method we are checking will later map the fires on the slope over 26 years. Each of its errors will pass into the fire calendar, and from there into the answers. It can go wrong in two ways, and they do different harm.
+**Why the project needs this.** The method we are checking will map the 2026 burn, and its principle will map the fires on the slope over 26 years. The errors we see here will show where the fire calendar can go wrong too, and from there the answers. It can go wrong in two ways, and they do different harm.
 
 - **Missing a burn.** A place burnt, but it is not on the map. In the calendar it will have fewer fires than it really had. Worse, it may end up among the unburnt places we compare against.
 - **Drawing a false burn.** A place did not burn, but the map says it did. The calendar will give it a fire that never happened.
@@ -110,7 +110,7 @@ Both go wrong at the edge, and that is no accident. The edge is the weakest plac
 
 The long field name is deliberate. The table already has a field `AREA_HA` from the EFFIS database, and GeoPackage does not distinguish capital and small letters: it will not accept the name `area_ha`.
 
-**Check.** The `buffer_area_ha` column shows `2165.226`. The `area_ell_ha` column still shows 700.18: that is the area of the outline itself.
+**Check.** The `buffer_area_ha` column shows `2165.226`. The `area_ell_ha` column still shows 700.18: that is the area of the outline itself. We close the table and open it again: the `buffer_area_ha` column is still there, so the edit is saved in the file.
 
 ![Figure 1. The table of the layer check_area_1km: on the right, the new column buffer_area_ha with the size of the area checked, 2,165.23 ha; next to it, area_ell_ha – the area of the outline itself, 700.18 ha.](../../images/ch05-01-check-area-table.jpg)
 
@@ -136,7 +136,7 @@ This gives us the first numbers. The burn scar by the EFFIS outline is 700.18 ha
 | `Open Field Calculator` | `Create a new field`; name `buffer_area_ha`; type `Decimal number (real)`; expression `$area` | |
 | `OK`; menu `Layer` → `Toggle Editing` → `Save` | — | the column is saved |
 
-**Check.** `buffer_area_ha` – `872.092`. On the map, `map_wide` extends beyond the edge of `effis_294223` in a narrow strip on all sides.
+**Check.** `buffer_area_ha` – `872.092` (we close and reopen the table: the column is still there). On the map, `map_wide` extends beyond the edge of `effis_294223` in a narrow strip on all sides.
 
 ### Step 4. The narrow map: the edge pulled in by 120 m
 
@@ -156,11 +156,11 @@ This gives us the first numbers. The burn scar by the EFFIS outline is 700.18 ha
 | `Open Field Calculator` | `Create a new field`; name `buffer_area_ha`; type `Decimal number (real)`; expression `$area` | |
 | `OK`; menu `Layer` → `Toggle Editing` → `Save` | — | the column is saved |
 
-**Check.** `buffer_area_ha` – `533.824`. We click `map_narrow` with the `Identify Features` tool and open `(Derived)`: `Parts` – 2. The outline was one piece, but the narrow map has split into two. Somewhere the burn scar is only 240 m wide, and moving the edge in from both sides cut it through.
+**Check.** `buffer_area_ha` – `533.824` (we close and reopen the table: the column is still there). We click `map_narrow` with the `Identify Features` tool and open `(Derived)`: `Parts` – 2. The outline was one piece, but the narrow map has split into two. Somewhere the burn scar is only 240 m wide, and moving the edge in from both sides cut it through.
 
 ![Figure 2. The area checked (brown), the wide map, the EFFIS outline (blue line) and the narrow map (red) on the image; on the right, the Identify Results window for the narrow map: area 534 ha, Parts – 2.](../../images/ch05-01-three-outlines.jpg)
 
-*Figure 2. The area checked and the two imaginary maps around the EFFIS outline. Screenshot by the author, QGIS.*
+*Figure 2. The area checked and the two imaginary maps around the EFFIS outline. Screenshot by the author, QGIS. Outline © European Union, EFFIS; background: contains modified Copernicus Sentinel data (2026).*
 
 ### Step 5. Two error matrices
 
@@ -270,7 +270,7 @@ The empty map scored 67.7% without drawing anything. Overall accuracy feeds on t
 
 ## Worth knowing
 
-The number 85% is forty years older than the Sentinel satellites. In 1976 the US Geological Survey published a land classification system for remote sensor data. The first of its conditions is an interpretation accuracy of at least 85%, the second roughly equal accuracy for the different categories [4]. At the time this meant images from aircraft and the first Landsat satellites. The number stuck and still serves as a threshold in many studies, although the second half of the rule is remembered less often.
+The number 85% is almost forty years older than the Sentinel satellites. In 1976 the US Geological Survey published a land classification system for remote sensor data. The first of its conditions is an interpretation accuracy of at least 85%, the second roughly equal accuracy for the different categories [4]. At the time this meant images from aircraft and the first Landsat satellites. The number stuck and still serves as a threshold in many studies, although the second half of the rule is remembered less often.
 
 ## New terms
 
@@ -311,7 +311,9 @@ The wide map is 791.01 ha, user's accuracy 700.18 / 791.01 = 88.5%, overall 95.8
 
 ## Sources
 
-1. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. https://doi.org/10.1016/j.rse.2014.02.015
+Background reading: QGIS Documentation. User Manual, Processing algorithms: Vector geometry → Buffer; Vector overlay → Difference; Working with the Attribute Table → Field Calculator. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> – accessed 20 December 2026.
+
+1. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. DOI 10.1016/j.rse.2014.02.015. Open manuscript: <https://nottingham-repository.worktribe.com/output/728216>
 2. Project repository: study plan, `research/analysis-plan.md`.
 3. Project repository: burn scar map validation protocol, `research/validation-protocol.md`.
 4. Anderson J. R. et al. 1976. A Land Use and Land Cover Classification System for Use with Remote Sensor Data. U.S. Geological Survey Professional Paper 964. <https://pubs.usgs.gov/pp/0964/report.pdf> (accessed 18 December 2026)

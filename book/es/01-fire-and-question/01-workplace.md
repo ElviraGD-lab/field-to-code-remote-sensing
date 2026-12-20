@@ -294,7 +294,7 @@ Las carpetas y la regla de nombres, cógelas tal cual: no dependen del lugar.
 2. (Sobre la especificación técnica.) ¿Por qué la historia de incendios desde 2000 la haremos con imágenes Landsat y no con Sentinel-2, aunque Sentinel-2 tiene más detalle?
 
    :::{dropdown} Respuesta
-   Sentinel-2 toma imágenes solo desde 2015, y Landsat, sin interrupción desde los años ochenta. Para una historia desde 2000 hace falta una serie de imágenes de todos esos años, y solo Landsat la tiene. Los instrumentos de los Landsat han cambiado en ese tiempo, así que usamos mosaicos donde están llevados a una misma escala y comprobamos la precisión de la historia por años.
+   Sentinel-2 toma imágenes solo desde 2015, y Landsat, sin interrupción desde 1972. Para una historia desde 2000 hace falta una serie de imágenes de todos esos años, y solo Landsat la tiene. Los instrumentos de los Landsat han cambiado en ese tiempo, así que usamos mosaicos donde están llevados a una misma escala y comprobamos la precisión de la historia por años.
    :::
 
 3. (Sobre la especificación técnica.) Pronto descargaremos el archivo con la base de incendios de EFFIS y recortaremos de ella el perímetro de nuestro incendio. ¿Dónde va el archivo y dónde el perímetro recortado? ¿Por qué?

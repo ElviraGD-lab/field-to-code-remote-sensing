@@ -26,7 +26,7 @@ La regla más difícil es la segunda. Cuando los datos ya están delante, es muy
 
 Nosotros hicimos lo mismo. El 7 de diciembre de 2026, antes de empezar a etiquetar las imágenes, registramos el plan de la investigación en OSF (Open Science Framework), una web abierta donde se guardan planes científicos. Allí están la pregunta, la zona de estudio, los datos, los métodos y cómo vamos a interpretar el resultado. El registro recibió una dirección permanente: https://doi.org/10.17605/OSF.IO/7MDUA. Su fecha y su texto no se pueden cambiar a escondidas.
 
-El plan puede cambiar. Pero cada cambio lo anotamos al lado, con su fecha y su motivo, y antes de los cálculos, no después. Antes de etiquetar las fotografías aéreas, registraremos el plan otra vez, ya con la lista exacta de sitios.
+El plan puede cambiar. Pero cada cambio lo anotamos al lado, con su fecha y su motivo, y antes de los cálculos a los que afecta, no después. Antes de etiquetar las fotografías aéreas, registraremos el plan otra vez, ya con la lista exacta de sitios.
 
 ## De qué trata la investigación
 

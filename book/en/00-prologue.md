@@ -12,7 +12,7 @@ And this was not the first time the slope had burnt. The EFFIS map shows that fi
 
 ## Here, fires are lit by people
 
-In Asturias, spring fires are not caused by heat. In 2024 the teams that investigate fires looked into 86 cases. According to their data, 79% of the investigated burnt area came from deliberate fires. Almost a third of that area (29%) was burnt by shepherds and livestock farmers to get fresh grass, and another third (34%) by agricultural burns that were left to burn unattended [3]. The main fire season runs from January to April [3].
+In Asturias, spring fires are not caused by heat. In 2024 the teams that investigate fires looked into 86 cases. According to their data, 79% of these fires were deliberate. The most frequent were agricultural burns that were left to burn unattended (34% of the investigated fires) and burns by shepherds and livestock farmers to get fresh grass (29%) [3]. The plan gives these percentages as shares of the burnt area, but each is a whole number of the 86 cases (1.16% is 1 case in 86), so we read them as shares of fires. The main fire season runs from January to April [3].
 
 This is not a new habit. Fire and grazing have been shaping the mountains of northern Spain for about a thousand years [4]. In 2017 the law of Asturias stopped requiring burnt slopes to be closed to grazing; the ban remained only for forests with trees [5].
 
@@ -32,23 +32,23 @@ People have long argued over whether this is good or bad. And each side has argu
 
 ## What those against it say
 
-**The pasture does not last long.** In a heathland in Galicia, the shrubs were back to their former cover within four years [10]. On burnt gorse in western Asturias grazed by sheep, gorse covered about 44% of the ground within four years [11]. In the Pyrenees, a single burn did not turn shrubland into grassland at all [12].
+**The pasture does not last long.** In a heathland in Galicia, the shrubs were back to their former cover within four years [10]. On burnt gorse in north-western Spain grazed by sheep, gorse covered about 44% of the ground within four years [11]. In the Pyrenees, a single burn did not turn shrubland into grassland at all [12].
 
 **There is a better way.** In the Pyrenees and in the mountains of Navarra, clearing without fire kept shrubs in check better than burning: after fire they grew back faster [13, 14].
 
-**The soil grows poorer.** In Allande itself, where fires were repeated, the soil held noticeably less labile carbon – up to 36% less than undisturbed ground [15]. After a single burn in Galicia, the soil chemistry recovered within ten years, but the make-up of its microbes was still different [16].
+**The soil grows poorer.** In Allande itself, where fires were repeated, the soil held up to 36% less carbon soluble in cold water and up to 45% less fulvic acid than undisturbed ground [15]. After a single burn in Galicia, the soil chemistry recovered within ten years, but the make-up of its microbes was still different [16].
 
 **A bare slope loses its soil.** After a fire, a steep slope stands unprotected, and rain carries the soil away. In one natural park in Galicia, rocky patches increased over ten years where fires were repeated [17].
 
 ## A third point, argued about less often
 
-The outcome depends not only on the fire but also on what grazes on the burn scar. In the same experiment in western Asturias, goats held gorse to about 24%, while sheep did not [11]. Fire without the right livestock and fire with it produce different slopes.
+The outcome depends not only on the fire but also on what grazes on the burn scar. In the same experiment in north-western Spain, goats held gorse to about 24%, while sheep did not [11]. Fire without the right livestock and fire with it produce different slopes.
 
 And shrubs also grow where nobody burns [6]. So a brown slope proves nothing in itself: it may have become that way through fire, through people leaving, or through both at once.
 
 ## Why the dispute never ends
 
-All these studies are honest, and all of them look at a small piece of the picture: a few plots, one fire, two to five years. None of them sees a whole slope over decades and through several fires in a row. In a short search we found no such measurement for the mountains of Asturias. Before writing a scientific paper, we will carry out a full search.
+All these studies are honest, but most of them look at a small piece of the picture: a few plots, one or two fires, from a few months to ten years. The ones that span decades of fires were made in Galicia and Portugal. For the mountains of Asturias, a short search found no measurement that follows a slope through decades and several fires in a row. Before writing a scientific paper, we will carry out a full search.
 
 So each side is right in its own example, and the overall answer remains a matter of opinion.
 

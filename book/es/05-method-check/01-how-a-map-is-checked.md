@@ -2,13 +2,13 @@
 title: "5.1 Cómo se comprueba un mapa"
 ---
 
-> **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. Las imágenes «antes» y «después» están en una sola malla, y sabemos con qué bandas buscar la zona quemada. Hoy apuntamos la regla con la que decidiremos si nos podemos fiar de nuestro mapa de la zona quemada. Con este mismo método dibujaremos después todos los incendios de la ladera desde 2000.
+> **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. Las imágenes «antes» y «después» están en una sola malla, y sabemos con qué bandas buscar la zona quemada. Hoy apuntamos la regla con la que decidiremos si nos podemos fiar de nuestro mapa de la zona quemada. Sobre el mismo principio, lo quemado por el cambio entre fechas, construiremos después el calendario del fuego de la ladera desde 2000.
 
 ## Dónde estamos
 
 Elegimos un par de imágenes Sentinel-2, del 3 y del 10 de abril, las llevamos a una sola malla de 20 m y miramos qué le hizo el fuego a la reflectancia. En el punto de la zona quemada, el `NIR` bajó cinco veces, `B12` casi no cambió y la ladera no quemada de al lado siguió como estaba. La zona quemada hay que buscarla por el cambio entre fechas.
 
-Dentro de unos pasos tendremos el mapa del incendio de 2026: cada píxel de 20 m recibirá una respuesta, «quemado» o «no quemado». Pero ese mapa no lo necesitamos por la superficie de un incendio. Es la comprobación del método. Con ese mismo método dibujaremos el calendario del fuego, y en él se apoya toda la respuesta de la investigación.
+Dentro de unos pasos tendremos el mapa del incendio de 2026: cada píxel de 20 m recibirá una respuesta, «quemado» o «no quemado». Pero ese mapa no lo necesitamos por la superficie de un incendio. Es la comprobación del método: si sabemos encontrar lo quemado por el cambio entre imágenes y cuánto nos equivocamos. El mismo principio servirá para el calendario del fuego, y en él se apoya toda la respuesta de la investigación. El calendario tendrá además su propia comprobación con puntos.
 
 La regla de «qué se considera un buen mapa» hay que apuntarla antes de que exista el mapa. Si no, a cualquier mapa es fácil llamarlo bueno.
 
@@ -29,7 +29,7 @@ La pregunta de hoy: **¿qué significa que un mapa es exacto, y por qué no nos 
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** El método que comprobamos dibujará después los incendios de la ladera de 26 años. Cada uno de sus errores pasará al calendario del fuego y, de ahí, a las respuestas. Se puede equivocar de dos maneras, y cada una hace un daño distinto.
+**Para qué lo necesita el proyecto.** El método que comprobamos dibujará la zona quemada de 2026, y su principio, los incendios de la ladera de 26 años. Los errores que veamos aquí indicarán dónde puede equivocarse también el calendario del fuego y, de ahí, las respuestas. Se puede equivocar de dos maneras, y cada una hace un daño distinto.
 
 - **Omitir zona quemada.** El sitio ardió, y en el mapa no aparece. En el calendario tendrá menos incendios de los que hubo. Peor aún: puede acabar entre los sitios no quemados con los que comparamos.
 - **Añadir zona quemada por error.** El sitio no ardió, y el mapa dice que sí. El calendario le atribuirá un incendio que no existió.
@@ -110,7 +110,7 @@ Los dos se equivocan en el borde, y no por casualidad. El borde es el punto más
 
 El nombre del campo es largo a propósito. En la tabla ya está el campo `AREA_HA` de la base de EFFIS, y GeoPackage no distingue mayúsculas de minúsculas: no aceptará el nombre `area_ha`.
 
-**Comprobación.** En la columna `buffer_area_ha` pone `2165.226`. En la columna `area_ell_ha` sigue estando 700.18: es la superficie del propio perímetro.
+**Comprobación.** En la columna `buffer_area_ha` pone `2165.226`. En la columna `area_ell_ha` sigue estando 700.18: es la superficie del propio perímetro. Cerramos la tabla y la volvemos a abrir: la columna `buffer_area_ha` sigue ahí, así que el cambio está guardado en el fichero.
 
 ![Figura 1. Tabla de la capa check_area_1km: a la derecha, la columna nueva buffer_area_ha con la superficie del área de comprobación, 2165,23 ha; al lado, area_ell_ha, la superficie del propio perímetro, 700,18 ha.](../../images/ch05-01-check-area-table.jpg)
 
@@ -136,7 +136,7 @@ De aquí salen los primeros números. La zona quemada según el perímetro de EF
 | `Open Field Calculator` | `Create a new field`; nombre `buffer_area_ha`; tipo `Decimal number (real)`; expresión `$area` | |
 | `OK`; menú `Layer` → `Toggle Editing` → `Save` | — | columna guardada |
 
-**Comprobación.** `buffer_area_ha`: `872.092`. En el mapa, `map_wide` sobresale del borde de `effis_294223` con una franja estrecha por todos los lados.
+**Comprobación.** `buffer_area_ha`: `872.092` (cerramos y abrimos la tabla: la columna sigue ahí). En el mapa, `map_wide` sobresale del borde de `effis_294223` con una franja estrecha por todos los lados.
 
 ### Paso 4. El mapa estrecho: el borde 120 m hacia dentro
 
@@ -156,11 +156,11 @@ De aquí salen los primeros números. La zona quemada según el perímetro de EF
 | `Open Field Calculator` | `Create a new field`; nombre `buffer_area_ha`; tipo `Decimal number (real)`; expresión `$area` | |
 | `OK`; menú `Layer` → `Toggle Editing` → `Save` | — | columna guardada |
 
-**Comprobación.** `buffer_area_ha`: `533.824`. Hacemos clic en `map_narrow` con la herramienta `Identify Features` y desplegamos `(Derived)`: `Parts`, 2. El perímetro era de una sola pieza, y el mapa estrecho se ha partido en dos. En algún sitio la zona quemada tiene menos de 240 m de ancho, y al meter el borde por los dos lados se ha cortado.
+**Comprobación.** `buffer_area_ha`: `533.824` (cerramos y abrimos la tabla: la columna sigue ahí). Hacemos clic en `map_narrow` con la herramienta `Identify Features` y desplegamos `(Derived)`: `Parts`, 2. El perímetro era de una sola pieza, y el mapa estrecho se ha partido en dos. En algún sitio la zona quemada tiene menos de 240 m de ancho, y al meter el borde por los dos lados se ha cortado.
 
 ![Figura 2. El área de comprobación (marrón), el mapa ancho, el perímetro de EFFIS (línea azul) y el mapa estrecho (rojo) sobre la imagen; a la derecha, la ventana Identify Results del mapa estrecho: superficie de 534 ha, Parts 2.](../../images/ch05-01-three-outlines.jpg)
 
-*Figura 2. El área de comprobación y los dos mapas imaginarios alrededor del perímetro de EFFIS. Captura de pantalla de la autora, QGIS.*
+*Figura 2. El área de comprobación y los dos mapas imaginarios alrededor del perímetro de EFFIS. Captura de pantalla de la autora, QGIS. Perímetro © European Union, EFFIS; fondo: contains modified Copernicus Sentinel data (2026).*
 
 ### Paso 5. Dos matrices de error
 
@@ -270,7 +270,7 @@ El mapa vacío ha sacado un 67,7 % sin dibujar nada. La exactitud global se alim
 
 ## Dato curioso
 
-La cifra del 85 % es cuarenta años más antigua que los satélites Sentinel. En 1976, el Servicio Geológico de Estados Unidos publicó un sistema de clasificación de usos del suelo para imágenes. Entre sus condiciones, la primera es una exactitud de reconocimiento de al menos el 85 %, y la segunda, una exactitud parecida en las distintas categorías [4]. Entonces se trataba de fotografías aéreas y de los primeros satélites Landsat. La cifra arraigó y todavía sirve de umbral en muchos trabajos, aunque la segunda mitad de la regla se recuerda menos.
+La cifra del 85 % es casi cuarenta años más antigua que los satélites Sentinel. En 1976, el Servicio Geológico de Estados Unidos publicó un sistema de clasificación de usos del suelo para imágenes. Entre sus condiciones, la primera es una exactitud de reconocimiento de al menos el 85 %, y la segunda, una exactitud parecida en las distintas categorías [4]. Entonces se trataba de fotografías aéreas y de los primeros satélites Landsat. La cifra arraigó y todavía sirve de umbral en muchos trabajos, aunque la segunda mitad de la regla se recuerda menos.
 
 ## Términos nuevos
 
@@ -311,7 +311,9 @@ El mapa ancho, 791,01 ha; exactitud del usuario, 700,18 / 791,01 = 88,5 %; globa
 
 ## Fuentes
 
-1. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. https://doi.org/10.1016/j.rse.2014.02.015
+Lectura de apoyo: QGIS Documentation. User Manual, Processing algorithms: Vector geometry → Buffer; Vector overlay → Difference; Working with the Attribute Table → Field Calculator. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> — consultado el 20 de diciembre de 2026.
+
+1. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. DOI 10.1016/j.rse.2014.02.015. Manuscrito abierto: <https://nottingham-repository.worktribe.com/output/728216>
 2. Repositorio del proyecto: plan de investigación, `research/analysis-plan.md`.
 3. Repositorio del proyecto: protocolo de comprobación del mapa de la zona quemada, `research/validation-protocol.md`.
 4. Anderson J. R. et al. 1976. A Land Use and Land Cover Classification System for Use with Remote Sensor Data. U.S. Geological Survey Professional Paper 964. <https://pubs.usgs.gov/pp/0964/report.pdf> (consultado el 18 de diciembre de 2026)

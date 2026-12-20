@@ -221,7 +221,7 @@ title: "3.3 Атмосфера и уровни обработки"
 
 ## Это интересно
 
-У одного и того же снимка два разных процента облаков: L1C — 65,7 %, L2A — 43,2 % [2]. Облака в этих продуктах ищут разные алгоритмы, и каждый пишет свой процент по всему тайлу. А над нашей гарью карта классов L2A не нашла ни одного облачного пикселя: она отнесена к классам `NOT_VEGETATED` (без растительности) и `CAST_SHADOWS`, тени рельефа [S2]. Тени в окне нет: склон освещён, просто гарь тёмная. Для Sen2Cor тёмная гарь похожа на тень — к этому мы вернёмся, когда будем делать маски облаков и сами научимся читать эту карту классов.
+У одного и того же снимка два разных процента облаков: L1C — 65,7 %, L2A — 43,2 % [2]. Облака в этих продуктах ищут разные алгоритмы, и каждый пишет свой процент по всему тайлу. А над нашей гарью карта классов L2A не нашла ни одного облачного пикселя: она отнесена к классам `NOT_VEGETATED` (без растительности) и `CAST_SHADOWS`, тени рельефа; в паспорте продукта эти классы названы `SC_NOT_VEGETATED` и `SC_CAST_SHADOW` [S2]. Тени в окне нет: склон освещён, просто гарь тёмная. Для Sen2Cor тёмная гарь похожа на тень — к этому мы вернёмся, когда будем делать маски облаков и сами научимся читать эту карту классов.
 
 ## Секреты программиста
 
@@ -300,7 +300,7 @@ title: "3.3 Атмосфера и уровни обработки"
 
 [S2] ESA, Copernicus SentiWiki. Sentinel-2 Processing: Level-1C (отражение на верху атмосферы) и Level-2A (отражение поверхности; Sen2Cor: дымка по тёмным участкам или CAMS, водяной пар по B8A и B9, перистые облака по B10, рельеф по Copernicus DEM 30 м, SCL). <https://sentiwiki.copernicus.eu/web/s2-processing> — проверено 11.12.2026.
 
-1. Main-Knorn, M., Pflug, B., Louis, J., Debaecker, V., Müller-Wilm, U., Gascon, F. (2017). Sen2Cor for Sentinel-2. *Proceedings of SPIE* 10427, Image and Signal Processing for Remote Sensing XXIII, 1042704. https://doi.org/10.1117/12.2278218
+1. Main-Knorn, M., Pflug, B., Louis, J., Debaecker, V., Müller-Wilm, U., Gascon, F. (2017). Sen2Cor for Sentinel-2. *Proceedings of SPIE* 10427, Image and Signal Processing for Remote Sensing XXIII, 1042704. DOI 10.1117/12.2278218. Открытая рукопись: <https://elib.dlr.de/117678/>
 2. Copernicus Sentinel-2A, 10.04.2026, тайл T29TPJ: `S2A_MSIL1C_20260410T112131_N0512_R037_T29TPJ_20260410T181507` и `S2A_MSIL2A_20260410T112131_N0512_R037_T29TPJ_20260410T195511`, паспорта `MTD_MSIL1C.xml` и `MTD_MSIL2A.xml` (обработка 05.12; облачность 65,7 % и 43,2 %). Копия в открытом хранилище Google Cloud: <https://console.cloud.google.com/storage/browser/gcp-public-data-sentinel-2> — проверено 11.12.2026.
 3. Copernicus Data Space Ecosystem. Copernicus Browser: documentation (учётная запись, `VISUALISE`, `Add to Compare`, `Split`, `Opacity`, область интереса, `Spectral Explorer`; предел облачности 30 % по умолчанию). <https://documentation.dataspace.copernicus.eu/Applications/Browser.html> — проверено 11.12.2026.
 4. European Commission. Legal notice on the use of Copernicus Sentinel Data and Service Information. <https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice> — проверено 11.12.2026.

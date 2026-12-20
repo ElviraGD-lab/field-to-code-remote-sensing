@@ -12,7 +12,7 @@ Y no era la primera vez que ardía esta ladera. En el mapa de EFFIS se ve que el
 
 ## Aquí el fuego lo encienden las personas
 
-En primavera, en Asturias no arde por el calor. Las brigadas que investigan los incendios analizaron 86 casos en 2024. Según sus datos, el 79 % de la superficie quemada investigada correspondió a incendios intencionados. Casi un tercio de esa superficie (29 %) la quemaron pastores y ganaderos para tener hierba nueva, y otro tercio (34 %), quemas agrícolas que se dejaron arder sin control [3]. La época principal de incendios va de enero a abril [3].
+En primavera, en Asturias no arde por el calor. Las brigadas que investigan los incendios analizaron 86 casos en 2024. Según sus datos, el 79 % de esos incendios fueron intencionados. Los más frecuentes fueron las quemas agrícolas que se dejaron arder sin control (34 % de los incendios investigados) y las quemas de pastores y ganaderos para tener hierba nueva (29 %) [3]. En el plan, estos porcentajes figuran como partes de la superficie quemada, pero cada uno es un número entero de los 86 casos (el 1,16 % es 1 caso de 86), así que los leemos como partes de los incendios. La época principal de incendios va de enero a abril [3].
 
 No es una costumbre nueva. El fuego y el pastoreo llevan unos mil años dando forma a las montañas del norte de España [4]. En 2017, la ley de Asturias dejó de exigir que se cerraran al pastoreo las laderas quemadas; la prohibición se mantuvo solo para los montes arbolados [5].
 
@@ -32,23 +32,23 @@ Si eso es bueno o malo es algo que se discute desde hace mucho. Y cada parte tie
 
 ## Qué dicen quienes están en contra
 
-**El pasto dura poco.** En un brezal de Galicia, el matorral recuperó su cobertura anterior en cuatro años [10]. En zonas quemadas de tojo del occidente de Asturias donde pastaban ovejas, el tojo ocupó en cuatro años alrededor del 44 % del terreno [11]. En los Pirineos, una sola quema no llegó a convertir el matorral en pradera [12].
+**El pasto dura poco.** En un brezal de Galicia, el matorral recuperó su cobertura anterior en cuatro años [10]. En zonas quemadas de tojo del noroeste de España donde pastaban ovejas, el tojo ocupó en cuatro años alrededor del 44 % del terreno [11]. En los Pirineos, una sola quema no llegó a convertir el matorral en pradera [12].
 
 **Hay una forma mejor.** En los Pirineos y en las montañas de Navarra, el desbroce sin fuego contuvo el matorral mejor que la quema: después del fuego, el matorral rebrotaba más deprisa [13, 14].
 
-**El suelo se empobrece.** En el propio Allande, donde los incendios se repitieron, el suelo tenía claramente menos carbono lábil: hasta un 36 % menos que la tierra no alterada [15]. Después de una sola quema en Galicia, la química del suelo se recuperó en diez años, pero la composición de sus microbios seguía siendo distinta [16].
+**El suelo se empobrece.** En el propio Allande, donde los incendios se repitieron, el suelo tenía hasta un 36 % menos de carbono soluble en agua fría y hasta un 45 % menos de ácidos fúlvicos que la tierra no alterada [15]. Después de una sola quema en Galicia, la química del suelo se recuperó en diez años, pero la composición de sus microbios seguía siendo distinta [16].
 
 **La ladera desnuda pierde tierra.** Después de un incendio, una ladera empinada se queda sin protección, y la lluvia se lleva el suelo. En un parque natural de Galicia, en diez años aumentaron las zonas pedregosas allí donde los incendios se repitieron [17].
 
 ## Lo tercero, de lo que se habla menos
 
-El resultado no depende solo del fuego, sino también de quién pasta en la zona quemada. En ese mismo experimento del occidente de Asturias, las cabras mantuvieron el tojo en torno al 24 %, y las ovejas no lo consiguieron [11]. El fuego sin el ganado adecuado y el fuego con ganado dan laderas distintas.
+El resultado no depende solo del fuego, sino también de quién pasta en la zona quemada. En ese mismo experimento del noroeste de España, las cabras mantuvieron el tojo en torno al 24 %, y las ovejas no lo consiguieron [11]. El fuego sin el ganado adecuado y el fuego con ganado dan laderas distintas.
 
 Además, el matorral también crece donde no se quema [6]. Es decir, una ladera parda no demuestra nada por sí sola: pudo quedar así por el fuego, por el abandono o por las dos cosas a la vez.
 
 ## Por qué el debate no se acaba
 
-Todos estos trabajos son honestos, y todos miran un trozo pequeño del cuadro: unas pocas parcelas, un incendio, de dos a cinco años. Ninguno ve una ladera entera a lo largo de décadas y de varios incendios seguidos. Para las montañas de Asturias no hemos encontrado una medición así en una búsqueda rápida. Antes del artículo científico haremos una búsqueda completa.
+Todos estos trabajos son honestos, pero la mayoría mira un trozo pequeño del cuadro: unas pocas parcelas, uno o dos incendios, de unos meses a diez años. Los que abarcan décadas de incendios se hicieron en Galicia y en Portugal. Para las montañas de Asturias no hemos encontrado, en una búsqueda rápida, una medición que siga una ladera a lo largo de décadas y de varios incendios seguidos. Antes del artículo científico haremos una búsqueda completa.
 
 Por eso cada parte tiene razón en su ejemplo, y la respuesta general sigue siendo una opinión.
 

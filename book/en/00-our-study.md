@@ -26,7 +26,7 @@ The hardest rule is the second. Once the data are in front of us, it is very eas
 
 We did the same. On 7 December 2026, before we started labelling the images, we registered the study plan on OSF (Open Science Framework), an open website where research plans are kept. It records the question, the study area, the data, the methods, and how we will interpret the result. The record received a permanent address: https://doi.org/10.17605/OSF.IO/7MDUA. Its date and text cannot be quietly changed.
 
-The plan may change. But we record every change next to it – with the date and the reason, and before the calculations, not after. Before we label the aerial photographs, we will register the plan once more, this time with the exact list of plots.
+The plan may change. But we record every change next to it – with the date and the reason, and before the calculations it affects, not after. Before we label the aerial photographs, we will register the plan once more, this time with the exact list of plots.
 
 ## What the study is about
 

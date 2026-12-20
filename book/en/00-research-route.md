@@ -24,7 +24,7 @@ Everything else in the book is there to build these two calendars and to make th
 | 2. The terrain | the terrain model, slope, aspect | what land lies under the burn scar | only like slopes can be compared |
 | 3. What a satellite measures | light, bands, sensors, the atmosphere | an understanding of what stands behind the number in a pixel | without it we can neither choose an image nor read an index |
 | 4. Comparable images | a "before and after" pair of images on one grid | two images that can be subtracted | the whole study is a comparison |
-| 5. Method check | the burn scar map of 2026 and its accuracy | a method we can trust and the burnt area with its "from – to" | we build the history with the same method |
+| 5. Method check | the burn scar map of 2026 and its accuracy | a method we can trust and the burnt area with its "from – to" | we build the history on the same principle; it has its own check |
 | 6. Fire calendar | the fires of the area since 2000 | how many times and when each place burnt | the first half of the answer |
 | 7. Vegetation calendar | plots on aerial photographs since 1956 | what grew at each place, year by year | the second half of the answer |
 | 8. Answers | the comparison of the calendars with unburnt places | the answers to the question and a note for Asturias | what it was all done for |

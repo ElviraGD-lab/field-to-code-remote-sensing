@@ -306,7 +306,7 @@ The conclusion for the map is simple and important: **we look for the burn scar 
 
 ## Worth knowing
 
-Look at `B1` in the table – the bluest band, 0.443 µm. It rose both at the burn scar point (from 0.0216 to 0.0312) and on the unburnt slope (from 0.0062 to 0.0205). The fire has nothing to do with it: on the unburnt slope `B1` rose even more. This is the most "airy" band: it holds the most light scattered by the air – we saw this when we compared top-of-atmosphere and surface reflectance. A difference between two days in `B1` speaks more about the air than about the ground. A good example of why a control point is needed: without it, the rise in `B1` would be easy to blame on the fire.
+Look at `B1` in the table – the bluest band, 0.443 µm. It rose both at the burn scar point (from 0.0216 to 0.0312) and on the unburnt slope (from 0.0062 to 0.0205) [2]. The fire has nothing to do with it: on the unburnt slope `B1` rose even more. This is the most "airy" band: it holds the most light scattered by the air – we saw this when we compared top-of-atmosphere and surface reflectance. A difference between two days in `B1` speaks more about the air than about the ground. A good example of why a control point is needed: without it, the rise in `B1` would be easy to blame on the fire.
 
 ## Programmer's tips
 
@@ -314,7 +314,6 @@ Look at `B1` in the table – the bluest band, 0.443 µm. It rose both at the bu
 - **`Select none` first.** The product has more than fifty layers; we tick only the bands we need.
 - **The pin table copies into Excel whole:** right-click → `Copy selected data to clipboard`.
 - **A row becomes a column** with `Paste Special…` → `Transpose`.
-- **The forecast comes before the data.** A research technique rather than a programming one, but the most useful in this lesson.
 
 ## New terms
 

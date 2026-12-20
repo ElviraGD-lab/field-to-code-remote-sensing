@@ -306,7 +306,7 @@ La conclusión para el mapa es sencilla e importante: **la zona quemada se busca
 
 ## Dato curioso
 
-Miremos en la tabla `B1`, la banda más azul, de 0,443 µm. Subió tanto en el punto de la zona quemada (de 0,0216 a 0,0312) como en la ladera no quemada (de 0,0062 a 0,0205). El fuego no tiene nada que ver: en la ladera no quemada, `B1` subió incluso más. Es la banda más «del aire»: en ella hay más luz dispersada por el aire que en ninguna otra; lo vimos cuando comparamos la reflectancia en el techo de la atmósfera con la reflectancia de superficie. La diferencia entre dos días en `B1` habla más del aire que del terreno. Es un buen ejemplo de para qué hace falta un punto de control: sin él, la subida de `B1` se atribuiría fácilmente al fuego.
+Miremos en la tabla `B1`, la banda más azul, de 0,443 µm. Subió tanto en el punto de la zona quemada (de 0,0216 a 0,0312) como en la ladera no quemada (de 0,0062 a 0,0205) [2]. El fuego no tiene nada que ver: en la ladera no quemada, `B1` subió incluso más. Es la banda más «del aire»: en ella hay más luz dispersada por el aire que en ninguna otra; lo vimos cuando comparamos la reflectancia en el techo de la atmósfera con la reflectancia de superficie. La diferencia entre dos días en `B1` habla más del aire que del terreno. Es un buen ejemplo de para qué hace falta un punto de control: sin él, la subida de `B1` se atribuiría fácilmente al fuego.
 
 ## Trucos de programador
 
@@ -314,7 +314,6 @@ Miremos en la tabla `B1`, la banda más azul, de 0,443 µm. Subió tanto en el p
 - **Primero, `Select none`.** El producto tiene más de cincuenta capas; marcamos solo las bandas que hacen falta.
 - **La tabla de chinchetas se copia a Excel entera:** botón derecho → `Copy selected data to clipboard`.
 - **Una fila se convierte en columna** con `Paste Special…` → `Transpose`.
-- **La predicción, antes de los datos.** No es un truco de programador, sino de investigador, pero es el más útil de hoy.
 
 ## Términos nuevos
 

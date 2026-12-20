@@ -29,7 +29,7 @@ The question of the lesson: **how many points do we need, and how do we lay them
 
 ## Research
 
-**Why the project needs this.** From these points we will decide whether to trust the method with which we will later map the fires of 26 years. If the points are chosen unfairly, the answer will be unfair too, however carefully we calculate.
+**Why the project needs this.** From these points we will decide whether to trust the method. Its principle – burnt ground from the change between dates – will later go into the fire calendar of 26 years. If the points are chosen unfairly, the answer will be unfair too, however carefully we calculate.
 
 **What is known.** Checking maps has three simple rules [1].
 
@@ -65,7 +65,7 @@ It is the same with our strata:
 
 There is a second side too: a large stratum matters more for the overall answer than a small one, simply because it takes up more space.
 
-**Now the same in numbers.** How mixed a stratum is can be measured with one number, its variability. We take the share of the main class in the stratum, *p*: inside, this is the expected share of burnt ground, 0.95. The variability is the square root of *p* × (1 − *p*). We check three cases; this is easy to do on a calculator:
+**Now the same in numbers.** How mixed a stratum is can be measured with one number, its variability. The rule of Olofsson and colleagues takes the expected accuracy in the stratum: what share of the places in the stratum the map will name correctly [1]. There is no map yet, so we assume the accuracy. A good map will call the middle of the burn burnt and the land around it unburnt. It will go wrong where the ground is not like most of the stratum: on an unburnt island inside the burn, or on someone else's old burn outside. So the expected accuracy in a stratum equals the share of its main class. We call it *p*. Inside, this is the expected share of burnt ground, 0.95. At the edge, where half burnt and half did not, we honestly do not know what the map will say, so we take the most cautious number: 0.5. The variability is the square root of *p* × (1 − *p*). We check three cases; this is easy to do on a calculator:
 
 - *p* = 0.5: 0.5 × 0.5 = 0.25, square root **0.5**. The greatest variability there can be;
 - *p* = 0.95: 0.95 × 0.05 = 0.0475, square root **0.218**;
@@ -82,7 +82,9 @@ Next comes the rule from the paper by Olofsson and colleagues [1], in four steps
 
 Why square it at the end? Precision grows more slowly than the number of samples. To halve the error, we need not twice but four times as many samples. The square in the rule reflects this price.
 
-The standard error is written in the protocol: 0.02, that is, we want to know the overall accuracy to within about two percentage points [2]. The protocol also sets a lower limit: at least 75 points in each stratum. This makes sure accuracy can be estimated reliably even in the smallest stratum.
+The standard error is written in the protocol: 0.02 [2]. What does it mean? Imagine that we throw the points again many times and each time work out the overall accuracy. The answers would differ a little from each other and from the truth. The standard error is how far such an answer usually is from the truth: for us, about two percentage points. And with 95% probability no more than two standard errors, that is, four points.
+
+The protocol also sets a lower limit: at least 75 points in each stratum. Why, if the rule already works out the number of points? The rule works out the overall accuracy, but we decide by the accuracy of the burn class, and the rule did not work that out. The map will go wrong most of all at the narrow edge. If we shared the points out by the area of the strata, the edge would get very few: it covers less than a tenth of the area. From a few points we cannot see how the map goes wrong where it goes wrong most often. That is why each stratum gets at least 75.
 
 We set the expected shares 0.95, 0.5 and 0.98 now, before the points. They are our assumptions, not measurements. They affect only the number of points, not the answer: we will see the truth at each point ourselves later.
 
@@ -259,7 +261,7 @@ The number `20260406` is the date of the fire written as one number. Any number 
 
 ![Figure 1. The three strata of the area checked and 225 random points: dark blue inside the burn scar, light blue along the edge of the outline, yellow around it, in the strip out to the boundary of the area.](../../images/ch05-02-strata-and-points.jpg)
 
-*Figure 1. The strata of the area checked and the sample points. Screenshot by the author, QGIS.*
+*Figure 1. The strata of the area checked and the sample points. Screenshot by the author, QGIS. Outline © European Union, EFFIS; background: contains modified Copernicus Sentinel data (2026).*
 
 ### Step 8. One file of points
 
@@ -310,6 +312,8 @@ The expression below does the same four steps for every point. `$x` and `$y` are
 
 **Check.** We close the table and open it again: the columns `x_px` and `y_px` are there. All the values end in 10, 30, 50, 70 or 90. These are the middles of pixels, not their edges.
 
+Are there two points in one pixel? We set the 30 m distance only within a stratum, and points of neighbouring strata could land close together. We open `Open Field Calculator` without ticking anything, type `count_distinct(concat("x_px", ' ', "y_px"))` into the expression field and look at `Preview`: `225`. The function `concat` joins the two centres into one string, and `count_distinct` counts how many different strings the layer has. 225 different strings for 225 points means each point is in its own pixel. We close the window with `Cancel`: we do not need the column.
+
 ![Figure 2. The table of the layer check_points: 225 points, the layer column with the name of the sample stratum, and the x_px column with the pixel centre.](../../images/ch05-02-check-points-table.jpg)
 
 *Figure 2. The table of sample points. Screenshot by the author, QGIS.*
@@ -352,7 +356,7 @@ Such a sample has a price. The points no longer represent the area equally: one 
 2. The formula gave 93 points, but we take 225. Is that not extra work for nothing?
 
    :::{dropdown} Answer
-   93 points would be enough for overall accuracy. But our criterion is the accuracy of the burn class, and it has to be known reliably in each stratum. That is why the protocol sets at least 75 per stratum.
+   93 points would be enough to know the overall accuracy with a standard error of 0.02. But we decide by the accuracy of the burn class, and that formula did not work it out. So the protocol requires at least 75 points in each stratum: then even at the narrow edge, where the map goes wrong most often, there are enough points to see how it goes wrong.
    :::
 
 3. Why write down the `seed` number?
@@ -364,8 +368,8 @@ Such a sample has a price. The points no longer represent the area equally: one 
 ## Why we can trust it
 
 - **The strata are built from someone else's outline.** The EFFIS outline was made neither by us nor from our map.
-- **Checks along the way.** The three strata added up to the area checked. The merged file has 225 points, 75 in each stratum. The pixel centres end in ten.
-- **What has not been checked.** That no pair of points from different strata fell into the same pixel: we set the 30 m distance only within a stratum. We will see this when labelling: two identical centres are easy to spot in the table.
+- **Checks along the way.** The three strata added up to the area checked. The merged file has 225 points, 75 in each stratum. The pixel centres end in ten, and there are 225 different centres: no two points fell into one pixel.
+- **What has not been checked.** The expected shares 0.95, 0.5 and 0.98 are our assumptions. How much burnt ground the strata really hold, the labelling will show.
 
 ## Worth knowing
 
@@ -379,7 +383,7 @@ In 1936 the American magazine *Literary Digest* ran the biggest poll before the 
 | stratum | a part of the area where we expect roughly the same thing everywhere |
 | stratified random sampling | random points placed separately in each stratum |
 | seed | the number from which the sequence of random numbers starts; with the same number the layout is repeated |
-| standard error | how far an estimate from a sample may differ from the truth |
+| standard error | how far an estimate from a sample usually is from the truth; with 95% probability no more than two standard errors |
 
 ## Possible mistakes
 
@@ -411,7 +415,9 @@ The numbers depend on the shape of the burn scar. An elongated or ragged burn sc
 
 ## Sources
 
-1. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. https://doi.org/10.1016/j.rse.2014.02.015
+Background reading: QGIS Documentation. User Manual, Processing algorithms: Vector creation → Random points in polygons; Vector general → Merge vector layers; Working with the Attribute Table → Field Calculator. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorcreation.html> – accessed 20 December 2026.
+
+1. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. DOI 10.1016/j.rse.2014.02.015. Open manuscript: <https://nottingham-repository.worktribe.com/output/728216>
 2. Project repository: burn scar map validation protocol, `research/validation-protocol.md`, section 3.
 3. Lohr S. L., Brick J. M. 2017. Roosevelt Predicted to Win: Revisiting the 1936 Literary Digest Poll. *Statistics, Politics and Policy* 8(1): 65–84.
 4. The Literary Digest, 31 October 1936: Landon, 1,293,669; Roosevelt, 972,897. Text on the History Matters website, George Mason University (page closed; Internet Archive copy of 13 March 2026). <https://web.archive.org/web/20260313230915/https://historymatters.gmu.edu/d/5168/>

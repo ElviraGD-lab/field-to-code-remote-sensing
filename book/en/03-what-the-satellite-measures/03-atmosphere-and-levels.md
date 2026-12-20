@@ -221,7 +221,7 @@ The air changes the numbers in every band, and in different ways.
 
 ## Worth knowing
 
-The same image has two different cloud percentages: L1C 65.7%, L2A 43.2% [2]. Clouds in these products are detected by different algorithms, and each writes its own percentage for the whole tile. Yet over our burn scar the L2A class map did not find a single cloud pixel: it put the burn in the classes `NOT_VEGETATED` (no vegetation) and `CAST_SHADOWS`, terrain shadows [S2]. There is no shadow in the window: the slope is lit, the burn scar is simply dark. To Sen2Cor a dark burn scar looks like a shadow; we will come back to this when we make cloud masks and learn to read this class map ourselves.
+The same image has two different cloud percentages: L1C 65.7%, L2A 43.2% [2]. Clouds in these products are detected by different algorithms, and each writes its own percentage for the whole tile. Yet over our burn scar the L2A class map did not find a single cloud pixel: it put the burn in the classes `NOT_VEGETATED` (no vegetation) and `CAST_SHADOWS`, terrain shadows; in the product metadata these classes are called `SC_NOT_VEGETATED` and `SC_CAST_SHADOW` [S2]. There is no shadow in the window: the slope is lit, the burn scar is simply dark. To Sen2Cor a dark burn scar looks like a shadow; we will come back to this when we make cloud masks and learn to read this class map ourselves.
 
 ## Programmer's tips
 
@@ -300,7 +300,7 @@ Background reading [CC]: Natural Resources Canada, Canada Centre for Mapping and
 
 [S2] ESA, Copernicus SentiWiki. Sentinel-2 Processing: Level-1C (top-of-atmosphere reflectance) and Level-2A (surface reflectance; Sen2Cor: haze from dark areas or CAMS, water vapour from B8A and B9, cirrus clouds from B10, terrain from Copernicus DEM 30 m, SCL). <https://sentiwiki.copernicus.eu/web/s2-processing> – accessed 11 December 2026.
 
-1. Main-Knorn, M., Pflug, B., Louis, J., Debaecker, V., Müller-Wilm, U., Gascon, F. (2017). Sen2Cor for Sentinel-2. *Proceedings of SPIE* 10427, Image and Signal Processing for Remote Sensing XXIII, 1042704. https://doi.org/10.1117/12.2278218
+1. Main-Knorn, M., Pflug, B., Louis, J., Debaecker, V., Müller-Wilm, U., Gascon, F. (2017). Sen2Cor for Sentinel-2. *Proceedings of SPIE* 10427, Image and Signal Processing for Remote Sensing XXIII, 1042704. DOI 10.1117/12.2278218. Open manuscript: <https://elib.dlr.de/117678/>
 2. Copernicus Sentinel-2A, 10 April 2026, tile T29TPJ: `S2A_MSIL1C_20260410T112131_N0512_R037_T29TPJ_20260410T181507` and `S2A_MSIL2A_20260410T112131_N0512_R037_T29TPJ_20260410T195511`, metadata files `MTD_MSIL1C.xml` and `MTD_MSIL2A.xml` (processing baseline 05.12; cloud cover 65.7% and 43.2%). Copy in the open Google Cloud storage: <https://console.cloud.google.com/storage/browser/gcp-public-data-sentinel-2> – accessed 11 December 2026.
 3. Copernicus Data Space Ecosystem. Copernicus Browser: documentation (account, `VISUALISE`, `Add to Compare`, `Split`, `Opacity`, area of interest, `Spectral Explorer`; default cloud cover limit 30%). <https://documentation.dataspace.copernicus.eu/Applications/Browser.html> – accessed 11 December 2026.
 4. European Commission. Legal notice on the use of Copernicus Sentinel Data and Service Information. <https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice> – accessed 11 December 2026.
