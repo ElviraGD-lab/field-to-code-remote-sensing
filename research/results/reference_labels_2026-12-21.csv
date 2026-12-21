@@ -1,6 +1,6 @@
 unit_id,pixel_centre_x,pixel_centre_y,label_round1,note_round1,comment_round1,label_round2,note_round2,comment_round2,label_final,note_final,comment_final,source,round1_date,round2_date
 1,689010,4803690,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
-2,689530,4801850,burnt,charred on most of the unit,,burnt,charred on half or less,,burnt,charred on half or less,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
+2,689530,4801850,burnt,charred on most of the unit,,burnt,charred on half or less,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 3,687170,4801150,unburnt,no change between dates,,unburnt,no change between dates,,unburnt,no change between dates,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 4,687590,4801790,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 5,689810,4802910,unburnt,no change between dates,,unburnt,no change between dates,,unburnt,no change between dates,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
@@ -18,7 +18,7 @@ unit_id,pixel_centre_x,pixel_centre_y,label_round1,note_round1,comment_round1,la
 17,687830,4803470,unburnt,no change between dates,,unburnt,no change between dates,,unburnt,no change between dates,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 18,688090,4800370,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 19,689150,4801030,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
-20,689610,4802450,burnt,charred on most of the unit,,burnt,charred on half or less,,burnt,charred on half or less,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
+20,689610,4802450,burnt,charred on most of the unit,,burnt,charred on half or less,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 21,688790,4803790,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 22,689610,4801850,unburnt,dark on both dates (shadow or old burn),,unburnt,no change between dates,,unburnt,no change between dates,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 23,689430,4802670,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
@@ -118,7 +118,7 @@ unit_id,pixel_centre_x,pixel_centre_y,label_round1,note_round1,comment_round1,la
 117,688490,4800310,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 118,688190,4801890,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 119,689090,4803410,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
-120,687390,4800550,burnt,charred on most of the unit,,burnt,charred on half or less,,burnt,charred on half or less,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
+120,687390,4800550,burnt,charred on most of the unit,,burnt,charred on half or less,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 121,688330,4801170,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 122,688050,4801170,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 123,688850,4803750,unclear,rock or road,,unclear,rock or road,,unclear,rock or road,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
@@ -127,7 +127,7 @@ unit_id,pixel_centre_x,pixel_centre_y,label_round1,note_round1,comment_round1,la
 126,689310,4802750,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 127,688310,4803590,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 128,688110,4800430,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
-129,688690,4802530,burnt,charred on most of the unit,,burnt,charred on half or less,,burnt,charred on half or less,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
+129,688690,4802530,burnt,charred on most of the unit,,burnt,charred on half or less,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 130,689550,4803050,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 131,688390,4800390,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 132,689330,4803490,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
@@ -142,7 +142,7 @@ unit_id,pixel_centre_x,pixel_centre_y,label_round1,note_round1,comment_round1,la
 141,687510,4800470,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 142,688850,4802950,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 143,688370,4803430,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
-144,688890,4803090,burnt,charred on most of the unit,,burnt,charred on half or less,,burnt,charred on half or less,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
+144,688890,4803090,burnt,charred on most of the unit,,burnt,charred on half or less,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 145,688850,4801370,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 146,689210,4803530,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
 147,688070,4802150,burnt,charred on most of the unit,,burnt,charred on most of the unit,,burnt,charred on most of the unit,,"Sentinel-2 L2A 10 m, 3 and 10 April 2026 (same sensor as the map)",2026-12-20,2026-12-21
