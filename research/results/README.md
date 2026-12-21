@@ -9,6 +9,8 @@ Results:
 - `border_allande_tineo.csv` - the Allande-Tineo border inside the burn: length, sensitivity of the split, legal status and distance to the IGN line (`../code/border_allande_tineo.py`).
 - `area_by_mfe25_294223.csv` - pieces of the burnt area 294223 by MFE25 tesela with their attributes, sum check and the size of tesela 260372 (`../code/area_by_mfe25_294223.py`).
 - `last_fire_classes_294223.csv` - classes of the last earlier fire on burn 294223 from the EFFIS file, with the sum check (`../code/last_fire_classes_294223.py`); screening, not study strata.
+- `reference_sample_2026-12-19.csv` - the 225 units of the reference sample for the check of the 2026 burn map: stratum, random point, centre of its 20 m Sentinel-2 pixel (`../validation-protocol.md`, section 3; drawn in QGIS, seed 20260406; `../decisions.md`, 19 and 20 December 2026). No labels.
+- `reference_labels_round1_2026-12-20.csv` - round 1 of the reference labels of the same 225 units: label (burnt, unburnt, unclear), what was seen, source and date (`../validation-protocol.md`, sections 2, 4, 5; `../decisions.md`, 20 December 2026, evening). Labelled before any burn index or map of 2026; round 2 follows on another day.
 
 Screening tables (not results; used only for design decisions):
 
