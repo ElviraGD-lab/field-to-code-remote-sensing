@@ -1,7 +1,5 @@
 ---
 title: "5.2 La muestra para la comprobación"
-site:
-  hide_footer_links: true
 ---
 
 > **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. La regla con la que aceptaremos el mapa de la zona quemada está apuntada. Hoy elegimos los sitios en los que conoceremos la verdad: puntos aleatorios dentro del área de comprobación. Hay que elegirlos antes de que exista el mapa.

@@ -1,7 +1,5 @@
 ---
 title: "5.2 A sample for the check"
-site:
-  hide_footer_links: true
 ---
 
 > **Research route.** Stage 5 of 8 – method check. The rule by which we will accept the burn scar map is written down. Today we choose the places where we will find out the truth: random points inside the area checked. They have to be chosen before the map exists.

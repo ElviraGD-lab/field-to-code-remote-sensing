@@ -67,6 +67,8 @@ project:
           children:
             - file: es/05-method-check/01-how-a-map-is-checked.md
             - file: es/05-method-check/02-sample-for-the-check.md
+            - file: es/05-method-check/03-reference-labelling.md
+            - file: es/05-method-check/04-second-round.md
     - title: English
       children:
         - file: en/index.md
@@ -107,6 +109,8 @@ project:
           children:
             - file: en/05-method-check/01-how-a-map-is-checked.md
             - file: en/05-method-check/02-sample-for-the-check.md
+            - file: en/05-method-check/03-reference-labelling.md
+            - file: en/05-method-check/04-second-round.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -147,6 +151,8 @@ project:
           children:
             - file: ru/05-method-check/01-how-a-map-is-checked.md
             - file: ru/05-method-check/02-sample-for-the-check.md
+            - file: ru/05-method-check/03-reference-labelling.md
+            - file: ru/05-method-check/04-second-round.md
 site:
   template: book-theme
   options:
