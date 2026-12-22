@@ -235,7 +235,7 @@ References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs a
 6. *Changes of 16 and 17 December 2026* were withdrawn on 18 December 2026 (orthophotos 1956–57 and 1968–70 and the slope chronicle restored); their text is in the repository history.
 7. *Section 1 and reference 1.* The percentages of the Plan anual (79%, 29% and 33.7%) are each a whole number of the 86 investigated fires (1.16% is 1 of 86); they are shares of fires, not of burnt area.
 8. *Order of the reference sample* (`validation-protocol.md`, 3). Stratum areas, assumed accuracies, size and seed were recorded in `decisions.md` after the draw of 19 December 2026, not before. They were fixed in advance by the protocol, and the draw is reproduced exactly with seed 20260406 (225 of 225 units).
-9. *Cross-references.* In section 3, "(5.2)" means 8.2. In `validation-protocol.md`, "5.1" means 8.1 and "section 6" means section 9. In the entry of 18 December, evening, item 6, the name is García Martino.
+9. *Cross-references.* In section 3, "(5.2)" means 8.2. In `validation-protocol.md`, "5.1" means 8.1 and "section 6" means section 9. In the entry of 18 December, evening, item 6, the name is García Martino; the accent was also corrected in place in that entry.
 
 **18 December 2026, evening (method simplified after an exploratory test; before the fire history, the sample and any label; no question, stratum, control, unit of inference, criterion or model changes).** The registration on OSF (https://doi.org/10.17605/OSF.IO/7MDUA) keeps its text; these changes are repeated in the second registration.
 

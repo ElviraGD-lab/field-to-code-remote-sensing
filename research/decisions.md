@@ -2,6 +2,22 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 22 December 2026 — record of the reference labelling
+
+Written after the labels were committed (8b731ad, 41330ca) and before any burn index or map of 2026 is computed. No change to the plan or the protocol: these notes record how the labelling was done.
+
+**Different days.** Round 1 ran from the evening of 20 December 2026 (after the entry of 22:22 below) to 00:58 on 21 December; round 2 from the evening of 21 December to about 00:15 on 22 December, after a night's sleep and about 20 hours later; the third look on 22 December before 00:29. "Different days" (`validation-protocol.md`, section 5) is met as two sessions separated by a night's sleep. In `results/reference_labels_2026-12-21.csv`, `round1_date` and `round2_date` give the day each round started.
+
+**Agreement is one person against themselves.** The 99.6% (224 of 225) is intra-rater agreement, which measures consistency, not correctness, and is not comparable with agreement between different interpreters.
+
+**Before the labels.** Lesson 4.7 (19 December 2026) computed the ratio B12/B8A — the two bands of NBR — at three hand-picked pixels on 3 and 10 April 2026. None of the three lies in a sample unit (the nearest unit centre is 113 m away). No index was computed over the area or at any sample unit, and the labels were made without looking at it.
+
+**PNOA 2026.** On 22 December 2026 the PNOA status page lists an Asturias 2026 orthophoto row (0.20 m; expedited and rapid orthophotos: "cambio a no disponible"; Máxima Actualidad mosaic: not available). On 20 December it was not listed (entry below); no copy of the page of that day was kept. The source of the labels stays as recorded on the day labelling started.
+
+**Column names.** In `results/reference_labels_2026-12-21.csv`, `unit_id` is `fid` of the labelling layer `ref_units`; `label_round1`, `note_round1`, `comment_round1` are `label_1`, `note_1`, `comment_1` (round 2 and final likewise); `pixel_centre_x`, `pixel_centre_y` are `x_px`, `y_px`; `order_1`, `order_2` are left out (recomputed from the seeds); `source`, `round1_date` and `round2_date` were added from `log.txt` (`validation-protocol.md`, section 5).
+
+**Notes.** The labelling key in the book is clarified: a unit with exactly two of four dark pixels is burnt if the burnt part clearly covers more than half of it, unburnt if clearly half or less, unclear if it cannot be decided; an unclear unit carries the note that best describes it. This is the rule of the entry below, written out; no label changes.
+
 ## 20 December 2026, evening — source of the reference labels
 
 Recorded before the first label (`validation-protocol.md`, sections 4 and 5).

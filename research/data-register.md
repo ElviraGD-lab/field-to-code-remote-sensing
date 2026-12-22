@@ -2,7 +2,7 @@
 
 Every input file of the project. Large files are not stored in this repository; with the name and the checksum anyone can download the same file and confirm that it is identical. Data still to be obtained are listed at the end with their source and use.
 
-Last update: 20 December 2026.
+Last update: 22 December 2026.
 
 ## Sentinel-2 products
 
@@ -144,7 +144,7 @@ Landsat 8–9 scenes of 2025–2026 and PNOA-LiDAR point clouds were dropped on 
 |---|---|---|
 | PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023; SIGPAC 1997–2003 | IGN, historical PNOA service (https://www.ign.es/wms/pnoa-historico) and CNIG download centre | reference cover at the sample points |
 | Historical orthophotos of Asturias 1956–57 (AMS B), 1968–70 and 2003 (added 13 December 2026) | Principado de Asturias, SITPA-IDEAS (https://ideas.asturias.es/w/nuevo-ortofoto-historica-ams-b-1956-1957) | cover at the sample points before the fire history; slope chronicle |
-| PNOA orthophoto 2026 (flown 5 July – 19 September 2026; pending) | CNIG download centre | reference for the burn map; cover after the 2026 fire |
+| PNOA orthophoto 2026 (flown 5 July – 19 September 2026, 0.20 m; on 22 December 2026 listed on the PNOA status page but not available for download) | CNIG download centre | reference for the burn map; cover after the 2026 fire |
 | Landsat bi-monthly mosaics 1997–2025 (`opengeohub-landsat-bimonthly-mosaic-v1.0.1`; geographic grid of 0.00025°) | Copernicus Data Space Ecosystem | fire history 2000–2025; trajectories between orthophoto dates |
 | Sentinel-2 L2A: summer 2025 and summer 2026 over the study area; series 2017–2026 for the check of the history; 2023 for the cover map | Copernicus Data Space Ecosystem | burns after the summer of 2025; check of the fire history; cover map 2023 |
 | Settlements and roads (official national topographic data) | IGN / CNIG | covariates: distance to settlement and road |
