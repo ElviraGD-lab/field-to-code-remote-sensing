@@ -266,11 +266,12 @@ Cómo elegir la respuesta: la misma tabla que en la primera ronda, sin un solo c
 | Qué se ve | `label_2` | `note_2` |
 |---|---|---|
 | 3 o 4 píxeles pequeños oscuros el 10 de abril, que el 3 de abril estaban vivos (rojos) | `burnt` | `charred on most of the unit` |
-| 1 o 2 oscuros, y el resto vivo en las dos fechas | `unburnt` | `charred on half or less` |
+| 1 de 4 oscuro y el resto vivo en las dos fechas; o 2 de 4, y se ve que lo quemado ocupa la mitad del cuadrado o menos | `unburnt` | `charred on half or less` |
+| 2 de 4, y se ve que lo quemado ocupa más de la mitad del cuadrado | `burnt` | `charred on most of the unit` |
 | nada ha cambiado entre las fechas | `unburnt` | `no change between dates` |
 | roca clara o un camino en las dos fechas | `unburnt` | `rock or road` |
 | oscuro en las dos fechas | `unburnt` | `dark on both dates (shadow or old burn)` |
-| exactamente 2 de 4, el borde de la zona quemada pasa por el medio, no se puede decidir | `unclear` | `edge, cannot decide` |
+| no se puede decidir (2 de 4 en el borde de la quema; roca o sombra mezcladas con lo quemado) | `unclear` | la línea que mejor describe el cuadrado; en el borde de la quema, `edge, cannot decide` |
 
 Cada 25 puntos pulsamos `Save edits` en la barra de la tabla. Cada 30–40 minutos, una pausa, aunque no estemos cansados.
 
@@ -431,7 +432,7 @@ Dos caminos distintos, la tabla de concordancia y la expresión `if`, han dado e
 
 **Comprobación.** 225 etiquetas finales. Cerramos la tabla y la volvemos a abrir: todo sigue en su sitio.
 
-En la figura 4 está toda la tabla después de la tercera revisión, ordenada por `order_2` de mayor a menor. En la primera fila, el único punto dudoso: en la primera ronda, `unclear` y `rock or road`; en la segunda, `burnt`. La captura se hizo antes de la tercera revisión, así que su `label_final` todavía está vacío; después de la tercera revisión se quedó en `unclear`.
+En la figura 4 está toda la tabla antes de la tercera revisión, ordenada por `order_2` de mayor a menor. En la primera fila, el único punto dudoso: en la primera ronda, `unclear` y `rock or road`; en la segunda, `burnt`. La captura se hizo antes de la tercera revisión, así que su `label_final` todavía está vacío; después de la tercera revisión se quedó en `unclear`.
 
 ![Figura 4. La tabla ref_units con todas las columnas: order_1, label_1, note_1, comment_1, order_2, label_2, note_2, comment_2, label_final, note_final, comment_final; en la primera fila, label_1 unclear, label_2 burnt y label_final vacío](../../images/ch05-04-two-rounds-table.jpg)
 
@@ -468,6 +469,7 @@ Abrimos `bustantigo/log.txt` y añadimos, debajo de la anotación de la primera 
 - agreement of rounds 1 and 2: … of 225 (… %); disagreements …
 - third look (<date>): … units, both rounds hidden; still unclear …
 - final labels: burnt …, unburnt …, unclear …
+- source of every label: as in the entry above; dates: round 1 <date>, round 2 <date>
 - file: work/reference_labels_<date>.csv (225 rows); no burn index or burn map of 2026 exists
 ```
 
@@ -478,6 +480,8 @@ Cada uno de los 225 puntos de comprobación tiene ya dos etiquetas y una final. 
 El único desacuerdo es un punto que el primer día llamamos dudoso (una mancha clara de roca o de camino en el cuadro) y el segundo, zona quemada. Es justo el caso que esperábamos: un cuadro mezclado, en el que la decisión depende de cómo se cuenten los píxeles claros. [NOTA: más arriba se dice que esperábamos los desacuerdos sobre todo en el borde de la zona quemada, y más abajo, que este punto no está en el límite entre la zona quemada y la ladera viva; «justo el caso que esperábamos» quizá deba matizarse: es un cuadro mezclado, pero de roca o camino, no de borde] La tercera revisión, con las respuestas escondidas, no pudo resolverlo, y se quedó en `unclear`. Las etiquetas finales: 109 `burnt`, 110 `unburnt` y 6 `unclear`.
 
 ¿Por qué es tan alta la concordancia? Porque en estas imágenes todo se ve con claridad. La diferencia entre «antes» y «después» es fácil de distinguir: el 3 de abril, en el sitio de la zona quemada, hay una ladera viva rojo parduzca; el 10 de abril, una mancha oscura, casi negra. Y se ve con la misma claridad dónde ardió y dónde no: el borde de la zona quemada es nítido, y la mayoría de los puntos están o dentro de la mancha o en la ladera viva. A la vista casi no le queda nada que discutir, y por eso las dos rondas casi no difieren. El único punto dudoso es uno con roca o camino en el cuadro, no con el límite entre la zona quemada y la ladera viva.
+
+Conviene entender qué número es este. Es la concordancia de una persona consigo misma (*intra-rater agreement*): los mismos ojos, la misma imagen, un día después. Habla de constancia, no de acierto, y no se puede poner al lado del 30 % de desacuerdo de Powell y sus coautores: allí discutían cinco personas distintas, y ni siquiera las dos que más coincidían llegaron al 90 % de las muestras [2]. La concordancia entre personas distintas (*inter-rater agreement*) suele ser más baja, pero en nuestro estudio etiqueta una sola persona, y así lo escribimos junto al número.
 
 Qué significa esto para la investigación. La clave de corrección está lista y guardada antes de cualquier mapa. Cuando existan los mapas dNBR y RBR, los compararemos con `label_final` y calcularemos la exactitud del usuario y la exactitud del productor para la clase «zona quemada». Los puntos dudosos los contaremos dos veces —una como zona quemada y otra como no quemada— y publicaremos los dos resultados.
 
@@ -517,7 +521,7 @@ Límites. Las dos rondas miden la constancia, no si tenemos razón. Y la verdad 
 
 ## Dato curioso
 
-En el estudio de Powell y sus coautores en la Amazonia, dos especialistas coincidían en las etiquetas de bosque primario en más del 90 % de los casos, y en las de bosque secundario joven, de media, en menos de la mitad [2]. El bosque primario no se confunde con nada. El bosque joven está entre el pasto y el bosque viejo, y dónde empieza lo ve cada uno a su manera. Con la zona quemada pasa lo mismo: el centro de la zona quemada no admite discusión, y su borde es una franja de transición en la que uno discute incluso consigo mismo.
+En el estudio de Powell y sus coautores en la Amazonia, dos especialistas coincidían en las etiquetas de bosque primario en más del 90 % de los casos, y en las de bosque secundario, de media, en menos de la mitad [2]. El bosque primario no se confunde con nada. El bosque secundario está entre el pasto y el bosque viejo, y dónde empieza lo ve cada uno a su manera. Con la zona quemada pasa lo mismo: el centro de la zona quemada no admite discusión, y su borde es una franja de transición en la que uno discute incluso consigo mismo.
 
 ## Trucos de programador
 
@@ -530,6 +534,7 @@ En el estudio de Powell y sus coautores en la Amazonia, dos especialistas coinci
 | Término | Qué es |
 |---|---|
 | concordancia entre rondas (agreement between rounds) | la proporción de puntos en los que las etiquetas de las dos rondas coinciden |
+| concordancia consigo mismo (intra-rater agreement) | la coincidencia de las etiquetas de una misma persona en dos días distintos; habla de constancia, no de acierto, y suele ser más alta que la concordancia entre personas distintas (inter-rater agreement) |
 | tabla de concordancia (cross-tabulation) | una tabla cuyas filas son las respuestas de la primera ronda y cuyas columnas son las de la segunda; en las casillas, el número de puntos con ese par; las coincidencias están en la diagonal |
 | tercera revisión (adjudication) | una decisión nueva sobre un punto dudoso, con la misma regla y con las respuestas anteriores escondidas |
 | etiqueta final (final label) | la etiqueta del punto con la que se comprueba el mapa: la respuesta común de las dos rondas o la respuesta de la tercera revisión |
@@ -571,5 +576,5 @@ La señal de que ha salido bien es que cada punto tiene tres etiquetas (las dos 
 Lectura de apoyo: QGIS Documentation. User Manual: Working with the Attribute Table; Vector analysis → Statistics by categories. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html> — consultado el 21 de diciembre de 2026.
 
 1. Repositorio del proyecto: protocolo de comprobación del mapa de la zona quemada, `research/validation-protocol.md`, apartados 4 y 5; fichero de decisiones `research/decisions.md`, anotación del 20 de diciembre de 2026 (por la tarde).
-2. Powell R.L., Matzke N., de Souza C. Jr., Clark M., Numata I., Hess L.L., Roberts D.A. 2004. Sources of error in accuracy assessment of thematic land-cover maps in the Brazilian Amazon. *Remote Sensing of Environment* 90(2): 221–234. DOI 10.1016/j.rse.2003.12.007.
+2. Powell R.L., Matzke N., de Souza C. Jr., Clark M., Numata I., Hess L.L., Roberts D.A. 2004. Sources of error in accuracy assessment of thematic land-cover maps in the Brazilian Amazon. *Remote Sensing of Environment* 90(2): 221–234. DOI 10.1016/j.rse.2003.12.007. Copia abierta: <https://phylo.wdfiles.com/local--files/nicholas-j-matzke/Powell_etal_2004_RSE_error_land-cover_maps_Amazonia.pdf>
 3. Copernicus Data Space Ecosystem, Sentinel-2 L2A, tesela T29TPJ: productos del 3 de abril de 2026 (Sentinel-2B) y del 10 de abril de 2026 (Sentinel-2A). Contains modified Copernicus Sentinel data (2026).

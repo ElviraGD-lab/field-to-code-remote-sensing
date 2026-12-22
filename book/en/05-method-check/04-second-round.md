@@ -266,11 +266,12 @@ How to choose the answer – the same table as in round 1, without a single chan
 | What is visible | `label_2` | `note_2` |
 |---|---|---|
 | 3 or 4 small pixels dark on 10 April, and alive (red) on 3 April | `burnt` | `charred on most of the unit` |
-| 1 or 2 dark, the rest alive on both dates | `unburnt` | `charred on half or less` |
+| 1 of 4 dark, the rest alive on both dates; or 2 of 4, and the burnt part is clearly half of the unit or less | `unburnt` | `charred on half or less` |
+| 2 of 4, and the burnt part is clearly more than half of the unit | `burnt` | `charred on most of the unit` |
 | nothing changed between the dates | `unburnt` | `no change between dates` |
 | light rock or a road on both dates | `unburnt` | `rock or road` |
 | dark on both dates | `unburnt` | `dark on both dates (shadow or old burn)` |
-| exactly 2 of 4, the edge of the burn scar runs through the middle, cannot decide | `unclear` | `edge, cannot decide` |
+| cannot be decided (2 of 4 at the edge of the burn; rock or shadow mixed with burnt ground) | `unclear` | the line that best describes the unit; at the edge of the burn, `edge, cannot decide` |
 
 Every 25 points we click `Save edits` on the table toolbar. Every 30–40 minutes we take a break, even if we are not tired.
 
@@ -431,7 +432,7 @@ Two different routes – the agreement table and the `if` expression – gave th
 
 **Check.** 225 final labels. We close the table and open it again: everything is there.
 
-Figure 4 shows the whole table after the third look, sorted by `order_2` in descending order. The first row is the only disputed point: in round 1 `unclear` and `rock or road`, in round 2 `burnt`. The screenshot was taken before the third look, so its `label_final` is still empty; after the third look it stayed `unclear`.
+Figure 4 shows the whole table before the third look, sorted by `order_2` in descending order. The first row is the only disputed point: in round 1 `unclear` and `rock or road`, in round 2 `burnt`. The screenshot was taken before the third look, so its `label_final` is still empty; after the third look it stayed `unclear`.
 
 ![Figure 4. The ref_units table with all its columns: order_1, label_1, note_1, comment_1, order_2, label_2, note_2, comment_2, label_final, note_final, comment_final; in the first row label_1 is unclear, label_2 burnt, label_final empty](../../images/ch05-04-two-rounds-table.jpg)
 
@@ -468,6 +469,7 @@ We open `bustantigo/log.txt` and add under the round 1 entry, putting in the dat
 - agreement of rounds 1 and 2: … of 225 (… %); disagreements …
 - third look (<date>): … units, both rounds hidden; still unclear …
 - final labels: burnt …, unburnt …, unclear …
+- source of every label: as in the entry above; dates: round 1 <date>, round 2 <date>
 - file: work/reference_labels_<date>.csv (225 rows); no burn index or burn map of 2026 exists
 ```
 
@@ -478,6 +480,8 @@ Each of the 225 check points now has two labels and one final label. Round 2 gav
 The only disagreement is a point we called unclear on the first day (a light patch of rock or road in the square) and burnt on the second. This is exactly the case we expected: a mixed square, where the decision depends on how the light pixels are counted. The third look, with the answers hidden, could not settle it, and it stayed `unclear`. The final labels: 109 `burnt`, 110 `unburnt`, 6 `unclear`.
 
 Why is the agreement so high? Because everything is clearly visible on these images. The difference between "before" and "after" is easy to see: on 3 April the place of the burn scar is a red-brown living slope, on 10 April a dark, almost black patch. And it is just as clear where it burnt and where it did not: the edge of the burn scar is sharp, and most points lie either inside the patch or on the living slope. There is almost nothing for the eye to argue about, so the two rounds hardly differ. The only disputed point is one where the square holds rock or a road, not the boundary between burn scar and living slope.
+
+It matters what kind of number this is. It is the agreement of one person with themselves (*intra-rater agreement*): the same eyes, the same image, a day later. It speaks of consistency, not of correctness, and it cannot be set beside the 30% disagreement of Powell and colleagues: there, five different people disagreed, and even the two who agreed most matched on fewer than 90% of the samples [2]. Agreement between different people (*inter-rater agreement*) is usually lower, but in our study one person labels, and we say so next to the number.
 
 What this means for the study. The answer key for the check is ready and saved before any map. When the dNBR and RBR maps appear, we will compare them with `label_final` and calculate user's accuracy and producer's accuracy for the burn class. We will count the unclear points twice – once as burnt, once as not burnt – and publish both results.
 
@@ -517,7 +521,7 @@ Limits. Two rounds measure consistency, not correctness. And the truth still com
 
 ## Worth knowing
 
-In the study by Powell and colleagues in the Amazon, two specialists agreed on labels of primary forest in more than 90% of cases, but on labels of young secondary forest in fewer than half on average [2]. Primary forest cannot be mistaken for anything else. Young forest stands between pasture and old forest, and everyone sees for themselves where it begins. It is the same with a burn scar: the middle of a burn scar is beyond dispute, but its edge is a transition zone where people disagree even with themselves.
+In the study by Powell and colleagues in the Amazon, two specialists agreed on labels of primary forest in more than 90% of cases, but on labels of secondary forest in fewer than half on average [2]. Primary forest cannot be mistaken for anything else. Secondary forest stands between pasture and old forest, and everyone sees for themselves where it begins. It is the same with a burn scar: the middle of a burn scar is beyond dispute, but its edge is a transition zone where people disagree even with themselves.
 
 ## Programmer's tips
 
@@ -530,6 +534,7 @@ In the study by Powell and colleagues in the Amazon, two specialists agreed on l
 | Term | What it is |
 |---|---|
 | agreement between rounds | the share of points whose labels in the two rounds were the same |
+| intra-rater agreement | how often one person's labels match on two different days; it speaks of consistency, not correctness, and is usually higher than agreement between different people (inter-rater agreement) |
 | agreement table (cross-tabulation) | a table whose rows are the round 1 answers and columns the round 2 answers, with the number of points with that pair in each cell; the agreements lie on the diagonal |
 | third look (adjudication) | a new decision on a disputed point, by the same rule, with the earlier answers hidden |
 | final label | the label of a point against which the map is checked: the common answer of the two rounds, or the answer of the third look |
@@ -571,5 +576,5 @@ The sign that it worked is that each point has three labels (two rounds and the 
 Background reading: QGIS Documentation. User Manual: Working with the Attribute Table; Vector analysis → Statistics by categories. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html> – accessed 21 December 2026.
 
 1. Project repository: burn scar map validation protocol, `research/validation-protocol.md`, sections 4 and 5; decisions file `research/decisions.md`, entry of 20 December 2026 (evening).
-2. Powell R.L., Matzke N., de Souza C. Jr., Clark M., Numata I., Hess L.L., Roberts D.A. 2004. Sources of error in accuracy assessment of thematic land-cover maps in the Brazilian Amazon. *Remote Sensing of Environment* 90(2): 221–234. DOI 10.1016/j.rse.2003.12.007.
+2. Powell R.L., Matzke N., de Souza C. Jr., Clark M., Numata I., Hess L.L., Roberts D.A. 2004. Sources of error in accuracy assessment of thematic land-cover maps in the Brazilian Amazon. *Remote Sensing of Environment* 90(2): 221–234. DOI 10.1016/j.rse.2003.12.007. Open copy: <https://phylo.wdfiles.com/local--files/nicholas-j-matzke/Powell_etal_2004_RSE_error_land-cover_maps_Amazonia.pdf>
 3. Copernicus Data Space Ecosystem, Sentinel-2 L2A, tile T29TPJ: the products of 3 April 2026 (Sentinel-2B) and 10 April 2026 (Sentinel-2A). Contains modified Copernicus Sentinel data (2026).

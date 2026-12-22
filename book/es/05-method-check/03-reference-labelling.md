@@ -59,11 +59,11 @@ La etiqueta «dudoso» no es un fracaso. El protocolo exige calcular la superfic
 
 El protocolo fija el orden de las fuentes de referencia, de mejor a peor [2]:
 
-1. la ortofoto PNOA de 2026 (25 cm; vuelo sobre Asturias del 5 de julio al 19 de septiembre de 2026);
+1. la ortofoto PNOA de 2026 (20 cm según la página de estado del PNOA [3]; vuelo sobre Asturias del 5 de julio al 19 de septiembre de 2026);
 2. imágenes PlanetScope de abril de 2026 (unos 3 m), si nos dan acceso;
 3. las bandas de Sentinel-2 con píxel de 10 m del 3, 8, 10 y 20 de abril, en color natural y en falso color.
 
-Cuanto más arriba en la lista, más pequeño el detalle. En la ortofoto de 25 cm se ve cada mata. En PlanetScope se ven manchas de unos pocos metros. En Sentinel-2 de 10 m, en nuestro cuadro hay solo cuatro píxeles.
+Cuanto más arriba en la lista, más pequeño el detalle. En la ortofoto de 20 cm se ve cada mata. En PlanetScope se ven manchas de unos pocos metros. En Sentinel-2 de 10 m, en nuestro cuadro hay solo cuatro píxeles.
 
 Y la regla principal: tomamos **la mejor fuente que haya el día en que empieza el etiquetado**, y apuntamos qué fuente es y qué día [2]. El día de comienzo es el que decide. Después, la fuente ya no cambia.
 
@@ -94,6 +94,8 @@ El orden lo fijaremos con un número, la semilla (*seed*), como al repartir los 
 
 Los estratos de la muestra —«dentro», «borde», «fuera»— están construidos con el perímetro de EFFIS. Si al etiquetar vemos el perímetro o el nombre del estrato de un punto, la mano tenderá a darle la razón a EFFIS. Entonces nuestras etiquetas acabarán siendo una copia del perímetro de EFFIS, y ya no comprobaríamos el mapa con la verdad, sino con EFFIS. Por eso, al etiquetar, el perímetro y los estratos de la muestra están desactivados, y en la tabla de etiquetado quedan solo el número del punto y su centro.
 
+Del todo a ciegas no se puede: en el borde de la quema los cuadrados están más juntos que dentro y fuera (75 puntos en 182 ha frente a 609 y 1374 ha), y la quema misma se ve en la imagen. Por eso decide solo lo que se ve dentro del marco, no dónde está el cuadrado.
+
 ### Qué nos puede engañar
 
 - **La sombra de la ladera.** En falso color es oscura, como la zona quemada. La diferencia es sencilla: la sombra es oscura en las dos fechas, y la zona quemada, solo el 10 de abril. Por eso cada punto lo miramos en las dos fechas.
@@ -121,7 +123,7 @@ Si no hay ortofoto de 2026 ni acceso a PlanetScope, tomamos Sentinel-2 con píxe
 |---|---|---|---|
 | 1 | navegador | dirección <https://pnoa.ign.es/web/portal/pnoa-imagen/estado-del-proyecto> | la página del estado del proyecto PNOA |
 | 2 | tabla de vuelos de esa página | fila `AST`, `Asturias`, `2026` | fechas de vuelo 05/07/2026–19/09/2026; en las columnas de productos, un icono que la leyenda de la página explica como «Producción en espera» |
-| 3 | tabla de ortofotos de la misma página | filas de Asturias | la última es de 2023; no hay fila de 2026 |
+| 3 | tabla de ortofotos de la misma página | filas de Asturias | la fila `AST`, `Asturias`, `2026`, si aparece, sin √ en la columna `Mosaico Máxima Actualidad`: la ortofoto no está publicada (el 20.12.2026 la última fila era la de 2023; el 22.12.2026 apareció la de 2026, sin √) |
 | 4 | nuestro correo | un mensaje de Planet sobre el acceso por el programa Education and Research | si no hay mensaje con el acceso, PlanetScope no está disponible |
 
 **Comprobación.** No hay ortofoto de 2026, y PlanetScope no está disponible. Así que hoy la mejor fuente es la tercera: Sentinel-2 con píxel de 10 m. Si ya tienen acceso a PlanetScope, la fuente es la segunda, y a partir de aquí toman las imágenes de ella.
@@ -172,7 +174,7 @@ De dónde salen los números. Recordamos la regla de los metadatos de la imagen:
 - el número 2500 es 0,25 − 0,1 = 0,15;
 - el número 5000 es 0,5 − 0,1 = 0,4.
 
-El matorral vivo refleja el infrarrojo cercano (banda B8) más o menos entre 0,25 y 0,35, y el rojo y el verde, bastante menos. Por eso, para B8 tomamos los límites 0–0,4 (números 1000–5000), y para B4 y B3, 0–0,15 (números 1000–2500).
+Cuando miramos el espectro de un punto antes y después del incendio, la ladera viva del 3 de abril reflejaba en el infrarrojo cercano (banda B8A, vecina de B8) 0,22–0,24. El límite superior de 0,4 deja margen para las matas más brillantes; el rojo y el verde reflejan bastante menos. Por eso, para B8 tomamos los límites 0–0,4 (números 1000–5000), y para B4 y B3, 0–0,15 (números 1000–2500).
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -338,11 +340,12 @@ Cómo elegir la respuesta:
 | Qué se ve | `label_1` | `note_1` |
 |---|---|---|
 | 3 o 4 píxeles pequeños oscuros el 10 de abril, que el 3 de abril estaban vivos (rojos) | `burnt` | `charred on most of the unit` |
-| 1 o 2 oscuros, y el resto vivo en las dos fechas | `unburnt` | `charred on half or less` |
+| 1 de 4 oscuro y el resto vivo en las dos fechas; o 2 de 4, y se ve que lo quemado ocupa la mitad del cuadrado o menos | `unburnt` | `charred on half or less` |
+| 2 de 4, y se ve que lo quemado ocupa más de la mitad del cuadrado | `burnt` | `charred on most of the unit` |
 | nada ha cambiado entre las fechas | `unburnt` | `no change between dates` |
 | roca clara o un camino en las dos fechas | `unburnt` | `rock or road` |
 | oscuro en las dos fechas | `unburnt` | `dark on both dates (shadow or old burn)` |
-| exactamente 2 de 4, el borde de la zona quemada pasa por el medio, no se puede decidir | `unclear` | `edge, cannot decide` |
+| no se puede decidir (2 de 4 en el borde de la quema; roca o sombra mezcladas con lo quemado) | `unclear` | la línea que mejor describe el cuadrado; en el borde de la quema, `edge, cannot decide` |
 
 Cada 25 puntos pulsamos el botón `Save edits` de la barra de la tabla (o `Cmd + S`; en Windows y Linux, `Ctrl + S`). Cada 30–40 minutos, una pausa, aunque no estemos cansados.
 
@@ -429,6 +432,7 @@ Olofsson y sus coautores dividen la comprobación de un mapa en tres partes: có
 | clave de corrección del etiquetado | la regla con la que se pone cada etiqueta; aquí, la regla del protocolo y la cuenta de cuatro píxeles [NOTA: en el texto, la «clave de corrección» son las propias etiquetas (las respuestas correctas del profesor), y en esta tabla es la regla con la que se ponen; conviene elegir uno de los dos sentidos] |
 | fuente de referencia (reference source) | las imágenes con las que se ponen las etiquetas |
 | concordancia con el mismo satélite | la exactitud medida con etiquetas del mismo satélite que el mapa; dice menos que una exactitud independiente |
+| concordancia consigo mismo (intra-rater agreement) | la coincidencia de las etiquetas de una misma persona en dos días distintos; habla de constancia, no de acierto, y suele ser más alta que la concordancia entre personas distintas (inter-rater agreement) |
 | `Value Map` | ajuste de un campo en QGIS: el valor se elige de una lista dada |
 | *response design* | en Olofsson y sus coautores, el plan de cómo poner la verdad en los puntos de comprobación |
 
@@ -446,7 +450,7 @@ Olofsson y sus coautores dividen la comprobación de un mapa en tres partes: có
 Para su incendio, repartan unas decenas de puntos aleatorios alrededor de la zona quemada y etiquétenlos igual: la regla de «más de la mitad», dos fechas, color natural y falso color, el perímetro de la base ya hecha desactivado y orden aleatorio. Un día después, etiqueten los mismos puntos otra vez, en otro orden.
 
 :::{dropdown} Respuesta
-La señal de que ha salido bien es que cada punto tiene dos etiquetas y una final, y que está calculada la proporción de coincidencias de las dos rondas. Si han coincidido menos de nueve puntos de cada diez, vuelvan a leer su regla: lo más probable es que deje demasiado sitio al humor del día.
+La señal de que ha salido bien es que cada punto tiene dos etiquetas y una final, y que está calculada la proporción de coincidencias de las dos rondas. Si los desacuerdos no están en el borde de la quema sino en su centro o lejos de ella, relean su regla.
 :::
 
 ## Lo que ya sabemos hacer

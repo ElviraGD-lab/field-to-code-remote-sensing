@@ -59,11 +59,11 @@ The label "unclear" is not a failure. The protocol requires the area to be calcu
 
 The protocol sets the order of sources, from best to worst [2]:
 
-1. the PNOA orthophoto of 2026 (25 cm; flown over Asturias from 5 July to 19 September 2026);
+1. the PNOA orthophoto of 2026 (20 cm according to the PNOA status page [3]; flown over Asturias from 5 July to 19 September 2026);
 2. PlanetScope images of April 2026 (about 3 m), if we are given access;
 3. Sentinel-2 bands with a 10 m pixel from 3, 8, 10 and 20 April, in true and false colour.
 
-The higher in the list, the finer the detail. On a 25 cm orthophoto a single bush is visible. On PlanetScope we see patches a few metres across. On Sentinel-2 at 10 m there are only four pixels in our square.
+The higher in the list, the finer the detail. On a 20 cm orthophoto a single bush is visible. On PlanetScope we see patches a few metres across. On Sentinel-2 at 10 m there are only four pixels in our square.
 
 And the main rule: we take **the best source available on the day labelling starts**, and we record which source it is and which day [2]. The start day decides. The source does not change later.
 
@@ -94,6 +94,8 @@ We set the order with a *seed* number, as when we laid out the points: anyone wh
 
 The sample strata – "inside", "edge", "outside" – are built from the EFFIS outline. If we see the outline or the stratum name of a point while labelling, our hand will reach to agree with EFFIS. Then our labels will become a copy of the EFFIS outline, and we will be checking the map not against the truth but against EFFIS. So while labelling, the outline and the sample strata are switched off, and the labelling table keeps only the point number and its centre.
 
+Fully blind is not possible: at the edge of the burn the squares lie closer together than inside and outside (75 points on 182 ha against 609 and 1374 ha), and the burn itself is visible on the image. So only what is seen inside the frame decides, not where the square lies.
+
 ### What could mislead us
 
 - **Slope shadow.** In false colour it is dark, like a burn scar. The difference is simple: a shadow is dark on both dates, a burn scar only on 10 April. So we look at every point on both dates.
@@ -121,7 +123,7 @@ Why not 8 and 20 April? On those days there are clouds over part of our window, 
 |---|---|---|---|
 | 1 | browser | the address <https://pnoa.ign.es/web/portal/pnoa-imagen/estado-del-proyecto> | the PNOA project status page |
 | 2 | the flights table on this page | the row `AST`, `Asturias`, `2026` | flight dates 05/07/2026–19/09/2026; in the product columns, an icon that the page legend explains as «Producción en espera» (production on hold) |
-| 3 | the orthophoto table on the same page | the Asturias rows | the last one is 2023; there is no 2026 row |
+| 3 | the orthophoto table on the same page | the Asturias rows | the row `AST`, `Asturias`, `2026`, if present, without √ in the `Mosaico Máxima Actualidad` column: the orthophoto is not published (on 20.12.2026 the last row was 2023; on 22.12.2026 a 2026 row appeared, without √) |
 | 4 | your own email | an email from Planet about access through the Education and Research programme | if there is no email granting access, PlanetScope is not available |
 
 **Check.** There is no 2026 orthophoto, and PlanetScope is not available. So today the best source is the third: Sentinel-2 with a 10 m pixel. If you already have access to PlanetScope, your source is the second, and you take the images from it from here on.
@@ -172,7 +174,7 @@ Where the numbers come from. We remember the rule from the image metadata: numbe
 - the number 2500 is 0.25 − 0.1 = 0.15;
 - the number 5000 is 0.5 − 0.1 = 0.4.
 
-Living shrubs reflect near-infrared light (band B8) at about 0.25–0.35, and red and green noticeably less. So for B8 we take the limits 0–0.4 (numbers 1000–5000), and for B4 and B3 0–0.15 (numbers 1000–2500).
+When we looked at the spectrum of one point before and after the fire, the living slope on 3 April reflected 0.22–0.24 in the near infrared (band B8A, next to B8). The upper limit of 0.4 leaves room for the brightest shrubs; red and green reflect noticeably less. So for B8 we take the limits 0–0.4 (numbers 1000–5000), and for B4 and B3 0–0.15 (numbers 1000–2500).
 
 | No. | Where | What to do | What you should see |
 |---|---|---|---|
@@ -338,11 +340,12 @@ How to choose the answer:
 | What is visible | `label_1` | `note_1` |
 |---|---|---|
 | 3 or 4 small pixels dark on 10 April, and alive (red) on 3 April | `burnt` | `charred on most of the unit` |
-| 1 or 2 dark, the rest alive on both dates | `unburnt` | `charred on half or less` |
+| 1 of 4 dark, the rest alive on both dates; or 2 of 4, and the burnt part is clearly half of the unit or less | `unburnt` | `charred on half or less` |
+| 2 of 4, and the burnt part is clearly more than half of the unit | `burnt` | `charred on most of the unit` |
 | nothing changed between the dates | `unburnt` | `no change between dates` |
 | light rock or a road on both dates | `unburnt` | `rock or road` |
 | dark on both dates | `unburnt` | `dark on both dates (shadow or old burn)` |
-| exactly 2 of 4, the edge of the burn scar runs through the middle, cannot decide | `unclear` | `edge, cannot decide` |
+| cannot be decided (2 of 4 at the edge of the burn; rock or shadow mixed with burnt ground) | `unclear` | the line that best describes the unit; at the edge of the burn, `edge, cannot decide` |
 
 Every 25 points we click the `Save edits` button on the table toolbar (or `Cmd + S`, on Windows and Linux `Ctrl + S`). Every 30–40 minutes we take a break, even if we are not tired.
 
@@ -429,6 +432,7 @@ Olofsson and colleagues divide checking a map into three parts: how to choose th
 | labelling key | the rule by which each label is set; for us, the protocol rule and the count of four pixels |
 | reference source | the images from which the labels are set |
 | agreement with the same sensor | accuracy measured with labels from the same satellite as the map; less than independent accuracy |
+| intra-rater agreement | how often one person's labels match on two different days; it speaks of consistency, not correctness, and is usually higher than agreement between different people (inter-rater agreement) |
 | `Value Map` | a field setting in QGIS: the value is chosen from a given list |
 | *response design* | in Olofsson and colleagues, the plan for how to set the truth at the check points |
 
@@ -446,7 +450,7 @@ Olofsson and colleagues divide checking a map into three parts: how to choose th
 For your own fire, lay out a few dozen random points around the burn scar and label them the same way: the "more than half" rule, two dates, true and false colour, the outline of the ready-made database switched off, random order. A day later, label the same points again in a different order.
 
 :::{dropdown} Answer
-The sign that it worked is that each point has two labels and a final one, and the share of agreement between the two rounds has been calculated. If fewer than nine points in ten agree, reread your rule: most likely it leaves too much room for mood.
+The sign that it worked is that each point has two labels and a final one, and the share of agreement between the two rounds has been calculated. If the disagreements are not at the edge of the burn but in its middle or far from it, reread your rule.
 :::
 
 ## What we can do now
