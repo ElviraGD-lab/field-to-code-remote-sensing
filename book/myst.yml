@@ -69,6 +69,7 @@ project:
             - file: es/05-method-check/02-sample-for-the-check.md
             - file: es/05-method-check/03-reference-labelling.md
             - file: es/05-method-check/04-second-round.md
+            - file: es/05-method-check/05-nbr.md
     - title: English
       children:
         - file: en/index.md
@@ -111,6 +112,7 @@ project:
             - file: en/05-method-check/02-sample-for-the-check.md
             - file: en/05-method-check/03-reference-labelling.md
             - file: en/05-method-check/04-second-round.md
+            - file: en/05-method-check/05-nbr.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -153,6 +155,7 @@ project:
             - file: ru/05-method-check/02-sample-for-the-check.md
             - file: ru/05-method-check/03-reference-labelling.md
             - file: ru/05-method-check/04-second-round.md
+            - file: ru/05-method-check/05-nbr.md
 site:
   template: book-theme
   options:

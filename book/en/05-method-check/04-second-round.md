@@ -1,7 +1,5 @@
 ---
 title: "Second labelling round"
-site:
-  hide_footer_links: true
 ---
 
 > **Research route.** Stage 5 of 8 – method check. The rule by which we will accept the burn scar map is written down, the 225 check points are laid out, and each has a round 1 label. Today we label the same points a second time, compare the two rounds and give each point its final label. All of this comes before any burn index.

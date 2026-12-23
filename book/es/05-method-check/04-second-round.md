@@ -1,7 +1,5 @@
 ---
 title: "Segunda ronda de etiquetado"
-site:
-  hide_footer_links: true
 ---
 
 > **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. La regla con la que aceptaremos el mapa de la zona quemada está apuntada, los 225 puntos de comprobación están repartidos, y cada uno tiene su etiqueta de la primera ronda. Hoy etiquetamos los mismos puntos por segunda vez, comparamos las dos rondas y ponemos a cada punto su etiqueta final. Todo esto, antes de cualquier índice de zona quemada.
