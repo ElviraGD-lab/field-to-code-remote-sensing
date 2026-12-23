@@ -2,7 +2,7 @@
 
 Every input file of the project. Large files are not stored in this repository; with the name and the checksum anyone can download the same file and confirm that it is identical. Data still to be obtained are listed at the end with their source and use.
 
-Last update: 22 December 2026.
+Last update: 23 December 2026.
 
 ## Sentinel-2 products
 
@@ -26,6 +26,8 @@ Read from the product metadata:
 | 8 April 2026 | — | — | 52.87% | alternative post-fire image (two small clouds over the area of interest); not used for the burn map; for reference labels only outside clouds and cloud shadows (scene classification) |
 | 10 April 2026 | 38.02° | 155.41° | 43.18% | post-fire image of the burn map (Q1); no cloud over the area of interest |
 | 20 April 2026 | — | — | 77.89% | second post-fire date; a small cloud over the middle of the burn (scene classification: 97 pixels of 20 m, about 3.9 ha), so it fails rule 4 of the image selection and is not used for the burn map; for reference labels only outside clouds and cloud shadows (scene classification) |
+
+Scene classification of 3 and 10 April 2026 over the window of the image pair (250 x 300 pixels of 20 m), checked on 23 December 2026: no clouds, cloud shadows, water or snow on either date; the classes shadow, not vegetated and unclassified of 10 April cover the burn and are not masked (`decisions.md`, 23 December 2026).
 
 The terrain model named in the L2A metadata (`DEM_TYPE`) is `CopernicusDEM30`.
 
