@@ -2,6 +2,16 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 23 December 2026 — scene classification checked; no pixel masked; NBR of both dates
+
+Written after NBR of both dates was computed and before any burn map exists or meets the labels. No change to the plan or the protocol: this applies section 8.1 ("the scene classification (SCL) is checked against the images before it is used").
+
+**Counts.** In the window of the 2026 pair (250 x 300 pixels of 20 m, 75,000 pixels), SCL classes on 3 April / 10 April 2026: 2 (topographic and cast shadow) 995 / 4,987; 4 (vegetation) 70,522 / 54,804; 5 (not vegetated) 3,483 / 14,267; 7 (unclassified) 0 / 942; classes 0, 1, 3, 6, 8, 9, 10 and 11 (no data, saturated, cloud shadow, water, clouds, cirrus, snow) 0 / 0. There are no clouds, cloud shadows, water or snow on either date.
+
+**SCL calls the burn shadow.** Mean B8A reflectance of the pixels in each class of 10 April, on 3 April / 10 April: shadow 0.2942 / 0.1306; not vegetated 0.2527 / 0.1365; unclassified 0.2251 / 0.0539; vegetation 0.2637 / 0.2902. The pixels called shadow on 10 April were brighter than vegetation on 3 April and lost more than half of their B8A in seven days, with the same acquisition time (11:21 UTC) and almost the same sun. A shadow is dark on both dates; these pixels are the burn. The shadow of 3 April is not darker than vegetation either (mean B8A 0.2741 against 0.2640).
+
+**Decision.** Masked: SCL classes 0, 1, 3, 6, 8, 9, 10, 11, which make NBR meaningless; the mask is empty on both dates. Not masked: classes 2, 5 and 7, which on this pair cover the burn. NBR = (B8A - B12) / (B8A + B12) is computed in all 75,000 pixels of both dates and stored in the working product (`NBR_pre`, `NBR_post`). Check at the burn pixel 688550, 4802050 (EPSG:32629): NBR 0.3301 on 3 April and -0.4350 on 10 April, computed by hand from the four reflectances. Which pixels of the burn are shadowed in reality, and whether SCL missed real shadows, is judged by the noise of the index change over unburnt land.
+
 ## 22 December 2026 — record of the reference labelling
 
 Written after the labels were committed (8b731ad, 41330ca) and before any burn index or map of 2026 is computed. No change to the plan or the protocol: these notes record how the labelling was done.
