@@ -14,9 +14,9 @@ Book 2 of the *From Field to Code* series. Written in Spanish and English, with 
 
 ## The question
 
-On 6 April 2026 a wildfire burned the hills near Bustantigo, between Allande and Tineo (Asturias, Spain). It was not the first fire on this slope: the EFFIS database already shows fires there in 2017 and 2022–2023, and the full fire history since 2000 is rebuilt in the book from Landsat images. In Asturias most of the burnt area comes from fires set on purpose, many of them to renew pasture, and repeated spring fires on steep slopes are blamed for soil loss. So the book asks: **what do repeated fires do to a mountain slope — does the shrub come back, does pasture stay, or does bare ground open up, and how many years does it take?**
+On 6 April 2026 a wildfire burned the hills near Bustantigo, between Allande and Tineo (Asturias, Spain). It was not the first fire on this slope: the EFFIS database already shows fires there in 2017 and 2022–2023, and the book takes the fire history since 1985 from a published burnt-area dataset built from Landsat (ESFire30). In Asturias most of the burnt area comes from fires set on purpose, many of them to renew pasture, and repeated spring fires on steep slopes are blamed for soil loss. So the book asks: **what do repeated fires do to a mountain slope — does the shrub come back, does pasture stay, or does bare ground open up, and how many years does it take?**
 
-We map the 2026 burn and check how far the map can be trusted, rebuild the fire history of the area since 2000 with one rule (Landsat summer mosaics up to 2025, Sentinel-2 for 2026) and check its accuracy separately, then follow random 30 × 30 m plots through aerial photographs (1956–57, 1968–70, 2003 and the national series 2006–2023; 2026 when published) and the Landsat summer mosaics. Plots that burned are compared with plots of the same kind of land that did not burn, before and after each fire. No previous knowledge of remote sensing, physics or programming is needed: everything is explained when it is first used.
+We map the 2026 burn and check how far the map can be trusted, take the fire history of the area since 1985 (ESFire30 up to 2025, our own map for 2026), and measure the vegetation of every place instead of estimating it by eye: height from three national airborne laser surveys (2012, 2020–21, 2024–26) for shrub, and PlanetScope images in spring and late summer for green grass and bare ground. Places that burned are compared with land of the same aspect and slope that did not burn. Aerial photographs from 1956–57 to 2023 make a chronicle of the slope. No previous knowledge of remote sensing, physics or programming is needed: everything is explained when it is first used.
 
 ## The series
 
@@ -26,7 +26,7 @@ This is book 2. All books of the series are listed at https://elviragd-lab.githu
 
 ## Research
 
-The problem, the questions, the data, the methods and the pass criteria are written down before any computation; any later change is listed with its date and reason. The plan was registered on the Open Science Framework on 7 December 2026, before the fire history was built and before any plot was drawn: https://doi.org/10.17605/OSF.IO/7MDUA. Everything is in [`research/`](research/):
+The problem, the questions, the data, the methods and the pass criteria are written down before any computation; any later change is listed with its date and reason. The plan was registered on the Open Science Framework on 7 December 2026, before the fire history was built: https://doi.org/10.17605/OSF.IO/7MDUA. Version 3.0 of the plan (24 December 2026) replaces plot labelling by measurement and is registered again before the fire history is counted per place. Everything is in [`research/`](research/):
 
 - [`analysis-plan.md`](research/analysis-plan.md) — the research plan: problem, questions, study area, data, methods, criteria;
 - [`image-selection-criteria.md`](research/image-selection-criteria.md) — rules for choosing the images of the burn map;

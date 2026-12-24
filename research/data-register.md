@@ -2,7 +2,7 @@
 
 Every input file of the project. Large files are not stored in this repository; with the name and the checksum anyone can download the same file and confirm that it is identical. Data still to be obtained are listed at the end with their source and use.
 
-Last update: 23 December 2026.
+Last update: 24 December 2026.
 
 ## Sentinel-2 products
 
@@ -114,7 +114,7 @@ The L1C product of 3 April 2026 is kept to show what atmospheric correction does
 
 ## Vegetation height (MDSnV2.5)
 
-Source: CNIG download centre, Modelo Digital de Superficies Vegetación MDSnV2,5, first coverage (https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-vegetacion-mdsnv2_5-primera-cobertura) and second coverage (https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-vegetacion-segunda-cobertura). Downloaded 18 December 2026. Licence CC BY 4.0. Attribution: "MDSNV 2008-2015 CC-BY 4.0 scne.es" (first coverage) and "MDSnVegetación2,5 2015-2021 CC-BY 4.0 scne.es" (second coverage). Use: check of the plot labels (`analysis-plan.md`, *Changes* of 18 December 2026, evening, item 4).
+Source: CNIG download centre, Modelo Digital de Superficies Vegetación MDSnV2,5, first coverage (https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-vegetacion-mdsnv2_5-primera-cobertura) and second coverage (https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-vegetacion-segunda-cobertura). Downloaded 18 December 2026. Licence CC BY 4.0. Attribution: "MDSNV 2008-2015 CC-BY 4.0 scne.es" (first coverage) and "MDSnVegetación2,5 2015-2021 CC-BY 4.0 scne.es" (second coverage). Use: vegetation height at the first and second laser dates (`analysis-plan.md`, version 3.0, 8.3).
 
 | File | Bytes | SHA-256 |
 |---|---|---|
@@ -125,6 +125,17 @@ Source: CNIG download centre, Modelo Digital de Superficies Vegetación MDSnV2,5
 | `NDSM-VEGETACION-H29-0026-COB2.tif` | 152915237 | `15f3c9c2129bd0cd6162d6c642a73ff2c3d8df65c1940f6e2f14a01752659bad` |
 | `NDSM-VEGETACION-H29-0027-COB2.tif` | 153651892 | `5286b40ee0e1a81ab5fdc9dfc2818883197c20758a2d7a011436d95ba9a9241a` |
 | `NDSM-VEGETACION-H29-0050-COB2.tif` | 137231254 | `6526764ed36c5eba6e579a6ade5ed63c1b3cf7195bc2c9ca0804025b4aad12e1` |
+
+Flights over Asturias (PNOA-LiDAR pages, checked 24 December 2026): first coverage May–October 2012, 0.5 points/m², RMSE z 0.20 m; second coverage November 2020 – July 2021, 1 point/m², RMSE z 0.15 m. The month of flight of each sheet is read from the CNIG auxiliary information before use. Sheets 0026 and 0050 cover a square of 20 km × 20 km around the 2026 burn.
+
+## Fire history (ESFire30)
+
+Source: Ochoa, C. et al., ESFire30, version 3 of 26 May 2026, Zenodo, CC BY 4.0, https://doi.org/10.5281/zenodo.20257001 (`analysis-plan.md`, 8.2, reference 24). Yearly shapefiles of burnt area polygons for 1985–2025 (`BA_<year>`, field `area_ha`) and MODIS-dated polygons for 2001–2025 (`burned_areas_<year>_MODIS`, fields with the date). Coordinate system EPSG:25830. Downloaded on 24 December 2026.
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `ESFire30_1985_2025.zip` | 22735012 | `95096c93b3d65d00f9cb26351bd2a3ed0b68d15508236c0187ce0e32460bddfb` |
+| `ESFire30_2001_2025.zip` | 10465068 | `f3077ffe4bb1dfa29e5cddaac61c4457056b7b375545b91f2cfe86f677656ba4` |
 
 ## Forest map of 1862 (context only)
 
@@ -140,18 +151,17 @@ Landsat Collection 2 Level-2 scenes (U.S. Geological Survey), 1999–2025, read 
 
 ## To be obtained
 
-Landsat 8–9 scenes of 2025–2026 and PNOA-LiDAR point clouds were dropped on 18 December 2026 (`analysis-plan.md`, *Changes*, evening, items 2 and 4).
+Version 3.0 of the plan (24 December 2026) dropped the Landsat bi-monthly mosaics, the Sentinel-2 series for the history and the cover map, and the PlanetScope images as a reference for the burn map, and added the third PNOA-LiDAR coverage and PlanetScope NDVI.
 
 | Data | Source | Use |
 |---|---|---|
-| PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023; SIGPAC 1997–2003 | IGN, historical PNOA service (https://www.ign.es/wms/pnoa-historico) and CNIG download centre | reference cover at the sample points |
-| Historical orthophotos of Asturias 1956–57 (AMS B), 1968–70 and 2003 (added 13 December 2026) | Principado de Asturias, SITPA-IDEAS (https://ideas.asturias.es/w/nuevo-ortofoto-historica-ams-b-1956-1957) | cover at the sample points before the fire history; slope chronicle |
-| PNOA orthophoto 2026 (flown 5 July – 19 September 2026, 0.20 m; on 22 December 2026 listed on the PNOA status page but not available for download) | CNIG download centre | reference for the burn map; cover after the 2026 fire |
-| Landsat bi-monthly mosaics 1997–2025 (`opengeohub-landsat-bimonthly-mosaic-v1.0.1`; geographic grid of 0.00025°) | Copernicus Data Space Ecosystem | fire history 2000–2025; trajectories between orthophoto dates |
-| Sentinel-2 L2A: summer 2025 and summer 2026 over the study area; series 2017–2026 for the check of the history; 2023 for the cover map | Copernicus Data Space Ecosystem | burns after the summer of 2025; check of the fire history; cover map 2023 |
+| PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023 | IGN, historical PNOA service (https://www.ign.es/wms/pnoa-historico) and CNIG download centre | reference areas for the NDVI thresholds; visual check of the shrub class; slope chronicle |
+| Historical orthophotos of Asturias 1956–57 (AMS B), 1968–70 and 2003 (added 13 December 2026) | Principado de Asturias, SITPA-IDEAS (https://ideas.asturias.es/w/nuevo-ortofoto-historica-ams-b-1956-1957) | slope chronicle (8.5) |
+| PNOA orthophoto 2026 (flown 5 July – 19 September 2026, 0.20 m; on 22 December 2026 listed on the PNOA status page but not available for download) | CNIG download centre | slope chronicle; visual check after the 2026 fire, if published |
+| PNOA-LiDAR point clouds, third coverage, sheets of 1 km × 1 km over the study area (Asturias, May 2024 – February 2026, 5 points/m², NPC01 with classes 2–5) | CNIG download centre, LiDAR tercera cobertura | vegetation height at the third date (8.3) |
+| PlanetScope surface reflectance scenes, clear, spring (April–June) and late summer (August–September) of 2021, of the year of the third coverage and of 2026 | Planet, Education and Research programme (access granted, quota 3,000 km² per month) | NDVI: green grass or bare ground among low cells (8.4) |
 | Settlements and roads (official national topographic data) | IGN / CNIG | covariates: distance to settlement and road |
 | Livestock by concejo; grazing status of land parcels | to be checked for open access | context for Q3 |
-| EGIF forest fire statistics: records of Allande and Tineo, all years available | MITECO, https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-datos.html | check of the fire history; causes |
+| EGIF forest fire statistics: records of Allande and Tineo, all years available | MITECO, https://www.miteco.gob.es/es/biodiversidad/temas/incendios-forestales/estadisticas-datos.html | context: causes and small fires |
 | Authorised burns, fire investigations, clearing (optional; the project does not depend on them) | Principado de Asturias, on request | to explain single fires in the history |
 | Station records | AEMET OpenData | weather of the first years after each fire |
-| PlanetScope images of April 2026 (requested on 16 December 2026, Education and Research programme) | Planet, Education and Research programme | reference for the burn map |

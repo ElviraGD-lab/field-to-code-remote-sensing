@@ -2,6 +2,18 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 24 December 2026 — measure the slope instead of labelling it (plan version 3.0)
+
+Decided before the fire history is counted per place and before any vegetation height, cover value or answer to Q2–Q4 is computed. Details are in `analysis-plan.md`, version 3.0, and its *Changes* entry of the same date.
+
+**What.** The answers to Q2–Q4 rest on measurements of every place instead of cover read by eye on sample plots: vegetation height from the national airborne laser surveys of 2012, 2020–21 and 2024–26 for shrub (0.5 m to below 5 m), PlanetScope NDVI in spring and late summer for green grass and bare ground among low cells, and a fire history from 1985 taken from ESFire30, checked on the study area. Plots, plot labelling and the repeat labelling are dropped.
+
+**Why.** A height measured by a laser and a reflectance measured by a satellite are repeatable numbers; a class read by eye by one interpreter is a judgement, checked only against itself. Measuring every cell also removes the sampling of plots. ESFire30 is one method for all years from 1985, published with its accuracy, so the history is longer than our own from 2000 and does not need its own sample.
+
+**Laser surveys.** The second coverage (November 2020 – July 2021, 1 point/m²) and the third (May 2024 – February 2026, 5 points/m²) are the main pair; the third is thinned to the density of the second before they are compared, and their agreement on unburnt land without change is checked before any change is read. The first coverage (2012, 0.5 points/m²) is an earlier date. A 2025 report of the University of Oviedo and the Principado de Asturias found underestimation and discontinuities in the second coverage over Asturias for forest variables; the check on unburnt land above is how this project tests the comparability of its own dates.
+
+**PlanetScope.** Access through the Education and Research programme was seen on 24 December 2026 (Scene downloads 3,000 km² per month, valid until 17 December 2028). It is used for NDVI (8.4), not to relabel the reference sample of the 2026 burn map: those labels were made on 20–22 December 2026 from Sentinel-2, the source set by `validation-protocol.md` (4) on the day labelling started, and they stay as they are.
+
 ## 23 December 2026 — scene classification checked; no pixel masked; NBR of both dates
 
 Written after NBR of both dates was computed and before any burn map exists or meets the labels. No change to the plan or the protocol: this applies section 8.1 ("the scene classification (SCL) is checked against the images before it is used").

@@ -2,12 +2,12 @@
 
 **What repeated fires do to a mountain slope in Asturias: does the shrub come back, does pasture stay, or does bare ground open up, and how many years does it take?**
 
-Version 2.1, 7 December 2026. Version 1 (4 December 2026) was revised after an internal review of the design, before any burn-area, land-cover or time-series computation; only screening counts of EFFIS records had been made. Version 2.1 adds the definitions an analysis plan needs before registration (classes, exclusions, missing data, models); no computation was made between versions 2 and 2.1. What changed and why is listed under *Changes* at the end. Any later change is added there with its date and reason, and results are then reported under both versions.
+Version 3.0, 24 December 2026. Version 2.1 (7 December 2026) is the registered plan; version 3.0 keeps its problem, users, questions and expectations (sections 1–4) and the method check of the 2026 burn map (8.1), and replaces how the fire history and the vegetation are measured (sections 5–11). Before this version no fire history, plot sample, plot label, vegetation height, cover value or answer to Q2–Q4 had been computed; what had been seen is listed in the first entry of *Changes*. Version 2.1 stays readable on OSF and in the history of this repository.
 
-**Registration in two steps.** (1) This plan is registered on the Open Science Framework (OSF) now, before the fire history is built and before any plot is drawn. (2) The plot sample (coordinates and stratum, no labels), the patch inventory and the resulting sample sizes are registered as a separate registration linked to the first, before any plot is labelled; OSF does not allow files to be added to a registration after it is submitted. The links are added here.
+**Registration.** (1) Version 2.1 was registered on the Open Science Framework (OSF) on 7 December 2026, before any computation: https://doi.org/10.17605/OSF.IO/7MDUA. (2) Version 3.0 is registered on OSF as a second registration linked to the first, before the fire history is counted per place and before any vegetation height, cover value or answer to Q2–Q4 is computed. The link is added here.
 
-- First registration (this plan, version 2.1): submitted on OSF on 7 December 2026, https://doi.org/10.17605/OSF.IO/7MDUA
-- Second registration (plot sample, patch inventory, sample sizes): to be added before labelling.
+- First registration (version 2.1): https://doi.org/10.17605/OSF.IO/7MDUA
+- Second registration (version 3.0): to be added before the fire history is counted per place.
 
 ## 1. The problem
 
@@ -33,7 +33,7 @@ Deliverables for these users: the maps and tables of the study area, all data an
 
 ## 3. Questions
 
-- **Q1. Method check.** Can burnt areas be mapped from satellite images on these slopes accurately enough to build the fire history? Tested on the fire of 6 April 2026 near Bustantigo (Allande and Tineo): burnt area with a 95% confidence interval from an independent reference sample. The burn map itself is not a research finding; it validates the mapping method used for the fire history (5.2).
+- **Q1. Method check.** Can burnt areas be mapped from satellite images on these slopes accurately enough to build the fire history? Tested on the fire of 6 April 2026 near Bustantigo (Allande and Tineo): burnt area with a 95% confidence interval from a reference sample labelled before any map existed. The burn map itself is not a research finding; it validates the mapping of the 2026 fire, which is added to the fire history of 1985–2025 (8.2).
 - **Q2.** How many years after a fire does shrub cover return to its pre-fire level? This is the cycle after which the slope is ready to burn again.
 - **Q3.** Does fire leave lasting grassland where shrub was? This is the claim behind pasture burning.
 - **Q4.** Does the share of bare ground and rock grow with repeated fire? This is the question of slope degradation.
@@ -45,156 +45,126 @@ Deliverables for these users: the maps and tables of the study area, all data an
 **Expectations stated before the computation.** In Galician heathland, shrub cover reached its pre-fire value four years after a fire [10]; in the Pyrenees, shrub returned about 15 years after a single burn and fire did not turn shrubland into grassland [12]; clearing restored Pyrenean grassland better than burning [13]. For bare ground the evidence disagrees [6, 7]. From these:
 
 - **E2:** shrub returns to its pre-fire cover within about 4 to 15 years after a fire. A recovery time outside this range is a finding to explain.
-- **E3:** fire does not leave lasting grassland where shrub was. Lasting grassland on burnt points, beyond the change on unburnt points (5, 8.6), contradicts E3.
+- **E3:** fire does not leave lasting grassland where shrub was. Lasting grassland on burnt land, beyond the change on unburnt land (5, 8.6), contradicts E3.
 - **E4:** no expectation of direction; both outcomes are reported with the same weight.
 
 Any outcome is a result: lasting grassland, no lasting grassland, or "cannot be told with these data".
 
 ## 5. Design
 
-**Before–after with control (BACI).** Every sample point is seen on orthophotos before and after each fire, so each point is its own control in time. Unburnt points of the same kind of land, seen on the same dates, give the background change (shrub spreading without fire, flight dates, interpreter drift). A fire effect is the change on burnt points beyond the change on unburnt points.
+**Measure every place, not a sample.** Every cell of the study area is measured: when and how often it burnt since 1985, how tall its vegetation was at three dates of airborne laser scanning, and whether its low vegetation was green grass or bare ground on satellite images. No cover is estimated by eye.
 
-**Fire is not placed at random.** People burn where it suits them: near villages and tracks, on certain slopes and aspects. A screening of the 2026 burn (3 December 2026) found a mean aspect of about 112° on its unburnt patches against 290–322° on the patches burnt before. Burnt and unburnt points are therefore compared within classes of aspect and slope, and elevation, slope, aspect, illumination and distance to the nearest settlement and road are recorded at every point and used as covariates (8.6).
+**Before–after with control.** Where a place was measured before and after a fire (laser dates 2012, 2020–21 and 2024–26), its change is compared with the change of unburnt land of the same aspect and slope classes over the same dates. Unburnt land gives the background change: shrub spreading without fire, differences between laser surveys. A fire effect is the change on burnt land beyond the change on unburnt land.
 
-**Classes, fixed now.** Aspect: north (315°–45°), east (45°–135°), south (135°–225°), west (225°–315°); land with slope below 5° forms a separate class "flat". Slope: below 15°, 15°–30°, above 30°. Both are computed from the MDT02 terrain model at the plot centre.
+**Time since fire.** With fires known since 1985, the places measured at one laser date have burnt from less than one to almost forty years before. Shrub, grass and bare ground are compared across classes of years since the last fire and of the number of fires, always next to unburnt land of the same aspect and slope classes.
 
-**Unit of inference.** The fire patch: a connected area with the same sequence of fires since 2000. Points inside one patch are not independent; the number of patches, not the number of points, is the sample size.
+**Fire is not placed at random.** People burn where it suits them: near villages and tracks, on certain slopes and aspects. A screening of the 2026 burn (3 December 2026) found a mean aspect of about 112° on its unburnt patches against 290–322° on the patches burnt before. Burnt and unburnt land is therefore always compared within the same class of aspect and slope; elevation and distance to the nearest settlement and road are recorded for every cell and reported.
+
+**Classes, fixed now.** Aspect: north (315°–45°), east (45°–135°), south (135°–225°), west (225°–315°); land with slope below 5° forms a separate class "flat". Slope: below 15°, 15°–30°, above 30°. Both are computed from the MDT02 terrain model.
+
+**Unit of inference.** The fire patch: a connected area with the same sequence of fires since 1985. Cells inside one patch are not independent; the number of patches, not the number of cells, is the sample size. Unburnt land is divided into patches of the same aspect and slope class within the study area.
 
 ## 6. Study area
 
 **Search area:** the concejos of Allande and Tineo.
 
-**Rule, fixed now, applied after the fire history (7.2) and before the sample:**
+**Rule, fixed now, applied after the fire history (8.2) and before any vegetation height or cover value is computed:**
 
-1. Within the search area, keep natural non-forest land (shrub, heath, grassland, rock) from 400 to 1,200 m (the 2026 burn spans about 460–1,090 m).
-2. Count the fire patches of each stratum: 0, 1, 2 and 3 or more fires since 2000.
+1. Within the search area, keep natural non-forest land (shrub, heath, grassland, rock) of the Spanish Forest Map MFE25 from 400 to 1,200 m (the 2026 burn spans about 460–1,090 m).
+2. Count the fire patches of each stratum: 0, 1, 2 and 3 or more fires since 1985.
 3. The study area is the smallest square centred on the 2026 burn, starting at 10 km × 10 km and growing in steps of 5 km within the search area, that holds at least 8 patches in each burnt stratum. Eight is a practical minimum for estimating the variation between patches; with fewer, an interval is not reported for that stratum.
 4. If the stratum "3 or more" cannot reach 8 patches within the search area, strata 2 and "3 or more" are merged into "2 or more", and Q4 is answered as a comparison of 1 fire against 2 or more, not as a trend.
 
-**Screening of 6 December 2026** (EFFIS records only, whole land, no mask; not a result). Land of the 10 km × 10 km square centred on the 2026 burn by the number of EFFIS fires from 2000 to 2026 (the fire of 2026 included): none on 4,707 ha, 1 on 3,932 ha, 2 on 1,239 ha, 3 on 106 ha, 4 on 16 ha. The stratum "3 or more" is probably too small in this square, which is why the rule above exists.
+The laser rasters of the first and second coverage (sheets MTN50 0026 and 0050) cover a square of 20 km × 20 km around the 2026 burn (checked 24 December 2026); a larger square needs further sheets.
 
 ## 7. Data
 
 | Data | Source | Use |
 |---|---|---|
-| Sentinel-2 L2A, tile T29TPJ, relative orbit R037 | Copernicus Data Space Ecosystem | burn map 2026 (Q1); check of the fire history from 2017 |
-| Landsat bi-monthly mosaics, 30 m, surface reflectance with a clear-sky mask, 1997–2024 [14] | Copernicus Data Space Ecosystem | fire history 2000–2024; trajectories at sample points |
-| Landsat 8–9 surface reflectance (Collection 2 Level-2), 2025–2026 | U.S. Geological Survey (USGS EarthExplorer) | fire history 2025–2026, processed like the mosaics |
-| PNOA orthophotos 2006, 2009, 2011, 2014, 2017, 2020, 2023 (25–50 cm) and 2026 (flown 5 July – 19 September 2026, pending); SIGPAC 1997–2003 and the 1956–57 flight as context | IGN, historical PNOA service | reference cover at the sample points |
-| PNOA-LiDAR point clouds, 1st (2008–2015), 2nd (2015–2021) and 3rd (2022–2025) national coverages; flight years over the study area read from the CNIG metadata before use [17] | CNIG | independent check of the cover labels (vegetation height) |
-| EFFIS burnt areas 2016–2026 (downloadable database) | European Forest Fire Information System | calibration and check of the fire history; not used to define strata |
-| VIIRS active fires (375 m), 2012–2026 | NASA FIRMS | date of the 2026 fire; fires missing from the history |
-| MDT02 terrain model (2nd coverage) | CNIG | slope, aspect, elevation, illumination |
-| Spanish Forest Map 1:25,000 (MFE25) | MITECO | vegetation in 2006–2007 (PNOA 2006–2007 orthophotos; published 2012); study-area mask |
-| Municipal boundaries (concejos) | IDEAS, Principado de Asturias | search area; location of the burn |
-| Settlements and roads | to be chosen (official national topographic data preferred) | covariates: distance to settlement and road |
-| Grazing: livestock by concejo, pasture eligibility of land parcels | to be checked for open access | context for Q3; reported as a limit if not available |
-| Station records | AEMET | weather of the first years after each fire |
-| Spanish forest fire statistics (EGIF): one record per fire, with date, municipality, cause and, where recorded, the point of origin; all sizes | MITECO, public search and download (Excel, XML) [19] | check of the fire history (fires per concejo and year, small fires); causes of the fires in the study area |
-| Published reports of the administration: annual fire plans and the fire strategy 2026–2030 (causes, investigations) | Principado de Asturias [1] | context on causes; no dependence on unpublished data |
-| Records of the administration: authorised burns, fire investigations, clearing | Principado de Asturias, on request | to explain single fires in the history; the project does not depend on them and uses them only if obtained |
+| Sentinel-2 L2A, tile T29TPJ, relative orbit R037, 3 and 10 April 2026 | Copernicus Data Space Ecosystem | burn map 2026 (Q1) |
+| ESFire30: yearly burnt area polygons of peninsular Spain, 1985–2025, from Landsat at 30 m, minimum patch 5 ha; version with MODIS dates for 2001–2025 [23, 24] | Universidad de Alcalá, Zenodo, CC BY 4.0 | fire history 1985–2025 |
+| MDSnV2,5: vegetation height above ground, 2.5 m, from the PNOA-LiDAR point clouds; first coverage (Asturias, May–October 2012, 0.5 points/m², RMSE z 0.20 m) and second coverage (Asturias, November 2020 – July 2021, 1 point/m², RMSE z 0.15 m) [17, 25] | IGN/CNIG, CC BY 4.0 | vegetation height at two dates |
+| PNOA-LiDAR point clouds, third coverage (Asturias, May 2024 – February 2026, 5 points/m²), NPC01 with ground (class 2) and vegetation (classes 3–5) [17] | IGN/CNIG, CC BY 4.0 | vegetation height at a third date |
+| PlanetScope surface reflectance scenes, about 3 m, 2017–2026 [26] | Planet, Education and Research programme | green vegetation (NDVI) in spring and late summer |
+| PNOA orthophotos 2006–2023 (25–50 cm); historical orthophotos 1956–57, 1968–70 and 2003 [20, 21] | IGN; Principado de Asturias | reference areas for thresholds; visual check; slope chronicle |
+| EFFIS burnt areas 2016–2026; VIIRS active fires 2012–2026 | EFFIS; NASA FIRMS | check of the fire history |
+| MDT02 terrain model (2nd coverage) | CNIG | slope, aspect, elevation |
+| Spanish Forest Map 1:25,000 (MFE25) | MITECO | study-area mask |
+| Municipal boundaries (concejos) | IDEAS, Principado de Asturias | search area |
+| Settlements and roads | official national topographic data | distance to settlement and road |
+| Spanish forest fire statistics (EGIF) | MITECO [19] | context: causes and small fires |
+| Grazing: livestock by concejo | to be checked for open access | context for Q3; reported as a limit if not available |
 
 Every file used is listed in `data-register.md` with its source, date and checksum.
 
 ## 8. Methods
-
 ### 8.1 Burn map of 2026 (Q1)
 
 Image pair: 3 April 2026 (pre-fire) and 10 April 2026 (post-fire), chosen by `image-selection-criteria.md`. Bands on one 20 m grid. NBR = (B8A − B12) / (B8A + B12); dNBR = NBR(pre) − NBR(post); RBR = dNBR / (NBR(pre) + 1.001) [15]. Clouds, shadows and water are masked; the scene classification (SCL) is checked against the images before it is used, and where it fails a manual mask is drawn. A threshold for each index is chosen from the index values over unburnt land and over the core of the burn and is recorded before the accuracy sample is labelled.
 
 Two maps are compared, dNBR and RBR. The map with the higher accuracy of the burnt class is kept; if the two differ by less than one standard error, RBR is kept, because it is designed for places with little vegetation before the fire, which is where reburns happen [15]. Burns of other years and false detections are removed with an outline drawn on the images; the map is turned into an outline and its area is computed on the WGS 84 ellipsoid. Sample size, reference data and the area with a 95% confidence interval follow `validation-protocol.md`.
 
-### 8.2 Fire history 2000–2026, one method for all years
+### 8.2 Fire history 1985–2026
 
-EFFIS is not used to build the history, because its detection changed over time: it maps burnt areas from MODIS (250 m) and added Sentinel-2 in 2018 to find small fires [2]. In the 10 km square EFFIS holds 7 records for 2000–2015 and 48 for 2016–2026; a count of fires per place from EFFIS would depend on the period. The history is built with one sensor family and one rule for all years:
+1. **Source.** The yearly polygons of ESFire30 for 1985–2025 [23, 24], one method for all years, and the burn map of 2026 from 8.1. EFFIS is not used to build the history, because its detection changed over time [2].
+2. **Check on the study area.** ESFire30 polygons of 2016–2025 are compared with EFFIS outlines, VIIRS active-fire points from 2012 outside any polygon are inspected, and polygons are looked at on Landsat or Sentinel-2 images before and after; differences are reported, nothing is redrawn. The published accuracy of ESFire30 is an omission error of 0.29 and a commission error of 0.006 (0.24 and 0.012 in Galicia) [23]: almost every polygon is a real burn, about a quarter of burnt area is missed, mostly small fires. The number of fires of a place is therefore reported as a lower bound.
+3. **Per cell.** The polygons are rasterised on the analysis grid (8.3); for every cell: the number of fires since 1985, the year of each fire, and the years from the last fire to each measurement date.
 
-1. **Index.** NBR from the Landsat bi-monthly mosaics (clear-sky values only); 2025–2026 from Landsat 8–9 scenes processed the same way.
-2. **Detection.** A burn is a drop of NBR between two consecutive bi-monthly periods larger than a threshold. The threshold is calibrated on fires of known outline — the 2026 burn mapped in 8.1 and the EFFIS outlines of 2017 and 2022–2023 — and fixed before the other years are mapped.
-3. **Minimum area: 5 ha** (about 55 Landsat pixels): well above single-pixel noise and well below the size EFFIS records reliably, so that small pasture burns are kept.
-4. **Check.** Every detected burn is looked at on the images; VIIRS active-fire points from 2012 outside any detected burn are inspected to find missed fires; EFFIS outlines from 2016 are compared with ours; fires per concejo and year are compared with the national fire statistics (EGIF), which also record small fires and their causes. Differences are reported.
-5. **Known weakness.** Landsat 5 stopped imaging in November 2011 and Landsat 8 started in 2013; in 2012 the mosaics rest on Landsat 7, whose images have had gaps since 2003 [18]. The completeness of the 2012 mosaics over the study area is checked before 2012 is mapped; where they fail, Sentinel-2 cannot help (it starts in 2015) and the gap is reported.
+Fires before 1985 and below 5 ha are not known and are reported as a limit.
 
-Fires before 2000 are not known and are reported as a limit.
+### 8.3 Vegetation height (shrub)
 
-### 8.3 Reference cover from orthophotos (Q1–Q4)
+**Analysis grid.** The 2.5 m grid of MDSnV2,5 (EPSG:25829). Every other layer is brought to it.
 
-**Sample.** Points drawn at random in the study area, stratified by the number of fires since 2000 (0, 1, 2, 3 or more, or merged by rule 6.4) and, for burnt strata, by years since the last fire; at least 100 m apart; spread over as many patches as possible; random seed recorded. Sample size per stratum is computed from the patch inventory (6) and recorded with the sample. The sample file (coordinates and stratum, no labels) is committed and registered on OSF as the second registration (see the start of this plan) before any point is labelled. Plot-years are shown for labelling in random order of place and year.
+1. **Dates 2012 and 2020–21.** The MDSnV2,5 rasters of the first and second coverage, as published. A cell with no vegetation point has no vegetation above the ground classes and counts as low.
+2. **Date 2024–26.** From the third-coverage point clouds: the highest vegetation point (classes 3–5) and the ground (class 2) are rasterised on the analysis grid, and height = vegetation − ground, as MDSnV2,5 is made [25]. The third coverage has five times the density of the second; before the two are compared, its points are thinned to 1 point/m², so that both dates see low shrub alike.
+3. **Flight dates.** The month of flight of each sheet is read from the CNIG auxiliary information before use; years since fire are counted to that month.
+4. **Classes, fixed now.** Shrub: height from 0.5 m to below 5 m. Trees: 5 m or more, reported separately and kept out of shrub. Low: below 0.5 m (grass, bare ground or low regrowth).
+5. **Visual check.** On fixed windows chosen before any answer is computed, the shrub class is compared with the orthophoto nearest in time (2012, 2020, 2023), and what is seen is reported.
 
-**Plot.** A square of 30 m × 30 m centred on the point, aligned with the Landsat grid, so that labels and satellite values describe the same ground.
+### 8.4 Green grass or bare ground (low cells)
 
-**Labelling.** On each plot and orthophoto year: cover of shrub, herbaceous, bare soil, rock, trees and other, in steps of 10%; the dominant class is the largest. An interpretation key with examples of each class on each orthophoto year is written before labelling. Labelling is blind: the interpreter does not see the fire history or the stratum, and plots are shown in random order of place and year. The flight date of each orthophoto over the area is recorded, because grass looks different in spring and in late summer.
+1. **Images.** PlanetScope surface reflectance scenes, clear over the study area: one in spring (April–June) and one in late summer (August–September) of the year of each laser date from 2021 and of 2026 after the fire. Clouds and shadows are masked with the usable-data mask of each scene and by eye.
+2. **NDVI** = (NIR − Red) / (NIR + Red) in each scene, brought to the analysis grid.
+3. **Rule for low cells.** Grass: green in spring (NDVI at least a threshold) and lower in late summer. Bare ground and rock: not green in spring or summer (NDVI below a threshold). Anything else among low cells is reported as "low, other".
+4. **Thresholds before answers.** The thresholds are set on reference areas digitised on the 2023 orthophoto — roads, rock outcrops and quarries (bare), meadows (grass), dense gorse and heath (shrub) — away from the questions; they are recorded in `decisions.md` and committed before any share of grass or bare ground is computed. For 2012 PlanetScope does not exist; that date is used for shrub only.
 
-**How the labels are checked.** One interpreter labels all plots; the labels are checked in two ways.
+### 8.5 Slope chronicle
 
-1. **Repeat.** A random 15% of plot-years is labelled again, blind, at least one week later; the agreement for each class and the mean absolute difference of cover are reported.
-2. **Measurement.** On plots and years covered by PNOA-LiDAR, vegetation height from the point cloud is compared with the labels: the share of returns above 0.5 m against the labelled shrub and tree cover, and the share of ground returns against labelled bare soil and rock. Agreement is reported for every class.
-
-### 8.4 Trajectories between orthophoto dates
-
-At each plot, NDVI and NBR from the Landsat bi-monthly mosaics (1997–2024) and from Sentinel-2 (2017–2026). Only observations marked clear by the clear-sky mask are used; gap-filled values are not. Before the two sensors are joined, their values at the same plots over 2017–2024 are compared. On a few plots the mosaic values are compared with single Landsat scenes. The trajectories describe what happens between orthophoto dates; the answers to Q2–Q4 rest on the orthophoto labels.
-
-**Terrain illumination.** On steep slopes the index depends on how the sun lights the slope. The relation of each index with the illumination (cosine of the solar incidence angle, from the terrain model) is checked; if it is strong, a topographic correction is applied before trajectories or maps are used, and the choice is recorded.
-
-### 8.5 Cover maps
-
-Whether Sentinel-2 separates grass from shrub on this slope is checked first, from the spectra and the seasonal course at labelled plots (season, red-edge, short-wave infrared [16]); an unsupervised k-means is used only to see which groups the slope shows. If the classes separate, a random forest is trained on labelled plots and checked on separate plots; otherwise the maps are reduced to vegetation and bare ground. The accuracy of every map is reported. The maps give the area of each class and the years between flights; they do not replace the plot labels.
+For fixed windows chosen before any answer (the 2026 burn and windows over burnt and unburnt land), image chips are cut from every orthophoto date from 1956–57 to 2023 and from one clear PlanetScope image of 2026, with the same extent and scale, each named with its date and source, and joined into a time-lapse with the date on every frame. The chronicle illustrates the results; it answers no question.
 
 ### 8.6 Measures and criteria
 
-- **Recovery threshold.** The threshold of "recovered" is the larger of 10 percentage points and the mean absolute difference of shrub cover between repeated labels (8.3), rounded up to the next 10 points. A difference smaller than the labelling error cannot be told from it.
-- **Q2.** Shrub cover against years since the last fire. Recovery time of a patch: years until the median shrub cover of its plots reaches the pre-fire median minus the recovery threshold. Unburnt plots over the same years give the background trend.
-- **Q3.** Share of plots that were shrub-dominant before a fire and are herbaceous-dominant 6 years or more after it, against the share of unburnt plots that turned from shrub to herbaceous over the same years. Six years is beyond the 4-year recovery seen in Galician heathland [10]: a grassland still there after one and a half times that time is not the normal first stage of regrowth. Lasting grassland is reported if the burnt share exceeds the unburnt share and the 95% interval of the difference excludes zero.
-- **Q4.** Bare soil and rock cover against the number of fires, at the same time since the last fire (± 2 years) and the same aspect class. An increase is reported if the trend (or, under rule 6.4, the difference between 1 and 2 or more fires) is positive and its 95% interval excludes zero.
-- **Statistics.** Plots nested in patches. Intervals are computed by bootstrap resampling of patches within strata (2,000 resamples, random seed recorded), because plots of one patch are not independent. Where every compared stratum has at least 8 patches, mixed-effects models are added, with the patch as a random effect and aspect class, slope class, elevation, distance to settlement and distance to road as fixed effects: Q2 — linear model of shrub cover on years since the last fire (as a factor of orthophoto intervals); Q3 — logistic model of the change from shrub-dominant to herbaceous-dominant (0/1) on burnt against unburnt; Q4 — linear model of bare cover (bare soil + rock) on the number of fires, with years since the last fire as a further fixed effect. Where a stratum has fewer than 8 patches, the result is described with the patch values and no interval is reported. The choice is recorded with the patch inventory, before labelling. If model residuals depart strongly from the assumptions, the bootstrap result is the main result and the model is secondary.
-- **Q2 summary.** Recovery times of patches are reported as their median and range, with a 95% interval for the median by bootstrap of patches.
-- **Multiple comparisons.** The three questions are separate, and each is answered by one comparison fixed here; no correction is applied.
-- **Data exclusion.** A plot-year is excluded when the plot is not visible on that orthophoto (cloud, shadow, no coverage) and is recorded as "not visible". A plot is excluded from Q2–Q4 from the year it becomes built land, cropland or a forest plantation; these plots are counted and reported. Plots where clearing without fire is seen are kept and flagged, and results are reported with and without them. Classes with agreement below 80% in the repeat labelling are merged (section 9).
-- **Missing data.** No imputation. The number of plot-years not visible is reported for every stratum and year. Satellite trajectories use clear-sky observations only.
-- **Exploratory.** Everything not fixed in this section — cover maps, trajectories between orthophoto dates, the effect of terrain illumination, the effects of the covariates, the comparison of the fire history with the causes in EGIF — is exploratory and reported as such.
-
-### 8.7 Specifications fixed while writing the registration
-
-- **Dominant class ties.** If two classes have the same largest cover, the plot-year is recorded as "mixed" and keeps its cover values.
-- **Recovery time and censoring.** Recovery time of a patch = years from the fire to the first orthophoto on which the median shrub cover of its plots is at least the pre-fire median minus the recovery threshold; the pre-fire median is taken on the last orthophoto before the fire. Patches not recovered by the last orthophoto are censored ("not recovered by year X"), not dropped. The median recovery time over patches is estimated with the Kaplan–Meier estimator, with a 95% interval by bootstrap of patches.
-- **Bootstrap.** 2,000 resamples of patches with replacement within strata; percentile intervals; seed recorded.
-- **Models.** Q2: shrub_cover ~ years_since_last_fire (factor of orthophoto intervals) + aspect_class + slope_class + elevation + distance_to_settlement + distance_to_road + (1 | patch), on burnt plot-years; the same model without the fire term on unburnt plots gives the background. Q3: change (0/1) ~ burnt + the same covariates + (1 | patch), logistic. Q4: bare_cover ~ number_of_fires + years_since_last_fire + the same covariates + (1 | patch), with number_of_fires as a numeric trend (1, 2, 3) or, under rule 6.4, a two-level factor. No interactions and no subgroup analyses are planned; any are exploratory.
-- **Coding.** Treatment coding; reference levels: aspect north, slope below 15°, the first orthophoto interval after the fire, 1 fire (Q4), unburnt (Q3). Continuous covariates are centred and scaled (z-scores). Cover is used as percent without transformation.
-- **Model failure.** If a model does not converge or the fit is singular, covariates are removed in this order until it converges: distance to road, distance to settlement, elevation; if it still fails, only the bootstrap result is reported.
-- **Outliers.** No observation is removed as an outlier; unusual values are checked against the orthophoto, and any correction is logged with its reason.
-- **Fire history.** Detected burns not confirmed on the images are not used.
-- **Start and stop.** Labelling of the sample starts only after Q1 passes, the fire history is built and the sample is registered. The interpretation key is built on example plots outside the sample. All plots of the registered sample are labelled on all years in which they are visible. If the 2026 orthophoto is not yet published when the other years are done, results are reported without it and updated when it is added.
-- **Terrain illumination.** cos(i) = cos(solar zenith) · cos(slope) + sin(solar zenith) · sin(slope) · cos(solar azimuth − aspect), for the date and time of each image.
-- **Inference.** All intervals 95%, two-sided; no p-value thresholds.
-- **Software.** Software and versions are recorded with the results.
+- **Shares.** For a patch and a date: shrub share = shrub cells / cells of natural non-forest land in the patch; grass share and bare share likewise among all its cells.
+- **Q2.** (a) At each laser date, burnt patches are grouped by years since the last fire (0–1, 2–3, 4–5, 6–8, 9–12, 13–20, more than 20) and by the number of fires; their median shrub share is compared with the median of unburnt patches of the same aspect and slope class. Recovery time is the first group whose median shrub share reaches the unburnt median minus 10 percentage points. (b) Patches that burnt once between two laser dates: shrub share before and after, minus the change of unburnt patches over the same dates.
+- **Q3.** Grass share of patches 6 years or more after the last fire, against unburnt patches of the same class. Where a patch was measured before a fire, the share of its cells that were shrub before and are grass 6 years or more after, against the share of unburnt shrub cells that became grass over the same dates. Lasting grassland is reported if the burnt share exceeds the unburnt share and the 95% interval of the difference over patches excludes zero.
+- **Q4.** Bare share against the number of fires (1, 2, 3 or more, or merged by rule 6.4), at the same group of years since the last fire and the same aspect class, against unburnt patches. An increase is reported if the difference is positive and its 95% interval excludes zero.
+- **Intervals.** Over patches: mean ± t(0.975, n − 1) × standard deviation / √n, with n the number of patches. Where a stratum has fewer than 8 patches, the patch values are listed and no interval is reported.
+- **Exploratory.** Grass after the first, second and third fire; shares by distance to settlement and road and by elevation; the 1862 forest map as context [27]. Reported as exploratory.
+- **No exclusion of data** except cells that are built land, cropland or forest plantation on the orthophoto of the date (counted and reported) and cells without valid data (counted for every layer and date).
 
 ## 9. Checks
 
 | Check | Pass if |
 |---|---|
-| Surface reflectance range | values roughly 0–1 after the offset of the processing baseline |
-| Clear image | no clouds, shadows, haze or snow over the area of interest (visual, true colour and short-wave infrared) |
-| Burn map accuracy (Q1) | overall accuracy ≥ 85%; otherwise the causes are analysed and reported, nothing is tuned to pass |
-| Fire history | detected burns compared with EFFIS outlines from 2016 and with VIIRS points; every difference explained or reported |
-| Repeat labelling | agreement reported for every class; classes with agreement below 80% are merged and the merge is reported |
-| Labels against LiDAR | agreement reported for every class and LiDAR year |
-| Cover map accuracy | user's and producer's accuracy reported for every class |
-| Negative control | unburnt plots: the change of shrub, herbaceous and bare cover over the period is reported next to every burnt result |
-| Landsat and Sentinel-2 overlap | over 2017–2024, the trajectories of the two sensors at the same plots are compared before they are joined |
-| Terrain illumination | relation of each index with illumination reported; correction applied if needed |
-| Literature | systematic search recorded (databases, search string, date, counts) in `results/` before the introduction of any paper is written |
+| Burn map accuracy (Q1) | user's and producer's accuracy of the burnt class each at least 85% (`validation-protocol.md`); otherwise the causes are reported, nothing is tuned |
+| Fire history | ESFire30 compared with EFFIS from 2016, VIIRS points and images; every difference reported |
+| Laser surveys comparable | on unburnt land without change on the orthophotos, the shrub share of the second and the thinned third coverage is compared before any change is read; the difference is reported and stated as the limit of change that can be told |
+| Shrub class against images | visual check on fixed windows reported |
+| Grass and bare thresholds | set on reference areas and committed before any share is computed |
+| Negative control | unburnt patches: shrub, grass and bare shares at every date reported next to every burnt result |
 
 ## 10. Limits stated in advance
 
-- Grazing intensity is not measured at the plots; it is the main limit for Q3. Livestock counts by concejo and the grazing status of land parcels are used as context if openly available.
-- Clearing without fire is recorded when seen on the orthophotos.
-- Fires before 2000 are unknown; fires below 5 ha are not mapped.
-- Orthophotos are a few years apart and flown in different months.
-- One interpreter labels the plots; the labels are checked by repeat and by LiDAR, not by a second person.
+- Grazing is not measured; it is the main limit for Q3. Livestock counts by concejo are used as context if openly available.
+- ESFire30 misses part of the burnt area, mostly small fires; fires before 1985 and below 5 ha are unknown. The number of fires is a lower bound.
+- Laser surveys differ in density and season (the second coverage over Asturias was flown from November to July). Low shrub can be missed at low density; the comparison of dates rests on thinning and on the check on unburnt land.
+- PlanetScope starts in 2017: grass and bare ground are told apart only from 2021.
 - One landscape is a case, not a rule. Climate effects cannot be separated with one landscape and are reported as context.
 
 ## 11. Tools and formats
 
-Image processing in SNAP 14 (one grid, two dates in one product, spectra, indices, masks, k-means, random forest); vectors, terrain, fire history, orthophoto interpretation, sample and areas in QGIS 4.4; image search and time series in Copernicus Browser. SNAP products are kept in BEAM-DIMAP while processing; every result is stored as GeoTIFF (Cloud Optimized GeoTIFF) or GeoPackage. Every published number is recomputed by a script in `code/` and stored in `results/` (scope clarified on 14 December 2026, see *Changes*).
+Sentinel-2 processing for Q1 in SNAP 14 and QGIS 4.4; fire history, laser rasters and point clouds, PlanetScope images, shares and intervals in QGIS 4.4; image search in Planet Explorer and Copernicus Browser. Every result is stored as GeoTIFF (Cloud Optimized GeoTIFF) or GeoPackage. Every published number is recomputed by a script in `code/` and stored in `results/`.
 
 ## References
 
@@ -221,9 +191,27 @@ Image processing in SNAP 14 (one grid, two dates in one product, spectra, indice
 21. Principado de Asturias, SITPA-IDEAS. Historical orthophoto of 1970: flight of 1968–1970, 1:20,000, 2,403 frames, published at 0.5 m, rectified on MDT05. The news page about it no longer exists; orthophotos 1956–57, 1970, 1996, 2003 and later in the comparison viewer: https://ideas.asturias.es/en/visores-y-aplicaciones/visor-comparativo-ortofotos (accessed 13 December 2026).
 22. Potapov, P. et al. (2020). Landsat Analysis Ready Data for Global Land Cover and Land Cover Change Mapping. *Remote Sensing* 12(3): 426. https://doi.org/10.3390/rs12030426
 
+23. Ochoa, C., Khairoun, A., Rodado Coello, J. A., Chuvieco, E. (2026). ESFire30: unravelling four decades of wildfire burned area data in peninsular Spain. *International Journal of Wildland Fire* 35(9): WF26035. https://doi.org/10.1071/WF26035
+24. Ochoa, C. et al. ESFire30, version 3 (26 May 2026): yearly burnt area polygons 1985–2025 and MODIS-dated polygons 2001–2025. Zenodo, CC BY 4.0. https://doi.org/10.5281/zenodo.20257001; validation data: https://doi.org/10.5281/zenodo.18646713
+25. Instituto Geográfico Nacional. Modelo Digital de Superficies Vegetación MDSnV2,5, first and second coverage: metadata. https://www.idee.es/csw-inspire-idee/srv/api/records/spaignMDS_Normalizado_Vegetacion_cob2
+26. Planet. PlanetScope: product documentation. https://docs.planet.com/data/imagery/planetscope/
+27. García Martino, F. (1862). Bosquejo dasográfico de la provincia de Oviedo; digitised by the University of Oviedo. Zenodo. https://doi.org/10.5281/zenodo.15548737
+
 References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs are checked before any result is written up.
 
 ## Changes
+
+**24 December 2026 — version 3.0 (before the fire history is counted per place and before any vegetation height, cover value or answer to Q2–Q4 is computed; the questions, their criteria of meaning and the method check of Q1 are unchanged).**
+
+*Why.* Version 2.1 answered Q2–Q4 from plot labels: cover read by eye on orthophotos at nine points per plot, checked by a blind repeat. Version 3.0 measures instead of reading by eye: vegetation height from three airborne laser surveys, green grass and bare ground from PlanetScope NDVI, and the fire history from a published, validated dataset that starts in 1985 instead of 2000. Every cell of the study area is measured; no cover value is estimated by eye.
+
+*What changes.*
+1. *Fire history* (8.2). Before: built from the Landsat bi-monthly mosaics 2000–2025 with our own threshold, with its own accuracy sample. Now: ESFire30, 1985–2025 [23, 24], checked on the study area against EFFIS, VIIRS and images, and the 2026 map of 8.1. Strata count fires since 1985.
+2. *Vegetation* (8.3, 8.4). Before: plot labels on orthophotos, repeat labelling, MDSnV2,5 as a check, Landsat trajectories and one cover map. Now: shrub from vegetation height at three laser dates (2012, 2020–21, 2024–26); grass and bare ground among low cells from PlanetScope NDVI in spring and late summer, with thresholds set on reference areas and committed before any share is computed. Plots, the plot sample, labelling, the repeat and the cover map are dropped.
+3. *Measures* (8.6). Shares of shrub, grass and bare ground per patch, compared with unburnt patches of the same aspect and slope class; recovery by years since the last fire and by before–after between laser dates; intervals over patches with the t distribution. The 10-percentage-point tolerance of recovery and the 6-year criterion of Q3 are kept.
+4. *Second registration.* Version 3.0 is registered on OSF before the fire history is counted per place.
+
+*What had been seen before this version.* The 2026 burn map work of 8.1 (labels of the 225 sample units, NBR of both dates, scene classification; no map compared with labels). The exploratory test of 18 December 2026 (entry of that date). On 24 December 2026, to check coverage only, the ESFire30 polygons of 2017 inside a square of 10 km × 10 km around the 2026 burn were listed (18 polygons with dates); no fire was counted per place. The extents of the MDSnV2,5 rasters already downloaded (sheets 0026 and 0050, both coverages) and the classes present in one third-coverage point cloud (1–7 and 12) were read; no height was analysed.
 
 **23 December 2026 (before any burn index or map of the 2026 fire; no question, stratum, criterion or registered sample changes).** The registration on OSF keeps its text; this entry is repeated in the second registration.
 
