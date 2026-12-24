@@ -2,6 +2,18 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 24 December 2026 — thresholds of the 2026 burn maps (dNBR 0.06, RBR 0.04)
+
+Written before either map is compared with the reference labels; the labels were not opened. No change to the plan or the protocol: this applies section 8.1 and its *Changes* entry of 23 December 2026 (threshold chosen only from the calibration areas, method and value committed before the comparison).
+
+**Calibration areas.** Unburnt land: the outside stratum without the 225 sample units (34,299 pixels of 20 m). Core of the burn: the inside stratum without the 225 sample units (15,145 pixels). dNBR mean ± standard deviation: −0.0526 ± 0.0656 and 0.6243 ± 0.2100; RBR: −0.0429 ± 0.0545 and 0.4486 ± 0.1414.
+
+**Rule.** For each index, the threshold with the smallest sum of two shares on the calibration areas: the share of core pixels below the threshold (missed burn) plus the share of unburnt pixels at or above it (extra burn). Candidates in steps of 0.01 (index × 100, decimals dropped, zonal histogram per area); equal sums go to the lower threshold. Shares, not pixel counts, so that both areas weigh the same although the unburnt area is 2.3 times larger. Other ways were considered and not taken: the dNBR table of Key and Benson (2006), whose unburnt class ends at +0.099 and which has no RBR values; the unburnt mean plus two standard deviations, which ignores the burn; the midpoint of the two means, which ignores that the burn spreads three times more.
+
+**Result.** dNBR: threshold 0.06; missed burn 0.0287 (435 pixels), extra burn 0.0039 (134 pixels), sum 0.0326; at 0.10 the sum is 0.0399. RBR: threshold 0.04; missed burn 0.0256 (387 pixels), extra burn 0.0034 (117 pixels), sum 0.0290. The dNBR threshold lies inside the unburnt class of Key and Benson; with seven days between the images, the noise over unburnt land is small. Maps: burnt = dNBR ≥ 0.06, burnt = RBR ≥ 0.04. Check on the maps by zonal statistics: share of burnt pixels on unburnt land 0.0039 (dNBR) and 0.0034 (RBR), in the core 0.9713 and 0.9744, equal to the shares above.
+
+**Limits.** The shares on the calibration areas compare thresholds; they are not the accuracy of the map. Unburnt islands inside the core count as missed burn, and change on unburnt land not caused by fire counts as extra burn. The accuracy of both maps, and which one is kept, follow from the reference labels by the rule of section 8.1. The thresholds hold for this pair of images only.
+
 ## 24 December 2026 — measure the slope instead of labelling it (plan version 3.0)
 
 Decided before the fire history is counted per place and before any vegetation height, cover value or answer to Q2–Q4 is computed. Details are in `analysis-plan.md`, version 3.0, and its *Changes* entry of the same date.
