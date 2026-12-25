@@ -2,6 +2,18 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 25 December 2026, night — result of the check of the 2026 burn maps
+
+Applies the entry below, written before the comparison. Counts, accuracies and areas: `results/burn_map_check_2026.csv` (`code/burn_map_check_2026.py`).
+
+**Agreement.** The dNBR and RBR maps give the same answer at all 225 sample units, so their accuracies are equal. Unclear units: 6, left out of the accuracies. User's accuracy of the burnt class 0.985 (standard error 0.007), producer's accuracy 1.000, overall accuracy 0.995 (0.002), stratified ratio estimators. The only errors are 4 edge units mapped burnt and labelled unburnt.
+
+**Map kept.** Both maps pass the 85% criterion. The lower accuracy is the same for both, so by the rule of the entry below RBR is kept.
+
+**Burnt area.** From the labels: 694.9 ha (95% interval 664.5–725.2) with unclear units counted as burnt, 668.9 ha (631.5–706.3) with unclear units counted as unburnt; with the rounded steps of the book page the values are 694.8 ha (664.5–725.1) and 668.8 ha (631.4–706.2). Mapped inside the check area (54,141 pixels): dNBR 705.28 ha, RBR 707.88 ha. EFFIS gives 700 ha.
+
+**What this answers.** Q1: the change of NBR between two Sentinel-2 images a week apart maps this burn with almost no missed and little extra burn. It is agreement with labels read on the same images, not with the ground (`validation-protocol.md`, limits).
+
 ## 25 December 2026 — how the two burn maps are compared with the labels
 
 Written before either map is compared with the reference labels. No change to the plan or the protocol: this fixes, before the comparison, three points that `analysis-plan.md` 8.1 and `validation-protocol.md` 6 leave open.

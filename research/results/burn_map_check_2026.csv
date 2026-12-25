@@ -1,0 +1,31 @@
+quantity,map,detail,value,standard_error
+count,dNBR,edge/burnt/1,38,
+count,dNBR,edge/unburnt/0,29,
+count,dNBR,edge/unburnt/1,4,
+count,dNBR,edge/unclear/1,4,
+count,dNBR,inside/burnt/1,71,
+count,dNBR,inside/unburnt/0,2,
+count,dNBR,inside/unclear/1,2,
+count,dNBR,outside/unburnt/0,75,
+users_accuracy_burnt,dNBR,,0.9854,0.0071
+producers_accuracy_burnt,dNBR,,1.0,0.0
+overall_accuracy,dNBR,,0.9953,0.0023
+mapped_area_ha,dNBR,17632 of 54141 pixels x 0.04 ha,705.28,
+count,RBR,edge/burnt/1,38,
+count,RBR,edge/unburnt/0,29,
+count,RBR,edge/unburnt/1,4,
+count,RBR,edge/unclear/1,4,
+count,RBR,inside/burnt/1,71,
+count,RBR,inside/unburnt/0,2,
+count,RBR,inside/unclear/1,2,
+count,RBR,outside/unburnt/0,75,
+users_accuracy_burnt,RBR,,0.9854,0.0071
+producers_accuracy_burnt,RBR,,1.0,0.0
+overall_accuracy,RBR,,0.9953,0.0023
+mapped_area_ha,RBR,17697 of 54141 pixels x 0.04 ha,707.88,
+burnt_area_ha_unclear_as_burnt,sample,95% interval,694.9,15.5
+burnt_area_ha_unclear_as_burnt_lower,sample,,664.5,
+burnt_area_ha_unclear_as_burnt_upper,sample,,725.2,
+burnt_area_ha_unclear_as_unburnt,sample,95% interval,668.9,19.1
+burnt_area_ha_unclear_as_unburnt_lower,sample,,631.5,
+burnt_area_ha_unclear_as_unburnt_upper,sample,,706.3,
