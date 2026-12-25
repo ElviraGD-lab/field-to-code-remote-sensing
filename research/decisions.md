@@ -2,6 +2,16 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 25 December 2026 — how the two burn maps are compared with the labels
+
+Written before either map is compared with the reference labels. No change to the plan or the protocol: this fixes, before the comparison, three points that `analysis-plan.md` 8.1 and `validation-protocol.md` 6 leave open.
+
+**Which accuracy picks the map.** Section 8.1 keeps "the map with the higher accuracy of the burnt class". The pass criterion asks for both the user's and the producer's accuracy of the burnt class to reach 85%, so the accuracy that decides is the lower of the two for each map. If the two maps differ by less than the larger of their two standard errors, RBR is kept.
+
+**Unclear units.** Units labelled unclear are left out of the error matrix and the accuracies, and their number is reported. The burnt area is computed twice, as the protocol says: unclear counted as burnt and as unburnt.
+
+**Burnt area.** The strata are not the map classes, so with the estimators of Stehman (2014) the burnt area is estimated from the reference labels in each stratum, weighted by the stratum areas; it is the same for both maps. The area mapped by each map in the area checked is reported next to it. The finite population correction is ignored: in every stratum the sample is less than 0.5% of the pixels.
+
 ## 24 December 2026 — thresholds of the 2026 burn maps (dNBR 0.06, RBR 0.04)
 
 Written before either map is compared with the reference labels; the labels were not opened. No change to the plan or the protocol: this applies section 8.1 and its *Changes* entry of 23 December 2026 (threshold chosen only from the calibration areas, method and value committed before the comparison).
