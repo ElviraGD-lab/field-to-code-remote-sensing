@@ -4,10 +4,10 @@
 
 Version 3.0, 24 December 2026. Version 2.1 (7 December 2026) is the registered plan; version 3.0 keeps its problem, users, questions and expectations (sections 1–4) and the method check of the 2026 burn map (8.1), and replaces how the fire history and the vegetation are measured (sections 5–11). Before this version no fire history, plot sample, plot label, vegetation height, cover value or answer to Q2–Q4 had been computed; what had been seen is listed in the first entry of *Changes*. Version 2.1 stays readable on OSF and in the history of this repository.
 
-**Registration.** (1) Version 2.1 was registered on the Open Science Framework (OSF) on 7 December 2026, before any computation: https://doi.org/10.17605/OSF.IO/7MDUA. (2) Version 3.0 is registered on OSF as a second registration linked to the first, before the fire history is counted per place and before any vegetation height, cover value or answer to Q2–Q4 is computed. The link is added here.
+**Registration.** (1) Version 2.1 was registered on the Open Science Framework (OSF) on 7 December 2026, before any computation: https://doi.org/10.17605/OSF.IO/7MDUA. (2) Version 3.0 is registered as an update of that OSF registration (one DOI, both versions kept), before the fire history is counted per place and before any vegetation height, cover value or answer to Q2–Q4 is computed. The date of the update is added here.
 
 - First registration (version 2.1): https://doi.org/10.17605/OSF.IO/7MDUA
-- Second registration (version 3.0): to be added before the fire history is counted per place.
+- Update of the registration (version 3.0): date to be added; made before the fire history is counted per place.
 
 ## 1. The problem
 
@@ -205,6 +205,7 @@ References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs a
 
 1. *Natural non-forest land* (6, rule 1; 8.6). The land of the Spanish Forest Map MFE25 whose field `UsoMFE` is `Desarbolado`: treeless forest land with shrub, heath, natural grassland or wetland, and land with little or no vegetation (rock outcrops, scree, bare ground), treeless burnt land included. Meadows (`Prados`) and crops have `UsoMFE` `Cultivos` and are not included. The limit of 400–1,200 m is read from the MDT02 terrain model.
 2. *Smallest patch* (5, unit of inference; 6, rules 2 and 3). A fire patch is a connected area (sharing a boundary) of natural non-forest land with the same set of fire years since 1985, 2026 included, found by overlaying the ESFire30 polygons and the 2026 patches. ESFire30 polygons of different years and the 2026 map are drawn on different pixel grids, so the overlay leaves thin slivers with a set of years of their own. A patch, burnt or unburnt, has at least 5 ha, the smallest polygon of ESFire30; smaller pieces are not patches, are not counted in rule 3 and are not used in the answers; their number and total area are reported.
+3. *Form of the registration.* Version 3.0 is registered as an update of the OSF registration of 7 December 2026, which keeps both versions under one DOI, as that registration announced ("Other"), not as a separate linked registration. Earlier entries that say "second registration" mean this update.
 
 **26 December 2026 (before the fire history is counted per place and before any vegetation height, cover value or answer to Q2–Q4 is computed; no question, stratum, criterion or inference rule changes).** These points are repeated in the second registration.
 
