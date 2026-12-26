@@ -2,6 +2,16 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 26 December 2026, evening — how the study-area rule is applied
+
+Applies `analysis-plan.md`, section 6, and its *Changes* of 26 December 2026, afternoon. Fixed before the study area is recorded.
+
+**Centre of the square:** the centroid of the 2026 burn patch of at least 5 ha (RBR map), in EPSG:32629. **Square:** sides parallel to the axes of EPSG:32629, first 10 km × 10 km; it is cut to the concejos of Allande and Tineo (search area).
+
+**Elevation 400–1,200 m:** MDT02 (second coverage) averaged to cells of 10 m in EPSG:32629; cells with a mean of 400 to 1,200 m are kept. A 10 m cell is 0.002 of the smallest patch (5 ha), so the averaging moves the edge of the land by at most one cell.
+
+**Patches:** natural non-forest land of the square (MFE25, `UsoMFE` = `Desarbolado`, inside the elevation band) is overlaid with the fire history of every place (`fire_years`, 1985–2026); pieces with the same `fire_years` that share a boundary are one patch; patches of at least 5 ha are counted by number of fires (1, 2, 3 or more). Pieces below 5 ha are counted and their area reported.
+
 ## 26 December 2026, afternoon — natural non-forest land and the smallest patch
 
 Decided before the fire history is counted per place. Details in `analysis-plan.md`, *Changes*, 26 December 2026, afternoon.
