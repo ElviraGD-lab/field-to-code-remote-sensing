@@ -2,6 +2,14 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 26 December 2026, afternoon — natural non-forest land and the smallest patch
+
+Decided before the fire history is counted per place. Details in `analysis-plan.md`, *Changes*, 26 December 2026, afternoon.
+
+**Natural non-forest land** is MFE25 with `UsoMFE` = `Desarbolado` (shrub, heath, natural grassland, wetland, rock, scree, bare ground, treeless burnt land); meadows and crops (`UsoMFE` = `Cultivos`) are not included. The values of `UsoMFE` were read from the data dictionary and the attribute table of the whole of Asturias, not from the study area.
+
+**Smallest patch: 5 ha**, the smallest polygon of ESFire30. The overlay of fire polygons drawn on different pixel grids leaves slivers with their own set of fire years; counted as patches they would meet the rule of 8 patches per stratum with noise. Pieces below 5 ha are left out of patch counts and answers; their number and area are reported.
+
 ## 26 December 2026 — fire history: ESFire30 checked on Allande and Tineo; the 2026 fire in the history
 
 Applies `analysis-plan.md`, 8.2, step 2, and its *Changes* entry of the same date. Numbers: `results/esfire30_check_allande_tineo.csv` (`code/esfire30_check.py`).
