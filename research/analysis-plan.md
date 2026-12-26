@@ -4,10 +4,10 @@
 
 Version 3.0, 24 December 2026. Version 2.1 (7 December 2026) is the registered plan; version 3.0 keeps its problem, users, questions and expectations (sections 1–4) and the method check of the 2026 burn map (8.1), and replaces how the fire history and the vegetation are measured (sections 5–11). Before this version no fire history, plot sample, plot label, vegetation height, cover value or answer to Q2–Q4 had been computed; what had been seen is listed in the first entry of *Changes*. Version 2.1 stays readable on OSF and in the history of this repository.
 
-**Registration.** (1) Version 2.1 was registered on the Open Science Framework (OSF) on 7 December 2026, before any computation: https://doi.org/10.17605/OSF.IO/7MDUA. (2) Version 3.0 is registered as an update of that OSF registration (one DOI, both versions kept), before the fire history is counted per place and before any vegetation height, cover value or answer to Q2–Q4 is computed. The date of the update is added here.
+**Registration.** (1) Version 2.1 was registered on the Open Science Framework (OSF) on 7 December 2026, before any computation: https://doi.org/10.17605/OSF.IO/7MDUA. (2) Version 3.0 is registered as an update of that OSF registration (one DOI, both versions kept), before the fire history is counted per place and before any vegetation height, cover value or answer to Q2–Q4 is computed. The date of the update is given below.
 
 - First registration (version 2.1): https://doi.org/10.17605/OSF.IO/7MDUA
-- Update of the registration (version 3.0): date to be added; made before the fire history is counted per place.
+- Update of the registration (version 3.0): submitted on 26 December 2026, before the fire history was counted per place. OSF does not allow files to be added in a registration update; the update names this file by commit 6d7927b and its SHA-256 (cc6966a151555b38bd4160666f2c3ffadd23454ba612529e10c693934394e4c7).
 
 ## 1. The problem
 
