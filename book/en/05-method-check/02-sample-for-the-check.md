@@ -27,7 +27,7 @@ The question of the lesson: **how many points do we need, and how do we lay them
 
 ## Research
 
-**Why the project needs this.** From these points we will decide whether to trust the method. Its principle – burnt ground from the change between dates – will later go into the fire calendar of 26 years. If the points are chosen unfairly, the answer will be unfair too, however carefully we calculate.
+**Why the project needs this.** From these points we will decide whether to trust the method. And knowing how to check a map honestly will be needed for the fire calendar as well. If the points are chosen unfairly, the answer will be unfair too, however carefully we calculate.
 
 **What is known.** Checking maps has three simple rules [1].
 

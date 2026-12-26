@@ -2,11 +2,11 @@
 title: "1.1 Workplace"
 ---
 
-> **Research route.** Stage 1 of 8 – the place and the question. So far we have only the question and the plan. Today we set up the workplace: the project, the coordinate system and the order of files. All the work stands on it: without coordinates in metres we can measure neither the burn scar nor a plot.
+> **Research route.** Stage 1 of 8 – the place and the question. So far we have only the question and the plan. Today we set up the workplace: the project, the coordinate system and the order of files. All the work stands on it: without coordinates in metres we can measure neither the burn scar nor the slope.
 
 ## Where we are
 
-We have a question – what repeated fires do to the slope near Bustantigo – and a project specification: which data we will take and which route we will follow. But so far we have nothing to work with: no program, no folders, no project. That is where we start. The question of the lesson: where, and in which coordinates, do we work so that metres are metres, and so that a month into the work everything can still be found and checked?
+We have a question – what repeated fires do to the slope near Bustantigo – and a research route: which data we will take and which route we will follow. But so far we have nothing to work with: no program, no folders, no project. That is where we start. The question of the lesson: where, and in which coordinates, do we work so that metres are metres, and so that a month into the work everything can still be found and checked?
 
 ## What we will have at the end
 
@@ -291,13 +291,13 @@ Take the folders and the naming rule as they are: they do not depend on the plac
    `lon = -5.85`; `(-5.85 + 180) / 6 = 29.03`; we drop the fractional part – `29`; plus one – zone `30`; `EPSG = 32600 + 30 = 32630`.
    :::
 
-2. (From the project specification.) Why will we build the fire history since 2000 from Landsat images and not from Sentinel-2, even though Sentinel-2 shows more detail?
+2. (From the research route.) Why do we map the 2026 fire from Sentinel-2 images, but take the fire history since 1985 from a map built from Landsat images?
 
    :::{dropdown} Answer
-   Sentinel-2 has only been imaging since 2015, while Landsat has imaged continuously since 1972. A history since 2000 needs a series of images covering all those years, and only Landsat has one. The instruments on the Landsat satellites changed over that time, so we use mosaics in which they are brought to one scale, and we check the accuracy of the history year by year.
+   Sentinel-2 shows more detail but has only been imaging since 2015, while Landsat has imaged continuously since 1972. For the 2026 fire we use the more detailed images; a forty-year history can come only from Landsat.
    :::
 
-3. (From the project specification.) Soon we will download an archive with the EFFIS fire database and cut the outline of our fire out of it. Where do the archive and the cut-out outline go? Why?
+3. (From the research route.) Soon we will download an archive with the EFFIS fire database and cut the outline of our fire out of it. Where do the archive and the cut-out outline go? Why?
 
    :::{dropdown} Answer
    The archive goes to `data/`, into a folder with the download date, unchanged: this is what we downloaded. The outline goes to `work/`: we made it. Then the outline can always be obtained again from the archive.

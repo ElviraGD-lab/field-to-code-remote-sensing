@@ -2,13 +2,13 @@
 title: "5.1 How a map is checked"
 ---
 
-> **Research route.** Stage 5 of 8 – method check. The "before" and "after" images lie on one grid, and we know which bands to use to find the burn scar. Today we write down the rule by which we will decide whether our burn scar map can be trusted. On the same principle – burnt ground from the change between dates – we will later build the fire calendar of the slope since 2000.
+> **Research route.** Stage 5 of 8 – method check. The "before" and "after" images lie on one grid, and we know which bands to use to find the burn scar. Today we write down the rule by which we will decide whether our burn scar map can be trusted. Knowing how to check a burn map will be needed later too: we will assemble the fire calendar from a ready-made burnt-area map, and it has to be checked as well.
 
 ## Where we are
 
 We chose a pair of Sentinel-2 images, 3 and 10 April, brought them onto one 20 m grid and looked at what the fire did to reflectance. At the burn scar point `NIR` fell fivefold, `B12` hardly changed, and the unburnt slope nearby stayed as it was. We have to look for the burn scar by the change between dates.
 
-In a few steps we will have a map of the 2026 fire: every 20 m pixel will get the answer "burnt" or "not burnt". But we do not need this map for the area of one fire. It is the check of the method: whether we can find burnt ground from the change between images, and how far we go wrong. The same principle will go into the fire calendar, and the whole answer of the study rests on that. The calendar will also get its own check with points.
+In a few steps we will have a map of the 2026 fire: every 20 m pixel will get the answer "burnt" or "not burnt". But we do not need this map for the area of one fire. It is the check of the method: whether we can find burnt ground from the change between images, and how far we go wrong. The same principle underlies the ready-made burnt-area map from which we will assemble the fire calendar, and the whole answer of the study rests on that. The calendar will also get its own check.
 
 The rule for "what counts as a good map" has to be written down before the map exists. Otherwise any map can easily be called good.
 
@@ -29,7 +29,7 @@ The question of the lesson: **what does "the map is accurate" mean – and why i
 
 ## Research
 
-**Why the project needs this.** The method we are checking will map the 2026 burn, and its principle will map the fires on the slope over 26 years. The errors we see here will show where the fire calendar can go wrong too, and from there the answers. It can go wrong in two ways, and they do different harm.
+**Why the project needs this.** The method we are checking will map the 2026 burn, and knowing how to check a burn map will be needed later too: we will assemble the fire calendar from a ready-made burnt-area map, and it has to be checked as well. The errors we see here will show where the fire calendar can go wrong too, and from there the answers. It can go wrong in two ways, and they do different harm.
 
 - **Missing a burn.** A place burnt, but it is not on the map. In the calendar it will have fewer fires than it really had. Worse, it may end up among the unburnt places we compare against.
 - **Drawing a false burn.** A place did not burn, but the map says it did. The calendar will give it a fire that never happened.

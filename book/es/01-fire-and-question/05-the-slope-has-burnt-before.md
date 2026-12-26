@@ -17,7 +17,7 @@ Tenemos la zona quemada del 6 de abril de 2026, `work/effis_294223.gpkg`, 700,18
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** Nuestras preguntas se apoyan en dos números para cada sitio de la ladera: **cuántos años han pasado desde el último incendio** (sin eso no se puede decir en cuántos años vuelve el matorral) y **cuántas veces ha ardido** (sin eso no se puede decir si se abre el suelo desnudo con cada nuevo incendio). Según la especificación técnica, la historia completa de incendios desde 2000 la construiremos nosotros, con un solo método, con imágenes Landsat. Pero ese método todavía tenemos que aprenderlo. Lo que sí podemos mirar ya es con qué frecuencia arde la ladera, con los datos que tenemos en la mano. Es un primer vistazo: nos dirá si en la ladera hay siquiera sitios con historias distintas, y nos enseñará la lógica que necesitaremos para la historia de incendios de verdad.
+**Para qué lo necesita el proyecto.** Nuestras preguntas se apoyan en dos números para cada sitio de la ladera: **cuántos años han pasado desde el último incendio** (sin eso no se puede decir en cuántos años vuelve el matorral) y **cuántas veces ha ardido** (sin eso no se puede decir si se abre el suelo desnudo con cada nuevo incendio). La historia completa de incendios desde 1985 la tomaremos de un mapa de zonas quemadas ya hecho con imágenes Landsat, y la comprobaremos nosotros. Y para poder comprobar un mapa así, primero aprenderemos a encontrar lo quemado nosotros mismos. Lo que sí podemos mirar ya es con qué frecuencia arde la ladera, con los datos que tenemos en la mano. Es un primer vistazo: nos dirá si en la ladera hay siquiera sitios con historias distintas, y nos enseñará la lógica que necesitaremos para la historia de incendios de verdad.
 
 **Qué se sabe.** La base de EFFIS que hemos descargado contiene las zonas quemadas que el sistema cartografió con imágenes MODIS de píxel de 250 m, a partir de unas 30 hectáreas; desde 2018, EFFIS busca incendios también con imágenes Sentinel-2 y ha empezado a encontrar los pequeños [1]. La zona quemada más antigua de nuestra copia del fichero es del 7 de febrero de 2016.
 
@@ -26,9 +26,9 @@ Tenemos la zona quemada del 6 de abril de 2026, `work/effis_294223.gpkg`, 700,18
 1. **El fichero de EFFIS descargado.** Ya lo tenemos, y los perímetros están hechos. Pero empieza en 2016.
 2. **El archivo de EFFIS de años anteriores.** El sistema lo tiene, pero sus registros se hicieron en años distintos con «ojos» distintos: hasta 2018, solo con MODIS. Pegar una serie así es no poder distinguir dónde ardió más a menudo y dónde el sistema empezó a ver mejor.
 3. **La estadística nacional de incendios, EGIF.** De cada incendio hay un parte con la fecha y la causa, pero no tiene perímetros [2].
-4. **Nuestra propia historia con imágenes Landsat** desde 2000, con un solo método. Es el camino principal de la investigación, pero para él hacen falta métodos que todavía no conocemos.
+4. **Un mapa de zonas quemadas ya hecho con imágenes Landsat** desde 1985, uno solo para toda España. Es el camino principal de la investigación, pero para fiarnos de él primero tenemos que aprender a comprobar mapas así.
 
-**Nuestra elección y por qué.** Hoy cogemos el fichero de EFFIS descargado: ya lo tenemos y tiene perímetros. Lo cogemos como primer vistazo, diciendo con honestidad cuál es su límite: todo lo que averigüemos vale solo desde 2016. Los grupos de comparación de la investigación los construiremos con nuestra propia historia de incendios, no con estas clases.
+**Nuestra elección y por qué.** Hoy cogemos el fichero de EFFIS descargado: ya lo tenemos y tiene perímetros. Lo cogemos como primer vistazo, diciendo con honestidad cuál es su límite: todo lo que averigüemos vale solo desde 2016. Los grupos de comparación de la investigación los construiremos con la historia de incendios comprobada, no con estas clases.
 
 **Cómo encontrar el «último» incendio.** Se pueden superponer a la zona quemada todos los incendios anteriores a la vez con la herramienta `Union`, obtener trozos pequeños con todas las intersecciones y, para cada trozo, elegir la fecha más reciente. O se puede ir en cadena: de los incendios nuevos a los viejos, recortando en cada vuelta lo que ardió en ese periodo. Elegimos la cadena: en ella cada paso se ve y se comprueba, y solo tenemos dos periodos. Y en ella funcionan las herramientas que ya conocemos, más una nueva.
 
@@ -272,7 +272,7 @@ En lugar de `<date>` y `<today's date>` ponemos nuestras fechas. Guardamos el pr
 - **Los perímetros son groseros.** Las zonas quemadas están cartografiadas con imágenes MODIS de píxel de 250 m; el límite de una clase puede equivocarse en cientos de metros.
 - **Incendios que faltan.** EFFIS cartografía incendios a partir de unas 30 hectáreas; una quema pequeña dentro de la ladera puede no haber entrado en la base.
 
-Por eso los grupos de comparación los construiremos con nuestra propia historia de incendios (desde 2000, con un solo método, con imágenes Landsat), y EFFIS servirá para comprobarla. Las reglas con las que responderemos a las preguntas de la investigación están escritas en la especificación técnica antes de todos los cálculos; el mapa de hoy no las cambia. Lo que nos da es otra cosa: la seguridad de que en la ladera hay sitios con historias distintas, y la lógica de la cadena, que necesitaremos para la historia de incendios de verdad.
+Por eso los grupos de comparación los construiremos con la historia de incendios comprobada desde 1985, y EFFIS será una de las comprobaciones. Las reglas con las que responderemos a las preguntas de la investigación están escritas antes de todos los cálculos; el mapa de hoy no las cambia. Lo que nos da es otra cosa: la seguridad de que en la ladera hay sitios con historias distintas, y la lógica de la cadena, que necesitaremos para la historia de incendios de verdad.
 
 ## Tres preguntas
 
@@ -291,7 +291,7 @@ Por eso los grupos de comparación los construiremos con nuestra propia historia
 3. ¿Por qué no se pueden usar las clases de último incendio de EFFIS como grupos de comparación en la investigación?
 
    :::{dropdown} Respuesta
-   Solo valen desde 2016, los perímetros están dibujados con un píxel de 250 m, pueden faltar incendios pequeños, y el propio sistema ve mejor desde 2018: los incendios de años distintos están dibujados con «ojos» distintos. Los grupos de comparación hay que construirlos con una historia hecha con un solo método para todos los años. Esa historia la construiremos nosotros con imágenes Landsat.
+   Solo valen desde 2016, los perímetros están dibujados con un píxel de 250 m, pueden faltar incendios pequeños, y el propio sistema ve mejor desde 2018: los incendios de años distintos están dibujados con «ojos» distintos. Los grupos de comparación hay que construirlos con una historia hecha con un solo método para todos los años. Esa historia existe: un mapa de zonas quemadas ya hecho con imágenes Landsat desde 1985, que comprobaremos nosotros.
    :::
 
 ## Por qué podemos fiarnos

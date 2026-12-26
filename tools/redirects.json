@@ -1,5 +1,5 @@
 {
-  "_about": "Addresses the book had before 5 December 2026, when pages lived at the site root and the English page carried the suffix -1. 'moved': the page lives on at a new address. 'withdrawn': the page was removed when the book was restarted in November 2026; the reader is taken to the contents of the same language.",
+  "_about": "Addresses the book had before 5 December 2026, when pages lived at the site root and the English page carried the suffix -1. 'moved': the page lives on at a new address. 'withdrawn': the page was removed when the book was restarted in November 2026; the reader is taken to the contents of the same language. On 26 December 2026 the page 'project specification' was withdrawn; its content is on the page 'research route'.",
   "moved": {
     "index-1": "es",
     "index-2": "en",
@@ -12,13 +12,27 @@
     "workplace": "es/fire-and-question/workplace",
     "workplace-1": "en/fire-and-question/workplace",
     "one-fire-in-open-sources": "es/fire-and-question/one-fire-in-open-sources",
-    "one-fire-in-open-sources-1": "en/fire-and-question/one-fire-in-open-sources"
+    "one-fire-in-open-sources-1": "en/fire-and-question/one-fire-in-open-sources",
+    "es/project-specification": "es/research-route",
+    "en/project-specification": "en/research-route",
+    "ru/project-specification": "ru/research-route"
   },
   "withdrawn": [
-    "three-figures", "thinking-like-an-engineer", "what-a-satellite-sees",
-    "finding-the-image", "searching", "choosing",
-    "inside-the-file", "downloading", "opening-in-snap", "atmosphere",
-    "other-eyes", "stretch", "earlier-burn", "quick-perimeter",
-    "where-the-figures-come-from", "solutions"
+    "three-figures",
+    "thinking-like-an-engineer",
+    "what-a-satellite-sees",
+    "finding-the-image",
+    "searching",
+    "choosing",
+    "inside-the-file",
+    "downloading",
+    "opening-in-snap",
+    "atmosphere",
+    "other-eyes",
+    "stretch",
+    "earlier-burn",
+    "quick-perimeter",
+    "where-the-figures-come-from",
+    "solutions"
   ]
 }

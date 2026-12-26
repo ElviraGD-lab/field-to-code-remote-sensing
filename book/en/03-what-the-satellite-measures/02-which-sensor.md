@@ -2,7 +2,7 @@
 title: "3.2 Which sensor for which question"
 ---
 
-> **Research route.** Stage 3 of 8 – what a satellite measures. We know that a satellite measures reflected light. Today we compare sensors and decide which one each question needs. This gives our two sources: aerial photographs for vegetation and satellites for fires.
+> **Research route.** Stage 3 of 8 – what a satellite measures. We know that a satellite measures reflected light. Today we compare sensors and decide which one each question needs. This gives our two eyes: aerial photographs for what lies on the ground, satellites for light and change.
 
 ## Where we are
 
@@ -50,7 +50,7 @@ We checked the PNOA years over the slope ourselves in the IGN service: for 2021,
 2. **The satellite only.** There are `NIR` and `SWIR`, and an image every few days. But a 10 or 30 m square is a mixture of everything lying in it, and a single bush cannot be picked out by eye.
 3. **Both together.** The aerial photograph tells us *what* lies in a square; the satellite, *how often* and *in which parts of the spectrum* it changes.
 
-**Our choice and why.** The third. This is how the research plan is built: on the aerial photographs we will identify the land cover at chosen points on the slope, and with the satellites we will follow it year by year. Today we check this by eye: we lay a grid of Sentinel-2 and Landsat pixels over the aerial photograph and see what falls into one pixel.
+**Our choice and why.** The third. This is how the research plan is built: the aerial photograph shows what lies on the ground, and the satellite shows how it changes and what can be seen in light invisible to the eye. Today we check this by eye: we lay a grid of Sentinel-2 and Landsat pixels over the aerial photograph and see what falls into one pixel.
 
 **Where we look.** A 300 × 300 m window: X from 688,600 to 688,900, Y from 4,801,800 to 4,802,100 (EPSG:32629). It lies entirely inside the 2026 burn scar, almost all of it in the piece that last burnt in 2017. On the 2023 aerial photograph it shows shrubs, grass, light patches of rock and bare ground, and paths – everything we need to tell apart.
 
@@ -260,7 +260,7 @@ Each sensor is strong in its own way.
 
 For the whole burn scar it looks like this: 700.23 ha on the UTM plane is 7,002,300 m². In Sentinel-2 pixels of 100 m² that is about 70,000 pixels, in Landsat pixels of 900 m² about 7,800, in PNOA pixels of 0.0625 m² about 112 million.
 
-Hence the "two eyes" of the research plan: from the aerial photographs we will name the land cover at points on the slope, and with the satellites we will follow it between photographs.
+Hence the "two eyes" of the research plan, each for its own job: aerial photographs to see what lies on the ground; satellites for light and change. The height of the shrubs will come from a third instrument, a laser flown on an aircraft, which comes later.
 
 **The limits of the result.** Our grid is a model of pixels, not the real pixels of an image: the size is the same, the position of the corners may differ. For now we speak about how a pixel mixes surfaces only in words; we will calculate the numbers of the mixture when we open an image.
 
@@ -281,7 +281,7 @@ Hence the "two eyes" of the research plan: from the aerial photographs we will n
 3. What matters more for the question "in how many years do the shrubs come back" – spatial or temporal resolution?
 
    :::{dropdown} Answer
-   Both are needed, but in different ways. Temporal – to see the course year by year. Spatial – so that the pixel is smaller than the patches of shrubs and grass on the slope. That is why the plan takes the satellite for the course over time, and the aerial photographs to know what lies in a pixel.
+   Both are needed, but in different ways. Temporal – to see the course year by year. Spatial – so that the pixel is smaller than the patches of shrubs and grass on the slope. That is why the plan takes a satellite with a small pixel, and images from different years.
    :::
 
 ## Why we can trust it

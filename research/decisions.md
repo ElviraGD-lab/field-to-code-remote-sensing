@@ -2,6 +2,20 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 26 December 2026 — fire history: ESFire30 checked on Allande and Tineo; the 2026 fire in the history
+
+Applies `analysis-plan.md`, 8.2, step 2, and its *Changes* entry of the same date. Numbers: `results/esfire30_check_allande_tineo.csv` (`code/esfire30_check.py`).
+
+**ESFire30 on the search area.** 2669 polygons of 1985–2025 touch Allande and Tineo. The yearly files differ (1985–2023 in EPSG:25830 with `area_ha`; 2024 and 2025 in EPSG:4326 with `area_ha1` and `value1`); their area fields are not used.
+
+**Against EFFIS, 2016–2025.** 210 EFFIS outlines clipped to the two concejos, 18,362.0 ha (EFFIS has no outline there in 2016). ESFire30 polygons of the same year cover 13,503.3 ha, a share of 0.735. 59 outlines have no ESFire30 polygon of the same year; together 402.2 ha (2.2% of the EFFIS area); 24 of them have at least 5 ha inside the concejos. The uncovered 26.5% is of the same order as the omission of 24% that the authors report for Galicia; part of it is unburnt land inside EFFIS outlines.
+
+**Against VIIRS, 2012–2025.** Of 2922 VIIRS points in the two concejos, 29 lie farther than 375 m from any ESFire30 polygon of any year; 25 of them are vegetation fires up to 2025, 14 of these on 30 and 31 March 2023.
+
+**On images** (Sentinel-2 L2A). The largest ESFire30 polygon of 2016 (282 ha, no EFFIS record that year): burnt between 23 October 2015 and 30 April 2016 — ESFire30 right. EFFIS outline 48938 (22 April 2021, 33 ha): burnt between 14 and 24 April 2021, no ESFire30 polygon of 2021 — an omission of ESFire30. EFFIS outline 16377 (25 February 2019): no change inside the outline between 24 February and 11 March 2019, fresh burns beside it, one of them an ESFire30 polygon of 2019 — the EFFIS outline is off the burnt ground.
+
+**Decision.** The history is ESFire30 as published, one source for all years; nothing is redrawn, no EFFIS outline is added. The number of fires of a place is reported as a lower bound. Missed fires put places with more fires into groups with fewer, which can only shrink a difference between groups, not create one. The 2026 fire enters the history as described in *Changes*, 26 December 2026.
+
 ## 25 December 2026, night — result of the check of the 2026 burn maps
 
 Applies the entry below, written before the comparison. Counts, accuracies and areas: `results/burn_map_check_2026.csv` (`code/burn_map_check_2026.py`).

@@ -17,7 +17,7 @@ We have the burn scar of 6 April 2026, `work/effis_294223.gpkg`, 700.18 ha. We k
 
 ## Research
 
-**Why the project needs this.** Our questions rest on two numbers for each place on the slope: **how many years have passed since the last fire** – without it we cannot say in how many years the shrubs come back – and **how many times it has burnt** – without it we cannot say whether bare ground is exposed with each new fire. According to the project specification, we will build the full fire history since 2000 ourselves, with one method, from Landsat images. But we still have to learn that method. What we can do now is look at how often the slope burns, using the data we already have. This is a first look: it will show whether the slope has places with different histories at all, and it will teach us the logic we will need for the real fire history.
+**Why the project needs this.** Our questions rest on two numbers for each place on the slope: **how many years have passed since the last fire** – without it we cannot say in how many years the shrubs come back – and **how many times it has burnt** – without it we cannot say whether bare ground is exposed with each new fire. We will take the full fire history since 1985 from a ready-made burnt-area map built from Landsat images, and check it ourselves. To be able to check such a map, we will first learn to find burnt ground ourselves. What we can do now is look at how often the slope burns, using the data we already have. This is a first look: it will show whether the slope has places with different histories at all, and it will teach us the logic we will need for the real fire history.
 
 **What is known.** The EFFIS database we downloaded consists of burn scars that the system mapped from MODIS images with a 250 m pixel, from about 30 hectares upwards; since 2018 EFFIS has also searched for fires in Sentinel-2 images and has started to find small ones [1]. The earliest burn scar in our copy of the file is from 7 February 2016.
 
@@ -26,9 +26,9 @@ We have the burn scar of 6 April 2026, `work/effis_294223.gpkg`, 700.18 ha. We k
 1. **The downloaded EFFIS file.** We already have it, and its outlines are ready. But it starts in 2016.
 2. **The EFFIS archive for earlier years.** The system has it, but its records were made in different years with different "eyes": before 2018, from MODIS only. Splicing such a series together means not being able to tell where it burnt more often from where the system became sharper-sighted.
 3. **The national fire statistics, EGIF.** A report with the date and cause is filled in for every fire, but there are no outlines [2].
-4. **Our own history from Landsat images** since 2000, with one method. This is the main route of the study, but it needs methods we do not know yet.
+4. **A ready-made burnt-area map from Landsat images** since 1985, one for the whole of Spain. This is the main route of the study, but to trust it we first have to learn how to check such maps.
 
-**Our choice and why.** Today we take the downloaded EFFIS file: we already have it, and it has outlines. We take it as a first look, stating its limit honestly: everything we learn is valid only from 2016. We will build the groups of places to compare in the study from our own fire history, not from these classes.
+**Our choice and why.** Today we take the downloaded EFFIS file: we already have it, and it has outlines. We take it as a first look, stating its limit honestly: everything we learn is valid only from 2016. We will build the groups of places to compare in the study from the checked fire history, not from these classes.
 
 **How to find the "last" fire.** We could lay all the past fires over the burn scar at once with the `Union` tool, get small pieces with all the overlaps and choose the latest date for each piece. Or we can go in a chain: from newer fires to older ones, cutting out on each round what burnt in that period. We choose the chain: in it every step is visible and can be checked, and we have only two periods. And it uses tools we already know, plus one new one.
 
@@ -272,7 +272,7 @@ In place of `<date>` and `<today's date>` we put our own dates. We save the proj
 - **The outlines are coarse.** The burn scars were mapped from MODIS images with a 250 m pixel; a class boundary may be off by hundreds of metres.
 - **Missed fires.** EFFIS maps fires from about 30 hectares upwards; a small burn inside the slope may not have made it into the database.
 
-So we will build the groups of places to compare from our own fire history – since 2000, with one method, from Landsat images – and EFFIS will serve as a check on it. The rules by which we will answer the study's questions were written down in the project specification before any calculation; today's map does not change them. What it gives is something else: confidence that the slope has places with different histories, and the chain logic we will need for the real fire history.
+So we will build the groups of places to compare from the checked fire history since 1985, and EFFIS will be one of the checks. The rules by which we will answer the study's questions were written down before any calculation; today's map does not change them. What it gives is something else: confidence that the slope has places with different histories, and the chain logic we will need for the real fire history.
 
 ## Three questions
 
@@ -291,7 +291,7 @@ So we will build the groups of places to compare from our own fire history – s
 3. Why can the EFFIS last-fire classes not be used as the groups to compare in the study?
 
    :::{dropdown} Answer
-   They are valid only from 2016, the outlines were drawn with a 250 m pixel, small fires may have been missed, and since 2018 the system itself has become sharper-sighted – fires from different years were mapped with different "eyes". The groups to compare must be built from a history assembled with one method over all the years. We will build such a history ourselves from Landsat images.
+   They are valid only from 2016, the outlines were drawn with a 250 m pixel, small fires may have been missed, and since 2018 the system itself has become sharper-sighted – fires from different years were mapped with different "eyes". The groups to compare must be built from a history assembled with one method over all the years. Such a history exists: a ready-made burnt-area map from Landsat images since 1985, which we will check ourselves.
    :::
 
 ## Why we can trust it

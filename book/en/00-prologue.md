@@ -68,7 +68,7 @@ We will also put together a chronicle of the slope: the same place on every imag
 
 ## How to learn what nobody has seen
 
-We can climb the slope and look. But we will see only today. We need something else: what grew here before each fire, what grew after, and how it changed year by year. We cannot walk into the past.
+We can climb the slope and look. But we will see only today. We need something else: what grew here before the fires, what grew after, and how it changed over the years. We cannot walk into the past.
 
 This is where **remote sensing** comes in: measuring the land from a distance. For a long time now, our slope has been regularly overflown by:
 
@@ -78,11 +78,11 @@ This is where **remote sensing** comes in: measuring the land from a distance. F
 
 All of this is an open archive. In effect, a time machine.
 
-From it we will build two calendars for each place. The **fire calendar**: when and how many times it burnt. The **vegetation calendar**: what grew on it in each year of imaging. Then we will compare burnt places with neighbouring unburnt ones on the same kind of slope. Only this way can we separate what the fire did from what time did.
+From it we will build two calendars for each place. The **fire calendar**: when and how many times it burnt. The **vegetation calendar**: what grows on it – shrub, grass or bare ground – and what grew before. Then we will compare burnt places with neighbouring unburnt ones on the same kind of slope. Only this way can we separate what the fire did from what time did.
 
 ## Yes, it looks complicated right now
 
-Indices, sensors, classification, sampling, margin of error. Right now these words probably mean little to you. They meant little to us too when we started.
+Indices, sensors, laser point clouds, sampling, margin of error. Right now these words probably mean little to you. They meant little to us too when we started.
 
 We do not learn everything at once. We carry out one real project and study each method when we need it: what it is, why it works, how to do it with our own hands and how to check the result. Each step stands on what has already been covered. By the end of the book the steps will add up to a complete study – and to the ability to repeat it on any other slope.
 
@@ -106,7 +106,7 @@ We do not learn everything at once. We carry out one real project and study each
 - The data are only open and official.
 - Every result is published, including "these data cannot tell".
 
-What exactly we wrote down is described on the pages that follow.
+What exactly we wrote down is described on the next page.
 
 ## From the author
 

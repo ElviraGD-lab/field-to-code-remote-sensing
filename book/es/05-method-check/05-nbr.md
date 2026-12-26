@@ -1,7 +1,5 @@
 ---
 title: "NBR"
-site:
-  hide_footer_links: true
 ---
 
 > **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. La clave de corrección está lista: los 225 puntos tienen sus etiquetas finales, apuntadas antes de cualquier índice. Hoy calculamos el primer índice de quema, NBR, en las dos fechas. Y antes comprobamos si en las imágenes hay algo que tengamos que enmascarar: nubes, sus sombras, agua.

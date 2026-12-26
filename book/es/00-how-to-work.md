@@ -8,9 +8,9 @@ Al llegar a la última lección tendrás tres cosas.
 
 **Comprensión.** Qué es de verdad una imagen de satélite: no una foto, sino una tabla de mediciones de luz reflejada. Qué mide cada banda, de dónde salen los números del fichero, qué les hace la atmósfera y por qué una misma ladera se ve distinta en dos imágenes. Por qué el satélite ve de forma distinta la zona quemada, la hierba, el matorral y el suelo desnudo, y dónde los confunde.
 
-**Práctica.** Encontrar la imagen que hace falta y explicar por qué se ha elegido esa. Calcular un índice, hacer un mapa, comprobarlo con datos independientes y dar la superficie junto con su margen de error. Leer una fotografía aérea y marcar en ella la cubierta. Enseñar a un programa a distinguir la cubierta en imágenes de satélite y comprobar hasta qué punto acierta. Comparar muchos años y separar el cambio real del ruido.
+**Práctica.** Encontrar la imagen que hace falta y explicar por qué se ha elegido esa. Calcular un índice, hacer un mapa, comprobarlo con datos independientes y dar la superficie junto con su margen de error. Comprobar en tu zona datos ya hechos por otros. Obtener la altura de la vegetación a partir de un vuelo láser y distinguir el pasto del suelo desnudo en una imagen. Comparar fechas distintas y separar el cambio real del ruido.
 
-**Una investigación terminada.** El mapa comprobado del incendio de 2026 junto a Bustantigo, la historia de incendios del área de estudio desde 2000, la historia de la vegetación en parcelas a partir de fotografías aéreas de veinte años, los mapas de vegetación a partir de imágenes de satélite y las respuestas a las preguntas del prólogo: si vuelve el matorral, si se queda el pasto, si se abre el suelo desnudo y en cuántos años. Todo eso se puede enseñar: ficheros, mapas, números y el camino por el que se han obtenido.
+**Una investigación terminada.** El mapa comprobado del incendio de 2026 junto a Bustantigo, la historia de incendios del área de estudio desde 1985, dónde hay matorral, pasto y suelo desnudo en cada lugar del área según mediciones de tres fechas, la crónica de la ladera y las respuestas a las preguntas del prólogo: si vuelve el matorral, si se queda el pasto, si se abre el suelo desnudo y en cuántos años. Todo eso se puede enseñar: ficheros, mapas, números y el camino por el que se han obtenido.
 
 Y una cosa más, que no se ve en el índice: la costumbre de trabajar de forma que el resultado se pueda defender. Primero la pregunta, después los datos; primero el criterio, después el cálculo; cada número, con su fuente.
 
@@ -32,10 +32,11 @@ La experiencia con mapas ayuda, pero no es obligatoria. La física, los término
 | Qué | Para qué | Precio |
 |---|---|---|
 | Un ordenador con Windows, macOS o Linux | todo el trabajo | — |
-| Unos 40 GB de espacio libre | una imagen Sentinel-2 ocupa aproximadamente 1 GB; para el mapa de la zona quemada hacen falta pocas, para los mapas de cubierta por años, varias por año; es una estimación, la afinaremos cuando elijamos las imágenes | — |
-| QGIS 4.4 o posterior | mapas, relieve, superficies, muestra de puntos, marcado de fotografías aéreas | gratis |
-| SNAP | procesado de imágenes de satélite: una misma malla, máscaras, índices, clasificación | gratis |
-| Un navegador y una cuenta de Copernicus Data Space | buscar, ver y descargar imágenes | gratis |
+| Unos 40 GB de espacio libre | una imagen Sentinel-2 ocupa aproximadamente 1 GB, y para el mapa de la zona quemada hacen falta pocas; también ocuparán sitio las hojas del vuelo láser y las imágenes PlanetScope; es una estimación, la afinaremos cuando las descarguemos | — |
+| QGIS 4.4 o posterior | mapas, relieve, superficies, muestra de puntos, marcado, nubes de puntos láser, índices | gratis |
+| SNAP | procesado de imágenes Sentinel-2: una misma malla, máscaras, índices | gratis |
+| Un navegador y una cuenta de Copernicus Data Space | buscar, ver y descargar imágenes Sentinel-2 | gratis |
+| Una cuenta de Planet del programa Education and Research | imágenes PlanetScope para el pasto y el suelo desnudo | gratis para estudiantes e investigadores universitarios, con solicitud desde un correo de la universidad |
 | Un programa de hojas de cálculo: Excel o LibreOffice Calc | tablas, gráficos, comprobar sumas | LibreOffice Calc, gratis |
 
 El libro está escrito en un MacBook con procesador Intel. Donde un paso es distinto en Windows o Linux, se dice en la propia lección, en una línea «Windows / Linux».
@@ -66,7 +67,7 @@ Cada lección es un trozo de la investigación, no el manual de un programa. Por
 
 Las respuestas a las preguntas y a los ejercicios están ocultas bajo un botón. Primero inténtalo tú.
 
-Merece la pena volver a la especificación técnica del proyecto: con cada lección se entiende mejor.
+Merece la pena volver a la ruta del estudio: con cada lección se entiende mejor.
 
 ## Cómo estudiar para que salga
 

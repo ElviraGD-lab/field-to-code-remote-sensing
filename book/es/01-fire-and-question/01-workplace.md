@@ -2,11 +2,11 @@
 title: "1.1 El puesto de trabajo"
 ---
 
-> **Ruta de la investigación.** Etapa 1 de 8: el lugar y la pregunta. De momento solo tenemos la pregunta y el plan. Hoy preparamos el lugar de trabajo: el proyecto, el sistema de coordenadas y el orden de los ficheros. Sobre él se apoya todo el trabajo: sin coordenadas en metros no se puede medir ni la zona quemada ni una parcela.
+> **Ruta de la investigación.** Etapa 1 de 8: el lugar y la pregunta. De momento solo tenemos la pregunta y el plan. Hoy preparamos el lugar de trabajo: el proyecto, el sistema de coordenadas y el orden de los ficheros. Sobre él se apoya todo el trabajo: sin coordenadas en metros no se puede medir ni la zona quemada ni la ladera.
 
 ## Dónde estamos
 
-Tenemos una pregunta (qué hacen los incendios recurrentes con la ladera de Bustantigo) y una especificación técnica: qué datos vamos a usar y por qué camino vamos a ir. Pero todavía no tenemos nada con qué trabajar: ni programa, ni carpetas, ni proyecto. Por ahí empezamos. La pregunta de la lección: ¿dónde y en qué coordenadas trabajar para que los metros sean metros y, después de un mes de trabajo, todo se pueda seguir encontrando y comprobando?
+Tenemos una pregunta (qué hacen los incendios recurrentes con la ladera de Bustantigo) y una ruta de la investigación: qué datos vamos a usar y por qué camino vamos a ir. Pero todavía no tenemos nada con qué trabajar: ni programa, ni carpetas, ni proyecto. Por ahí empezamos. La pregunta de la lección: ¿dónde y en qué coordenadas trabajar para que los metros sean metros y, después de un mes de trabajo, todo se pueda seguir encontrando y comprobando?
 
 ## Qué tendremos al final
 
@@ -291,13 +291,13 @@ Las carpetas y la regla de nombres, cógelas tal cual: no dependen del lugar.
    `lon = -5.85`; `(-5.85 + 180) / 6 = 29.03`; quitamos la parte decimal, `29`; más uno, huso `30`; `EPSG = 32600 + 30 = 32630`.
    :::
 
-2. (Sobre la especificación técnica.) ¿Por qué la historia de incendios desde 2000 la haremos con imágenes Landsat y no con Sentinel-2, aunque Sentinel-2 tiene más detalle?
+2. (Sobre la ruta de la investigación.) ¿Por qué el incendio de 2026 lo dibujamos con imágenes Sentinel-2 y la historia de incendios desde 1985 la tomamos de un mapa hecho con imágenes Landsat?
 
    :::{dropdown} Respuesta
-   Sentinel-2 toma imágenes solo desde 2015, y Landsat, sin interrupción desde 1972. Para una historia desde 2000 hace falta una serie de imágenes de todos esos años, y solo Landsat la tiene. Los instrumentos de los Landsat han cambiado en ese tiempo, así que usamos mosaicos donde están llevados a una misma escala y comprobamos la precisión de la historia por años.
+   Sentinel-2 tiene más detalle, pero solo toma imágenes desde 2015, y Landsat, sin interrupción desde 1972. Para el incendio de 2026 usamos las imágenes más detalladas, y una historia de cuarenta años solo la puede dar Landsat.
    :::
 
-3. (Sobre la especificación técnica.) Pronto descargaremos el archivo con la base de incendios de EFFIS y recortaremos de ella el perímetro de nuestro incendio. ¿Dónde va el archivo y dónde el perímetro recortado? ¿Por qué?
+3. (Sobre la ruta de la investigación.) Pronto descargaremos el archivo con la base de incendios de EFFIS y recortaremos de ella el perímetro de nuestro incendio. ¿Dónde va el archivo y dónde el perímetro recortado? ¿Por qué?
 
    :::{dropdown} Respuesta
    El archivo, en `data/`, en una carpeta con la fecha de descarga, sin cambios: es lo que hemos descargado. El perímetro, en `work/`: lo hemos hecho nosotros. Así el perímetro siempre se puede volver a obtener a partir del archivo.

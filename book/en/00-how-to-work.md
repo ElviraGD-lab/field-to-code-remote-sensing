@@ -8,9 +8,9 @@ By the last lesson you will have three things.
 
 **Understanding.** What a satellite image really is: not a picture but a table of measurements of reflected light. What each band measures, where the numbers in the file come from, what the atmosphere does to them and why the same slope looks different in two images. Why burnt ground, grass, shrubs and bare ground look different to the satellite – and where it confuses them.
 
-**Skill.** To find the right image and explain why this one was chosen. To calculate an index, build a map, check it against independent data and state the area together with its margin of error. To read an aerial photograph and label the land cover on it. To teach a program to tell land cover types apart in satellite images and to check how often it is right. To compare many years and separate real change from noise.
+**Skill.** To find the right image and explain why this one was chosen. To calculate an index, build a map, check it against independent data and state the area together with its margin of error. To check ready-made data from others on your own area. To get vegetation height from a laser survey and tell grass from bare ground in an image. To compare different dates and separate real change from noise.
 
-**A finished study.** A checked map of the 2026 fire near Bustantigo, the fire history of the study area since 2000, the history of vegetation on plots from twenty years of aerial photographs, vegetation maps from satellite images – and the answers to the questions of the prologue: do the shrubs come back, does the pasture stay, is bare ground exposed, and over how many years. All of it can be shown: files, maps, numbers and the path by which they were obtained.
+**A finished study.** A checked map of the 2026 fire near Bustantigo, the fire history of the study area since 1985, where shrub, grass and bare ground are in every place of the area from measurements on three dates, the slope chronicle – and the answers to the questions of the prologue: do the shrubs come back, does the pasture stay, is bare ground exposed, and over how many years. All of it can be shown: files, maps, numbers and the path by which they were obtained.
 
 And one more thing that does not show in the table of contents: the habit of working so that the result can be defended. The question first, then the data; the criterion first, then the calculation; every number with its source.
 
@@ -32,10 +32,11 @@ Experience with maps is useful but not required. We explain physics, terms and p
 | What | What for | Price |
 |---|---|---|
 | A computer with Windows, macOS or Linux | all the work | — |
-| About 40 GB of free space | one Sentinel-2 image takes roughly 1 GB; the burn scar map needs only a few, the land cover maps by year need several per year; this is an estimate, which we will refine when we choose the images | — |
-| QGIS 4.4 or newer | maps, terrain, areas, point sampling, labelling aerial photographs | free |
-| SNAP | processing satellite images: one grid, masks, indices, classification | free |
-| A browser and a Copernicus Data Space account | to search for, view and download images | free |
+| About 40 GB of free space | one Sentinel-2 image takes roughly 1 GB, and the burn scar map needs only a few; the laser survey sheets and the PlanetScope images will also take space; this is an estimate, which we will refine when we download them | — |
+| QGIS 4.4 or newer | maps, terrain, areas, point sampling, labelling, laser point clouds, indices | free |
+| SNAP | processing Sentinel-2 images: one grid, masks, indices | free |
+| A browser and a Copernicus Data Space account | to search for, view and download Sentinel-2 images | free |
+| A Planet account in the Education and Research programme | PlanetScope images for grass and bare ground | free for university students and researchers, on application from a university e-mail address |
 | A spreadsheet program: Excel or LibreOffice Calc | tables, charts, checking sums | LibreOffice Calc is free |
 
 The book was written on a MacBook with an Intel processor. Where a step looks different on Windows or Linux, the lesson says so directly, in a line marked "Windows / Linux".
@@ -66,7 +67,7 @@ Each lesson is a piece of the study, not a manual for a program. So it starts wi
 
 The answers to the questions and exercises are hidden under a button. Try on your own first.
 
-The project specification is worth coming back to: with every lesson, more of it will make sense.
+The research route is worth coming back to: with every lesson, more of it will make sense.
 
 ## How to learn so that it works
 

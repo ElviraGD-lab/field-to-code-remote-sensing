@@ -1,0 +1,57 @@
+quantity,detail,value
+esfire30_polygons_touching_area,1985,282
+esfire30_polygons_touching_area,1986,43
+esfire30_polygons_touching_area,1987,63
+esfire30_polygons_touching_area,1988,87
+esfire30_polygons_touching_area,1989,152
+esfire30_polygons_touching_area,1990,66
+esfire30_polygons_touching_area,1991,101
+esfire30_polygons_touching_area,1992,111
+esfire30_polygons_touching_area,1993,20
+esfire30_polygons_touching_area,1994,65
+esfire30_polygons_touching_area,1995,207
+esfire30_polygons_touching_area,1996,29
+esfire30_polygons_touching_area,1997,145
+esfire30_polygons_touching_area,1998,50
+esfire30_polygons_touching_area,1999,54
+esfire30_polygons_touching_area,2000,112
+esfire30_polygons_touching_area,2001,38
+esfire30_polygons_touching_area,2002,80
+esfire30_polygons_touching_area,2003,34
+esfire30_polygons_touching_area,2004,57
+esfire30_polygons_touching_area,2005,27
+esfire30_polygons_touching_area,2006,40
+esfire30_polygons_touching_area,2007,14
+esfire30_polygons_touching_area,2008,22
+esfire30_polygons_touching_area,2009,87
+esfire30_polygons_touching_area,2010,45
+esfire30_polygons_touching_area,2011,79
+esfire30_polygons_touching_area,2012,111
+esfire30_polygons_touching_area,2013,23
+esfire30_polygons_touching_area,2014,29
+esfire30_polygons_touching_area,2015,26
+esfire30_polygons_touching_area,2016,27
+esfire30_polygons_touching_area,2017,80
+esfire30_polygons_touching_area,2018,12
+esfire30_polygons_touching_area,2019,52
+esfire30_polygons_touching_area,2020,56
+esfire30_polygons_touching_area,2021,23
+esfire30_polygons_touching_area,2022,35
+esfire30_polygons_touching_area,2023,60
+esfire30_polygons_touching_area,2024,21
+esfire30_polygons_touching_area,2025,4
+esfire30_polygons_touching_area,1985-2025,2669
+effis_outlines_2016_2025_in_area,,210
+effis_area_ha_2016_2025_in_area,,18362.0
+effis_area_ha_covered_same_year,,13503.3
+share_covered_same_year,,0.735
+effis_outlines_without_same_year_esfire30,,59
+effis_area_ha_without_same_year_esfire30,,402.2
+effis_outlines_without_same_year_esfire30_at_least_5_ha,,24
+largest_missed_effis_outline,16377 2019-02-25,73.0
+largest_missed_effis_outline,48938 2021-04-22,33.4
+largest_missed_effis_outline,49102 2021-04-15,25.5
+largest_missed_effis_outline,196770 2022-04-07,24.6
+viirs_points_in_area,,2922
+viirs_points_farther_than_375_m,,29
+viirs_vegetation_points_farther_than_375_m_up_to_2025,,25

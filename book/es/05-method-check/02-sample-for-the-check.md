@@ -27,7 +27,7 @@ La pregunta de hoy: **¿cuántos puntos hacen falta y cómo repartirlos para que
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** Con estos puntos decidiremos si nos fiamos del método. Su principio, lo quemado por el cambio entre fechas, servirá después para el calendario del fuego de 26 años. Si los puntos están elegidos de forma deshonesta, la respuesta será deshonesta, por muy cuidadosos que seamos al calcular.
+**Para qué lo necesita el proyecto.** Con estos puntos decidiremos si nos fiamos del método. Y saber comprobar un mapa con honestidad nos hará falta también para el calendario del fuego. Si los puntos están elegidos de forma deshonesta, la respuesta será deshonesta, por muy cuidadosos que seamos al calcular.
 
 **Qué se sabe ya.** La comprobación de mapas tiene tres reglas sencillas [1].
 

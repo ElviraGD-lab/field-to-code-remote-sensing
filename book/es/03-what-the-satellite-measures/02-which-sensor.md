@@ -2,7 +2,7 @@
 title: "3.2 Qué sensor para qué pregunta"
 ---
 
-> **Ruta de la investigación.** Etapa 3 de 8: qué mide el satélite. Sabemos que el satélite mide la luz reflejada. Hoy comparamos sensores y decidimos cuál hace falta para cada pregunta. De aquí salen nuestras dos fuentes: fotografías aéreas para la vegetación y satélites para los incendios.
+> **Ruta de la investigación.** Etapa 3 de 8: qué mide el satélite. Sabemos que el satélite mide la luz reflejada. Hoy comparamos sensores y decidimos cuál hace falta para cada pregunta. De aquí salen nuestros dos ojos: las fotografías aéreas, qué hay sobre el terreno; los satélites, la luz y los cambios.
 
 ## Dónde estamos
 
@@ -50,7 +50,7 @@ Los años del PNOA sobre la ladera los hemos comprobado nosotros en el servicio 
 2. **Solo satélite.** Hay `NIR` y `SWIR`, y una imagen cada pocos días. Pero un cuadrado de 10 o 30 m es una mezcla de todo lo que hay dentro, y a ojo no se puede encontrar en él un arbusto.
 3. **Los dos juntos.** La fotografía aérea dice *qué* hay en el cuadrado; el satélite, *con qué frecuencia* y *en qué partes del espectro* cambia.
 
-**Nuestra elección y por qué.** La tercera. Así está planteado el plan de investigación: en las fotografías aéreas reconoceremos la cubierta en puntos elegidos de la ladera, y con los satélites la seguiremos año tras año. Hoy lo comprobamos a ojo: pondremos sobre la ortofoto la malla de píxeles de Sentinel-2 y de Landsat y veremos qué cae dentro de un píxel.
+**Nuestra elección y por qué.** La tercera. Así está planteado el plan de investigación: la fotografía aérea muestra qué hay sobre el terreno, y el satélite, cómo cambia y qué se ve en la luz invisible para el ojo. Hoy lo comprobamos a ojo: pondremos sobre la ortofoto la malla de píxeles de Sentinel-2 y de Landsat y veremos qué cae dentro de un píxel.
 
 **Dónde miramos.** Una ventana de 300 × 300 m: X de 688 600 a 688 900, Y de 4 801 800 a 4 802 100 (EPSG:32629). Está entera dentro de la zona quemada de 2026, casi toda en el parche que había ardido por última vez en 2017. En la ortofoto de 2023 se ven ahí matorral, hierba, manchas claras de roca y de suelo desnudo, sendas: todo lo que necesitamos distinguir.
 
@@ -260,7 +260,7 @@ Cada sensor es fuerte en lo suyo.
 
 Para toda la zona quemada queda así: 700,23 ha en el plano UTM son 7 002 300 m². En píxeles de Sentinel-2 de 100 m², son unos 70 000 píxeles; en píxeles de Landsat de 900 m², unos 7800; en píxeles del PNOA de 0,0625 m², unos 112 millones.
 
-De aquí salen los «dos ojos» del plan de investigación: con las fotografías aéreas diremos qué cubierta hay en puntos de la ladera, y con los satélites la seguiremos entre una fotografía aérea y la siguiente.
+De aquí salen los «dos ojos» del plan de investigación, cada uno para lo suyo: las fotografías aéreas, para ver qué hay sobre el terreno; los satélites, para la luz y los cambios. La altura del matorral la dará un tercer instrumento, el láser desde avión, del que hablaremos más adelante.
 
 **Límites del resultado.** Nuestra malla es un modelo de los píxeles, no los píxeles reales de la imagen: el tamaño es el mismo, pero la posición de las esquinas puede ser otra. De cómo mezcla el píxel las superficies, de momento solo hablamos con palabras; los números de la mezcla los calcularemos cuando abramos la imagen.
 
@@ -281,7 +281,7 @@ De aquí salen los «dos ojos» del plan de investigación: con las fotografías
 3. ¿Qué importa más para la pregunta «en cuántos años vuelve el matorral»: la resolución espacial o la temporal?
 
    :::{dropdown} Respuesta
-   Hacen falta las dos, pero para cosas distintas. La temporal, para ver la evolución año tras año. La espacial, para que el píxel sea más pequeño que las manchas de matorral y de hierba de la ladera. Por eso el plan usa el satélite para seguir la evolución en el tiempo y las fotografías aéreas para saber qué hay dentro del píxel.
+   Hacen falta las dos, pero para cosas distintas. La temporal, para ver la evolución año tras año. La espacial, para que el píxel sea más pequeño que las manchas de matorral y de hierba de la ladera. Por eso el plan usa un satélite de píxel pequeño e imágenes de años distintos.
    :::
 
 ## Por qué podemos fiarnos

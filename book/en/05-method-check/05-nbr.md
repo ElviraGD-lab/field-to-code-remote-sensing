@@ -1,7 +1,5 @@
 ---
 title: "NBR"
-site:
-  hide_footer_links: true
 ---
 
 > **Research route.** Stage 5 of 8 – method check. The answer key for the check is ready: the 225 points have final labels, recorded before any index. Today we calculate the first burn index – NBR – on two dates. But first we check whether the images hold anything that should be hidden under a mask: clouds, their shadows, water.

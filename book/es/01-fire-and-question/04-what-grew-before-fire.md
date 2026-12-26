@@ -28,9 +28,9 @@ De aquí salen enseguida dos cosas. **La fecha del mapa es la fecha de las imág
 **Qué opciones hay.**
 
 1. **El mapa forestal MFE25.** Sus campos describen justo lo que preguntamos: las proporciones de matorral, de hierba y de vegetación en general, y la altura del matorral. Pero tiene una sola fecha.
-2. **El SIOSE**, la base oficial de ocupación del suelo de España. Está hecha a la misma escala, 1:25 000, para los años 2005, 2009, 2011 y 2014, con una unidad mínima de 0,5–2 ha, y después la sustituyó una base nueva de alta resolución, el SIOSE AR [8]. Varias fechas: una tentación. Pero comparar ediciones hechas de formas distintas es medir a la vez el cambio de método y el cambio del terreno. Por la misma razón, la historia de incendios la construimos nosotros, con un solo método, y no la pegamos a partir de bases ajenas.
+2. **El SIOSE**, la base oficial de ocupación del suelo de España. Está hecha a la misma escala, 1:25 000, para los años 2005, 2009, 2011 y 2014, con una unidad mínima de 0,5–2 ha, y después la sustituyó una base nueva de alta resolución, el SIOSE AR [8]. Varias fechas: una tentación. Pero comparar ediciones hechas de formas distintas es medir a la vez el cambio de método y el cambio del terreno. Por la misma razón, tomamos una sola historia de incendios, hecha con un mismo método para todos los años, y no la pegamos a partir de bases distintas.
 3. **CORINE Land Cover**, el mapa europeo de cobertura del suelo. Su unidad mínima es de 25 ha [7]: para una sola ladera es demasiado grosero.
-4. **Nuestras propias observaciones** en fotografías aéreas e imágenes de satélite. Es el camino principal de nuestra investigación, pero para él hacen falta métodos que todavía no conocemos.
+4. **Nuestras propias mediciones**: la altura de la vegetación con escaneo láser e imágenes de satélite. Es el camino principal de nuestra investigación, pero para él hacen falta métodos que todavía no conocemos.
 
 **Nuestra elección y por qué.** De momento cogemos el MFE25. Es un mapa oficial precisamente de vegetación, con las magnitudes que necesitamos y con palabras claras para ellas: así sabremos cómo llama y cómo mide el Estado el matorral, el pastizal y el suelo sin vegetación. Lo cogemos como punto de partida, sabiendo de antemano que su única fecha y el tamaño de la tesela limitarán lo que puede decirnos. El SIOSE no lo hemos comprobado en nuestra ladera; si hace falta, se puede hacer más adelante.
 
@@ -276,9 +276,9 @@ Guardamos el proyecto: menú `Project` → `Save` (macOS, `Cmd+S`; Windows y Lin
 - **El tiempo.** El mapa muestra la ladera según las imágenes de 2006. Después, la ladera ardió, y no una vez: el incendio de 2017, que tapaba casi la mitad de nuestra zona quemada, ya lo vimos en la base de EFFIS. El mapa es el «antes de la serie de incendios», pero no el «justo antes del incendio de 2026».
 - **El detalle.** Toda la zona quemada está dentro de una sola tesela, 25 veces mayor que ella. Los números 65, 20 y 15 son la estimación del intérprete para toda esa tesela enorme, no una medición de nuestra ladera. Dónde era más denso el matorral de la ladera y dónde más claro, el mapa no lo sabe. Y tampoco puede mostrar cómo cambió la ladera después de cada incendio.
 
-**Qué se deduce.** El mapa oficial nos da las palabras (cómo llamar al matorral, al pastizal, al suelo sin vegetación) y un punto de partida aproximado. Con él no se puede responder a nuestras preguntas. Por eso, a partir de ahora miraremos nosotros mismos: en las fotografías aéreas del PNOA en puntos elegidos de la ladera y en las imágenes de satélite por años. Esa es precisamente la razón por la que nuestra investigación hace falta: nadie tiene datos que respondan a estas preguntas para la ladera.
+**Qué se deduce.** El mapa oficial nos da las palabras (cómo llamar al matorral, al pastizal, al suelo sin vegetación) y un punto de partida aproximado. Con él no se puede responder a nuestras preguntas. Por eso, a partir de ahora mediremos nosotros mismos: la altura de la vegetación, con el escaneo láser desde avión; la hierba y el suelo desnudo, con imágenes de satélite. Esa es precisamente la razón por la que nuestra investigación hace falta: nadie tiene datos que respondan a estas preguntas para la ladera.
 
-Y la capa `MFE_12` todavía nos servirá: según la especificación técnica, mostrará dónde están, en Allande y Tineo, las tierras de montaña abiertas (matorral, pastizales, roquedo) entre las que buscaremos los sitios para comparar.
+Y la capa `MFE_12` todavía nos servirá: según la ruta de la investigación, mostrará dónde están, en Allande y Tineo, las tierras de montaña abiertas (matorral, pastizales, roquedo) entre las que buscaremos los sitios para comparar.
 
 ## Tres preguntas
 
@@ -305,7 +305,7 @@ Y la capa `MFE_12` todavía nos servirá: según la especificación técnica, mo
 - **Los datos.** El mapa es oficial, de la fuente original; la copia con fecha está en nuestra carpeta `data/` sin cambios. Qué significan los campos y qué momento muestra el mapa lo hemos sacado de su ficha y del catálogo de metadatos, no lo hemos adivinado.
 - **La suma.** Los trozos suman exactamente la superficie de la zona quemada entera.
 - **La geometría.** Las teselas no válidas están reparadas, y hay las mismas que había; ninguna de las 15 no válidas toca la zona quemada.
-- **Qué no está comprobado.** No sabemos hasta qué punto acertó el intérprete al estimar las fracciones de cabida cubierta de nuestra ladera: el mapa no da la precisión de cada tesela. Y es una estimación con imágenes de 2006, no una observación de la ladera hoy. Estos números los comprobaremos con nuestros propios ojos, en las fotografías aéreas.
+- **Qué no está comprobado.** No sabemos hasta qué punto acertó el intérprete al estimar las fracciones de cabida cubierta de nuestra ladera: el mapa no da la precisión de cada tesela. Y es una estimación con imágenes de 2006, no una observación de la ladera hoy. Estos números los comprobaremos con nuestras propias mediciones: el escaneo láser y las imágenes.
 
 ## Dato curioso
 

@@ -28,9 +28,9 @@ Two things follow straight away. **The date of the map is the date of the images
 **The options.**
 
 1. **The MFE25 forest map.** Its fields describe exactly what we are asking about: the shares of shrubs, grass and vegetation in general, and the height of the shrubs. But it has only one date.
-2. **SIOSE**, Spain's official land occupation database. It was made at the same scale of 1:25,000 for 2005, 2009, 2011 and 2014, with a smallest unit of 0.5–2 ha, and was then replaced by a new high-resolution database, SIOSE AR [8]. Several dates are tempting. But comparing editions made in different ways means measuring the change in method and the change in the land at the same time. For the same reason we build the fire history ourselves, with one method, rather than piecing it together from other people's databases.
+2. **SIOSE**, Spain's official land occupation database. It was made at the same scale of 1:25,000 for 2005, 2009, 2011 and 2014, with a smallest unit of 0.5–2 ha, and was then replaced by a new high-resolution database, SIOSE AR [8]. Several dates are tempting. But comparing editions made in different ways means measuring the change in method and the change in the land at the same time. For the same reason we take a single fire history made with one method for all the years, rather than piecing it together from different databases.
 3. **CORINE Land Cover**, the European land cover map. Its smallest unit is 25 ha [7] – too coarse for one slope.
-4. **Our own observations** in aerial photographs and satellite images. This is the main route of our study, but it needs methods we do not know yet.
+4. **Our own measurements**: vegetation height from laser scanning, and satellite images. This is the main route of our study, but it needs methods we do not know yet.
 
 **Our choice and why.** For now we take MFE25. It is an official map of vegetation specifically, with exactly the quantities we need and with clear words for them: this way we will learn how the state names and measures shrubland, pasture and ground without vegetation. We take it as a starting point, knowing in advance that its single date and the size of its teselas will limit what it can tell us. We have not checked SIOSE on our slope; if needed, that can be done later.
 
@@ -276,9 +276,9 @@ We save the project: menu `Project` → `Save` (macOS – `Cmd+S`, Windows and L
 - **Time.** The map shows the slope from images of 2006. After that the slope burnt, and more than once: we have already seen the 2017 fire in the EFFIS database, covering almost half of our burn scar. The map is "before the series of fires", but not "just before the 2026 fire".
 - **Detail.** The whole burn scar lies inside one tesela that is 25 times larger than the burn scar. The numbers 65, 20 and 15 are the interpreter's estimate for the whole of this huge tesela, not a measurement of our slope. Where on the slope the shrubs were denser and where sparser, the map does not know. Nor can it show how the slope changed after each fire.
 
-**What follows from this.** The official map gives us the words – what to call shrubland, pasture, ground without vegetation – and a rough starting point. Our questions cannot be answered from it. So from here on we will look for ourselves: at PNOA aerial photographs at chosen points on the slope, and at satellite images year by year. This is the very reason our study is needed: nobody has data that answer these questions for the slope.
+**What follows from this.** The official map gives us the words – what to call shrubland, pasture, ground without vegetation – and a rough starting point. Our questions cannot be answered from it. So from here on we will measure for ourselves: vegetation height from airborne laser scanning, and grass and bare ground from satellite images. This is the very reason our study is needed: nobody has data that answer these questions for the slope.
 
-And the layer `MFE_12` will be useful again: according to the project specification it will show where on the land of Allande and Tineo the open mountain land lies – shrubland, pasture, rock – among which we will look for places to compare.
+And the layer `MFE_12` will be useful again: according to the research route it will show where on the land of Allande and Tineo the open mountain land lies – shrubland, pasture, rock – among which we will look for places to compare.
 
 ## Three questions
 
@@ -305,7 +305,7 @@ And the layer `MFE_12` will be useful again: according to the project specificat
 - **Data.** The map is official, from the original source; our dated copy is in `data/`, unchanged. What the fields mean and what time the map shows, we took from its description and from the metadata catalogue, not from guesswork.
 - **The sum.** The pieces add up to exactly the area of the whole burn scar.
 - **Geometry.** The invalid teselas have been repaired, and there are as many as before; none of the 15 invalid ones touches the burn scar.
-- **What has not been checked.** We do not know how accurately the interpreter estimated the cover fractions on our slope: the map does not give an accuracy for individual teselas. And this is an estimate from 2006 images, not an observation of the slope today. We will check such numbers with our own eyes, in the aerial photographs.
+- **What has not been checked.** We do not know how accurately the interpreter estimated the cover fractions on our slope: the map does not give an accuracy for individual teselas. And this is an estimate from 2006 images, not an observation of the slope today. We will check such numbers with our own measurements: laser scanning and images.
 
 ## Worth knowing
 

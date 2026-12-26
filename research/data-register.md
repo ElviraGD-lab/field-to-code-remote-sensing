@@ -2,7 +2,7 @@
 
 Every input file of the project. Large files are not stored in this repository; with the name and the checksum anyone can download the same file and confirm that it is identical. Data still to be obtained are listed at the end with their source and use.
 
-Last update: 24 December 2026.
+Last update: 26 December 2026.
 
 ## Sentinel-2 products
 
@@ -136,6 +136,8 @@ Source: Ochoa, C. et al., ESFire30, version 3 of 26 May 2026, Zenodo, CC BY 4.0,
 |---|---|---|
 | `ESFire30_1985_2025.zip` | 22735012 | `95096c93b3d65d00f9cb26351bd2a3ed0b68d15508236c0187ce0e32460bddfb` |
 | `ESFire30_2001_2025.zip` | 10465068 | `f3077ffe4bb1dfa29e5cddaac61c4457056b7b375545b91f2cfe86f677656ba4` |
+
+Copy used in the book: `bustantigo/data/esfire30_2026-12-24/ESFire30_1985_2025.zip` (same SHA-256). The files differ by year: 1985–2023 in EPSG:25830 with the field `area_ha`, 2024 in EPSG:4326 with `area_ha1`, 2025 in EPSG:4326 with `value1`; these area fields are not used, areas are computed in EPSG:32629.
 
 ## Forest map of 1862 (context only)
 

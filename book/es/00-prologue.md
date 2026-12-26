@@ -68,7 +68,7 @@ Y además montaremos la crónica de la ladera: el mismo lugar en todas las imág
 
 ## Cómo saber lo que nadie vio
 
-Podemos subir a la ladera y mirar. Pero solo veremos el día de hoy. Necesitamos otra cosa: qué crecía aquí antes de cada incendio, qué salió después y cómo fue cambiando año a año. Al pasado no se puede ir.
+Podemos subir a la ladera y mirar. Pero solo veremos el día de hoy. Necesitamos otra cosa: qué crecía aquí antes de los incendios, qué salió después y cómo fue cambiando con los años. Al pasado no se puede ir.
 
 Aquí es donde hace falta la **teledetección** (en inglés, remote sensing): medir la Tierra a distancia. Sobre nuestra ladera vuelan, desde hace tiempo y con regularidad:
 
@@ -78,11 +78,11 @@ Aquí es donde hace falta la **teledetección** (en inglés, remote sensing): me
 
 Todo esto es un archivo abierto. En el fondo, una máquina del tiempo.
 
-Con él montaremos dos calendarios para cada sitio. El **calendario del fuego**: cuándo y cuántas veces ardió. El **calendario de la vegetación**: qué crecía en él cada año del que hay imágenes. Después compararemos los sitios quemados con los vecinos no quemados en una ladera igual. Solo así se puede separar lo que hizo el fuego de lo que hizo el tiempo.
+Con él montaremos dos calendarios para cada sitio. El **calendario del fuego**: cuándo y cuántas veces ardió. El **calendario de la vegetación**: qué crece en él —matorral, pasto o suelo desnudo— y qué crecía antes. Después compararemos los sitios quemados con los vecinos no quemados en una ladera igual. Solo así se puede separar lo que hizo el fuego de lo que hizo el tiempo.
 
 ## Sí, ahora parece difícil
 
-Índices, sensores, clasificación, muestra, margen de error. Ahora mismo, seguramente, estas palabras no dicen nada. A nosotros tampoco nos decían mucho cuando empezamos.
+Índices, sensores, nubes de puntos láser, muestra, margen de error. Ahora mismo, seguramente, estas palabras no dicen nada. A nosotros tampoco nos decían mucho cuando empezamos.
 
 No aprendemos todo de golpe. Hacemos un proyecto real y estudiamos cada método cuando hace falta: qué es, por qué funciona, cómo hacerlo con nuestras propias manos y cómo comprobar el resultado. Cada paso se apoya en lo ya recorrido. Al final del libro, esos pasos formarán una investigación completa, y sabremos repetirla en cualquier otra ladera.
 
@@ -106,7 +106,7 @@ No aprendemos todo de golpe. Hacemos un proyecto real y estudiamos cada método 
 - Los datos son solo abiertos y oficiales.
 - Cualquier resultado se publica, también un «con estos datos no se puede distinguir».
 
-Qué anotamos exactamente se cuenta en las páginas siguientes.
+Qué anotamos exactamente se cuenta en la página siguiente.
 
 ## De la autora
 

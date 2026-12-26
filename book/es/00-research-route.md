@@ -2,35 +2,66 @@
 title: "Ruta de la investigación"
 ---
 
-La investigación tiene una pregunta y ocho etapas. Cada lección del libro es un paso en una de ellas. Esta página muestra el camino entero de una vez, para que en cualquier lección se entienda dónde estamos y para qué damos el paso de hoy.
+La investigación tiene una pregunta y ocho etapas. Cada lección del libro es un paso en una de ellas. Esta página muestra el camino entero de una vez: qué hacemos en cada etapa, con qué datos y con qué reglas juzgaremos el resultado. Así, en cualquier lección se entenderá dónde estamos y para qué damos el paso de hoy.
 
 ![Ruta de la investigación: la pregunta y el plan, y después ocho etapas, del lugar a las respuestas](../images/ch00-route.svg)
 
 *Figura 1. Ruta de la investigación. Esquema de la autora.*
 
-## La pregunta a la que lleva todo
-
-> **¿Qué hacen los incendios repetidos con una ladera de montaña en Asturias: vuelve el matorral, queda el pasto o aparece el suelo desnudo, y en cuántos años?**
-
-Para responder hacen falta dos calendarios del mismo sitio. El **calendario del fuego** dice cuándo y cuántas veces ardió cada punto de la ladera. El **calendario de la vegetación** dice qué crecía en ese punto antes de cada incendio y después de él. Ponemos un calendario sobre el otro, comparamos con los sitios vecinos que no ardieron y obtenemos la respuesta.
-
-Todo lo demás del libro sirve para construir esos dos calendarios y para que podamos fiarnos de ellos.
-
 ## Ocho etapas
 
-| Etapa | Qué construimos | Qué obtenemos | Para qué le sirve a la pregunta |
+| Etapa | Qué hacemos | Con qué datos | Qué obtenemos |
 |---|---|---|---|
-| 1. El lugar y la pregunta | el proyecto de trabajo, el contorno del incendio de 2026, los límites, los incendios anteriores de una base ya hecha | el área en la que trabajamos | sabemos dónde buscar y qué se conoce ya |
-| 2. El relieve | el modelo del relieve, la pendiente, la orientación | qué terreno hay bajo la zona quemada | solo se pueden comparar laderas iguales |
-| 3. Qué mide el satélite | la luz, las bandas, los sensores, la atmósfera | entender qué hay detrás del número de un píxel | sin ello no se puede ni elegir una imagen ni leer un índice |
-| 4. Imágenes comparables | una pareja de imágenes «antes y después» en una sola malla | dos imágenes que se pueden restar | toda la investigación es una comparación |
-| 5. Comprobación del método | el mapa de la zona quemada de 2026 y su exactitud | un método del que podemos fiarnos y la superficie quemada con su «entre tanto y tanto» | sobre el mismo principio construimos la historia, que tiene su propia comprobación |
-| 6. Calendario del fuego | los incendios del área desde 2000 | cuántas veces y cuándo ardió cada sitio | la primera mitad de la respuesta |
-| 7. Calendario de la vegetación | parcelas sobre fotografías aéreas desde 1956 | qué crecía en cada sitio, año a año | la segunda mitad de la respuesta |
-| 8. Las respuestas | la comparación de los calendarios con los sitios no quemados | las respuestas a la pregunta y una nota para Asturias | aquello para lo que se hizo todo |
+| 1. El lugar y la pregunta | encontramos el incendio de 2026 en fuentes abiertas y le superponemos los límites y el mapa forestal | la base de incendios EFFIS, los límites de los municipios, el Mapa Forestal de España | el área en la que trabajamos y lo que ya se sabe de ella |
+| 2. El relieve | aprendemos a entender un raster y calculamos la pendiente y la orientación de la ladera | un modelo del relieve con paso de 2 m | clases de ladera: solo se pueden comparar laderas parecidas |
+| 3. Qué mide el satélite | entendemos la luz, las bandas, los sensores y la atmósfera | imágenes Sentinel-2 y Landsat, puntos de fuego activo VIIRS | entender qué hay detrás del número de un píxel |
+| 4. Imágenes comparables | elegimos las imágenes de antes y de después del incendio y las ponemos en una sola malla | Sentinel-2, 3 y 10 de abril de 2026 | dos imágenes que se pueden restar |
+| 5. Comprobación del método | calculamos un índice de quema, trazamos el límite de «quemado» y comprobamos el mapa en 225 lugares etiquetados de antemano | las mismas dos imágenes | el mapa del incendio de 2026 y cuánto nos equivocamos |
+| 6. Calendario del fuego | tomamos un mapa ya hecho de las zonas quemadas de España y lo comprobamos en nuestra área | ESFire30, las zonas quemadas de cada año de 1985 a 2025 [1]; EFFIS, VIIRS, imágenes | cuántas veces y cuándo ardió cada sitio; el límite del área |
+| 7. Calendario de la vegetación | medimos la altura de la vegetación, distinguimos en lo bajo el pasto del suelo desnudo y montamos la crónica de la ladera | escaneo láser desde avión de 2012, 2020–21 y 2024–26 [2]; imágenes PlanetScope [3]; fotografías aéreas de 1956–2023 | dónde hay matorral, pasto y suelo desnudo; una película de cómo cambió la ladera |
+| 8. Las respuestas | comparamos los parches quemados con los no quemados | los dos calendarios | las respuestas a las tres preguntas y una nota para Asturias |
+
+## Cómo distinguir el matorral del pasto
+
+El matorral lo reconocemos por su altura. El láser desde el avión mide la altura del terreno y de todo lo que crece en él, en cada punto de la ladera. Todo lo que mide de medio metro a cinco metros es matorral; lo que pasa de ahí, árboles.
+
+Por debajo de medio metro, el láser no distingue la hierba del suelo desnudo. Ahí ayuda la luz: en primavera la hierba está verde, y el suelo desnudo y la roca, no. Se ve en las imágenes de satélite PlanetScope, con un detalle de unos 3 m. Dónde está el límite entre el pasto y el suelo desnudo lo ajustamos con sitios en los que la fotografía aérea de 2023 muestra con seguridad un prado, roca o matorral denso.
+
+Los tres vuelos láser son distintos: en cada uno hay más puntos que en el anterior. Por eso, antes de buscar cambios en las zonas quemadas, comparamos los vuelos en terreno donde las fotografías aéreas no muestran ningún cambio. La diferencia que sale allí es el límite por debajo del cual no se puede distinguir un cambio.
+
+## Cómo comparamos
+
+Un sitio quemado lo comparamos solo con uno no quemado en una ladera igual: con la misma pendiente y la misma orientación. La gente no quema en cualquier parte, sino donde le resulta cómodo, y los sitios que han ardido muchas veces son distintos de los demás aunque no hubiera fuego. Donde un sitio está medido con láser antes y después del incendio, miramos cómo cambió al lado de cómo cambió, en esos mismos años, el terreno no quemado.
+
+No contamos puntos, sino parches de incendio. Mil puntos dentro de un solo incendio son un solo incendio mirado con detalle.
+
+El área la elegimos con una regla. Dentro de Allande y Tineo, y solo en terrenos de monte abierto a la altura de nuestra ladera, de 400 a 1200 m. Empezamos con un cuadrado de 10 × 10 km alrededor del incendio de 2026 y lo ampliamos hasta que en cada grupo —los que ardieron una, dos, tres veces o más— haya al menos ocho parches de incendio distintos. Con menos no se puede decir si la diferencia es casual.
+
+## Reglas de respuesta
+
+Están escritas de antemano:
+
+- **El mapa del incendio de 2026 sirve** si ha encontrado al menos el 85 % de la zona quemada de verdad y si al menos el 85 % de lo que ha llamado zona quemada ardió de verdad.
+- **El matorral ha vuelto** cuando su proporción en los parches quemados llega a la de los parches no quemados de la misma ladera, con una tolerancia de 10 puntos porcentuales. El tiempo que tarda es la respuesta a la primera pregunta.
+- **El pasto se ha quedado para mucho tiempo** si a los seis años del incendio, y después, en los parches quemados hay más hierba que en los no quemados, y la diferencia no es casual.
+- **Hay más suelo desnudo** si su proporción crece con el número de incendios, con el mismo tiempo desde el último.
+
+Lo que esperamos también está escrito: que el matorral vuelva en un plazo de cuatro a quince años y que el fuego no deje pasto para mucho tiempo, como pasó en las montañas vecinas [4, 5]. Sobre el suelo desnudo los trabajos no están de acuerdo, así que ahí no esperamos nada.
+
+## Qué no sabremos
+
+El mapa ya hecho de las zonas quemadas omite parte de los incendios y no ve los de menos de 5 hectáreas. Por eso, el número de incendios de un sitio es un «no menos que», y los incendios de antes de 1985 seguirán siendo desconocidos. El pasto y el suelo desnudo solo los distinguiremos desde 2017: antes no había imágenes PlanetScope. Y el efecto del clima no se puede separar con una sola área.
 
 ## Cómo leer la ruta en una lección
 
 Al principio de cada lección hay un bloque corto, «Ruta de la investigación». Dice tres cosas: en qué etapa estamos, qué está ya construido y qué construimos hoy. Si a mitad de la lección se pierde el hilo, vuelve a ese bloque y a esta página.
 
-Las etapas van en orden estricto. Cada una se apoya en las anteriores: no se pueden buscar incendios de 26 años sin haber comprobado el método con uno, y no se puede comprobar el método sin haber hecho comparables las imágenes.
+Las etapas van en orden estricto. Cada una se apoya en las anteriores: no se puede uno fiar de un mapa ajeno de incendios hasta haber aprendido a comprobar el propio, y no se puede comprobar el propio sin haber hecho comparables las imágenes.
+
+## Fuentes
+
+1. Ochoa C., Khairoun A., Rodado Coello J. A., Chuvieco E. 2026. ESFire30: unravelling four decades of wildfire burned area data in peninsular Spain. *International Journal of Wildland Fire* 35(9): WF26035. https://doi.org/10.1071/WF26035
+2. Instituto Geográfico Nacional. PNOA-LiDAR. <https://pnoa.ign.es/>
+3. Planet. PlanetScope: product documentation. <https://docs.planet.com/data/imagery/planetscope/>
+4. Fernández C., Vega J. A. 2016. Effect of fuel treatments and backfiring on the recovery of an obligate seeder-dominated heathland. *Forest Systems* 25(3): eSC12. https://doi.org/10.5424/fs/2016253-09119
+5. Mora J. L., Badía-Villas D., Gómez D. 2022. Fire does not transform shrublands of *Echinospartum horridum* (Vahl) Rothm. into grasslands in the Pyrenees: development of community structure and nutritive value after single prescribed burns. *Journal of Environmental Management* 315: 115125. https://doi.org/10.1016/j.jenvman.2022.115125

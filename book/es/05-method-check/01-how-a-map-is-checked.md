@@ -2,13 +2,13 @@
 title: "5.1 Cómo se comprueba un mapa"
 ---
 
-> **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. Las imágenes «antes» y «después» están en una sola malla, y sabemos con qué bandas buscar la zona quemada. Hoy apuntamos la regla con la que decidiremos si nos podemos fiar de nuestro mapa de la zona quemada. Sobre el mismo principio, lo quemado por el cambio entre fechas, construiremos después el calendario del fuego de la ladera desde 2000.
+> **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. Las imágenes «antes» y «después» están en una sola malla, y sabemos con qué bandas buscar la zona quemada. Hoy apuntamos la regla con la que decidiremos si nos podemos fiar de nuestro mapa de la zona quemada. Saber comprobar un mapa de zonas quemadas nos hará falta también después: el calendario del fuego lo montaremos a partir de un mapa de zonas quemadas ya hecho, y también hay que comprobarlo.
 
 ## Dónde estamos
 
 Elegimos un par de imágenes Sentinel-2, del 3 y del 10 de abril, las llevamos a una sola malla de 20 m y miramos qué le hizo el fuego a la reflectancia. En el punto de la zona quemada, el `NIR` bajó cinco veces, `B12` casi no cambió y la ladera no quemada de al lado siguió como estaba. La zona quemada hay que buscarla por el cambio entre fechas.
 
-Dentro de unos pasos tendremos el mapa del incendio de 2026: cada píxel de 20 m recibirá una respuesta, «quemado» o «no quemado». Pero ese mapa no lo necesitamos por la superficie de un incendio. Es la comprobación del método: si sabemos encontrar lo quemado por el cambio entre imágenes y cuánto nos equivocamos. El mismo principio servirá para el calendario del fuego, y en él se apoya toda la respuesta de la investigación. El calendario tendrá además su propia comprobación con puntos.
+Dentro de unos pasos tendremos el mapa del incendio de 2026: cada píxel de 20 m recibirá una respuesta, «quemado» o «no quemado». Pero ese mapa no lo necesitamos por la superficie de un incendio. Es la comprobación del método: si sabemos encontrar lo quemado por el cambio entre imágenes y cuánto nos equivocamos. El mismo principio está en la base del mapa de zonas quemadas ya hecho con el que montaremos el calendario del fuego, y en él se apoya toda la respuesta de la investigación. El calendario tendrá además su propia comprobación.
 
 La regla de «qué se considera un buen mapa» hay que apuntarla antes de que exista el mapa. Si no, a cualquier mapa es fácil llamarlo bueno.
 
@@ -29,7 +29,7 @@ La pregunta de hoy: **¿qué significa que un mapa es exacto, y por qué no nos 
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** El método que comprobamos dibujará la zona quemada de 2026, y su principio, los incendios de la ladera de 26 años. Los errores que veamos aquí indicarán dónde puede equivocarse también el calendario del fuego y, de ahí, las respuestas. Se puede equivocar de dos maneras, y cada una hace un daño distinto.
+**Para qué lo necesita el proyecto.** El método que comprobamos dibujará la zona quemada de 2026, y saber comprobar un mapa de zonas quemadas nos hará falta también después: el calendario del fuego lo montaremos a partir de un mapa ya hecho, y también hay que comprobarlo. Los errores que veamos aquí indicarán dónde puede equivocarse también el calendario del fuego y, de ahí, las respuestas. Se puede equivocar de dos maneras, y cada una hace un daño distinto.
 
 - **Omitir zona quemada.** El sitio ardió, y en el mapa no aparece. En el calendario tendrá menos incendios de los que hubo. Peor aún: puede acabar entre los sitios no quemados con los que comparamos.
 - **Añadir zona quemada por error.** El sitio no ardió, y el mapa dice que sí. El calendario le atribuirá un incendio que no existió.

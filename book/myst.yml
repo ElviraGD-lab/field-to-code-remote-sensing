@@ -33,7 +33,6 @@ project:
         - file: es/00-prologue.md
         - file: es/00-our-study.md
         - file: es/00-how-to-work.md
-        - file: es/00-project-specification.md
         - file: es/00-research-route.md
         - title: "1. El incendio y la pregunta"
           children:
@@ -70,13 +69,18 @@ project:
             - file: es/05-method-check/03-reference-labelling.md
             - file: es/05-method-check/04-second-round.md
             - file: es/05-method-check/05-nbr.md
+            - file: es/05-method-check/06-dnbr-rbr.md
+            - file: es/05-method-check/07-threshold.md
+            - file: es/05-method-check/08-trust-the-map.md
+        - title: "6. El calendario del fuego"
+          children:
+            - file: es/06-fire-calendar/01-esfire30.md
     - title: English
       children:
         - file: en/index.md
         - file: en/00-prologue.md
         - file: en/00-our-study.md
         - file: en/00-how-to-work.md
-        - file: en/00-project-specification.md
         - file: en/00-research-route.md
         - title: "1. The fire and the question"
           children:
@@ -113,13 +117,18 @@ project:
             - file: en/05-method-check/03-reference-labelling.md
             - file: en/05-method-check/04-second-round.md
             - file: en/05-method-check/05-nbr.md
+            - file: en/05-method-check/06-dnbr-rbr.md
+            - file: en/05-method-check/07-threshold.md
+            - file: en/05-method-check/08-trust-the-map.md
+        - title: "6. The fire calendar"
+          children:
+            - file: en/06-fire-calendar/01-esfire30.md
     - title: Русский
       children:
         - file: ru/index.md
         - file: ru/00-prologue.md
         - file: ru/00-our-study.md
         - file: ru/00-how-to-work.md
-        - file: ru/00-project-specification.md
         - file: ru/00-research-route.md
         - title: "1. Пожар и вопрос"
           children:
@@ -156,6 +165,12 @@ project:
             - file: ru/05-method-check/03-reference-labelling.md
             - file: ru/05-method-check/04-second-round.md
             - file: ru/05-method-check/05-nbr.md
+            - file: ru/05-method-check/06-dnbr-rbr.md
+            - file: ru/05-method-check/07-threshold.md
+            - file: ru/05-method-check/08-trust-the-map.md
+        - title: "6. Календарь огня"
+          children:
+            - file: ru/06-fire-calendar/01-esfire30.md
 site:
   template: book-theme
   options:
