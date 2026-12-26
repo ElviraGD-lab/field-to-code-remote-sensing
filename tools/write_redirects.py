@@ -65,15 +65,22 @@ TEXT = {
 
 
 def lang_of(old):
-    """Spanish pages had no suffix; the English page of the same name ended in -1."""
+    """Old addresses inside a language folder (es/..., en/..., ru/...) take the text of that
+    folder; the Russian folder gets the English text. Older root addresses: Spanish pages had
+    no suffix; the English page of the same name ended in -1."""
+    first = old.split("/", 1)[0]
+    if "/" in old and first in ("es", "en"):
+        return first
+    if "/" in old and first == "ru":
+        return "en"
     if old == "index-2" or old.endswith("-1"):
         return "en"
     return "es"
 
 
 def relative(old, new):
-    """Link from /<old>/ to /<new>/ that works under any base path."""
-    return "../" + new.strip("/") + "/"
+    """Link from /<old>/ to /<new>/ that works under any base path: one '../' per folder of the old address."""
+    return "../" * len(old.strip("/").split("/")) + new.strip("/") + "/"
 
 
 def main(build_dir, table):
