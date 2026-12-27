@@ -535,21 +535,21 @@ We open `bustantigo/log.txt` and add at the end, with the date and our own numbe
 
 1. Why do we count patches and not cells or hectares?
 
-:::{dropdown} Answer
-The cells of one patch burnt in the same years and grow in the same conditions, so they are not independent – they are one observation broken into thousands of parts. If we counted cells, it would seem that there are millions of observations, and the intervals would come out deceptively narrow. A patch is an independent unit: different patches have lived through different histories.
-:::
+   :::{dropdown} Answer
+   The cells of one patch burnt in the same years and grow in the same conditions, so they are not independent – they are one observation broken into thousands of parts. If we counted cells, it would seem that there are millions of observations, and the intervals would come out deceptively narrow. A patch is an independent unit: different patches have lived through different histories.
+   :::
 
 2. What is the `Keep disjoint features separate` box in `Dissolve` for?
 
-:::{dropdown} Answer
-Without it, `Dissolve` would join all the pieces with the same history into one feature, even if they lie at opposite ends of the square. There would be one "patch" for each history, and there would be as many patches as different histories, not as many as connected pieces of land. The eight-patch rule would count the wrong thing.
-:::
+   :::{dropdown} Answer
+   Without it, `Dissolve` would join all the pieces with the same history into one feature, even if they lie at opposite ends of the square. There would be one "patch" for each history, and there would be as many patches as different histories, not as many as connected pieces of land. The eight-patch rule would count the wrong thing.
+   :::
 
 3. The 10 km square passed the rule with a margin. Why did we not take a larger square – it would have had even more patches?
 
-:::{dropdown} Answer
-The rule was written before the count: the smallest square that passes. The larger the square, the more land with other conditions it holds – other slopes, other heights, other owners – and the harder it is to separate the effect of fire from everything else. Taking more than is needed would mean choosing the study area after seeing the data, and that is exactly what the plan does not allow.
-:::
+   :::{dropdown} Answer
+   The rule was written before the count: the smallest square that passes. The larger the square, the more land with other conditions it holds – other slopes, other heights, other owners – and the harder it is to separate the effect of fire from everything else. Taking more than is needed would mean choosing the study area after seeing the data, and that is exactly what the plan does not allow.
+   :::
 
 ## Why we can trust it
 
@@ -569,13 +569,15 @@ The centroid of a shape does not have to lie inside it. In a horseshoe or a cres
 
 ## New terms
 
-- **Search area** – the land inside which the plan allows the study area to be sought: Allande and Tineo.
-- **Study area** – the land on which we answer the questions: the 10 km square, non-forest land from 400 to 1,200 m.
-- **Mask** – a layer that keeps the land we need and cuts away all the rest.
-- **Centroid** – the balance point of a shape.
-- **Fire patch** – a connected piece of the land of the study with one fire history, of at least 5 hectares.
-- **Average resampling** – a way of recalculating a raster onto larger cells, in which the value of a new cell is the mean of the old cells inside it.
-- **Connectedness (disjoint / connected)** – whether parts touch each other along a border; disconnected parts with one history are different patches.
+| Term | What it is |
+|---|---|
+| Search area | the land inside which the plan allows the study area to be sought: Allande and Tineo. |
+| Study area | the land on which we answer the questions: the 10 km square, non-forest land from 400 to 1,200 m. |
+| Mask | a layer that keeps the land we need and cuts away all the rest. |
+| Centroid | the balance point of a shape. |
+| Fire patch | a connected piece of the land of the study with one fire history, of at least 5 hectares. |
+| Average resampling | a way of recalculating a raster onto larger cells, in which the value of a new cell is the mean of the old cells inside it. |
+| Connectedness (disjoint / connected) | whether parts touch each other along a border; disconnected parts with one history are different patches. |
 
 ## Possible mistakes
 

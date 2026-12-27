@@ -150,7 +150,7 @@ We compare the two shadows. The shadow on the green slope is blackish green: ben
 | 10 April, in sunlight | 0.035 | 0.054 | 0.131 | 2.4 |
 | For comparison: unburnt slope, 10 April | 0.082 | 0.341 | 0.141 | 0.41 |
 
-In the shadow the burn scar got less light in every band: half as much in `B8A` (0.028 instead of 0.054), a third as much in `B12` (0.043 instead of 0.131). The bands dropped unevenly, so the ratio shifted too: 1.5 instead of 2.4. But the main thing held: `SWIR` is greater than `NIR`. The shadow on the burn scar is darker than the burn scar, but it stays red-brown; it does not turn green. We made the same check on a shadow on the green slope south-west of the burn scar: there the ratio in shadow and in sunlight is 0.56 and 0.52. The slope in shadow stayed "green" by the numbers too.
+In the shadow the burn scar got less light in every band: half as much in `B8A` (0.028 instead of 0.054), a third as much in `B12` (0.043 instead of 0.131). The bands dropped unevenly, so the ratio shifted too: 1.5 instead of 2.4. But the main thing held: `SWIR` is greater than `NIR`. The shadow on the burn scar is darker than the burn scar, but it stays red-brown; it does not turn green. We made the same check on a shadow on the green slope south-west of the burn scar: there the ratio in shadow and in sunlight is 0.56 and 0.52. It can be repeated in the same way. The slope in shadow stayed "green" by the numbers too.
 
 A rule for the eye: **a shadow does not change the colour, it only darkens it**. Dark and green – a shadow on the slope. Dark and brown – a burn scar, in shadow or not. And a check: a shadow has a cloud, on the side towards the sun.
 

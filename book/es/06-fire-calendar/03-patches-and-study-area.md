@@ -535,21 +535,21 @@ Abrimos `bustantigo/log.txt` y añadimos al final la fecha y nuestros números e
 
 1. ¿Por qué contamos parches, y no celdas ni hectáreas?
 
-:::{dropdown} Respuesta
-Las celdas de un mismo parche ardieron en los mismos años y crecen en las mismas condiciones, así que no son independientes: son una sola observación partida en miles de pedazos. Si contáramos celdas, parecería que hay millones de observaciones, y los intervalos saldrían engañosamente estrechos. Un parche es una unidad independiente: parches distintos han vivido historias distintas.
-:::
+   :::{dropdown} Respuesta
+   Las celdas de un mismo parche ardieron en los mismos años y crecen en las mismas condiciones, así que no son independientes: son una sola observación partida en miles de pedazos. Si contáramos celdas, parecería que hay millones de observaciones, y los intervalos saldrían engañosamente estrechos. Un parche es una unidad independiente: parches distintos han vivido historias distintas.
+   :::
 
 2. ¿Para qué sirve la casilla `Keep disjoint features separate` de `Dissolve`?
 
-:::{dropdown} Respuesta
-Sin ella, `Dissolve` uniría todos los trozos con la misma historia en un solo objeto, aunque estuvieran en extremos opuestos del cuadrado. Saldría un «parche» por cada historia, y habría tantos parches como historias distintas, y no tantos como trozos de terreno conectados. La regla de los ocho parches contaría otra cosa.
-:::
+   :::{dropdown} Respuesta
+   Sin ella, `Dissolve` uniría todos los trozos con la misma historia en un solo objeto, aunque estuvieran en extremos opuestos del cuadrado. Saldría un «parche» por cada historia, y habría tantos parches como historias distintas, y no tantos como trozos de terreno conectados. La regla de los ocho parches contaría otra cosa.
+   :::
 
 3. El cuadrado de 10 km ha pasado la regla con margen. ¿Por qué no tomamos un cuadrado mayor, si en él habría todavía más parches?
 
-:::{dropdown} Respuesta
-La regla está escrita antes de contar: el cuadrado más pequeño que la cumpla. Cuanto mayor es el cuadrado, más terreno con otras condiciones contiene —otras laderas, otras alturas, otros dueños—, y más difícil es separar el efecto del fuego de todo lo demás. Tomar más de lo necesario sería elegir la zona de estudio después de haber visto los datos, y eso es justo lo que el plan no permite.
-:::
+   :::{dropdown} Respuesta
+   La regla está escrita antes de contar: el cuadrado más pequeño que la cumpla. Cuanto mayor es el cuadrado, más terreno con otras condiciones contiene —otras laderas, otras alturas, otros dueños—, y más difícil es separar el efecto del fuego de todo lo demás. Tomar más de lo necesario sería elegir la zona de estudio después de haber visto los datos, y eso es justo lo que el plan no permite.
+   :::
 
 ## Por qué podemos fiarnos
 
@@ -569,13 +569,15 @@ El centroide de una figura no tiene por qué estar dentro de ella. En una herrad
 
 ## Términos nuevos
 
-- **Zona de búsqueda**: el terreno dentro del cual el plan permite buscar la zona de estudio: Allande y Tineo.
-- **Zona de estudio**: el terreno en el que respondemos a las preguntas: el cuadrado de 10 km, el terreno desarbolado de 400 a 1200 m.
-- **Máscara (mask)**: una capa que deja el terreno que hace falta y recorta todo lo demás.
-- **Centroide (centroid)**: el punto de equilibrio de una figura.
-- **Parche quemado**: un trozo conectado del terreno del estudio con una sola historia de fuego, de al menos 5 hectáreas.
-- **Media al agrandar las celdas (Average resampling)**: una manera de remuestrear un ráster a celdas mayores en la que el valor de la celda nueva es la media de las celdas antiguas que contiene.
-- **Conectividad (disjoint / connected)**: si las partes se tocan por un borde; las partes no conectadas de una misma historia son parches distintos.
+| Término | Qué es |
+|---|---|
+| Zona de búsqueda | el terreno dentro del cual el plan permite buscar la zona de estudio: Allande y Tineo. |
+| Zona de estudio | el terreno en el que respondemos a las preguntas: el cuadrado de 10 km, el terreno desarbolado de 400 a 1200 m. |
+| Máscara (mask) | una capa que deja el terreno que hace falta y recorta todo lo demás. |
+| Centroide (centroid) | el punto de equilibrio de una figura. |
+| Parche quemado | un trozo conectado del terreno del estudio con una sola historia de fuego, de al menos 5 hectáreas. |
+| Media al agrandar las celdas (Average resampling) | una manera de remuestrear un ráster a celdas mayores en la que el valor de la celda nueva es la media de las celdas antiguas que contiene. |
+| Conectividad (disjoint / connected) | si las partes se tocan por un borde; las partes no conectadas de una misma historia son parches distintos. |
 
 ## Errores posibles
 

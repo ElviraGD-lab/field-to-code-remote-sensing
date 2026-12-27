@@ -95,7 +95,7 @@ what_date_detail.extension
 - the date in the form `2026-04-03`: year, month, day. This way the files sort themselves in order of time;
 - the parts of the name are separated by an underscore.
 
-Examples we will come across: `effis_294223.gpkg` – the fire outline from EFFIS; `nbr_2026-04-03.tif` – an index from the image of 3 April 2026.
+Examples we will come across: `effis_294223.gpkg` – the fire outline from EFFIS; `dem_2m_window.tif` – a window of the elevation model with 2 m cells.
 
 ### Step 5. We create the project and set the coordinate reference system
 

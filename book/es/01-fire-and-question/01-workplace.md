@@ -95,7 +95,7 @@ what_date_detail.extension
 - la fecha, en la forma `2026-04-03`: año, mes, día. Así los ficheros se ordenan solos por tiempo;
 - las partes del nombre se separan con guion bajo.
 
-Ejemplos que nos aparecerán: `effis_294223.gpkg`, el perímetro del incendio de EFFIS; `nbr_2026-04-03.tif`, un índice de la imagen del 3 de abril de 2026.
+Ejemplos que nos aparecerán: `effis_294223.gpkg`, el perímetro del incendio de EFFIS; `dem_2m_window.tif`, una ventana del modelo del relieve con celdas de 2 m.
 
 ### Paso 5. Creamos el proyecto y fijamos el sistema de coordenadas
 

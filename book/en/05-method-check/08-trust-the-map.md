@@ -11,7 +11,7 @@ We have everything for the check:
 - two maps: `burn_dnbr` (burnt where dNBR is at least 0.06) and `burn_rbr` (where RBR is at least 0.04). The thresholds were written in the log before we opened the labels;
 - 225 sample points in three strata – **inside**, **edge**, **outside**, 75 in each (`check_points`);
 - the final labels of these points: 109 "burnt", 110 "unburnt", 6 "unclear" (`ref_units`, the field `label_final`);
-- the area shares of the strata in the area checked: inside 609.40 ha of 2,165.22 ha, edge 181.61 ha, outside 1,374.21 ha;
+- the area shares of the strata in the area checked: inside 609.40 ha of 2,165.22 ha, edge 181.61 ha, outside 1,374.21 ha (2,165.22 is the sum of the three strata; the area in one piece is 2,165.23 ha, a rounding difference);
 - the rule: we trust a map if its user's accuracy and producer's accuracy for burnt ground are each at least 85%.
 
 ## Why this matters for the whole study

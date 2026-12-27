@@ -422,7 +422,7 @@ Fire from 1985 to 2026 cut the land into 17,077 places with different histories.
 
 This can be calculated like this: the `Statistics` panel, the `fire_history` layer, the expression `area($geometry) / 10000` and the `Selected features only` box, after selecting with the expression `"n_fires" = 1`, then `"n_fires" = 2`, and so on.
 
-**The land of the 2026 fire.** Of the 703.3 ha of the 2026 burnt area:
+**The land of the 2026 fire.** Of the 703.3 ha of the 2026 burnt area (the sum of the pieces; the patch itself is 703.24 ha, the difference is the rounding of the pieces):
 
 | History before 2026 | Area, ha |
 |---|---|
@@ -441,21 +441,21 @@ This can be calculated like this: the `Statistics` panel, the `fire_history` lay
 
 1. Why did we calculate `n_fires` with the `count_distinct` function and not `count`?
 
-:::{dropdown} Answer
-`count` counts the copies of a piece, and there are as many copies as there were outlines covering the place. If two outlines of the same year overlap, `count` would give two fires, although the place burnt once that year. `count_distinct` counts the different years – which is the number of fires.
-:::
+   :::{dropdown} Answer
+   `count` counts the copies of a piece, and there are as many copies as there were outlines covering the place. If two outlines of the same year overlap, `count` would give two fires, although the place burnt once that year. `count_distinct` counts the different years – which is the number of fires.
+   :::
 
 2. Why did we take the 2026 fire only as patches of at least 5 hectares, although our map also sees smaller patches?
 
-:::{dropdown} Answer
-ESFire30 does not draw fires smaller than 5 hectares in any year. If 2026 entered the history with small patches, it would "see better" than all the other years, and places that burnt in 2026 would get extra fires compared with places that burnt in other years. One rule for all the years makes the count honest.
-:::
+   :::{dropdown} Answer
+   ESFire30 does not draw fires smaller than 5 hectares in any year. If 2026 entered the history with small patches, it would "see better" than all the other years, and places that burnt in 2026 would get extra fires compared with places that burnt in other years. One rule for all the years makes the count honest.
+   :::
 
 3. What would have happened if we had skipped the last step, sorting the years?
 
-:::{dropdown} Answer
-One and the same history could have been written as different texts, for example "2017,2026" and "2026,2017". When we next join neighbouring pieces with the same history into patches, such pieces would not be joined, and the patches would split into parts. There would be more patches than there really are, and the rule of the plan – at least eight patches in each group – would deceive us.
-:::
+   :::{dropdown} Answer
+   One and the same history could have been written as different texts, for example "2017,2026" and "2026,2017". When we next join neighbouring pieces with the same history into patches, such pieces would not be joined, and the patches would split into parts. There would be more patches than there really are, and the rule of the plan – at least eight patches in each group – would deceive us.
+   :::
 
 ## Why we can trust it
 
@@ -476,12 +476,14 @@ The cutting of outlines in QGIS is done not by the program itself but by the GEO
 
 ## New terms
 
-- **Overlay (union)** – cutting outlines along each other's lines so that inside each piece the set of outlines is the same.
-- **WKT (Well-Known Text)** – the shape of a feature written as text, a list of the coordinates of its corners.
-- **Aggregation (aggregate)** – gathering features into groups and calculating something for each group: a sum, a count, the largest value, joining into a string.
-- **8-connectedness** – the rule by which eight pixels count as neighbours of a pixel: four along its sides and four at its corners.
-- **Invalid geometry** – a shape that breaks the rules of geometry, for example a boundary that crosses itself. Many tools stop on it.
-- **Fire history of a place** – the fire years, their number and the year of the last fire for one piece of land.
+| Term | What it is |
+|---|---|
+| Overlay (union) | cutting outlines along each other's lines so that inside each piece the set of outlines is the same. |
+| WKT (Well-Known Text) | the shape of a feature written as text, a list of the coordinates of its corners. |
+| Aggregation (aggregate) | gathering features into groups and calculating something for each group: a sum, a count, the largest value, joining into a string. |
+| 8-connectedness | the rule by which eight pixels count as neighbours of a pixel: four along its sides and four at its corners. |
+| Invalid geometry | a shape that breaks the rules of geometry, for example a boundary that crosses itself. Many tools stop on it. |
+| Fire history of a place | the fire years, their number and the year of the last fire for one piece of land. |
 
 ## Possible mistakes
 

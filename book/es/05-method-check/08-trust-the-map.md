@@ -11,7 +11,7 @@ Tenemos todo lo necesario para la comprobación:
 - dos mapas: `burn_dnbr` (quemado donde dNBR es al menos 0,06) y `burn_rbr` (donde RBR es al menos 0,04). Los umbrales están apuntados en el diario desde antes de abrir las etiquetas;
 - los 225 puntos de la muestra en tres estratos —**dentro**, **borde** y **fuera**—, 75 en cada uno (`check_points`);
 - las etiquetas finales de esos puntos: 109 «quemado», 110 «no quemado» y 6 «dudoso» (`ref_units`, campo `label_final`);
-- las superficies de los estratos en el área de comprobación: dentro, 609,40 ha de 2165,22 ha; borde, 181,61 ha; fuera, 1374,21 ha;
+- las superficies de los estratos en el área de comprobación: dentro, 609,40 ha de 2165,22 ha; borde, 181,61 ha; fuera, 1374,21 ha (2165,22 es la suma de los tres estratos; la superficie del área de una pieza es 2165,23 ha, la diferencia es de redondeo);
 - la regla: nos fiamos del mapa si la exactitud del usuario y la exactitud del productor para la zona quemada son, cada una, de al menos el 85 %.
 
 ## Para qué sirve a la investigación

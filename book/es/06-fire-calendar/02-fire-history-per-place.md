@@ -422,7 +422,7 @@ El fuego, de 1985 a 2026, ha cortado el terreno en 17 077 lugares con historias 
 
 Se puede calcular así: panel `Statistics`, capa `fire_history`, expresión `area($geometry) / 10000` y la casilla `Selected features only`, después de seleccionar con la expresión `"n_fires" = 1`, luego `"n_fires" = 2`, y así sucesivamente.
 
-**El terreno del incendio de 2026.** De las 703,3 ha de la zona quemada de 2026:
+**El terreno del incendio de 2026.** De las 703,3 ha de la zona quemada de 2026 (suma de los trozos; la mancha mide 703,24 ha, la diferencia está en el redondeo de los trozos):
 
 | Historial antes de 2026 | Superficie, ha |
 |---|---|
@@ -441,21 +441,21 @@ Se puede calcular así: panel `Statistics`, capa `fire_history`, expresión `are
 
 1. ¿Por qué calculamos `n_fires` con la función `count_distinct` y no con `count`?
 
-:::{dropdown} Respuesta
-`count` cuenta las copias del trozo, y hay tantas copias como perímetros cubrieron el lugar. Si dos perímetros del mismo año se solapan, `count` daría dos incendios, aunque ese año el lugar ardió una sola vez. `count_distinct` cuenta los años distintos: ese es el número de incendios.
-:::
+   :::{dropdown} Respuesta
+   `count` cuenta las copias del trozo, y hay tantas copias como perímetros cubrieron el lugar. Si dos perímetros del mismo año se solapan, `count` daría dos incendios, aunque ese año el lugar ardió una sola vez. `count_distinct` cuenta los años distintos: ese es el número de incendios.
+   :::
 
 2. ¿Por qué tomamos el incendio de 2026 solo con manchas de 5 hectáreas o más, si nuestro mapa también ve manchas más pequeñas?
 
-:::{dropdown} Respuesta
-ESFire30 no dibuja incendios de menos de 5 hectáreas en ningún año. Si 2026 entrara en el historial con las manchas pequeñas, «vería mejor» que todos los demás años, y los lugares que ardieron en 2026 recibirían incendios de más en comparación con los que ardieron en otros años. Una misma regla para todos los años hace que la cuenta sea honesta.
-:::
+   :::{dropdown} Respuesta
+   ESFire30 no dibuja incendios de menos de 5 hectáreas en ningún año. Si 2026 entrara en el historial con las manchas pequeñas, «vería mejor» que todos los demás años, y los lugares que ardieron en 2026 recibirían incendios de más en comparación con los que ardieron en otros años. Una misma regla para todos los años hace que la cuenta sea honesta.
+   :::
 
 3. ¿Qué habría pasado si nos hubiéramos saltado el último paso, el de ordenar los años?
 
-:::{dropdown} Respuesta
-Una misma historia podría haberse escrito con textos distintos, por ejemplo «2017,2026» y «2026,2017». Después, cuando los trozos vecinos con la misma historia se unan en parches, esos trozos no se unirían, y los parches se partirían en pedazos. Saldrían más parches de los que hay en realidad, y la regla del plan —al menos ocho parches en cada grupo— nos engañaría.
-:::
+   :::{dropdown} Respuesta
+   Una misma historia podría haberse escrito con textos distintos, por ejemplo «2017,2026» y «2026,2017». Después, cuando los trozos vecinos con la misma historia se unan en parches, esos trozos no se unirían, y los parches se partirían en pedazos. Saldrían más parches de los que hay en realidad, y la regla del plan —al menos ocho parches en cada grupo— nos engañaría.
+   :::
 
 ## Por qué podemos fiarnos
 
@@ -476,12 +476,14 @@ El corte de perímetros en QGIS no lo hace el propio programa, sino la bibliotec
 
 ## Términos nuevos
 
-- **Superposición (union)**: cortar unos perímetros por las líneas de los otros de manera que, dentro de cada trozo, el conjunto de perímetros sea el mismo.
-- **WKT (Well-Known Text)**: la forma de un objeto escrita como texto, como la lista de las coordenadas de sus esquinas.
-- **Agregación (aggregate)**: reunir objetos en grupos y calcular para cada grupo una suma, un número, el valor más alto o la unión en una cadena.
-- **Conectividad de 8 vecinos (8-connectedness)**: la regla según la cual los vecinos de un píxel son ocho: cuatro por los lados y cuatro por las esquinas.
-- **Geometría no válida (invalid geometry)**: una figura que no cumple las reglas de la geometría, por ejemplo, cuyo límite se cruza consigo mismo. Muchas herramientas se paran con ella.
-- **Historial de fuego del lugar**: los años de los incendios, su número y el año del último incendio de un trozo de terreno.
+| Término | Qué es |
+|---|---|
+| Superposición (union) | cortar unos perímetros por las líneas de los otros de manera que, dentro de cada trozo, el conjunto de perímetros sea el mismo. |
+| WKT (Well-Known Text) | la forma de un objeto escrita como texto, como la lista de las coordenadas de sus esquinas. |
+| Agregación (aggregate) | reunir objetos en grupos y calcular para cada grupo una suma, un número, el valor más alto o la unión en una cadena. |
+| Conectividad de 8 vecinos (8-connectedness) | la regla según la cual los vecinos de un píxel son ocho: cuatro por los lados y cuatro por las esquinas. |
+| Geometría no válida (invalid geometry) | una figura que no cumple las reglas de la geometría, por ejemplo, cuyo límite se cruza consigo mismo. Muchas herramientas se paran con ella. |
+| Historial de fuego del lugar | los años de los incendios, su número y el año del último incendio de un trozo de terreno. |
 
 ## Errores posibles
 

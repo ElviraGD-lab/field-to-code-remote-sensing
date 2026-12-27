@@ -118,7 +118,7 @@ Why is the number in quotes, as text? Because in this database all fields are st
 
 ![Burn scar 294223 selected in yellow among other outlines of the EFFIS database; only part of it is visible, because the rest is covered by the outlines of past fires, above all the large outline of the fire of 20 April 2017 in the south-west. Outlines © European Union, EFFIS; basemap © OpenStreetMap contributors.](../../images/ch01-02-selected-294223.jpg)
 
-We look at the map more closely: only part of our burn scar is yellow. Outlines in the EFFIS database overlap, and QGIS draws them in the order in which they are stored in the file. Our outline is stored before its neighbours, so the neighbours are drawn on top and cover it. The large dark green outline in the south-west is the fire of 20 April 2017: it covers about 311 ha, almost half of our burn scar. We will see our outline in full once we save it as a separate file. For now we note the main thing: this part of the slope also burnt in 2017. This is the first evidence that the slope is not burning for the first time.
+We look at the map more closely: only part of our burn scar is yellow. Outlines in the EFFIS database overlap, and QGIS draws them in the order in which they are stored in the file. Our outline is stored before its neighbours, so the neighbours are drawn on top and cover it. The large dark green outline in the south-west is the fire of 20 April 2017: it covers almost half of our burn scar. We will see our outline in full once we save it as a separate file. For now we note the main thing: this part of the slope also burnt in 2017. This is the first evidence that the slope is not burning for the first time.
 
 ### Step 5. We save it as a separate file
 
