@@ -42,7 +42,7 @@ Abrimos el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el panel `Layer
 - **Terreno totalmente llano.** Donde la pendiente es exactamente 0°, la celda no tiene dirección y GDAL pone en la orientación «sin datos» (−9999). La calculadora, si una entrada es «sin datos», da «sin datos» y no la clase 5. Comprobación: las sumas de celdas por pendiente y por orientación bajo la zona quemada deben coincidir; a nosotros nos coinciden, no hay celdas así.
 - **El código «sin datos».** Si «sin datos» coincide con el código de una clase, la clase desaparece. Las clases van de 1 a 5; «sin datos» es 0.
 - **Una celda en el borde del perímetro.** Una celda entra entera en el recuento o no entra. Por eso la superficie por celdas es cercana a la del perímetro, pero no tiene por qué coincidir hasta las centésimas. Comprobación: compararemos la suma de las celdas bajo la zona quemada con la superficie del perímetro.
-- **Los perímetros groseros de EFFIS.** Los trozos por último incendio están hechos con los perímetros de EFFIS. Es un primer vistazo, no las clases de la investigación: la verdadera historia de incendios de la ladera la construiremos más adelante con imágenes Landsat. Comprobación: así lo escribimos en las conclusiones.
+- **Los perímetros groseros de EFFIS.** Los trozos por último incendio están hechos con los perímetros de EFFIS. Es un primer vistazo, no las clases de la investigación: la verdadera historia de incendios de la ladera la tomaremos más adelante de un conjunto ya hecho con imágenes Landsat, y la comprobaremos. Comprobación: así lo escribimos en las conclusiones.
 
 ![Las clases del plan de la investigación: pendiente, códigos 1, 2 y 3 (menos de 15°, 15–30°, más de 30°); orientación, norte 1, este 2, sur 3, oeste 4, «llano» 5 con una pendiente de menos de 5°; el norte ocupa 315°–360° y 0°–45°; 0, sin datos](../../images/ch02-04-class-key.svg)
 
@@ -241,7 +241,7 @@ Hemos pasado la pendiente y la orientación a las clases del plan de la investig
 
 Lo principal: los trozos con historias distintas están sobre terrenos distintos. La parte en la que EFFIS no ha visto incendios desde 2016 es la más empinada (el 60 % tiene más de 30°) y mira hacia todos los lados más o menos por igual. La parte que ardió en 2017 es más suave y mira más a menudo al oeste. El pequeño trozo de 2022–2023 mira sobre todo al norte. Si después la vegetación de estos trozos resulta distinta, parte de la diferencia puede venir del relieve y no del fuego. Por eso el plan de la investigación compara lo quemado con lo no quemado dentro de una misma clase de ladera.
 
-El límite del resultado: los trozos están hechos con los perímetros de EFFIS; es un primer vistazo, no las clases de la investigación. Los números describen esos perímetros. La historia de incendios de la ladera la construiremos de nuevo con imágenes Landsat, y entonces calcularemos el relieve con las clases de verdad.
+El límite del resultado: los trozos están hechos con los perímetros de EFFIS; es un primer vistazo, no las clases de la investigación. Los números describen esos perímetros. La historia de incendios de la ladera la tomaremos más adelante de un conjunto ya hecho con imágenes Landsat, y entonces calcularemos el relieve con las clases de verdad.
 
 ## Tres preguntas
 
@@ -269,7 +269,7 @@ El límite del resultado: los trozos están hechos con los perímetros de EFFIS;
 - **La celda está comprobada.** Nuestra celda, con una pendiente de 26,0° y una orientación de 230,4°, ha caído en la clase de pendiente 2 y en la clase de orientación 4: justo donde la ponen los límites del plan.
 - **La superficie cuadra.** Las celdas bajo la zona quemada dan 700,22 ha, y los perímetros, 700,23 ha.
 - **Las filas cuadran.** En cada fila, la suma de los campos `slope_` es igual a la suma de los campos `aspect_`: son las mismas celdas repartidas de dos maneras. Lo comprobamos en cualquier fila.
-- **Qué no está comprobado.** Con estos datos no se puede saber hasta qué punto dividen bien los perímetros de EFFIS la zona quemada según el último incendio; eso lo comprobará la historia de incendios hecha con imágenes.
+- **Qué no está comprobado.** Con estos datos no se puede saber hasta qué punto dividen bien los perímetros de EFFIS la zona quemada según el último incendio; eso lo mostrará la historia de incendios desde 1985.
 
 ## Dato curioso
 
@@ -356,5 +356,5 @@ Lectura de apoyo: QGIS Documentation. QGIS Training Manual, 7.3 Lesson: Terrain 
 1. QGIS Documentation. Processing algorithms, QGIS: Raster analysis → Reclassify by table, Zonal histogram. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html> — consultado el 9 de diciembre de 2026.
 2. QGIS Documentation. Processing algorithms, GDAL: Raster miscellaneous → Raster calculator. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/gdal/rastermiscellaneous.html> — consultado el 9 de diciembre de 2026.
 3. GDAL. gdal_calc: command line raster calculator with numpy syntax. <https://gdal.org/en/stable/programs/gdal_calc.html> — consultado el 9 de diciembre de 2026.
-4. Plan de la investigación, versión 2.1: clases de orientación y de pendiente. Repositorio del proyecto, `research/analysis-plan.md`. https://doi.org/10.17605/OSF.IO/7MDUA
+4. Plan de la investigación, versión 3.0: clases de orientación y de pendiente. Repositorio del proyecto, `research/analysis-plan.md`. https://doi.org/10.17605/OSF.IO/7MDUA
 5. Simmons, J. P., Nelson, L. D., Simonsohn, U. (2011). False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant. *Psychological Science* 22(11): 1359–1366.

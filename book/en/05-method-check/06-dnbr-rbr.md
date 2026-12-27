@@ -1,5 +1,5 @@
 ---
-title: "The difference before and after: dNBR and RBR"
+title: "5.6 The difference before and after: dNBR and RBR"
 ---
 
 > **Research route.** Stage 5 of 8 – method check. The answer key for the check is ready: the 225 squares have final labels, recorded before any index. NBR before and after the fire has been calculated in every pixel. Today we turn two images into one change map and measure the main thing: how much the slope "moves" on its own, without fire. Without this number we cannot honestly say where the fire is and where it is just spring.

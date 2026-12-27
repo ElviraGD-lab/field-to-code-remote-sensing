@@ -6,7 +6,7 @@ title: "2.1 El ráster y el modelo del relieve"
 
 ## Dónde estamos
 
-Hasta ahora solo hemos trabajado con perímetros: la zona quemada del 6 de abril de 2026, de 700,18 ha, los límites de los concejos, las teselas del mapa forestal, los perímetros de los incendios anteriores de EFFIS. Un perímetro dice dónde está cada cosa, pero no dice nada del propio terreno: a qué altitud está, cuánta pendiente tiene y hacia dónde mira. Y sin eso la investigación no puede seguir. En el plan que escribimos y registramos antes de los cálculos, los sitios de la ladera solo se comparan dentro de las mismas clases de orientación y de pendiente, y la altitud y la iluminación de la ladera se anotan en cada punto de la muestra. Todos esos números se calculan a partir de las altitudes del terreno. Las altitudes no llegan como un perímetro, sino como una malla de números: un ráster. La pregunta de la lección: ¿qué es un ráster y qué modelo del relieve necesita nuestra ladera?
+Hasta ahora solo hemos trabajado con perímetros: la zona quemada del 6 de abril de 2026, de 700,18 ha, los límites de los concejos, las teselas del mapa forestal, los perímetros de los incendios anteriores de EFFIS. Un perímetro dice dónde está cada cosa, pero no dice nada del propio terreno: a qué altitud está, cuánta pendiente tiene y hacia dónde mira. Y sin eso la investigación no puede seguir. En el plan que escribimos y registramos antes de los cálculos, los sitios de la ladera solo se comparan dentro de las mismas clases de orientación y de pendiente, y la altitud se anota en cada celda de la zona de estudio. Todos esos números se calculan a partir de las altitudes del terreno. Las altitudes no llegan como un perímetro, sino como una malla de números: un ráster. La pregunta de la lección: ¿qué es un ráster y qué modelo del relieve necesita nuestra ladera?
 
 ## Qué tendremos al final
 
@@ -33,7 +33,7 @@ En España, los modelos del relieve los hace el Instituto Geográfico Nacional a
 
 El CNIG tiene también un mapa de pendientes ya hecho, el MDP02 [2]. No hay un mapa de orientaciones ya hecho, y queremos calcular la pendiente y la orientación de la misma manera y entender cómo se calculan. Por eso cogemos las altitudes.
 
-**Nuestra elección y por qué.** El MDT02 de la segunda cobertura. Necesitamos la pendiente del suelo: por él corre el agua y sobre él cae la luz. Por tanto, un modelo del terreno, no de superficies, y el Copernicus DEM queda descartado. El paso de 2 m da de sobra para nuestras medidas: una parcela de la muestra de 30 × 30 m son 225 celdas de 2 m, y un píxel de Landsat de 30 m, lo mismo. Un paso de 0,5 m daría 16 veces más datos sin ninguna ventaja para las clases de pendiente, y para nuestra ladera todavía no existe. La primera cobertura es más grosera y más antigua. Este modelo lo nombramos en el plan de la investigación antes de los cálculos [5]; hoy hemos comprobado que la elección sigue siendo la correcta: para nuestra ladera no ha salido nada más reciente.
+**Nuestra elección y por qué.** El MDT02 de la segunda cobertura. Necesitamos la pendiente del suelo: por él corre el agua y sobre él cae la luz. Por tanto, un modelo del terreno, no de superficies, y el Copernicus DEM queda descartado. El paso de 2 m da de sobra para nuestras medidas: un píxel de imagen de satélite de 20 m son 100 celdas de 2 m, y el parche de incendio más pequeño, de 5 hectáreas, 12 500 celdas. Un paso de 0,5 m daría 16 veces más datos sin ninguna ventaja para las clases de pendiente, y para nuestra ladera todavía no existe. La primera cobertura es más grosera y más antigua. Este modelo lo nombramos en el plan de la investigación antes de los cálculos [5]; hoy hemos comprobado que la elección sigue siendo la correcta: para nuestra ladera no ha salido nada más reciente.
 
 Cada hoja del MDT02 tiene dos variantes: en la proyección UTM de su huso, con la malla en metros, y en coordenadas geográficas WGS84, con la malla en grados [1]. La pendiente es la diferencia de altitud dividida entre la distancia. En metros, esa división tiene sentido; metros divididos entre grados, no. Cogemos la variante UTM, huso 29, donde está nuestra ladera.
 
@@ -244,7 +244,7 @@ Guardamos el proyecto: `Project` → `Save` (`Cmd+S`; Windows y Linux, `Ctrl+S`)
 
 Por primera vez tenemos un ráster en el proyecto, y son las altitudes del terreno de nuestra ladera con un paso de 2 m, a partir del escaneo láser de 2020. Sabemos qué contiene: una malla de celdas, cada una con una altitud en metros, y la malla está anclada al terreno por su esquina superior izquierda, su paso y su sistema de coordenadas. La zona quemada está en la junta de cuatro hojas, y tenemos las cuatro en el disco, enteras.
 
-Para la investigación, esta es la base del relieve. Con estas altitudes calcularemos la pendiente y la orientación, las repartiremos en las clases del plan y anotaremos la altitud, la pendiente, la orientación y la iluminación en cada punto de la muestra. Ya el trocito de 4 por 4 celdas ha mostrado que, en el centro de la zona quemada, la ladera mira al suroeste.
+Para la investigación, esta es la base del relieve. Con estas altitudes calcularemos la pendiente y la orientación, las repartiremos en las clases del plan y compararemos los sitios quemados y no quemados solo dentro de una misma clase. Ya el trocito de 4 por 4 celdas ha mostrado que, en el centro de la zona quemada, la ladera mira al suroeste.
 
 El resultado tiene un límite, y lo tenemos presente: el modelo muestra el terreno de 2020, y bajo el matorral denso es menos fiable.
 
@@ -277,7 +277,7 @@ El resultado tiene un límite, y lo tenemos presente: el modelo muestra el terre
 
 ## Dato curioso
 
-El láser sobrevoló nuestra ladera en 2020: después de los incendios de 2017 y antes de los de 2022–2023. La nube de puntos de ese escaneo no guarda solo el suelo: los puntos reflejados en los matorrales están guardados en clases de vegetación aparte [2]. Es decir, con el mismo escaneo se puede saber qué altura tenía el matorral de la ladera en 2020. Esta posibilidad la usaremos cuando comprobemos nuestro etiquetado de las parcelas en las fotografías aéreas: tomaremos el mapa ya hecho de altura de la vegetación, elaborado con esos puntos.
+El láser sobrevoló nuestra ladera en 2020: después de los incendios de 2017 y antes de los de 2022–2023. La nube de puntos de ese escaneo no guarda solo el suelo: los puntos reflejados en los matorrales están guardados en clases de vegetación aparte [2]. Es decir, con el mismo escaneo se puede saber qué altura tenía el matorral de la ladera en 2020. Esta posibilidad la usaremos a fondo: con la altura de la vegetación de los tres vuelos láser mediremos dónde hay matorral en la ladera y cómo vuelve después del fuego.
 
 ## Trucos de programador
 

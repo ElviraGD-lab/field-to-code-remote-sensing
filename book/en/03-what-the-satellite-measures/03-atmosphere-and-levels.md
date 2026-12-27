@@ -208,7 +208,7 @@ The air changes the numbers in every band, and in different ways.
 3. Why is the L1C reflectance in `NIR` and `SWIR` lower than L2A, when the air seems only to add light?
 
    :::{dropdown} Answer
-   At long wavelengths the air scatters little, but it absorbs – water vapour, especially around 0.94 µm. And our slope is turned away from the sun: it received 17% less light than level ground. Sen2Cor corrected both the absorption and the illumination.
+   At long wavelengths the air scatters little, but it absorbs – water vapour, especially around 0.94 µm. And the slope is not lit like level ground. Sen2Cor corrected both the absorption and the illumination. How much light our slope receives we will calculate ourselves when we read the metadata of the image.
    :::
 
 ## Why we can trust it
@@ -216,7 +216,7 @@ The air changes the numbers in every band, and in different ways.
 - **The numbers come from ESA's products themselves.** Both levels are the same image; the file values are converted to reflectance as the product metadata prescribes (an offset of −1000, then division by 10,000) [2].
 - **You checked it yourself** in Spectral Explorer: in `blue` L1C is higher than L2A, in B09 and `SWIR` it is lower. The direction of the difference matches our calculation.
 - **The physics fits.** The air scatters short wavelengths most [CC], and our difference is largest in B01 and B02. Water vapour absorbs around 0.94 µm, and B09 drops on L1C. B10 is almost zero: that is how the cirrus band is designed.
-- **The arithmetic, on the calculator:** 0.090 / 0.039 ≈ 2.3; cos 38° ≈ 0.788; 0.653 / 0.788 ≈ 0.83.
+- **The arithmetic, on the calculator:** 0.090 / 0.039 ≈ 2.3.
 - **What has not been checked.** How accurate Sen2Cor itself is on our slope. That is checked against ground measurements, and we have none.
 
 ## Worth knowing

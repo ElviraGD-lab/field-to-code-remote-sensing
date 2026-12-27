@@ -103,7 +103,7 @@ We do not learn everything at once. We carry out one real project and study each
 
 - What we compare, how, and what each result will mean is written down **before** the calculations, in an open registry.
 - Every number has a source or a calculation that can be repeated.
-- The data are only open and official.
+- The data are open and official. The one exception is the PlanetScope images: they are free for researchers but not open, and we will say so where we use them.
 - Every result is published, including "these data cannot tell".
 
 What exactly we wrote down is described on the next page.

@@ -42,7 +42,7 @@ We open the project `bustantigo/project_qgis/bustantigo.qgz`. In the `Layers` pa
 - **Perfectly flat ground.** Where the slope is exactly 0°, a cell has no direction, and GDAL writes "no data" (−9999) for its aspect. Where an input is "no data", the calculator returns "no data", not class 5. Check: the cell sums by slope and by aspect under the burn scar must match; ours do, so there are no such cells.
 - **The "no data" code.** If "no data" coincides with a class code, the class disappears. The classes are 1 to 5, "no data" is 0.
 - **A cell at the edge of an outline.** A cell either goes into the count whole or not at all. So the area by cells is close to the area of the outline but need not match it to the hundredth. Check: we compare the sum of cells under the burn scar with the area of the outline.
-- **Coarse EFFIS outlines.** The pieces by last fire were built from EFFIS outlines. This is a first look, not the classes of the study: we will build the real fire history of the slope later, from Landsat images. Check: we say so in the conclusions.
+- **Coarse EFFIS outlines.** The pieces by last fire were built from EFFIS outlines. This is a first look, not the classes of the study: we will take the real fire history of the slope later from a ready-made dataset built on Landsat images, and check it. Check: we say so in the conclusions.
 
 ![The classes of the research plan: slope – codes 1, 2, 3 (under 15°, 15–30°, over 30°); aspect – north 1, east 2, south 3, west 4, "flat" 5 when the slope is under 5°; north takes up 315°–360° and 0°–45°; 0 means no data](../../images/ch02-04-class-key.svg)
 
@@ -241,7 +241,7 @@ We turned slope and aspect into the classes of the research plan and counted how
 
 The main thing is that pieces with different histories lie on different land. The part where EFFIS saw no fires since 2016 is the steepest – 60% steeper than 30° – and faces all directions about equally. The part that burnt in 2017 is gentler and more often faces west. The small 2022–2023 piece faces mostly north. If the vegetation in these pieces later turns out to differ, part of the difference may come from the terrain, not from fire. That is why the research plan compares burnt and unburnt within the same slope class.
 
-The limit of the result: the pieces were built from EFFIS outlines – this is a first look, not the classes of the study. The numbers describe these outlines. We will build the fire history of the slope anew from Landsat images and then calculate the terrain for the real classes.
+The limit of the result: the pieces were built from EFFIS outlines – this is a first look, not the classes of the study. The numbers describe these outlines. We will later take the fire history of the slope from a ready-made dataset built on Landsat images and then calculate the terrain for the real classes.
 
 ## Three questions
 
@@ -269,7 +269,7 @@ The limit of the result: the pieces were built from EFFIS outlines – this is a
 - **The cell is checked.** Our cell with a slope of 26.0° and an aspect of 230.4° fell into slope class 2 and aspect class 4 – exactly where the plan's boundaries put it.
 - **The area matches.** The cells under the burn scar give 700.22 ha, the outlines 700.23 ha.
 - **The rows match.** In each row the sum of the `slope_` fields equals the sum of the `aspect_` fields: these are the same cells, sorted in two ways. We check it on any row.
-- **What has not been checked.** How well the EFFIS outlines divide the burn scar by last fire these data cannot tell us; the fire history from images will check that.
+- **What has not been checked.** How well the EFFIS outlines divide the burn scar by last fire these data cannot tell us; the fire history since 1985 will show that.
 
 ## Worth knowing
 
@@ -356,5 +356,5 @@ Background reading: QGIS Documentation. QGIS Training Manual, 7.3 Lesson: Terrai
 1. QGIS Documentation. Processing algorithms, QGIS: Raster analysis → Reclassify by table, Zonal histogram. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html> – accessed 9 December 2026.
 2. QGIS Documentation. Processing algorithms, GDAL: Raster miscellaneous → Raster calculator. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/gdal/rastermiscellaneous.html> – accessed 9 December 2026.
 3. GDAL. gdal_calc: command line raster calculator with numpy syntax. <https://gdal.org/en/stable/programs/gdal_calc.html> – accessed 9 December 2026.
-4. Research plan, version 2.1: aspect and slope classes. Project repository, `research/analysis-plan.md`. https://doi.org/10.17605/OSF.IO/7MDUA
+4. Research plan, version 3.0: aspect and slope classes. Project repository, `research/analysis-plan.md`. https://doi.org/10.17605/OSF.IO/7MDUA
 5. Simmons, J. P., Nelson, L. D., Simonsohn, U. (2011). False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant. *Psychological Science* 22(11): 1359–1366.

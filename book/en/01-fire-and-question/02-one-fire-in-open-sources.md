@@ -84,7 +84,7 @@ What matters most for us in it:
 2. Menu `Layer` → `Add Layer` → `Add Vector Layer…`
 3. In the `Source` field we click `…` and choose the file `modis.ba.poly.shp`. We click `Add`, then `Close`.
 
-The layer is called `modis.ba.poly`. These are all the burn scars in the database, from Portugal to Turkey: our copy has 109,555 of them, 9,541 of them in Spain. We wait a few seconds – QGIS draws them all.
+The layer is called `modis.ba.poly`. These are all the burn scars in the database, from Portugal to Turkey: our copy has 109,555 of them. We wait a few seconds – QGIS draws them all.
 
 We notice that QGIS did not ask which coordinate reference system the layer is in. It read it from the `.prj` file: WGS 84, coordinates in degrees. The project stayed in EPSG:32629, and QGIS recalculates the outlines on the fly so that they lie on the basemap.
 
@@ -233,6 +233,8 @@ area($geometry) / 10000
 |---|---|---|
 | on the WGS 84 ellipsoid | 700.18 ha | 16.29 km |
 | on the UTM 29N plane | 700.23 ha | 16.29 km |
+
+The perimeter in the table comes from the calculation in the project repository (`research/code/area_effis_294223.py`); the expression for it comes when we measure the boundary.
 
 ### Step 8. We write it down
 

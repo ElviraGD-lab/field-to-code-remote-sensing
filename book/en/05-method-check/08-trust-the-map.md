@@ -1,5 +1,5 @@
 ---
-title: "Can we trust the map?"
+title: "5.8 Can we trust the map?"
 ---
 
 > **Research route.** Stage 5 of 8 – method check. We have two burnt / not burnt maps, dNBR and RBR, and 225 points with labels recorded before any index. Today, for the first time, we lay the maps over the labels: we calculate how right each map is, choose one, and find the burnt area together with its "from – to". This is the last step of the method check.
@@ -397,7 +397,7 @@ We save the project:
 
 **The RBR map.** The maps agreed at all 225 points, so by the rule written before the comparison, RBR stays.
 
-**The burnt area.** From the sample it is 694.8 ha if the unclear points burnt, and 668.8 ha if they did not. With a probability of 95%, the real area lies between 631 and 725 hectares. EFFIS recorded this fire as 700 ha: that number is inside both intervals.
+**The burnt area.** From the sample it is 694.8 ha if the unclear points burnt (with a probability of 95%, between 664.5 and 725.1 ha), and 668.8 ha if they did not (between 631.4 and 706.2 ha). The calculation without rounding the intermediate steps gives 694.9 and 668.9 ha; these numbers are recorded in the project repository. EFFIS recorded this fire as 700 ha: that number is inside both intervals.
 
 The RBR map drew 707.9 ha – slightly more than the sample-based estimate. This is how it should be, given its mistakes: there is little extra burn (user's accuracy 98.5%) and no missed burn. If we take the extra out of what was drawn, 707.9 × 0.985 = 697 ha – right between the two versions of the estimate.
 

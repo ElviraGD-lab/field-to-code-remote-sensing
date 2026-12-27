@@ -1,5 +1,5 @@
 ---
-title: "Reference labelling"
+title: "5.3 Reference labelling"
 ---
 
 > **Research route.** Stage 5 of 8 – method check. The rule by which we will accept the burn scar map is written down, and the 225 random check points are laid out. Today we put the truth at these points: by eye, from the images, before any map exists.
@@ -22,7 +22,7 @@ Skill: labelling images by a rule written down in advance, blind and in random o
 
 - The project `bustantigo/project_qgis/bustantigo.qgz` is open.
 - The layer `work/check_points.gpkg` with 225 points and the columns `x_px`, `y_px`. We made it when we laid out the sample.
-- The Sentinel-2 L2A products of 3 and 10 April 2026 in the folder `bustantigo/data/s2_2026-11-19/`. We downloaded them when we looked at what is inside a product.
+- The Sentinel-2 L2A products of 3 and 10 April 2026 in the folder `bustantigo/data/s2_<date>/`. We downloaded them when we looked at what is inside a product.
 - Time: about 30 minutes to prepare, and about an hour and a half for the labelling round itself. Every 30–40 minutes we take a break. The eye gets tired, and a tired eye labels worse. That is not a weakness; it is true of everyone.
 
 ## Research
@@ -123,7 +123,7 @@ Why not 8 and 20 April? On those days there are clouds over part of our window, 
 |---|---|---|---|
 | 1 | browser | the address <https://pnoa.ign.es/web/portal/pnoa-imagen/estado-del-proyecto> | the PNOA project status page |
 | 2 | the flights table on this page | the row `AST`, `Asturias`, `2026` | flight dates 05/07/2026–19/09/2026; in the product columns, an icon that the page legend explains as «Producción en espera» (production on hold) |
-| 3 | the orthophoto table on the same page | the Asturias rows | the row `AST`, `Asturias`, `2026`, if present, without √ in the `Mosaico Máxima Actualidad` column: the orthophoto is not published (on 20.12.2026 the last row was 2023; on 22.12.2026 a 2026 row appeared, without √) |
+| 3 | the orthophoto table on the same page | the Asturias rows | the row `AST`, `Asturias`, `2026`, if present, without √ in the `Mosaico Máxima Actualidad` column: the orthophoto is not published |
 | 4 | your own email | an email from Planet about access through the Education and Research programme | if there is no email granting access, PlanetScope is not available |
 
 **Check.** There is no 2026 orthophoto, and PlanetScope is not available. So today the best source is the third: Sentinel-2 with a 10 m pixel. If you already have access to PlanetScope, your source is the second, and you take the images from it from here on.
@@ -153,7 +153,7 @@ Every Sentinel-2 product has a metadata file, `MTD_MSIL2A.xml`. We read it when 
 
 | No. | Where | What to do | What you should see |
 |---|---|---|---|
-| 1 | Finder (Windows – File Explorer, Linux – file manager) | the folder `bustantigo/data/s2_2026-11-19/S2B_MSIL2A_20260403T112109_N0512_R037_T29TPJ_20260403T153931.SAFE/` | the file `MTD_MSIL2A.xml` inside it |
+| 1 | Finder (Windows – File Explorer, Linux – file manager) | the folder `bustantigo/data/s2_<date>/S2B_MSIL2A_20260403T112109_N0512_R037_T29TPJ_20260403T153931.SAFE/` | the file `MTD_MSIL2A.xml` inside it |
 | 2 | drag `MTD_MSIL2A.xml` onto the QGIS map | — | the `Select Items to Add` window with a list of the parts of the product |
 | 3 | the `Select Items to Add` window | tick `True color image, UTM 29N` and `Bands B2, B3, B4, B8, AOT, WVP with 10m resolution, UTM 29N` → `Add Layers` | two new layers |
 | 4 | right-click the layer with `True color` | `Rename Layer` → `s2_0403_tci` | |
@@ -429,7 +429,7 @@ Olofsson and colleagues divide checking a map into three parts: how to choose th
 | Term | What it is |
 |---|---|
 | reference labels | the truth at the check points, by which the accuracy of the map is measured |
-| labelling key | the rule by which each label is set; for us, the protocol rule and the count of four pixels |
+| labelling rule | the rule by which each label is set; for us, the protocol rule and the count of four pixels |
 | reference source | the images from which the labels are set |
 | agreement with the same sensor | accuracy measured with labels from the same satellite as the map; less than independent accuracy |
 | intra-rater agreement | how often one person's labels match on two different days; it speaks of consistency, not correctness, and is usually higher than agreement between different people (inter-rater agreement) |

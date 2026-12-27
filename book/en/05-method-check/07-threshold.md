@@ -1,5 +1,5 @@
 ---
-title: "The threshold: where to draw the \"burnt\" line"
+title: "5.7 The threshold: where to draw the \"burnt\" line"
 ---
 
 > **Research route.** Stage 5 of 8 – method check. The answer key for the check is ready: the 225 squares have final labels, recorded before any index. The two change maps, dNBR and RBR, have been calculated, and we know how much they "move" on land without fire and how much they show in the burn core. Today we draw the line: from what value a pixel counts as burnt. We look for the line only on the calibration areas and write it down before we open the labels.

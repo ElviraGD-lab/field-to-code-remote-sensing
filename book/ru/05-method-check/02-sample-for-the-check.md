@@ -99,15 +99,15 @@ title: "5.2 Выборка для проверки"
 
 **Data:** `effis_294223`, `EPSG:32629`; ширина полосы −60 м [2].
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| `Processing Toolbox` | двойной щелчок по `Buffer` | окно `Buffer` |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `-60`, единицы `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | без галочки | |
-| `Buffered` → `…` → `Save to File…` | папка `bustantigo/work/`, имя `strat_inside`, тип `GPKG files (*.gpkg)` | |
-| `Run`, затем `Close` | — | слой `strat_inside` |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | двойной щелчок по `Buffer` | окно `Buffer` |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `-60`, единицы `meters` | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | без галочки | |
+| 6 | `Buffered` → `…` → `Save to File…` | папка `bustantigo/work/`, имя `strat_inside`, тип `GPKG files (*.gpkg)` | |
+| 7 | `Run`, затем `Close` | — | слой `strat_inside` |
 
 **Проверка.** `strat_inside` лежит внутри контура и отступает от его края.
 
@@ -115,28 +115,28 @@ title: "5.2 Выборка для проверки"
 
 **Зачем.** Вспомогательный слой: контур, расширенный на 60 м. Из него получим и «край», и «снаружи».
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| `Processing Toolbox` | двойной щелчок по `Buffer` | окно `Buffer` |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `60`, единицы `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | без галочки | |
-| `Buffered` | оставить `[Create temporary layer]` | |
-| `Run`, затем `Close` | — | слой `Buffered` |
-| правой кнопкой по `Buffered` → `Rename Layer` | `effis_plus60`, затем `Return` (`Enter`) | слой `effis_plus60` |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | двойной щелчок по `Buffer` | окно `Buffer` |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `60`, единицы `meters` | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | без галочки | |
+| 6 | `Buffered` | оставить `[Create temporary layer]` | |
+| 7 | `Run`, затем `Close` | — | слой `Buffered` |
+| 8 | правой кнопкой по `Buffered` → `Rename Layer` | `effis_plus60`, затем `Return` (`Enter`) | слой `effis_plus60` |
 
 ### Шаг 3. Слой «край»
 
 **Зачем.** Край — это расширенный контур без его середины. Инструмент `Difference` вырезает из первого слоя всё, что накрыто вторым. Мы уже пользовались им, когда искали последний пожар.
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| `Processing Toolbox`, поле поиска | `Difference`; двойной щелчок под `Vector overlay` | окно `Difference` |
-| `Input layer` | `effis_plus60` | |
-| `Overlay layer` | `strat_inside` | |
-| `Difference` → `…` → `Save to File…` | папка `bustantigo/work/`, имя `strat_edge`, тип `GPKG files (*.gpkg)` | |
-| `Run`, затем `Close` | — | слой `strat_edge` |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | `Processing Toolbox`, поле поиска | `Difference`; двойной щелчок под `Vector overlay` | окно `Difference` |
+| 2 | `Input layer` | `effis_plus60` | |
+| 3 | `Overlay layer` | `strat_inside` | |
+| 4 | `Difference` → `…` → `Save to File…` | папка `bustantigo/work/`, имя `strat_edge`, тип `GPKG files (*.gpkg)` | |
+| 5 | `Run`, затем `Close` | — | слой `strat_edge` |
 
 **Проверка.** `strat_edge` — кольцо шириной 120 м вдоль всего контура.
 
@@ -144,13 +144,13 @@ title: "5.2 Выборка для проверки"
 
 **Зачем.** Всё, что в области проверки лежит за краем.
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| `Processing Toolbox` | двойной щелчок по `Difference` | окно `Difference` |
-| `Input layer` | `check_area_1km` | |
-| `Overlay layer` | `effis_plus60` | |
-| `Difference` → `…` → `Save to File…` | папка `bustantigo/work/`, имя `strat_outside`, тип `GPKG files (*.gpkg)` | |
-| `Run`, затем `Close` | — | слой `strat_outside` |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | двойной щелчок по `Difference` | окно `Difference` |
+| 2 | `Input layer` | `check_area_1km` | |
+| 3 | `Overlay layer` | `effis_plus60` | |
+| 4 | `Difference` → `…` → `Save to File…` | папка `bustantigo/work/`, имя `strat_outside`, тип `GPKG files (*.gpkg)` | |
+| 5 | `Run`, затем `Close` | — | слой `strat_outside` |
 
 **Проверка.** `strat_outside` — широкое кольцо с дырой на месте гари.
 
@@ -160,27 +160,27 @@ title: "5.2 Выборка для проверки"
 
 Для слоя `strat_inside`:
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| правой кнопкой по `strat_inside` | `Open Attribute Table`; меню `Layer` → `Toggle Editing` | режим правки |
-| `Open Field Calculator` | `Create a new field`; имя `stratum_ha`; тип `Decimal number (real)`; выражение `$area` | `Preview` показывает площадь |
-| `OK`; кнопка `Save Edits` на панели таблицы; меню `Layer` → `Toggle Editing` | — | `stratum_ha` — `609.404` |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | правой кнопкой по `strat_inside` | `Open Attribute Table`; меню `Layer` → `Toggle Editing` | режим правки |
+| 2 | `Open Field Calculator` | `Create a new field`; имя `stratum_ha`; тип `Decimal number (real)`; выражение `$area` | `Preview` показывает площадь |
+| 3 | `OK`; кнопка `Save Edits` на панели таблицы; меню `Layer` → `Toggle Editing` | — | `stratum_ha` — `609.404` |
 
 Для слоя `strat_edge`:
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| правой кнопкой по `strat_edge` | `Open Attribute Table`; меню `Layer` → `Toggle Editing` | режим правки |
-| `Open Field Calculator` | `Create a new field`; имя `stratum_ha`; тип `Decimal number (real)`; выражение `$area` | |
-| `OK`; `Save Edits`; меню `Layer` → `Toggle Editing` | — | `stratum_ha` — `181.608` |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | правой кнопкой по `strat_edge` | `Open Attribute Table`; меню `Layer` → `Toggle Editing` | режим правки |
+| 2 | `Open Field Calculator` | `Create a new field`; имя `stratum_ha`; тип `Decimal number (real)`; выражение `$area` | |
+| 3 | `OK`; `Save Edits`; меню `Layer` → `Toggle Editing` | — | `stratum_ha` — `181.608` |
 
 Для слоя `strat_outside`:
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| правой кнопкой по `strat_outside` | `Open Attribute Table`; меню `Layer` → `Toggle Editing` | режим правки |
-| `Open Field Calculator` | `Create a new field`; имя `stratum_ha`; тип `Decimal number (real)`; выражение `$area` | |
-| `OK`; `Save Edits`; меню `Layer` → `Toggle Editing` | — | `stratum_ha` — `1374.214` |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | правой кнопкой по `strat_outside` | `Open Attribute Table`; меню `Layer` → `Toggle Editing` | режим правки |
+| 2 | `Open Field Calculator` | `Create a new field`; имя `stratum_ha`; тип `Decimal number (real)`; выражение `$area` | |
+| 3 | `OK`; `Save Edits`; меню `Layer` → `Toggle Editing` | — | `stratum_ha` — `1374.214` |
 
 **Проверка.** 609,40 + 181,61 + 1374,21 = 2165,22 га. Область проверки — 2165,23 га. Разница в сотую — это округление. Слои покрыли область целиком и не перекрылись.
 
@@ -209,49 +209,49 @@ title: "5.2 Выборка для проверки"
 
 Для слоя «внутри»:
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| `Processing Toolbox`, поле поиска | `Random points in polygons`; двойной щелчок под `Vector creation` | окно инструмента |
-| `Input polygon layer` | `strat_inside` | |
-| `Number of points for each feature` | `75` | |
-| `Minimum distance between points` | `30`, единицы `meters` | |
-| `Global minimum distance between points` | `0` | |
-| `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
-| `Random seed` | `20260406` | |
-| `Include polygon attributes` | снять галочку | |
-| `Random points in polygons` | оставить `[Create temporary layer]` | |
-| `Run`, затем `Close` | — | слой `Random points in polygons` |
-| правой кнопкой по нему → `Rename Layer` | `points_inside` | слой `points_inside` |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | `Processing Toolbox`, поле поиска | `Random points in polygons`; двойной щелчок под `Vector creation` | окно инструмента |
+| 2 | `Input polygon layer` | `strat_inside` | |
+| 3 | `Number of points for each feature` | `75` | |
+| 4 | `Minimum distance between points` | `30`, единицы `meters` | |
+| 5 | `Global minimum distance between points` | `0` | |
+| 6 | `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
+| 7 | `Random seed` | `20260406` | |
+| 8 | `Include polygon attributes` | снять галочку | |
+| 9 | `Random points in polygons` | оставить `[Create temporary layer]` | |
+| 10 | `Run`, затем `Close` | — | слой `Random points in polygons` |
+| 11 | правой кнопкой по нему → `Rename Layer` | `points_inside` | слой `points_inside` |
 
 Для слоя «край»:
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| `Processing Toolbox` | двойной щелчок по `Random points in polygons` | окно инструмента |
-| `Input polygon layer` | `strat_edge` | |
-| `Number of points for each feature` | `75` | |
-| `Minimum distance between points` | `30`, единицы `meters` | |
-| `Global minimum distance between points` | `0` | |
-| `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
-| `Random seed` | `20260406` | |
-| `Include polygon attributes` | снять галочку | |
-| `Random points in polygons` | оставить `[Create temporary layer]` | |
-| `Run`, затем `Close`; `Rename Layer` | `points_edge` | слой `points_edge` |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | двойной щелчок по `Random points in polygons` | окно инструмента |
+| 2 | `Input polygon layer` | `strat_edge` | |
+| 3 | `Number of points for each feature` | `75` | |
+| 4 | `Minimum distance between points` | `30`, единицы `meters` | |
+| 5 | `Global minimum distance between points` | `0` | |
+| 6 | `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
+| 7 | `Random seed` | `20260406` | |
+| 8 | `Include polygon attributes` | снять галочку | |
+| 9 | `Random points in polygons` | оставить `[Create temporary layer]` | |
+| 10 | `Run`, затем `Close`; `Rename Layer` | `points_edge` | слой `points_edge` |
 
 Для слоя «снаружи»:
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| `Processing Toolbox` | двойной щелчок по `Random points in polygons` | окно инструмента |
-| `Input polygon layer` | `strat_outside` | |
-| `Number of points for each feature` | `75` | |
-| `Minimum distance between points` | `30`, единицы `meters` | |
-| `Global minimum distance between points` | `0` | |
-| `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
-| `Random seed` | `20260406` | |
-| `Include polygon attributes` | снять галочку | |
-| `Random points in polygons` | оставить `[Create temporary layer]` | |
-| `Run`, затем `Close`; `Rename Layer` | `points_outside` | слой `points_outside` |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | двойной щелчок по `Random points in polygons` | окно инструмента |
+| 2 | `Input polygon layer` | `strat_outside` | |
+| 3 | `Number of points for each feature` | `75` | |
+| 4 | `Minimum distance between points` | `30`, единицы `meters` | |
+| 5 | `Global minimum distance between points` | `0` | |
+| 6 | `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
+| 7 | `Random seed` | `20260406` | |
+| 8 | `Include polygon attributes` | снять галочку | |
+| 9 | `Random points in polygons` | оставить `[Create temporary layer]` | |
+| 10 | `Run`, затем `Close`; `Rename Layer` | `points_outside` | слой `points_outside` |
 
 Число `20260406` — дата пожара, записанная подряд. Подойдёт любое число, важно его записать.
 
@@ -265,25 +265,25 @@ title: "5.2 Выборка для проверки"
 
 **Зачем.** Собрать три слоя точек в один и не потерять, из какого слоя каждая. Инструмент `Merge vector layers` складывает слои в один и сам дописывает столбец `layer` с именем исходного слоя.
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| `Processing Toolbox`, поле поиска | `Merge vector layers`; двойной щелчок под `Vector general` | окно инструмента |
-| `Input layers` → `…` | отметить `points_inside`, `points_edge`, `points_outside` → `OK` | `3 inputs selected` |
-| `Destination CRS` | оставить пустым | |
-| `Add source layer information (layer name and path)` | галочка стоит | |
-| `Merged` → `…` → `Save to File…` | папка `bustantigo/work/`, имя `check_points`, тип `GPKG files (*.gpkg)` | |
-| `Run`, затем `Close` | — | слой `check_points` |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | `Processing Toolbox`, поле поиска | `Merge vector layers`; двойной щелчок под `Vector general` | окно инструмента |
+| 2 | `Input layers` → `…` | отметить `points_inside`, `points_edge`, `points_outside` → `OK` | `3 inputs selected` |
+| 3 | `Destination CRS` | оставить пустым | |
+| 4 | `Add source layer information (layer name and path)` | галочка стоит | |
+| 5 | `Merged` → `…` → `Save to File…` | папка `bustantigo/work/`, имя `check_points`, тип `GPKG files (*.gpkg)` | |
+| 6 | `Run`, затем `Close` | — | слой `check_points` |
 
 **Проверка.** Откроем таблицу `check_points`. В заголовке окна `Features Total: 225`. В столбце `layer` стоят имена `points_inside`, `points_edge`, `points_outside`.
 
 Посчитаем один слой. Этим приёмом мы выбирали один пожар из большого слоя.
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| панель таблицы | `Select features using an expression` | окно выражения |
-| поле выражения | `"layer" = 'points_edge'` | |
-| `Select Features`, затем `Close` | — | в заголовке таблицы `Selected: 75` |
-| панель таблицы | `Deselect all features from the layer` | выбор снят |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | панель таблицы | `Select features using an expression` | окно выражения |
+| 2 | поле выражения | `"layer" = 'points_edge'` | |
+| 3 | `Select Features`, затем `Close` | — | в заголовке таблицы `Selected: 75` |
+| 4 | панель таблицы | `Deselect all features from the layer` | выбор снят |
 
 ### Шаг 9. Центр пикселя для каждой точки
 
@@ -298,15 +298,15 @@ title: "5.2 Выборка для проверки"
 
 Выражение ниже делает те же четыре действия для каждой точки. `$x` и `$y` — координаты точки. По `y` всё так же, только начало сетки — 4798900.
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| таблица `check_points` | меню `Layer` → `Toggle Editing` | режим правки |
-| `Open Field Calculator` | `Create a new field`; имя `x_px`; тип `Decimal number (real)`; выражение `floor(($x - 686000) / 20) * 20 + 686010` | `Preview` показывает число, которое кончается на 10, 30, 50, 70 или 90 |
-| `OK` | — | столбец `x_px` |
-| `Open Field Calculator` | `Create a new field`; имя `y_px`; тип `Decimal number (real)`; выражение `floor(($y - 4798900) / 20) * 20 + 4798910` | |
-| `OK` | — | столбец `y_px` |
-| кнопка `Save Edits` на панели таблицы | — | правка записана в файл |
-| меню `Layer` → `Toggle Editing` | — | режим правки выключен |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | таблица `check_points` | меню `Layer` → `Toggle Editing` | режим правки |
+| 2 | `Open Field Calculator` | `Create a new field`; имя `x_px`; тип `Decimal number (real)`; выражение `floor(($x - 686000) / 20) * 20 + 686010` | `Preview` показывает число, которое кончается на 10, 30, 50, 70 или 90 |
+| 3 | `OK` | — | столбец `x_px` |
+| 4 | `Open Field Calculator` | `Create a new field`; имя `y_px`; тип `Decimal number (real)`; выражение `floor(($y - 4798900) / 20) * 20 + 4798910` | |
+| 5 | `OK` | — | столбец `y_px` |
+| 6 | кнопка `Save Edits` на панели таблицы | — | правка записана в файл |
+| 7 | меню `Layer` → `Toggle Editing` | — | режим правки выключен |
 
 **Проверка.** Закроем таблицу и откроем снова: столбцы `x_px` и `y_px` на месте. Все значения кончаются на 10, 30, 50, 70 или 90. Это середины пикселей, а не их края.
 

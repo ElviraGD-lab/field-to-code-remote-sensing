@@ -1,5 +1,5 @@
 ---
-title: "ESFire30: un historial de incendios ya hecho"
+title: "6.1 ESFire30: un historial de incendios ya hecho"
 ---
 
 > **Ruta de la investigación.** Etapa 6 de 8: calendario del fuego. El método está comprobado: el mapa del incendio de 2026 ha encontrado toda la zona quemada entre los puntos de comprobación, y de lo que ha llamado zona quemada, el 98,5 % ardió de verdad. Hoy tomamos un mapa ya hecho de las zonas quemadas de España de 1985 a 2025, ESFire30, y lo comprobamos en nuestra tierra, en Allande y Tineo. El paso siguiente es contar cuántas veces y cuándo ardió cada sitio.

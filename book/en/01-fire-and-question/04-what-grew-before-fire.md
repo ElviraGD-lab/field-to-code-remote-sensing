@@ -161,7 +161,7 @@ We clear the selection: menu `Edit` → `Select` → `Deselect Features from All
 
 **Why.** To prepare the map for the intersection: otherwise `Intersection` will stop with an error.
 
-What **invalid geometry** is. A polygon has rules: its boundary does not cross itself, a hole lies inside the outer boundary, and so on. Let us imagine an outline drawn as a figure of eight: where is the "inside" of such a shape? Its area is undefined, and there is nothing to intersect it with. The layer `MFE_12` has 15 such teselas out of 33,726. None touches our burn scar – we checked – but by default `Intersection` checks the whole layer and stops at the first error.
+What **invalid geometry** is. A polygon has rules: its boundary does not cross itself, a hole lies inside the outer boundary, and so on. Let us imagine an outline drawn as a figure of eight: where is the "inside" of such a shape? Its area is undefined, and there is nothing to intersect it with. The layer `MFE_12` has 15 such teselas out of 33,726. None touches our burn scar (the calculation is in the project repository, `research/code/area_by_mfe25_294223.py`), but by default `Intersection` checks the whole layer and stops at the first error.
 
 The right order of work: first repair the geometry, then intersect. QGIS has the tool `Fix geometries` for this [6].
 

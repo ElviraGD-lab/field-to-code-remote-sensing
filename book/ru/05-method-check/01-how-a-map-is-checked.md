@@ -79,17 +79,17 @@ title: "5.1 Как проверяют карту"
 
 **Data:** `work/effis_294223.gpkg`, WGS 84 / UTM зона 29 (`EPSG:32629`), единицы — метры; ширина полосы 1000 м [3].
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| меню `Processing` → `Toolbox` | — | справа панель `Processing Toolbox` |
-| поле поиска панели | `Buffer`; двойной щелчок по `Buffer` под `Vector geometry` | окно `Buffer` |
-| `Input layer` | `effis_294223`; `Selected features only` без галочки | |
-| `Distance` | `1000`, единицы `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` — как стоит при открытии | |
-| `Dissolve result` | без галочки | |
-| `Buffered` → кнопка `…` → `Save to File…` | папка `bustantigo/work/`, имя `check_area_1km`, тип `GPKG files (*.gpkg)` → `Save` | |
-| `Open output file after running algorithm` | галочка стоит | |
-| `Run`, затем `Close` | — | слой `check_area_1km` в панели слоёв |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | меню `Processing` → `Toolbox` | — | справа панель `Processing Toolbox` |
+| 2 | поле поиска панели | `Buffer`; двойной щелчок по `Buffer` под `Vector geometry` | окно `Buffer` |
+| 3 | `Input layer` | `effis_294223`; `Selected features only` без галочки | |
+| 4 | `Distance` | `1000`, единицы `meters` | |
+| 5 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` — как стоит при открытии | |
+| 6 | `Dissolve result` | без галочки | |
+| 7 | `Buffered` → кнопка `…` → `Save to File…` | папка `bustantigo/work/`, имя `check_area_1km`, тип `GPKG files (*.gpkg)` → `Save` | |
+| 8 | `Open output file after running algorithm` | галочка стоит | |
+| 9 | `Run`, затем `Close` | — | слой `check_area_1km` в панели слоёв |
 
 **Проверка.** На карте большой многоугольник повторяет форму гари и отступает от её края во все стороны.
 
@@ -97,16 +97,16 @@ title: "5.1 Как проверяют карту"
 
 **Зачем.** Из площадей мы соберём таблицу ошибок. Первая — площадь всей области.
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| правой кнопкой по `check_area_1km` | `Open Attribute Table` | таблица слоя |
-| меню `Layer` | `Toggle Editing` | режим правки |
-| панель таблицы | `Open Field Calculator` | окно калькулятора |
-| `Create a new field` | отмечено | |
-| `Output field name` | `buffer_area_ha` | |
-| `Output field type` | `Decimal number (real)` | |
-| поле выражения | `$area` | `Preview` показывает площадь |
-| `OK`; меню `Layer` → `Toggle Editing` → `Save` | — | новый столбец сохранён |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | правой кнопкой по `check_area_1km` | `Open Attribute Table` | таблица слоя |
+| 2 | меню `Layer` | `Toggle Editing` | режим правки |
+| 3 | панель таблицы | `Open Field Calculator` | окно калькулятора |
+| 4 | `Create a new field` | отмечено | |
+| 5 | `Output field name` | `buffer_area_ha` | |
+| 6 | `Output field type` | `Decimal number (real)` | |
+| 7 | поле выражения | `$area` | `Preview` показывает площадь |
+| 8 | `OK`; меню `Layer` → `Toggle Editing` → `Save` | — | новый столбец сохранён |
 
 Имя поля длинное не случайно. В таблице уже есть поле `AREA_HA` из базы EFFIS, а GeoPackage не различает большие и малые буквы: имя `area_ha` он не примет.
 
@@ -122,19 +122,19 @@ title: "5.1 Как проверяют карту"
 
 **Зачем.** Построить воображаемую карту, которая рисует гарь с запасом, и измерить её.
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| `Processing Toolbox` | двойной щелчок по `Buffer` | окно `Buffer` |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `120`, единицы `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | без галочки | |
-| `Buffered` | оставить `[Create temporary layer]` | |
-| `Run`, затем `Close` | — | слой `Buffered` |
-| правой кнопкой по `Buffered` → `Rename Layer` | `map_wide`, затем `Return` (Windows, Linux: `Enter`) | слой `map_wide` |
-| правой кнопкой по `map_wide` | `Open Attribute Table`; меню `Layer` → `Toggle Editing` | режим правки |
-| `Open Field Calculator` | `Create a new field`; имя `buffer_area_ha`; тип `Decimal number (real)`; выражение `$area` | |
-| `OK`; меню `Layer` → `Toggle Editing` → `Save` | — | столбец сохранён |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | двойной щелчок по `Buffer` | окно `Buffer` |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `120`, единицы `meters` | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | без галочки | |
+| 6 | `Buffered` | оставить `[Create temporary layer]` | |
+| 7 | `Run`, затем `Close` | — | слой `Buffered` |
+| 8 | правой кнопкой по `Buffered` → `Rename Layer` | `map_wide`, затем `Return` (Windows, Linux: `Enter`) | слой `map_wide` |
+| 9 | правой кнопкой по `map_wide` | `Open Attribute Table`; меню `Layer` → `Toggle Editing` | режим правки |
+| 10 | `Open Field Calculator` | `Create a new field`; имя `buffer_area_ha`; тип `Decimal number (real)`; выражение `$area` | |
+| 11 | `OK`; меню `Layer` → `Toggle Editing` → `Save` | — | столбец сохранён |
 
 **Проверка.** `buffer_area_ha` — `872.092` (закроем и откроем таблицу: столбец на месте). На карте `map_wide` выходит за край `effis_294223` узкой полосой со всех сторон.
 
@@ -142,19 +142,19 @@ title: "5.1 Как проверяют карту"
 
 **Зачем.** Построить карту, которая рисует гарь впритык и теряет край. Если ширина полосы отрицательная, `Buffer` сдвигает край внутрь.
 
-| Где | Что задать | Что должно получиться |
-|---|---|---|
-| `Processing Toolbox` | двойной щелчок по `Buffer` | окно `Buffer` |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `-120`, единицы `meters`; минус обязателен | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | без галочки | |
-| `Buffered` | оставить `[Create temporary layer]` | |
-| `Run`, затем `Close` | — | слой `Buffered` |
-| правой кнопкой по `Buffered` → `Rename Layer` | `map_narrow`, затем `Return` (`Enter`) | слой `map_narrow` |
-| правой кнопкой по `map_narrow` | `Open Attribute Table`; меню `Layer` → `Toggle Editing` | режим правки |
-| `Open Field Calculator` | `Create a new field`; имя `buffer_area_ha`; тип `Decimal number (real)`; выражение `$area` | |
-| `OK`; меню `Layer` → `Toggle Editing` → `Save` | — | столбец сохранён |
+| № | Где | Что задать | Что должно получиться |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | двойной щелчок по `Buffer` | окно `Buffer` |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `-120`, единицы `meters`; минус обязателен | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | без галочки | |
+| 6 | `Buffered` | оставить `[Create temporary layer]` | |
+| 7 | `Run`, затем `Close` | — | слой `Buffered` |
+| 8 | правой кнопкой по `Buffered` → `Rename Layer` | `map_narrow`, затем `Return` (`Enter`) | слой `map_narrow` |
+| 9 | правой кнопкой по `map_narrow` | `Open Attribute Table`; меню `Layer` → `Toggle Editing` | режим правки |
+| 10 | `Open Field Calculator` | `Create a new field`; имя `buffer_area_ha`; тип `Decimal number (real)`; выражение `$area` | |
+| 11 | `OK`; меню `Layer` → `Toggle Editing` → `Save` | — | столбец сохранён |
 
 **Проверка.** `buffer_area_ha` — `533.824` (закроем и откроем таблицу: столбец на месте). Щёлкнем по `map_narrow` инструментом `Identify Features` и раскроем `(Derived)`: `Parts` — 2. Контур был одним куском, а узкая карта распалась на два. Где-то гарь уже 240 м, и сдвиг края с двух сторон её перерезал.
 

@@ -1,5 +1,5 @@
 ---
-title: "NBR"
+title: "5.5 NBR"
 ---
 
 > **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. La clave de corrección está lista: los 225 puntos tienen sus etiquetas finales, apuntadas antes de cualquier índice. Hoy calculamos el primer índice de quema, NBR, en las dos fechas. Y antes comprobamos si en las imágenes hay algo que tengamos que enmascarar: nubes, sus sombras, agua.
@@ -309,7 +309,7 @@ Cada uno de los 75 000 píxeles de la ventana tiene ya dos números: el NBR ante
 
 La máscara la hemos comprobado, no nos hemos fiado de ella. En nuestra ventana no hay nubes, ni sus sombras, ni agua en ninguna de las dos fechas, así que no hay nada que enmascarar. Y lo más importante: hemos visto que el mapa de clases SCL, en nuestro par, llama a la zona quemada sombra y tierra desnuda. Si por costumbre hubiéramos enmascarado las «sombras», habríamos enmascarado parte de la zona quemada, y después nos extrañaría que el mapa de la zona quemada saliera más pequeño que la zona quemada real.
 
-Qué significa esto para la investigación. NBR es la base de los dos mapas que vamos a comprobar: la diferencia de NBR antes y después (dNBR) y su variante relativa (RBR). El principio «la zona quemada es una caída de NBR entre dos fechas» se usará después para el calendario del fuego con imágenes Landsat.
+Qué significa esto para la investigación. NBR es la base de los dos mapas que vamos a comprobar: la diferencia de NBR antes y después (dNBR) y su variante relativa (RBR). En el mismo principio —«la zona quemada es una caída de NBR»— se apoya la historia de incendios ya hecha con imágenes Landsat que tomaremos para el calendario del fuego.
 
 Límites. NBR es un solo número sacado de dos bandas. Distingue lo vivo de lo quemado, pero no sabe por qué ha caído NBR: el fuego, una tala o un arado dan una caída parecida. Distinguir un incendio de otros cambios lo permiten las fechas, la forma de la mancha y nuestras etiquetas.
 
@@ -343,7 +343,7 @@ Límites. NBR es un solo número sacado de dos bandas. Distingue lo vivo de lo q
 
 ## Dato curioso
 
-NBR se inventó para las imágenes Landsat, y en el método de Key y Benson está escrito con los números de las bandas de Landsat: (R4 − R7) / (R4 + R7); la banda 4 es el infrarrojo cercano, y la 7, el de onda corta [1, p. LA-27]. En Sentinel-2, esas mismas zonas del espectro se llaman `B8A` y `B12`. Por eso el mismo principio sirve para los dos satélites: lo comprobamos con Sentinel-2 en 2026 y después lo pasaremos a Landsat para los años anteriores. Otra costumbre de ese método: NBR se multiplica a menudo por 1000, y entonces no va de −1 a +1, sino de −1000 a +1000 [1, p. LA-34]. Si en un artículo aparece NBR = −435, es nuestro píxel quemado del 10 de abril, −0,435.
+NBR se inventó para las imágenes Landsat, y en el método de Key y Benson está escrito con los números de las bandas de Landsat: (R4 − R7) / (R4 + R7); la banda 4 es el infrarrojo cercano, y la 7, el de onda corta [1, p. LA-27]. En Sentinel-2, esas mismas zonas del espectro se llaman `B8A` y `B12`. Por eso el mismo principio sirve para los dos satélites: lo comprobamos con Sentinel-2 en 2026 y la historia de los años anteriores la tomaremos ya hecha con Landsat. Otra costumbre de ese método: NBR se multiplica a menudo por 1000, y entonces no va de −1 a +1, sino de −1000 a +1000 [1, p. LA-34]. Si en un artículo aparece NBR = −435, es nuestro píxel quemado del 10 de abril, −0,435.
 
 ## Trucos de programador
 
@@ -367,7 +367,7 @@ NBR se inventó para las imágenes Landsat, y en el método de Key y Benson est�
 - **`NBR_pre` es negativo en el píxel quemado.** En la fórmula pone `_post` en lugar de `_pre`. Borren la banda (clic derecho → `Delete`) y créenla de nuevo.
 - **En `Pixel Info` no aparece `NBR_pre`.** La imagen de la banda no está abierta. Doble clic en la banda.
 - **En la carpeta `.data` no está `NBR_pre.img`.** Al crear la banda estaba marcada la casilla `Virtual`. Clic derecho en la banda → `Convert Band`, y después `File` → `Save Product`.
-- **Junto al producto ha aparecido un segundo producto con un nombre ajeno** (por ejemplo, `aspect_class_2m_window.tiff.dim`). Es que, al guardar, SNAP abrió la ventana para elegir el fichero con otro nombre, y el producto del par se escribió otra vez con ese nombre. Nuestro producto es `s2_pair_20m_window.dim`: comprueben que en su carpeta `.data` están `NBR_pre.img` y `NBR_post.img`. La copia sobrante no la borren: muévanla a la carpeta `archive/`, para que en el proyecto no haya un fichero cuyo nombre diga algo distinto de lo que contiene.
+- **Junto al producto ha aparecido un segundo producto con un nombre ajeno**. Es que, al guardar, SNAP abrió la ventana para elegir el fichero con otro nombre, y el producto del par se escribió otra vez con ese nombre. Nuestro producto es `s2_pair_20m_window.dim`: comprueben que en su carpeta `.data` están `NBR_pre.img` y `NBR_post.img`. La copia sobrante no la borren: muévanla a la carpeta `archive/`, para que en el proyecto no haya un fichero cuyo nombre diga algo distinto de lo que contiene.
 - **En `Statistics`, la lista de máscaras está vacía.** Está seleccionado el producto o una carpeta, no una banda. Hagan clic en una banda de `Bands`.
 
 ## Ejercicio

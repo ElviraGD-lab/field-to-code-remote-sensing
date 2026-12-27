@@ -1,5 +1,5 @@
 ---
-title: "Пятна и граница участка"
+title: "6.3 Пятна и граница участка"
 ---
 
 > **Маршрут исследования.** Этап 6 из 8 — календарь огня. Мы уже знаем историю огня каждого места: в какие годы с 1985-го оно горело и сколько раз. Сегодня оставляем только ту землю, о которой наше исследование, делим её на пожарные пятна и находим участок, на котором будем отвечать на вопросы. Дальше — этап растительности.
@@ -371,7 +371,7 @@ title: "Пятна и граница участка"
 
 **Проверка.** Панель `Statistics`, слой `burnt_land_10km`, выражение `area($geometry) / 10000`: `Sum` — `4495.1`.
 
-**Что увидели и что это значит.** Из 5670,9 га земли исследования 4495,1 га горели хотя бы раз с 1985 года — 79 %. Не горели 1175,8 га. Четыре пятых горного кустарника вокруг Bustantigo прошли через огонь за сорок лет.
+**Что увидели и что это значит.** Из 5670,9 га земли исследования 4495,1 га горели хотя бы раз с 1985 года — 79 %. Не горели 1175,8 га. Четыре пятых горного кустарника вокруг Bustantigo прошли через огонь с 1985 года.
 
 ![Рисунок 12. Слой burnt_land_10km: история огня на земле исследования, 2024 куска.](../../images/ch06-03-12-burnt-land.jpg)
 
@@ -488,6 +488,23 @@ title: "Пятна и граница участка"
 ![Рисунок 17. То же ближе: гарь 2026 года (синий контур) лежит на пятнах с разной историей.](../../images/ch06-03-17-map-zoom.jpg)
 
 *Рисунок 17. Гарь 2026 года на пятнах с разной историей. Снимок экрана автора, QGIS. Данные: MFE25 © MITECO; MDT02: Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; ESFire30 (Ochoa et al. 2026); contains modified Copernicus Sentinel data (2026); подложка © OpenStreetMap contributors.*
+
+### Шаг 19. Записываем в журнал
+
+**Что делаем и зачем.** Журнал — память проекта: что взяли, что сделали и что получили.
+
+Открываем `bustantigo/log.txt` и дописываем в конец, подставив дату и свои числа вместо `...`:
+
+```
+## Fire patches and the study area — <date>
+- square 10 x 10 km around the centroid of the 2026 burn (..., ...): work/square_10km.gpkg; in Allande and Tineo: ... ha
+- non-forest land, MFE25 UsoMFE = Desarbolado, in the square: ... ha; between 400 and 1200 m (MDT02 averaged to 10 m): work/land_10km.gpkg, ... ha
+- fire history on that land: work/burnt_land_10km.gpkg, ... ha burnt at least once since 1985; not burnt ... ha
+- Dissolve by fire_years, disjoint parts kept separate: ... connected pieces; patches of at least 5 ha: work/patches_10km.gpkg, ..., ... ha; smaller pieces: work/small_pieces_10km.gpkg, ..., ... ha
+- patches by number of fires: 1 fire ..., 2 fires ..., 3 or more ...; rule of 8 patches per group: met with the 10 km square
+- check: point 688474, 4801954: patch with fire_years ..., ... ha
+- limit: MFE25 is drawn on images of 2006-2007; pieces smaller than 5 ha are reported, not used in the answers
+```
 
 ## Что получилось и что это значит
 

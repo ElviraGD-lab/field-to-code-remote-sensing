@@ -2,7 +2,7 @@
 title: "1.5 Esta ladera ya había ardido"
 ---
 
-> **Ruta de la investigación.** Etapa 1 de 8: el lugar y la pregunta. Sabemos dónde está la zona quemada, de quién es la tierra y qué crecía en ella. Hoy reunimos, a partir de una base ya hecha, los incendios anteriores de la ladera. Es una historia provisional: con ella ajustaremos y comprobaremos más adelante nuestro propio calendario del fuego.
+> **Ruta de la investigación.** Etapa 1 de 8: el lugar y la pregunta. Sabemos dónde está la zona quemada, de quién es la tierra y qué crecía en ella. Hoy reunimos, a partir de una base ya hecha, los incendios anteriores de la ladera. Es una historia provisional, solo desde 2016: la historia completa, desde 1985, la tomaremos más adelante de un conjunto ya hecho, ESFire30, y la comprobaremos en esta tierra.
 
 ## Dónde estamos
 
@@ -254,7 +254,7 @@ En `log.txt` añadimos:
 - fires touching the 2026 burn: 10242 (2017-04-20), 11461 (2017-10-15), 201504 (2022-01-02), 214237 (2023-03-29)
 - last fire classes (Intersection / Difference, newest first): work/effis_294223_last_fire.gpkg, 5 pieces
 - 2022-2023: 31.85 ha (4.5 %) | 2017: 320.12 ha (45.7 %) | no EFFIS fire since 2016: 348.21 ha (49.7 %) | sum 700.18 ha
-- screening only: valid from 2016; the study groups come from our own fire history (Landsat, 2000-2026)
+- screening only: valid from 2016; the study groups come from the ESFire30 fire history (1985-2025) and our 2026 burn map
 ```
 
 En lugar de `<date>` y `<today's date>` ponemos nuestras fechas. Guardamos el proyecto: menú `Project` → `Save` (macOS, `Cmd+S`; Windows y Linux, `Ctrl+S`).

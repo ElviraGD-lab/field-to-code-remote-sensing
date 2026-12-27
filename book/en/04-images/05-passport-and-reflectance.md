@@ -30,7 +30,7 @@ The question of the lesson: **where was the sun when our slope was imaged, and h
 
 ## Research
 
-**Why the project needs this.** From here on we will calculate indices from the images, the burn scar map, the history of the slope over many years. All of this is calculated from reflectance. If a number is converted to reflectance wrongly, the error ends up in every pixel of every image.
+**Why the project needs this.** From here on we will calculate indices from the images and the burn scar map, and later the greenness of grass on images of different years. All of this is calculated from reflectance. If a number is converted to reflectance wrongly, the error ends up in every pixel of every image.
 
 The sun matters for a different reason. The satellite sees the same shrub differently on a slope facing the sun and on a slope turned away from it: the first lighter, the second darker. Our burn scar lies on a ridge, and the fire went over both sides of it. So we need to know which side was better lit on the day of the image.
 

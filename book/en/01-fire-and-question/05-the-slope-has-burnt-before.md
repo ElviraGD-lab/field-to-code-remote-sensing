@@ -2,7 +2,7 @@
 title: "1.5 The slope has burnt before"
 ---
 
-> **Research route.** Stage 1 of 8 – the place and the question. We know where the burn scar is, whose land it is and what grew on it. Today we collect the earlier fires of the slope from a ready-made database. This is a draft history: later we will tune and check our own fire calendar against it.
+> **Research route.** Stage 1 of 8 – the place and the question. We know where the burn scar is, whose land it is and what grew on it. Today we collect the earlier fires of the slope from a ready-made database. This is a draft history, only from 2016 on: the full history since 1985 we will later take from a ready-made dataset, ESFire30, and check it on this land.
 
 ## Where we are
 
@@ -254,7 +254,7 @@ In `log.txt` we add:
 - fires touching the 2026 burn: 10242 (2017-04-20), 11461 (2017-10-15), 201504 (2022-01-02), 214237 (2023-03-29)
 - last fire classes (Intersection / Difference, newest first): work/effis_294223_last_fire.gpkg, 5 pieces
 - 2022-2023: 31.85 ha (4.5 %) | 2017: 320.12 ha (45.7 %) | no EFFIS fire since 2016: 348.21 ha (49.7 %) | sum 700.18 ha
-- screening only: valid from 2016; the study groups come from our own fire history (Landsat, 2000-2026)
+- screening only: valid from 2016; the study groups come from the ESFire30 fire history (1985-2025) and our 2026 burn map
 ```
 
 In place of `<date>` and `<today's date>` we put our own dates. We save the project: menu `Project` → `Save` (macOS – `Cmd+S`, Windows and Linux – `Ctrl+S`).

@@ -211,7 +211,7 @@ We look at a blue square on the screen. It holds a bush, grass, a patch of rock,
 | B11 | 1.614 | `SWIR` | 20 m | B6 | 1.57–1.65 |
 | B12 | 2.202 | `SWIR` | 20 m | B7 | 2.11–2.29 |
 
-For Landsat all these bands are 30 m. Landsat also has a panchromatic band, B8 (0.50–0.68 µm, 15 m), and two bands in `TIR`: B10 (10.6–11.19 µm) and B11 (11.50–12.51 µm), acquired at 100 m [3]. Sentinel-2 has no bands in `TIR`. On the earlier Landsat 5 and 7 the same parts of the spectrum carry other numbers: `NIR` is band B4, and `SWIR` around 2.2 µm is band B7 [7]. We will need this when we build the fire history since 2000.
+For Landsat all these bands are 30 m. Landsat also has a panchromatic band, B8 (0.50–0.68 µm, 15 m), and two bands in `TIR`: B10 (10.6–11.19 µm) and B11 (11.50–12.51 µm), acquired at 100 m [3]. Sentinel-2 has no bands in `TIR`. On the earlier Landsat 5 and 7 the same parts of the spectrum carry other numbers: `NIR` is band B4, and `SWIR` around 2.2 µm is band B7 [7]. We will need this when we take the ready-made fire history built on Landsat images since 1985.
 
 ![Where Sentinel-2 (top) and Landsat 8–9 (bottom) measure, on the curves of the fresh oak leaf and the burn scar surface. The colour of a strip shows the pixel size of the band. Curves: USGS Spectral Library v7 (Kokaly et al. 2017)](../../images/ch03-02-bands.svg)
 
@@ -260,7 +260,7 @@ Each sensor is strong in its own way.
 
 For the whole burn scar it looks like this: 700.23 ha on the UTM plane is 7,002,300 m². In Sentinel-2 pixels of 100 m² that is about 70,000 pixels, in Landsat pixels of 900 m² about 7,800, in PNOA pixels of 0.0625 m² about 112 million.
 
-Hence the "two eyes" of the research plan, each for its own job: aerial photographs to see what lies on the ground; satellites for light and change. The height of the shrubs will come from a third instrument, a laser flown on an aircraft, which comes later.
+Hence the rule of the research plan: each instrument for its own job. The aerial photograph, to see what lies on the ground and to choose reference places. The satellite, for light and change: Sentinel-2 for the burn map, and PlanetScope images with 3 m pixels to tell grass from bare ground. The height of the shrubs will come from a laser flown on an aircraft. PlanetScope and the laser come later, each in its own lesson.
 
 **The limits of the result.** Our grid is a model of pixels, not the real pixels of an image: the size is the same, the position of the corners may differ. For now we speak about how a pixel mixes surfaces only in words; we will calculate the numbers of the mixture when we open an image.
 

@@ -1,12 +1,12 @@
 ---
-title: "Cuántas veces y cuándo ardió cada lugar"
+title: "6.2 Cuántas veces y cuándo ardió cada lugar"
 ---
 
 > **Ruta de la investigación.** Etapa 6 de 8: calendario del fuego. El historial de incendios ya hecho de ESFire30 está comprobado en Allande y Tineo: casi todo lo que contiene ardió de verdad, y lo que omite son sobre todo incendios pequeños. Hoy le añadimos nuestro incendio de 2026 y convertimos la lista de incendios en el historial de cada lugar: cuántas veces ardió y en qué años. El paso siguiente son los parches y el límite de la zona de estudio en la que responderemos a las preguntas.
 
 ## Dónde estamos
 
-Tenemos dos capas de fuego. La primera, `esfire30_search`: los 2669 incendios de 1985–2025 de ESFire30 que tocan Allande y Tineo. Cada incendio tiene el campo `year`. La segunda, nuestro mapa de la zona quemada de 2026, `burn_rbr.tiff`: un raster en el que el píxel 1 es zona quemada y el 0, no quemada.
+Tenemos dos capas de fuego. La primera, `esfire30_search`: los 2669 incendios de 1985–2025 de ESFire30 que tocan Allande y Tineo. Cada incendio tiene el campo `year`. La segunda, nuestro mapa de la zona quemada de 2026, `burn_rbr`: un raster en el que el píxel 1 es zona quemada y el 0, no quemada.
 
 Las dos capas responden a la pregunta «dónde ardió tal año». Nuestra pregunta es otra: qué ha hecho el fuego con un lugar que ha ardido muchas veces. Para eso hay que dar la vuelta a los datos: no «incendio → dónde», sino «lugar → cuándo y cuántas veces».
 
@@ -36,7 +36,7 @@ Lo que aprendemos a hacer: superponer muchos perímetros que se solapan y reunir
 
 ## Preparación
 
-- QGIS con el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el proyecto tienen que estar las capas `esfire30_search` y `burn_rbr.tiff`.
+- QGIS con el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el proyecto tienen que estar las capas `esfire30_search` y `burn_rbr`.
 - Unos 200 MB de espacio en el disco.
 - Tiempo: dos horas. Dos pasos tardan en calcularse: la superposición, alrededor de un minuto; la reunión por trozos, dos o tres minutos.
 
@@ -107,14 +107,14 @@ Comprobamos el resultado de dos maneras. La primera, con aritmética: si multipl
 
 **Datos**
 
-- `burn_rbr.tiff`: el mapa de la zona quemada de 2026 con RBR y el umbral 0,04; 250 × 300 píxeles de 20 m; 17 701 píxeles quemados.
+- `burn_rbr`: el mapa de la zona quemada de 2026 con RBR y el umbral 0,04; 250 × 300 píxeles de 20 m; 17 701 píxeles quemados.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
 | 1 | menú `Project` | `Save` | el proyecto, guardado |
 | 2 | menú `Processing` | `Toolbox` (en macOS, `Cmd+Alt+T`; en Windows y Linux, `Ctrl+Alt+T`) | el panel `Processing Toolbox` |
 | 3 | cuadro de búsqueda del panel | escribir `polygonize`; en el grupo `GDAL` → `Raster conversion`, doble clic en `Polygonize (raster to vector)` | la ventana `Polygonize (Raster to Vector)` |
-| 4 | `Input layer` | elegir `burn_rbr.tiff` | |
+| 4 | `Input layer` | elegir `burn_rbr` | |
 | 5 | `Band number` | dejar `Band 1` | |
 | 6 | `Name of the field to create` | dejar `DN` | |
 | 7 | `Use 8-connectedness` | marcar la casilla | |
@@ -386,6 +386,23 @@ La última suma, 52 679,4 ha, es todo el terreno que ha ardido al menos una vez 
 
 *Figura 3. Cuántas veces ha ardido cada lugar desde 1985. Captura de pantalla de la autora, QGIS. Datos: ESFire30 (Ochoa et al. 2026); contains modified Copernicus Sentinel data (2026); mapa de fondo © OpenStreetMap contributors.*
 
+### Paso 14. Lo apuntamos en el diario
+
+**Qué hacemos y para qué.** El diario es la memoria del proyecto: qué tomamos, qué hicimos y qué obtuvimos.
+
+Abrimos `bustantigo/log.txt` y añadimos al final la fecha y nuestros números en lugar de `...`:
+
+```
+## Fire history of every place, 1985-2026 — <date>
+- 2026 burn: burn_rbr polygonized (8-connectedness): work/rbr_polygons.gpkg, ... polygons; burnt patches of at least 125 pixels (5 ha): work/fire_2026.gpkg, ... patch, ... ha, year 2026
+- all fires 1985-2026: work/fires_1985_2026.gpkg, ... polygons
+- Union of the layer with itself: ... pieces; fixed, lines and empty shapes removed: ... pieces
+- Aggregate by geom_to_wkt($geometry): work/fire_history.gpkg, ... places; fields fire_years (sorted), n_fires (distinct years), last_year
+- checks: years in fire_years equal n_fires in all places; sum of fire areas ... ha, sum of place area x n_fires ... ha; point 688474, 4801954: fire_years ...
+- land of the 2026 burn that had burnt before: ... of ... ha
+- limit: fires missed by ESFire30 are not in the history; the number of fires is a lower bound
+```
+
 ## Qué ha salido y qué significa
 
 El fuego, de 1985 a 2026, ha cortado el terreno en 17 077 lugares con historias distintas. Cuánto terreno ha ardido cuántas veces (incluidas las partes de los incendios que salen de Allande y Tineo):
@@ -437,7 +454,7 @@ ESFire30 no dibuja incendios de menos de 5 hectáreas en ningún año. Si 2026 e
 3. ¿Qué habría pasado si nos hubiéramos saltado el último paso, el de ordenar los años?
 
 :::{dropdown} Respuesta
-Una misma historia podría haberse escrito con textos distintos, por ejemplo «2017,2026» y «2026,2017». Después, cuando los trozos vecinos con la misma historia se unan en parches, esos trozos no se unirían, y los parches se partirían en pedazos. Saldrían más parches de los que hay en realidad, y la regla de los «8 parches por grupo» nos engañaría.
+Una misma historia podría haberse escrito con textos distintos, por ejemplo «2017,2026» y «2026,2017». Después, cuando los trozos vecinos con la misma historia se unan en parches, esos trozos no se unirían, y los parches se partirían en pedazos. Saldrían más parches de los que hay en realidad, y la regla del plan —al menos ocho parches en cada grupo— nos engañaría.
 :::
 
 ## Por qué podemos fiarnos

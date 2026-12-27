@@ -211,7 +211,7 @@ Miramos el cuadrado azul en la pantalla. Dentro hay arbusto, hierba, una mancha 
 | B11 | 1,614 | `SWIR` | 20 m | B6 | 1,57–1,65 |
 | B12 | 2,202 | `SWIR` | 20 m | B7 | 2,11–2,29 |
 
-En Landsat todas estas bandas son de 30 m. Además, Landsat tiene la banda pancromática B8 (0,50–0,68 µm, 15 m) y dos bandas en el `TIR`, B10 (10,6–11,19 µm) y B11 (11,50–12,51 µm), que se toman a 100 m [3]. Sentinel-2 no tiene bandas en el `TIR`. En los Landsat 5 y 7 anteriores, las mismas zonas del espectro tienen otros números: el `NIR` es la banda B4, y el `SWIR` hacia 2,2 µm, la banda B7 [7]. Nos hará falta cuando construyamos la historia de incendios desde 2000.
+En Landsat todas estas bandas son de 30 m. Además, Landsat tiene la banda pancromática B8 (0,50–0,68 µm, 15 m) y dos bandas en el `TIR`, B10 (10,6–11,19 µm) y B11 (11,50–12,51 µm), que se toman a 100 m [3]. Sentinel-2 no tiene bandas en el `TIR`. En los Landsat 5 y 7 anteriores, las mismas zonas del espectro tienen otros números: el `NIR` es la banda B4, y el `SWIR` hacia 2,2 µm, la banda B7 [7]. Nos hará falta cuando tomemos la historia de incendios ya hecha con imágenes Landsat desde 1985.
 
 ![Dónde miden Sentinel-2 (arriba) y Landsat 8–9 (abajo) sobre las curvas de la hoja fresca de roble y de la superficie quemada. El color de cada franja indica el tamaño de píxel de la banda. Curvas: USGS Spectral Library v7 (Kokaly et al. 2017)](../../images/ch03-02-bands.svg)
 
@@ -260,7 +260,7 @@ Cada sensor es fuerte en lo suyo.
 
 Para toda la zona quemada queda así: 700,23 ha en el plano UTM son 7 002 300 m². En píxeles de Sentinel-2 de 100 m², son unos 70 000 píxeles; en píxeles de Landsat de 900 m², unos 7800; en píxeles del PNOA de 0,0625 m², unos 112 millones.
 
-De aquí salen los «dos ojos» del plan de investigación, cada uno para lo suyo: las fotografías aéreas, para ver qué hay sobre el terreno; los satélites, para la luz y los cambios. La altura del matorral la dará un tercer instrumento, el láser desde avión, del que hablaremos más adelante.
+De aquí sale la regla del plan de investigación: cada instrumento, para lo suyo. La fotografía aérea, para ver qué hay sobre el terreno y elegir sitios de referencia. El satélite, para la luz y los cambios: Sentinel-2 para el mapa de la zona quemada, y las imágenes PlanetScope, con píxel de 3 m, para distinguir la hierba del suelo desnudo. La altura del matorral la dará el láser desde avión. De PlanetScope y del láser hablaremos más adelante, de cada uno en su lección.
 
 **Límites del resultado.** Nuestra malla es un modelo de los píxeles, no los píxeles reales de la imagen: el tamaño es el mismo, pero la posición de las esquinas puede ser otra. De cómo mezcla el píxel las superficies, de momento solo hablamos con palabras; los números de la mezcla los calcularemos cuando abramos la imagen.
 

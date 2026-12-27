@@ -1,5 +1,5 @@
 ---
-title: "NBR"
+title: "5.5 NBR"
 ---
 
 > **Research route.** Stage 5 of 8 – method check. The answer key for the check is ready: the 225 points have final labels, recorded before any index. Today we calculate the first burn index – NBR – on two dates. But first we check whether the images hold anything that should be hidden under a mask: clouds, their shadows, water.
@@ -309,7 +309,7 @@ Each of the 75,000 pixels of the window now has two numbers: NBR before the fire
 
 We checked the mask rather than trusting it. There are no clouds, cloud shadows or water in our window on either date, so there is nothing to hide. And most importantly, we found out that on our pair the SCL class map calls the burn scar shadow and bare ground. If out of habit we had masked the "shadows", we would have masked part of the burn scar – and later wondered why the burn scar map was smaller than the real one.
 
-What this means for the study. NBR is the basis of both maps we will check: the difference in NBR before and after (dNBR) and its relative version (RBR). The principle "a burn scar is a fall in NBR between two dates" will later go into the fire calendar from Landsat images.
+What this means for the study. NBR is the basis of both maps we will check: the difference in NBR before and after (dNBR) and its relative version (RBR). The same principle – "a burn scar is a fall in NBR" – is behind the ready-made fire history from Landsat images that we will take for the fire calendar.
 
 Limits. NBR is one number from two bands. It tells living from burnt, but it does not know why NBR fell: fire, felling and ploughing give a similar fall. The dates, the shape of the patch and our labels help to tell a fire from other changes.
 
@@ -343,7 +343,7 @@ Limits. NBR is one number from two bands. It tells living from burnt, but it doe
 
 ## Worth knowing
 
-NBR was invented for Landsat images, and in the method of Key and Benson it is written with Landsat band numbers: (R4 − R7) / (R4 + R7) – band 4 is near infrared, band 7 shortwave infrared [1, p. LA-27]. On Sentinel-2 the same parts of the spectrum are called `B8A` and `B12`. So one and the same principle works for both satellites: we test it on Sentinel-2 in 2026, and later carry it over to Landsat for past years. One more habit from that method: NBR is often multiplied by 1000, so that it runs not from −1 to +1 but from −1000 to +1000 [1, p. LA-34]. If you meet NBR = −435 in a paper, that is our burnt pixel on 10 April, −0.435.
+NBR was invented for Landsat images, and in the method of Key and Benson it is written with Landsat band numbers: (R4 − R7) / (R4 + R7) – band 4 is near infrared, band 7 shortwave infrared [1, p. LA-27]. On Sentinel-2 the same parts of the spectrum are called `B8A` and `B12`. So one and the same principle works for both satellites: we test it on Sentinel-2 in 2026, and the history of past years we will take ready-made, built on Landsat. One more habit from that method: NBR is often multiplied by 1000, so that it runs not from −1 to +1 but from −1000 to +1000 [1, p. LA-34]. If you meet NBR = −435 in a paper, that is our burnt pixel on 10 April, −0.435.
 
 ## Programmer's tips
 
@@ -367,7 +367,7 @@ NBR was invented for Landsat images, and in the method of Key and Benson it is w
 - **`NBR_pre` is negative in the burnt pixel.** The formula has `_post` instead of `_pre`. Delete the band – right-click → `Delete` – and create it again.
 - **`Pixel Info` has no `NBR_pre`.** The band's image is not open. Double-click the band.
 - **The `.data` folder has no `NBR_pre.img`.** The `Virtual` box was ticked when the band was created. Right-click the band → `Convert Band`, then `File` → `Save Product`.
-- **A second product with an unrelated name has appeared next to ours** (for example, `aspect_class_2m_window.tiff.dim`). This means that when saving, SNAP opened a file selection window with a different name, and the pair product was written again under that name. Our product is `s2_pair_20m_window.dim`: check that its `.data` folder holds `NBR_pre.img` and `NBR_post.img`. Do not delete the extra copy; move it to the `archive/` folder, so that the project has no file whose name says something other than what is inside.
+- **A second product with an unrelated name has appeared next to ours**. This means that when saving, SNAP opened a file selection window with a different name, and the pair product was written again under that name. Our product is `s2_pair_20m_window.dim`: check that its `.data` folder holds `NBR_pre.img` and `NBR_post.img`. Do not delete the extra copy; move it to the `archive/` folder, so that the project has no file whose name says something other than what is inside.
 - **The list of masks in `Statistics` is empty.** A product or a folder is selected, not a band. Click a band in `Bands`.
 
 ## Exercise

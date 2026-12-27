@@ -79,17 +79,17 @@ Los dos se equivocan en el borde, y no por casualidad. El borde es el punto más
 
 **Data:** `work/effis_294223.gpkg`, WGS 84 / UTM zona 29 (`EPSG:32629`), unidades en metros; ancho de la franja, 1000 m [3].
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| menú `Processing` → `Toolbox` | — | a la derecha, el panel `Processing Toolbox` |
-| campo de búsqueda del panel | `Buffer`; doble clic en `Buffer`, bajo `Vector geometry` | la ventana `Buffer` |
-| `Input layer` | `effis_294223`; `Selected features only`, sin marcar | |
-| `Distance` | `1000`, unidades `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2`, como vienen al abrir | |
-| `Dissolve result` | sin marcar | |
-| `Buffered` → botón `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `check_area_1km`, tipo `GPKG files (*.gpkg)` → `Save` | |
-| `Open output file after running algorithm` | marcada | |
-| `Run` y después `Close` | — | la capa `check_area_1km` en el panel de capas |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | menú `Processing` → `Toolbox` | — | a la derecha, el panel `Processing Toolbox` |
+| 2 | campo de búsqueda del panel | `Buffer`; doble clic en `Buffer`, bajo `Vector geometry` | la ventana `Buffer` |
+| 3 | `Input layer` | `effis_294223`; `Selected features only`, sin marcar | |
+| 4 | `Distance` | `1000`, unidades `meters` | |
+| 5 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2`, como vienen al abrir | |
+| 6 | `Dissolve result` | sin marcar | |
+| 7 | `Buffered` → botón `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `check_area_1km`, tipo `GPKG files (*.gpkg)` → `Save` | |
+| 8 | `Open output file after running algorithm` | marcada | |
+| 9 | `Run` y después `Close` | — | la capa `check_area_1km` en el panel de capas |
 
 **Comprobación.** En el mapa, un polígono grande repite la forma de la zona quemada y se separa de su borde por todos los lados.
 
@@ -97,16 +97,16 @@ Los dos se equivocan en el borde, y no por casualidad. El borde es el punto más
 
 **Para qué.** Con superficies montaremos la matriz de error. La primera es la superficie de toda el área.
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| botón derecho en `check_area_1km` | `Open Attribute Table` | la tabla de la capa |
-| menú `Layer` | `Toggle Editing` | modo de edición |
-| barra de la tabla | `Open Field Calculator` | la ventana de la calculadora |
-| `Create a new field` | marcado | |
-| `Output field name` | `buffer_area_ha` | |
-| `Output field type` | `Decimal number (real)` | |
-| cuadro de la expresión | `$area` | `Preview` muestra la superficie |
-| `OK`; menú `Layer` → `Toggle Editing` → `Save` | — | columna nueva guardada |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | botón derecho en `check_area_1km` | `Open Attribute Table` | la tabla de la capa |
+| 2 | menú `Layer` | `Toggle Editing` | modo de edición |
+| 3 | barra de la tabla | `Open Field Calculator` | la ventana de la calculadora |
+| 4 | `Create a new field` | marcado | |
+| 5 | `Output field name` | `buffer_area_ha` | |
+| 6 | `Output field type` | `Decimal number (real)` | |
+| 7 | cuadro de la expresión | `$area` | `Preview` muestra la superficie |
+| 8 | `OK`; menú `Layer` → `Toggle Editing` → `Save` | — | columna nueva guardada |
 
 El nombre del campo es largo a propósito. En la tabla ya está el campo `AREA_HA` de la base de EFFIS, y GeoPackage no distingue mayúsculas de minúsculas: no aceptará el nombre `area_ha`.
 
@@ -122,19 +122,19 @@ De aquí salen los primeros números. La zona quemada según el perímetro de EF
 
 **Para qué.** Construir un mapa imaginario que dibuja la zona quemada con margen de sobra, y medirlo.
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| `Processing Toolbox` | doble clic en `Buffer` | la ventana `Buffer` |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `120`, unidades `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | sin marcar | |
-| `Buffered` | dejar `[Create temporary layer]` | |
-| `Run` y después `Close` | — | la capa `Buffered` |
-| botón derecho en `Buffered` → `Rename Layer` | `map_wide` y después `Return` (Windows, Linux: `Enter`) | la capa `map_wide` |
-| botón derecho en `map_wide` | `Open Attribute Table`; menú `Layer` → `Toggle Editing` | modo de edición |
-| `Open Field Calculator` | `Create a new field`; nombre `buffer_area_ha`; tipo `Decimal number (real)`; expresión `$area` | |
-| `OK`; menú `Layer` → `Toggle Editing` → `Save` | — | columna guardada |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | doble clic en `Buffer` | la ventana `Buffer` |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `120`, unidades `meters` | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | sin marcar | |
+| 6 | `Buffered` | dejar `[Create temporary layer]` | |
+| 7 | `Run` y después `Close` | — | la capa `Buffered` |
+| 8 | botón derecho en `Buffered` → `Rename Layer` | `map_wide` y después `Return` (Windows, Linux: `Enter`) | la capa `map_wide` |
+| 9 | botón derecho en `map_wide` | `Open Attribute Table`; menú `Layer` → `Toggle Editing` | modo de edición |
+| 10 | `Open Field Calculator` | `Create a new field`; nombre `buffer_area_ha`; tipo `Decimal number (real)`; expresión `$area` | |
+| 11 | `OK`; menú `Layer` → `Toggle Editing` → `Save` | — | columna guardada |
 
 **Comprobación.** `buffer_area_ha`: `872.092` (cerramos y abrimos la tabla: la columna sigue ahí). En el mapa, `map_wide` sobresale del borde de `effis_294223` con una franja estrecha por todos los lados.
 
@@ -142,19 +142,19 @@ De aquí salen los primeros números. La zona quemada según el perímetro de EF
 
 **Para qué.** Construir un mapa que dibuja la zona quemada muy ajustada y pierde el borde. Si el ancho de la franja es negativo, `Buffer` mete el borde hacia dentro.
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| `Processing Toolbox` | doble clic en `Buffer` | la ventana `Buffer` |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `-120`, unidades `meters`; el signo menos es obligatorio | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | sin marcar | |
-| `Buffered` | dejar `[Create temporary layer]` | |
-| `Run` y después `Close` | — | la capa `Buffered` |
-| botón derecho en `Buffered` → `Rename Layer` | `map_narrow` y después `Return` (`Enter`) | la capa `map_narrow` |
-| botón derecho en `map_narrow` | `Open Attribute Table`; menú `Layer` → `Toggle Editing` | modo de edición |
-| `Open Field Calculator` | `Create a new field`; nombre `buffer_area_ha`; tipo `Decimal number (real)`; expresión `$area` | |
-| `OK`; menú `Layer` → `Toggle Editing` → `Save` | — | columna guardada |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | doble clic en `Buffer` | la ventana `Buffer` |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `-120`, unidades `meters`; el signo menos es obligatorio | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | sin marcar | |
+| 6 | `Buffered` | dejar `[Create temporary layer]` | |
+| 7 | `Run` y después `Close` | — | la capa `Buffered` |
+| 8 | botón derecho en `Buffered` → `Rename Layer` | `map_narrow` y después `Return` (`Enter`) | la capa `map_narrow` |
+| 9 | botón derecho en `map_narrow` | `Open Attribute Table`; menú `Layer` → `Toggle Editing` | modo de edición |
+| 10 | `Open Field Calculator` | `Create a new field`; nombre `buffer_area_ha`; tipo `Decimal number (real)`; expresión `$area` | |
+| 11 | `OK`; menú `Layer` → `Toggle Editing` → `Save` | — | columna guardada |
 
 **Comprobación.** `buffer_area_ha`: `533.824` (cerramos y abrimos la tabla: la columna sigue ahí). Hacemos clic en `map_narrow` con la herramienta `Identify Features` y desplegamos `(Derived)`: `Parts`, 2. El perímetro era de una sola pieza, y el mapa estrecho se ha partido en dos. En algún sitio la zona quemada tiene menos de 240 m de ancho, y al meter el borde por los dos lados se ha cortado.
 

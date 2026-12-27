@@ -1,5 +1,5 @@
 ---
-title: "Umbral: dónde trazar el límite de «quemado»"
+title: "5.7 Umbral: dónde trazar el límite de «quemado»"
 ---
 
 > **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. La clave de corrección está lista: los 225 cuadros tienen sus etiquetas finales, apuntadas antes de cualquier índice. Los dos mapas de cambio, dNBR y RBR, están calculados, y sabemos cuánto «se mueven» en el terreno sin fuego y cuánto marcan en el núcleo de la zona quemada. Hoy trazamos el límite: a partir de qué valor consideramos quemado un píxel. El límite lo buscamos solo con las zonas de calibración y lo apuntamos antes de abrir las etiquetas.

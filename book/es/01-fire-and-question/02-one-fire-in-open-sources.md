@@ -84,7 +84,7 @@ Lo principal para nosotros:
 2. Menú `Layer` → `Add Layer` → `Add Vector Layer…`
 3. En el campo `Source` pulsamos `…` y elegimos el fichero `modis.ba.poly.shp`. Pulsamos `Add` y después `Close`.
 
-La capa se llama `modis.ba.poly`. Son todas las zonas quemadas de la base, de Portugal a Turquía: en nuestra copia hay 109 555, de ellas 9541 en España. Esperamos unos segundos: QGIS las dibuja todas.
+La capa se llama `modis.ba.poly`. Son todas las zonas quemadas de la base, de Portugal a Turquía: en nuestra copia hay 109 555. Esperamos unos segundos: QGIS las dibuja todas.
 
 Fijémonos: QGIS no ha preguntado en qué sistema de coordenadas está la capa. Lo ha leído del fichero `.prj`: es WGS 84, con coordenadas en grados. El proyecto sigue en EPSG:32629, y QGIS recalcula los perímetros al vuelo para que encajen sobre el mapa base.
 
@@ -233,6 +233,8 @@ area($geometry) / 10000
 |---|---|---|
 | sobre el elipsoide WGS 84 | 700,18 ha | 16,29 km |
 | en el plano UTM 29N | 700,23 ha | 16,29 km |
+
+El perímetro de la tabla sale del cálculo del repositorio del proyecto (`research/code/area_effis_294223.py`); la expresión para calcularlo la veremos cuando midamos el límite.
 
 ### Paso 8. Lo anotamos
 

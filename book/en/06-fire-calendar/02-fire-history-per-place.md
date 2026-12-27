@@ -1,12 +1,12 @@
 ---
-title: "How many times and when every place burnt"
+title: "6.2 How many times and when every place burnt"
 ---
 
 > **Research route.** Stage 6 of 8 – the fire calendar. The ready-made ESFire30 fire history has been checked on Allande and Tineo: almost everything in it really did burn, and what it misses is mostly small fires. Today we add our 2026 fire to it and turn the list of fires into the history of every place: how many times it burnt and in which years. The next step is the patches and the boundary of the study area in which we will answer the questions.
 
 ## Where we are
 
-We have two layers of fire. The first is `esfire30_search`: 2,669 fires of 1985–2025 from ESFire30 that touch Allande and Tineo. Each fire has a `year` field. The second is our 2026 burnt area map, `burn_rbr.tiff`: a raster in which a pixel of 1 is burnt and 0 is not burnt.
+We have two layers of fire. The first is `esfire30_search`: 2,669 fires of 1985–2025 from ESFire30 that touch Allande and Tineo. Each fire has a `year` field. The second is our 2026 burnt area map, `burn_rbr`: a raster in which a pixel of 1 is burnt and 0 is not burnt.
 
 Both layers answer the question "where did it burn in such-and-such a year". Our question is different: what fire did to a place that burnt many times. For that we have to turn the data round: not "fire → where" but "place → when and how many times".
 
@@ -36,7 +36,7 @@ Skill: laying many overlapping outlines on top of each other and gathering, for 
 
 ## Before we start
 
-- QGIS with the project `bustantigo/project_qgis/bustantigo.qgz`. The project needs the layers `esfire30_search` and `burn_rbr.tiff`.
+- QGIS with the project `bustantigo/project_qgis/bustantigo.qgz`. The project needs the layers `esfire30_search` and `burn_rbr`.
 - About 200 MB of disk space.
 - Time: two hours. Two steps take a long time to calculate: the overlay about a minute, gathering the pieces two to three minutes.
 
@@ -107,14 +107,14 @@ We check the result in two ways. The first is arithmetic: if we multiply each pi
 
 **Data**
 
-- `burn_rbr.tiff` – the 2026 burnt area map from RBR with a threshold of 0.04; 250 × 300 pixels of 20 m; 17,701 burnt pixels.
+- `burn_rbr` – the 2026 burnt area map from RBR with a threshold of 0.04; 250 × 300 pixels of 20 m; 17,701 burnt pixels.
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|
 | 1 | menu `Project` | `Save` | the project is saved |
 | 2 | menu `Processing` | `Toolbox` (macOS – `Cmd+Alt+T`; Windows and Linux – `Ctrl+Alt+T`) | the `Processing Toolbox` panel |
 | 3 | the panel's search field | type `polygonize`; in the `GDAL` → `Raster conversion` group, double-click `Polygonize (raster to vector)` | the `Polygonize (Raster to Vector)` window |
-| 4 | `Input layer` | choose `burn_rbr.tiff` | |
+| 4 | `Input layer` | choose `burn_rbr` | |
 | 5 | `Band number` | leave `Band 1` | |
 | 6 | `Name of the field to create` | leave `DN` | |
 | 7 | `Use 8-connectedness` | tick it | |
@@ -386,6 +386,23 @@ The last sum, 52,679.4 ha, is all the land that has burnt at least once since 19
 
 *Figure 3. How many times every place has burnt since 1985. Screenshot by the author, QGIS. Data: ESFire30 (Ochoa et al. 2026); contains modified Copernicus Sentinel data (2026); base map © OpenStreetMap contributors.*
 
+### Step 14. We write it in the log
+
+**What we do and why.** The log is the memory of the project: what we took, what we did and what we got.
+
+We open `bustantigo/log.txt` and add at the end, with the date and our own numbers instead of `...`:
+
+```
+## Fire history of every place, 1985-2026 — <date>
+- 2026 burn: burn_rbr polygonized (8-connectedness): work/rbr_polygons.gpkg, ... polygons; burnt patches of at least 125 pixels (5 ha): work/fire_2026.gpkg, ... patch, ... ha, year 2026
+- all fires 1985-2026: work/fires_1985_2026.gpkg, ... polygons
+- Union of the layer with itself: ... pieces; fixed, lines and empty shapes removed: ... pieces
+- Aggregate by geom_to_wkt($geometry): work/fire_history.gpkg, ... places; fields fire_years (sorted), n_fires (distinct years), last_year
+- checks: years in fire_years equal n_fires in all places; sum of fire areas ... ha, sum of place area x n_fires ... ha; point 688474, 4801954: fire_years ...
+- land of the 2026 burn that had burnt before: ... of ... ha
+- limit: fires missed by ESFire30 are not in the history; the number of fires is a lower bound
+```
+
 ## What we got and what it means
 
 Fire from 1985 to 2026 cut the land into 17,077 places with different histories. How much land burnt how many times (together with the parts of fires that extend beyond Allande and Tineo):
@@ -437,7 +454,7 @@ ESFire30 does not draw fires smaller than 5 hectares in any year. If 2026 entere
 3. What would have happened if we had skipped the last step, sorting the years?
 
 :::{dropdown} Answer
-One and the same history could have been written as different texts, for example "2017,2026" and "2026,2017". When we next join neighbouring pieces with the same history into patches, such pieces would not be joined, and the patches would split into parts. There would be more patches than there really are, and the "8 patches per group" rule would deceive us.
+One and the same history could have been written as different texts, for example "2017,2026" and "2026,2017". When we next join neighbouring pieces with the same history into patches, such pieces would not be joined, and the patches would split into parts. There would be more patches than there really are, and the rule of the plan – at least eight patches in each group – would deceive us.
 :::
 
 ## Why we can trust it

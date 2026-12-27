@@ -103,7 +103,7 @@ No aprendemos todo de golpe. Hacemos un proyecto real y estudiamos cada método 
 
 - Qué comparamos, cómo y qué significará cada resultado está anotado **antes** de los cálculos, en un registro abierto.
 - Cada número tiene una fuente o un cálculo que se puede repetir.
-- Los datos son solo abiertos y oficiales.
+- Los datos son abiertos y oficiales. La única excepción son las imágenes PlanetScope: son gratuitas para la investigación, pero no abiertas, y lo diremos donde las usemos.
 - Cualquier resultado se publica, también un «con estos datos no se puede distinguir».
 
 Qué anotamos exactamente se cuenta en la página siguiente.

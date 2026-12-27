@@ -208,7 +208,7 @@ El aire cambia los números en todas las bandas, y no siempre igual.
 3. ¿Por qué la L1C da menos reflectancia que la L2A en el `NIR` y el `SWIR`, si en principio el aire solo añade luz?
 
    :::{dropdown} Respuesta
-   En las ondas largas el aire dispersa poco, pero absorbe: el vapor de agua, sobre todo hacia 0,94 µm. Y nuestra ladera está de espaldas al Sol: ha recibido un 17 % menos de luz que el terreno llano. Sen2Cor ha corregido tanto la absorción como la iluminación.
+   En las ondas largas el aire dispersa poco, pero absorbe: el vapor de agua, sobre todo hacia 0,94 µm. Y la ladera no está iluminada como el terreno llano. Sen2Cor ha corregido tanto la absorción como la iluminación. Cuánta luz recibe nuestra ladera lo calcularemos nosotros mismos cuando leamos los metadatos de la imagen.
    :::
 
 ## Por qué podemos fiarnos
@@ -216,7 +216,7 @@ El aire cambia los números en todas las bandas, y no siempre igual.
 - **Los números salen de los propios productos de la ESA.** Los dos niveles son la misma imagen; los números del archivo se pasan a reflectancia según la ficha del producto (aplicando el desplazamiento de −1000 y dividiendo entre 10 000) [2].
 - **Lo has comprobado tú mismo** en Spectral Explorer: en el `blue` la L1C da más que la L2A, y en B09 y el `SWIR`, menos. El sentido de la diferencia coincide con nuestro cálculo.
 - **La física cuadra.** El aire dispersa sobre todo las ondas cortas [CC], y nuestra diferencia es mayor en B01 y B02. El vapor de agua absorbe hacia 0,94 µm, y B09 se hunde en la L1C. B10 da casi cero: así está pensada la banda de los cirros.
-- **La aritmética, con calculadora:** 0,090 / 0,039 ≈ 2,3; cos 38° ≈ 0,788; 0,653 / 0,788 ≈ 0,83.
+- **La aritmética, con calculadora:** 0,090 / 0,039 ≈ 2,3.
 - **Qué no se ha comprobado.** Hasta qué punto es preciso el propio Sen2Cor en nuestra ladera. Eso se comprueba con medidas en el terreno, y no las tenemos.
 
 ## Dato curioso

@@ -50,7 +50,7 @@ What we expect is written down too: that shrub will come back in four to fifteen
 
 ## What we will not find out
 
-The ready-made burnt area map misses some fires and does not see fires smaller than 5 hectares. So the number of fires at a place is "at least", and fires before 1985 will remain unknown. We can tell grass from bare ground only from 2017 onwards: before that there were no PlanetScope images. And the effect of the climate cannot be separated with one study area.
+The ready-made burnt area map misses some fires and does not see fires smaller than 5 hectares. So the number of fires at a place is "at least", and fires before 1985 will remain unknown. Two fifths of the burnt land lie in pieces smaller than 5 hectares and do not enter the answers: we will show their area next to each answer. We can tell grass from bare ground only on the PlanetScope images of 2021 to 2026. And the effect of the climate cannot be separated with one study area.
 
 ## How to read the route in a lesson
 

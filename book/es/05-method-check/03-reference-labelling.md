@@ -1,5 +1,5 @@
 ---
-title: "Etiquetado de referencia"
+title: "5.3 Etiquetado de referencia"
 ---
 
 > **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. La regla con la que aceptaremos el mapa de la zona quemada está apuntada, y los 225 puntos aleatorios para la comprobación están repartidos. Hoy ponemos en esos puntos la verdad: a ojo, con las imágenes, antes de que exista ningún mapa.
@@ -22,7 +22,7 @@ Lo que aprendemos a hacer: etiquetar imágenes con una regla escrita de antemano
 
 - El proyecto `bustantigo/project_qgis/bustantigo.qgz`, abierto.
 - La capa `work/check_points.gpkg`, con los 225 puntos y las columnas `x_px` e `y_px`. La hicimos al repartir la muestra.
-- Los productos Sentinel-2 L2A del 3 y del 10 de abril de 2026, en la carpeta `bustantigo/data/s2_2026-11-19/`. Los descargamos cuando vimos qué hay dentro de un producto.
+- Los productos Sentinel-2 L2A del 3 y del 10 de abril de 2026, en la carpeta `bustantigo/data/s2_<date>/`. Los descargamos cuando vimos qué hay dentro de un producto.
 - Tiempo: unos 30 minutos de preparación y alrededor de hora y media para la ronda de etiquetado. Cada 30–40 minutos hacemos una pausa. La vista se cansa, y una vista cansada etiqueta peor. No es una debilidad, es algo que nos pasa a todas las personas.
 
 ## Investigación
@@ -123,7 +123,7 @@ Si no hay ortofoto de 2026 ni acceso a PlanetScope, tomamos Sentinel-2 con píxe
 |---|---|---|---|
 | 1 | navegador | dirección <https://pnoa.ign.es/web/portal/pnoa-imagen/estado-del-proyecto> | la página del estado del proyecto PNOA |
 | 2 | tabla de vuelos de esa página | fila `AST`, `Asturias`, `2026` | fechas de vuelo 05/07/2026–19/09/2026; en las columnas de productos, un icono que la leyenda de la página explica como «Producción en espera» |
-| 3 | tabla de ortofotos de la misma página | filas de Asturias | la fila `AST`, `Asturias`, `2026`, si aparece, sin √ en la columna `Mosaico Máxima Actualidad`: la ortofoto no está publicada (el 20.12.2026 la última fila era la de 2023; el 22.12.2026 apareció la de 2026, sin √) |
+| 3 | tabla de ortofotos de la misma página | filas de Asturias | la fila `AST`, `Asturias`, `2026`, si aparece, sin √ en la columna `Mosaico Máxima Actualidad`: la ortofoto no está publicada |
 | 4 | nuestro correo | un mensaje de Planet sobre el acceso por el programa Education and Research | si no hay mensaje con el acceso, PlanetScope no está disponible |
 
 **Comprobación.** No hay ortofoto de 2026, y PlanetScope no está disponible. Así que hoy la mejor fuente es la tercera: Sentinel-2 con píxel de 10 m. Si ya tienen acceso a PlanetScope, la fuente es la segunda, y a partir de aquí toman las imágenes de ella.
@@ -153,7 +153,7 @@ Cada producto Sentinel-2 tiene sus metadatos, el fichero `MTD_MSIL2A.xml`. Los l
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
-| 1 | Finder (en Windows, el Explorador de archivos; en Linux, el gestor de archivos) | carpeta `bustantigo/data/s2_2026-11-19/S2B_MSIL2A_20260403T112109_N0512_R037_T29TPJ_20260403T153931.SAFE/` | dentro, el fichero `MTD_MSIL2A.xml` |
+| 1 | Finder (en Windows, el Explorador de archivos; en Linux, el gestor de archivos) | carpeta `bustantigo/data/s2_<date>/S2B_MSIL2A_20260403T112109_N0512_R037_T29TPJ_20260403T153931.SAFE/` | dentro, el fichero `MTD_MSIL2A.xml` |
 | 2 | arrastrar `MTD_MSIL2A.xml` al mapa de QGIS | — | la ventana `Select Items to Add`, con la lista de partes del producto |
 | 3 | ventana `Select Items to Add` | marcar `True color image, UTM 29N` y `Bands B2, B3, B4, B8, AOT, WVP with 10m resolution, UTM 29N` → `Add Layers` | dos capas nuevas |
 | 4 | botón derecho en la capa de `True color` | `Rename Layer` → `s2_0403_tci` | |
@@ -429,7 +429,7 @@ Olofsson y sus coautores dividen la comprobación de un mapa en tres partes: có
 | Término | Qué es |
 |---|---|
 | etiquetado de referencia (reference labels) | la verdad en los puntos de comprobación, con la que se mide la exactitud del mapa |
-| clave de corrección del etiquetado | la regla con la que se pone cada etiqueta; aquí, la regla del protocolo y la cuenta de cuatro píxeles [NOTA: en el texto, la «clave de corrección» son las propias etiquetas (las respuestas correctas del profesor), y en esta tabla es la regla con la que se ponen; conviene elegir uno de los dos sentidos] |
+| regla de etiquetado | la regla con la que se pone cada etiqueta; aquí, la regla del protocolo y la cuenta de cuatro píxeles |
 | fuente de referencia (reference source) | las imágenes con las que se ponen las etiquetas |
 | concordancia con el mismo satélite | la exactitud medida con etiquetas del mismo satélite que el mapa; dice menos que una exactitud independiente |
 | concordancia consigo mismo (intra-rater agreement) | la coincidencia de las etiquetas de una misma persona en dos días distintos; habla de constancia, no de acierto, y suele ser más alta que la concordancia entre personas distintas (inter-rater agreement) |

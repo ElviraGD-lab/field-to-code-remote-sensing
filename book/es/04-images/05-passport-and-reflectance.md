@@ -30,7 +30,7 @@ La pregunta de hoy: **¿dónde estaba el Sol cuando se tomó nuestra ladera, y c
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** A partir de ahora calcularemos con las imágenes índices, el mapa de la zona quemada y la historia de la ladera a lo largo de muchos años. Todo eso se calcula a partir de la reflectancia. Si pasamos mal el número a reflectancia, el error entrará en cada píxel de cada imagen.
+**Para qué lo necesita el proyecto.** A partir de ahora calcularemos con las imágenes índices y el mapa de la zona quemada, y más adelante, el verdor de la hierba en imágenes de distintos años. Todo eso se calcula a partir de la reflectancia. Si pasamos mal el número a reflectancia, el error entrará en cada píxel de cada imagen.
 
 El Sol importa por otro motivo. El mismo arbusto, en una ladera que mira al Sol y en otra que le da la espalda, el satélite lo verá distinto: en la primera, más claro; en la segunda, más oscuro. Nuestra zona quemada está sobre una loma, y el fuego pasó por sus dos vertientes. Así que necesitamos saber qué vertiente estaba mejor iluminada el día de la imagen.
 

@@ -1,5 +1,5 @@
 ---
-title: "Los parches y el límite de la zona de estudio"
+title: "6.3 Los parches y el límite de la zona de estudio"
 site:
   hide_footer_links: true
 ---
@@ -373,7 +373,7 @@ Un ejemplo a mano. Una celda con una altura de 650 m: 650 ≥ 400, 1; 650 ≤ 12
 
 **Comprobación.** Panel `Statistics`, capa `burnt_land_10km`, expresión `area($geometry) / 10000`: `Sum`, `4495.1`.
 
-**Qué vimos y qué significa.** De las 5670,9 ha del terreno del estudio, 4495,1 ha han ardido al menos una vez desde 1985: el 79 %. No han ardido 1175,8 ha. Cuatro quintas partes del matorral de montaña alrededor de Bustantigo han pasado por el fuego en cuarenta años.
+**Qué vimos y qué significa.** De las 5670,9 ha del terreno del estudio, 4495,1 ha han ardido al menos una vez desde 1985: el 79 %. No han ardido 1175,8 ha. Cuatro quintas partes del matorral de montaña alrededor de Bustantigo han pasado por el fuego desde 1985.
 
 ![Figura 12. La capa burnt_land_10km: el historial de fuego en el terreno del estudio, 2024 trozos.](../../images/ch06-03-12-burnt-land.jpg)
 
@@ -490,6 +490,23 @@ En cada grupo hay muchos más de ocho parches: de 64 a 75. La regla se cumple ya
 ![Figura 17. Lo mismo, más de cerca: la zona quemada de 2026 (perímetro azul) está sobre parches con historias distintas.](../../images/ch06-03-17-map-zoom.jpg)
 
 *Figura 17. La zona quemada de 2026 sobre parches con historias distintas. Captura de pantalla de la autora, QGIS. Datos: MFE25 © MITECO; MDT02: Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; ESFire30 (Ochoa et al. 2026); contains modified Copernicus Sentinel data (2026); mapa de fondo © OpenStreetMap contributors.*
+
+### Paso 19. Lo apuntamos en el diario
+
+**Qué hacemos y para qué.** El diario es la memoria del proyecto: qué tomamos, qué hicimos y qué obtuvimos.
+
+Abrimos `bustantigo/log.txt` y añadimos al final la fecha y nuestros números en lugar de `...`:
+
+```
+## Fire patches and the study area — <date>
+- square 10 x 10 km around the centroid of the 2026 burn (..., ...): work/square_10km.gpkg; in Allande and Tineo: ... ha
+- non-forest land, MFE25 UsoMFE = Desarbolado, in the square: ... ha; between 400 and 1200 m (MDT02 averaged to 10 m): work/land_10km.gpkg, ... ha
+- fire history on that land: work/burnt_land_10km.gpkg, ... ha burnt at least once since 1985; not burnt ... ha
+- Dissolve by fire_years, disjoint parts kept separate: ... connected pieces; patches of at least 5 ha: work/patches_10km.gpkg, ..., ... ha; smaller pieces: work/small_pieces_10km.gpkg, ..., ... ha
+- patches by number of fires: 1 fire ..., 2 fires ..., 3 or more ...; rule of 8 patches per group: met with the 10 km square
+- check: point 688474, 4801954: patch with fire_years ..., ... ha
+- limit: MFE25 is drawn on images of 2006-2007; pieces smaller than 5 ha are reported, not used in the answers
+```
 
 ## Qué ha salido y qué significa
 

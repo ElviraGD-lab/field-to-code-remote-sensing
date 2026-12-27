@@ -1,5 +1,5 @@
 ---
-title: "Segunda ronda de etiquetado"
+title: "5.4 Segunda ronda de etiquetado"
 ---
 
 > **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. La regla con la que aceptaremos el mapa de la zona quemada está apuntada, los 225 puntos de comprobación están repartidos, y cada uno tiene su etiqueta de la primera ronda. Hoy etiquetamos los mismos puntos por segunda vez, comparamos las dos rondas y ponemos a cada punto su etiqueta final. Todo esto, antes de cualquier índice de zona quemada.
@@ -475,7 +475,7 @@ Abrimos `bustantigo/log.txt` y añadimos, debajo de la anotación de la primera 
 
 Cada uno de los 225 puntos de comprobación tiene ya dos etiquetas y una final. En la segunda ronda salieron 110 `burnt`, 110 `unburnt` y 5 `unclear`. Las rondas han coincidido en 224 puntos de 225: una concordancia del 99,6 %.
 
-El único desacuerdo es un punto que el primer día llamamos dudoso (una mancha clara de roca o de camino en el cuadro) y el segundo, zona quemada. Es justo el caso que esperábamos: un cuadro mezclado, en el que la decisión depende de cómo se cuenten los píxeles claros. [NOTA: más arriba se dice que esperábamos los desacuerdos sobre todo en el borde de la zona quemada, y más abajo, que este punto no está en el límite entre la zona quemada y la ladera viva; «justo el caso que esperábamos» quizá deba matizarse: es un cuadro mezclado, pero de roca o camino, no de borde] La tercera revisión, con las respuestas escondidas, no pudo resolverlo, y se quedó en `unclear`. Las etiquetas finales: 109 `burnt`, 110 `unburnt` y 6 `unclear`.
+El único desacuerdo es un punto que el primer día llamamos dudoso (una mancha clara de roca o de camino en el cuadro) y el segundo, zona quemada. Es un cuadro mezclado, pero no el que esperábamos: no es el borde de la zona quemada, sino una mancha clara de roca o de camino, donde la decisión depende de cómo se cuenten los píxeles claros. La tercera revisión, con las respuestas escondidas, no pudo resolverlo, y se quedó en `unclear`. Las etiquetas finales: 109 `burnt`, 110 `unburnt` y 6 `unclear`.
 
 ¿Por qué es tan alta la concordancia? Porque en estas imágenes todo se ve con claridad. La diferencia entre «antes» y «después» es fácil de distinguir: el 3 de abril, en el sitio de la zona quemada, hay una ladera viva rojo parduzca; el 10 de abril, una mancha oscura, casi negra. Y se ve con la misma claridad dónde ardió y dónde no: el borde de la zona quemada es nítido, y la mayoría de los puntos están o dentro de la mancha o en la ladera viva. A la vista casi no le queda nada que discutir, y por eso las dos rondas casi no difieren. El único punto dudoso es uno con roca o camino en el cuadro, no con el límite entre la zona quemada y la ladera viva.
 

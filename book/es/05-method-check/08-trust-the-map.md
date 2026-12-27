@@ -1,5 +1,5 @@
 ---
-title: "¿Podemos fiarnos del mapa?"
+title: "5.8 ¿Podemos fiarnos del mapa?"
 ---
 
 > **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. Tenemos dos mapas «quemado / no quemado», dNBR y RBR, y 225 puntos con etiquetas apuntadas antes de cualquier índice. Hoy ponemos por primera vez los mapas sobre las etiquetas: calculamos cuánta razón tiene cada mapa, elegimos uno y obtenemos la superficie de la zona quemada con su «entre tanto y tanto». Es el último paso de la comprobación del método.
@@ -397,7 +397,7 @@ Guardamos el proyecto:
 
 **El mapa RBR.** Los mapas han coincidido en los 225 puntos, así que, según la regla escrita antes del cotejo, se queda RBR.
 
-**La superficie de la zona quemada.** A partir de la muestra, 694,8 ha si los puntos dudosos ardieron, y 668,8 ha si no. Con una probabilidad del 95 %, la superficie real está entre 631 y 725 hectáreas. EFFIS registró este incendio con 700 ha: ese número está dentro de los dos intervalos.
+**La superficie de la zona quemada.** A partir de la muestra, 694,8 ha si los puntos dudosos ardieron (con una probabilidad del 95 %, entre 664,5 y 725,1 ha), y 668,8 ha si no (entre 631,4 y 706,2 ha). El cálculo sin redondear los pasos intermedios da 694,9 y 668,9 ha; esos números están apuntados en el repositorio del proyecto. EFFIS registró este incendio con 700 ha: ese número está dentro de los dos intervalos.
 
 El mapa RBR ha cartografiado 707,9 ha, algo más que la estimación a partir de la muestra. Así tiene que ser con sus errores: hay poco quemado de más (exactitud del usuario del 98,5 %) y nada de quemado no detectado. Si quitamos de lo cartografiado lo que sobra, 707,9 × 0,985 = 697 ha: justo entre las dos variantes de la estimación.
 

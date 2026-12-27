@@ -21,7 +21,7 @@ We open the project `bustantigo/project_qgis/bustantigo.qgz`. In the `Layers` pa
 
 ## Research
 
-**Why the project needs this.** The research plan, written down before any calculations, has slope classes [5]. Aspect: north (from 315° to 45°), east (45°–135°), south (135°–225°), west (225°–315°), and a separate class "flat", where the slope is less than 5°. Slope: under 15°, from 15° to 30°, over 30°. We will compare burnt with unburnt within these classes, because fire is not set by chance: people burn particular slopes. Later, from slope and aspect, we will also calculate the slope illumination at the moment of each satellite image. All of this rests on the two layers we make today.
+**Why the project needs this.** The research plan, written down before any calculations, has slope classes [5]. Aspect: north (from 315° to 45°), east (45°–135°), south (135°–225°), west (225°–315°), and a separate class "flat", where the slope is less than 5°. Slope: under 15°, from 15° to 30°, over 30°. We will compare burnt with unburnt within these classes, because fire is not set by chance: people burn particular slopes. Later, from slope and aspect, we will also calculate the slope illumination at the moment of the satellite image. All of this rests on the two layers we make today.
 
 **What is known.** A surveyor calculates the slope between two points as the height difference divided by the horizontal distance. On a grid of heights each cell has eight neighbours, and slope is calculated over a 3 × 3 window. The most widespread method is Horn's formula (Horn, 1981) [4]: it takes the height difference between the eastern and western columns of the window and between its northern and southern rows, with the middle cells weighted twice as much as the corner ones. The GDAL library uses Horn's method unless asked for another [2]. GDAL writes aspect as an azimuth: 0° is north, 90° east, 180° south, 270° west [1]. This is the direction down the slope – the way a ball would roll.
 
@@ -116,9 +116,7 @@ This is the slope a surveyor knows: 0.4875 is the rise per metre of horizontal d
 10. The box `Open output file after running algorithm` is ticked. We leave it.
 11. `Run`, then `Close`.
 
-On macOS QGIS may save the file under the name `slope_2m_window.tiff.tif`. This is a quirk of saving in QGIS on macOS. The file is fine, and the layer in the `Layers` panel is called `slope_2m_window`, as ours is. In the book we write file names with a single `.tif`.
-
-![The Raster Analysis - Slope window: Input layer – dem_2m_window [EPSG:3041], Ratio of vertical units to horizontal – 1.0, percent, edges and ZevenbergenThorne not ticked, Slope – a file in work/ (on macOS named slope_2m_window.tiff.tif)](../../images/ch02-03-slope-dialog.jpg)
+![The Raster Analysis - Slope window: Input layer – dem_2m_window [EPSG:3041], Ratio of vertical units to horizontal – 1.0, percent, edges and ZevenbergenThorne not ticked, Slope – a file in work/](../../images/ch02-03-slope-dialog.jpg)
 
 If you scroll down the parameters, the `GDAL/OGR console call` section shows the command `gdaldem slope …`. The GDAL program that calculates terrain is called `gdaldem`.
 
@@ -257,7 +255,7 @@ The limit of the result: slope belongs to a 2 × 2 m cell. A rock wall or the ed
 
 ## Worth knowing
 
-Horn's formula does not use the height of the cell itself. The slope of a cell is calculated only from its eight neighbours, and its own height does not enter the calculation [2]. If the model is wrong by half a metre in one cell, that cell's own slope does not change – the slopes of its neighbours do. And the hillshade formula is the very one with which the research plan calculates slope illumination at the moment of each satellite image. The only difference is the sun: for the hillshade it is a convention, in the north-west, while for an image we will take the real one – its azimuth and altitude on the day and hour of acquisition.
+Horn's formula does not use the height of the cell itself. The slope of a cell is calculated only from its eight neighbours, and its own height does not enter the calculation [2]. If the model is wrong by half a metre in one cell, that cell's own slope does not change – the slopes of its neighbours do. And the hillshade formula is the very one with which we will later calculate slope illumination at the moment of the satellite image. The only difference is the sun: for the hillshade it is a convention, in the north-west, while for an image we will take the real one – its azimuth and altitude on the day and hour of acquisition.
 
 ## Programmer's tips
 
@@ -349,4 +347,4 @@ Background reading: QGIS Documentation. QGIS Training Manual, 7.3 Lesson: Terrai
 2. GDAL. Source code `apps/gdaldem_lib.cpp`: Horn's formula by default, hillshade 1 + 254 · cos(i). <https://github.com/OSGeo/gdal/blob/master/apps/gdaldem_lib.cpp> – accessed 9 December 2026.
 3. QGIS Documentation. Processing algorithms, GDAL: Raster analysis → Aspect, Hillshade, Slope. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/gdal/rasteranalysis.html> – accessed 9 December 2026.
 4. Horn, B. K. P. (1981). Hill shading and the reflectance map. *Proceedings of the IEEE* 69(1): 14–47.
-5. Research plan, version 2.1: aspect and slope classes; slope illumination cos(i). Project repository, `research/analysis-plan.md`. https://doi.org/10.17605/OSF.IO/7MDUA
+5. Research plan, version 3.0: aspect and slope classes. Project repository, `research/analysis-plan.md`. https://doi.org/10.17605/OSF.IO/7MDUA

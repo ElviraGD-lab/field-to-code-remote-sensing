@@ -1,5 +1,5 @@
 ---
-title: "Second labelling round"
+title: "5.4 Second labelling round"
 ---
 
 > **Research route.** Stage 5 of 8 – method check. The rule by which we will accept the burn scar map is written down, the 225 check points are laid out, and each has a round 1 label. Today we label the same points a second time, compare the two rounds and give each point its final label. All of this comes before any burn index.
@@ -475,7 +475,7 @@ We open `bustantigo/log.txt` and add under the round 1 entry, putting in the dat
 
 Each of the 225 check points now has two labels and one final label. Round 2 gave 110 `burnt`, 110 `unburnt` and 5 `unclear`. The rounds agreed on 224 points out of 225: an agreement of 99.6%.
 
-The only disagreement is a point we called unclear on the first day (a light patch of rock or road in the square) and burnt on the second. This is exactly the case we expected: a mixed square, where the decision depends on how the light pixels are counted. The third look, with the answers hidden, could not settle it, and it stayed `unclear`. The final labels: 109 `burnt`, 110 `unburnt`, 6 `unclear`.
+The only disagreement is a point we called unclear on the first day (a light patch of rock or road in the square) and burnt on the second. It is a mixed square, but not the one we expected: not the edge of the burn but a light patch of rock or road, where the decision depends on how the light pixels are counted. The third look, with the answers hidden, could not settle it, and it stayed `unclear`. The final labels: 109 `burnt`, 110 `unburnt`, 6 `unclear`.
 
 Why is the agreement so high? Because everything is clearly visible on these images. The difference between "before" and "after" is easy to see: on 3 April the place of the burn scar is a red-brown living slope, on 10 April a dark, almost black patch. And it is just as clear where it burnt and where it did not: the edge of the burn scar is sharp, and most points lie either inside the patch or on the living slope. There is almost nothing for the eye to argue about, so the two rounds hardly differ. The only disputed point is one where the square holds rock or a road, not the boundary between burn scar and living slope.
 

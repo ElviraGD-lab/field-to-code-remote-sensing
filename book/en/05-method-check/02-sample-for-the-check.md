@@ -99,15 +99,15 @@ We set the expected shares 0.95, 0.5 and 0.98 now, before the points. They are o
 
 **Data:** `effis_294223`, `EPSG:32629`; strip width −60 m [2].
 
-| Where | What to set | What we should get |
-|---|---|---|
-| `Processing Toolbox` | double-click `Buffer` | the `Buffer` window |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `-60`, units `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | unticked | |
-| `Buffered` → `…` → `Save to File…` | folder `bustantigo/work/`, name `strat_inside`, type `GPKG files (*.gpkg)` | |
-| `Run`, then `Close` | — | the layer `strat_inside` |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | double-click `Buffer` | the `Buffer` window |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `-60`, units `meters` | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | unticked | |
+| 6 | `Buffered` → `…` → `Save to File…` | folder `bustantigo/work/`, name `strat_inside`, type `GPKG files (*.gpkg)` | |
+| 7 | `Run`, then `Close` | — | the layer `strat_inside` |
 
 **Check.** `strat_inside` lies inside the outline and stands back from its edge.
 
@@ -115,28 +115,28 @@ We set the expected shares 0.95, 0.5 and 0.98 now, before the points. They are o
 
 **Why.** An auxiliary layer: the outline widened by 60 m. From it we will get both "edge" and "outside".
 
-| Where | What to set | What we should get |
-|---|---|---|
-| `Processing Toolbox` | double-click `Buffer` | the `Buffer` window |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `60`, units `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | unticked | |
-| `Buffered` | leave `[Create temporary layer]` | |
-| `Run`, then `Close` | — | the layer `Buffered` |
-| right-click `Buffered` → `Rename Layer` | `effis_plus60`, then `Return` (`Enter`) | the layer `effis_plus60` |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | double-click `Buffer` | the `Buffer` window |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `60`, units `meters` | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | unticked | |
+| 6 | `Buffered` | leave `[Create temporary layer]` | |
+| 7 | `Run`, then `Close` | — | the layer `Buffered` |
+| 8 | right-click `Buffered` → `Rename Layer` | `effis_plus60`, then `Return` (`Enter`) | the layer `effis_plus60` |
 
 ### Step 3. The "edge" stratum
 
 **Why.** The edge is the widened outline without its middle. The `Difference` tool cuts out of the first layer everything that the second one covers. We have used it already, when we looked for the last fire.
 
-| Where | What to set | What we should get |
-|---|---|---|
-| `Processing Toolbox`, search box | `Difference`; double-click it under `Vector overlay` | the `Difference` window |
-| `Input layer` | `effis_plus60` | |
-| `Overlay layer` | `strat_inside` | |
-| `Difference` → `…` → `Save to File…` | folder `bustantigo/work/`, name `strat_edge`, type `GPKG files (*.gpkg)` | |
-| `Run`, then `Close` | — | the layer `strat_edge` |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | `Processing Toolbox`, search box | `Difference`; double-click it under `Vector overlay` | the `Difference` window |
+| 2 | `Input layer` | `effis_plus60` | |
+| 3 | `Overlay layer` | `strat_inside` | |
+| 4 | `Difference` → `…` → `Save to File…` | folder `bustantigo/work/`, name `strat_edge`, type `GPKG files (*.gpkg)` | |
+| 5 | `Run`, then `Close` | — | the layer `strat_edge` |
 
 **Check.** `strat_edge` is a ring 120 m wide along the whole outline.
 
@@ -144,13 +144,13 @@ We set the expected shares 0.95, 0.5 and 0.98 now, before the points. They are o
 
 **Why.** Everything in the area checked that lies beyond the edge.
 
-| Where | What to set | What we should get |
-|---|---|---|
-| `Processing Toolbox` | double-click `Difference` | the `Difference` window |
-| `Input layer` | `check_area_1km` | |
-| `Overlay layer` | `effis_plus60` | |
-| `Difference` → `…` → `Save to File…` | folder `bustantigo/work/`, name `strat_outside`, type `GPKG files (*.gpkg)` | |
-| `Run`, then `Close` | — | the layer `strat_outside` |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | double-click `Difference` | the `Difference` window |
+| 2 | `Input layer` | `check_area_1km` | |
+| 3 | `Overlay layer` | `effis_plus60` | |
+| 4 | `Difference` → `…` → `Save to File…` | folder `bustantigo/work/`, name `strat_outside`, type `GPKG files (*.gpkg)` | |
+| 5 | `Run`, then `Close` | — | the layer `strat_outside` |
 
 **Check.** `strat_outside` is a wide ring with a hole where the burn scar is.
 
@@ -160,27 +160,27 @@ We set the expected shares 0.95, 0.5 and 0.98 now, before the points. They are o
 
 For the layer `strat_inside`:
 
-| Where | What to set | What we should get |
-|---|---|---|
-| right-click `strat_inside` | `Open Attribute Table`; menu `Layer` → `Toggle Editing` | editing mode |
-| `Open Field Calculator` | `Create a new field`; name `stratum_ha`; type `Decimal number (real)`; expression `$area` | `Preview` shows the area |
-| `OK`; the `Save Edits` button on the table toolbar; menu `Layer` → `Toggle Editing` | — | `stratum_ha` – `609.404` |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | right-click `strat_inside` | `Open Attribute Table`; menu `Layer` → `Toggle Editing` | editing mode |
+| 2 | `Open Field Calculator` | `Create a new field`; name `stratum_ha`; type `Decimal number (real)`; expression `$area` | `Preview` shows the area |
+| 3 | `OK`; the `Save Edits` button on the table toolbar; menu `Layer` → `Toggle Editing` | — | `stratum_ha` – `609.404` |
 
 For the layer `strat_edge`:
 
-| Where | What to set | What we should get |
-|---|---|---|
-| right-click `strat_edge` | `Open Attribute Table`; menu `Layer` → `Toggle Editing` | editing mode |
-| `Open Field Calculator` | `Create a new field`; name `stratum_ha`; type `Decimal number (real)`; expression `$area` | |
-| `OK`; `Save Edits`; menu `Layer` → `Toggle Editing` | — | `stratum_ha` – `181.608` |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | right-click `strat_edge` | `Open Attribute Table`; menu `Layer` → `Toggle Editing` | editing mode |
+| 2 | `Open Field Calculator` | `Create a new field`; name `stratum_ha`; type `Decimal number (real)`; expression `$area` | |
+| 3 | `OK`; `Save Edits`; menu `Layer` → `Toggle Editing` | — | `stratum_ha` – `181.608` |
 
 For the layer `strat_outside`:
 
-| Where | What to set | What we should get |
-|---|---|---|
-| right-click `strat_outside` | `Open Attribute Table`; menu `Layer` → `Toggle Editing` | editing mode |
-| `Open Field Calculator` | `Create a new field`; name `stratum_ha`; type `Decimal number (real)`; expression `$area` | |
-| `OK`; `Save Edits`; menu `Layer` → `Toggle Editing` | — | `stratum_ha` – `1374.214` |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | right-click `strat_outside` | `Open Attribute Table`; menu `Layer` → `Toggle Editing` | editing mode |
+| 2 | `Open Field Calculator` | `Create a new field`; name `stratum_ha`; type `Decimal number (real)`; expression `$area` | |
+| 3 | `OK`; `Save Edits`; menu `Layer` → `Toggle Editing` | — | `stratum_ha` – `1374.214` |
 
 **Check.** 609.40 + 181.61 + 1,374.21 = 2,165.22 ha. The area checked is 2,165.23 ha. The difference of one hundredth is rounding. The strata covered the whole area and did not overlap.
 
@@ -209,49 +209,49 @@ But the protocol requires at least 75 in each stratum. 93 points across three st
 
 For the "inside" stratum:
 
-| Where | What to set | What we should get |
-|---|---|---|
-| `Processing Toolbox`, search box | `Random points in polygons`; double-click it under `Vector creation` | the tool window |
-| `Input polygon layer` | `strat_inside` | |
-| `Number of points for each feature` | `75` | |
-| `Minimum distance between points` | `30`, units `meters` | |
-| `Global minimum distance between points` | `0` | |
-| `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
-| `Random seed` | `20260406` | |
-| `Include polygon attributes` | untick | |
-| `Random points in polygons` | leave `[Create temporary layer]` | |
-| `Run`, then `Close` | — | the layer `Random points in polygons` |
-| right-click it → `Rename Layer` | `points_inside` | the layer `points_inside` |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | `Processing Toolbox`, search box | `Random points in polygons`; double-click it under `Vector creation` | the tool window |
+| 2 | `Input polygon layer` | `strat_inside` | |
+| 3 | `Number of points for each feature` | `75` | |
+| 4 | `Minimum distance between points` | `30`, units `meters` | |
+| 5 | `Global minimum distance between points` | `0` | |
+| 6 | `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
+| 7 | `Random seed` | `20260406` | |
+| 8 | `Include polygon attributes` | untick | |
+| 9 | `Random points in polygons` | leave `[Create temporary layer]` | |
+| 10 | `Run`, then `Close` | — | the layer `Random points in polygons` |
+| 11 | right-click it → `Rename Layer` | `points_inside` | the layer `points_inside` |
 
 For the "edge" stratum:
 
-| Where | What to set | What we should get |
-|---|---|---|
-| `Processing Toolbox` | double-click `Random points in polygons` | the tool window |
-| `Input polygon layer` | `strat_edge` | |
-| `Number of points for each feature` | `75` | |
-| `Minimum distance between points` | `30`, units `meters` | |
-| `Global minimum distance between points` | `0` | |
-| `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
-| `Random seed` | `20260406` | |
-| `Include polygon attributes` | untick | |
-| `Random points in polygons` | leave `[Create temporary layer]` | |
-| `Run`, then `Close`; `Rename Layer` | `points_edge` | the layer `points_edge` |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | double-click `Random points in polygons` | the tool window |
+| 2 | `Input polygon layer` | `strat_edge` | |
+| 3 | `Number of points for each feature` | `75` | |
+| 4 | `Minimum distance between points` | `30`, units `meters` | |
+| 5 | `Global minimum distance between points` | `0` | |
+| 6 | `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
+| 7 | `Random seed` | `20260406` | |
+| 8 | `Include polygon attributes` | untick | |
+| 9 | `Random points in polygons` | leave `[Create temporary layer]` | |
+| 10 | `Run`, then `Close`; `Rename Layer` | `points_edge` | the layer `points_edge` |
 
 For the "outside" stratum:
 
-| Where | What to set | What we should get |
-|---|---|---|
-| `Processing Toolbox` | double-click `Random points in polygons` | the tool window |
-| `Input polygon layer` | `strat_outside` | |
-| `Number of points for each feature` | `75` | |
-| `Minimum distance between points` | `30`, units `meters` | |
-| `Global minimum distance between points` | `0` | |
-| `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
-| `Random seed` | `20260406` | |
-| `Include polygon attributes` | untick | |
-| `Random points in polygons` | leave `[Create temporary layer]` | |
-| `Run`, then `Close`; `Rename Layer` | `points_outside` | the layer `points_outside` |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | double-click `Random points in polygons` | the tool window |
+| 2 | `Input polygon layer` | `strat_outside` | |
+| 3 | `Number of points for each feature` | `75` | |
+| 4 | `Minimum distance between points` | `30`, units `meters` | |
+| 5 | `Global minimum distance between points` | `0` | |
+| 6 | `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
+| 7 | `Random seed` | `20260406` | |
+| 8 | `Include polygon attributes` | untick | |
+| 9 | `Random points in polygons` | leave `[Create temporary layer]` | |
+| 10 | `Run`, then `Close`; `Rename Layer` | `points_outside` | the layer `points_outside` |
 
 The number `20260406` is the date of the fire written as one number. Any number will do; what matters is to write it down.
 
@@ -265,25 +265,25 @@ The number `20260406` is the date of the fire written as one number. Any number 
 
 **Why.** To gather the three point layers into one without losing which stratum each point came from. The `Merge vector layers` tool combines layers into one and adds a `layer` column with the name of the source layer by itself.
 
-| Where | What to set | What we should get |
-|---|---|---|
-| `Processing Toolbox`, search box | `Merge vector layers`; double-click it under `Vector general` | the tool window |
-| `Input layers` → `…` | tick `points_inside`, `points_edge`, `points_outside` → `OK` | `3 inputs selected` |
-| `Destination CRS` | leave empty | |
-| `Add source layer information (layer name and path)` | ticked | |
-| `Merged` → `…` → `Save to File…` | folder `bustantigo/work/`, name `check_points`, type `GPKG files (*.gpkg)` | |
-| `Run`, then `Close` | — | the layer `check_points` |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | `Processing Toolbox`, search box | `Merge vector layers`; double-click it under `Vector general` | the tool window |
+| 2 | `Input layers` → `…` | tick `points_inside`, `points_edge`, `points_outside` → `OK` | `3 inputs selected` |
+| 3 | `Destination CRS` | leave empty | |
+| 4 | `Add source layer information (layer name and path)` | ticked | |
+| 5 | `Merged` → `…` → `Save to File…` | folder `bustantigo/work/`, name `check_points`, type `GPKG files (*.gpkg)` | |
+| 6 | `Run`, then `Close` | — | the layer `check_points` |
 
 **Check.** We open the table of `check_points`. The window title shows `Features Total: 225`. The `layer` column holds the names `points_inside`, `points_edge`, `points_outside`.
 
 We count one stratum. This is the technique we used to pick one fire out of a large layer.
 
-| Where | What to set | What we should get |
-|---|---|---|
-| table toolbar | `Select features using an expression` | the expression window |
-| expression box | `"layer" = 'points_edge'` | |
-| `Select Features`, then `Close` | — | the table title shows `Selected: 75` |
-| table toolbar | `Deselect all features from the layer` | the selection is cleared |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | table toolbar | `Select features using an expression` | the expression window |
+| 2 | expression box | `"layer" = 'points_edge'` | |
+| 3 | `Select Features`, then `Close` | — | the table title shows `Selected: 75` |
+| 4 | table toolbar | `Deselect all features from the layer` | the selection is cleared |
 
 ### Step 9. The pixel centre for each point
 
@@ -298,15 +298,15 @@ We work out how this is calculated on one point. The grid of our product starts 
 
 The expression below does the same four steps for every point. `$x` and `$y` are the point's coordinates. For `y` everything is the same, only the start of the grid is 4798900.
 
-| Where | What to set | What we should get |
-|---|---|---|
-| the `check_points` table | menu `Layer` → `Toggle Editing` | editing mode |
-| `Open Field Calculator` | `Create a new field`; name `x_px`; type `Decimal number (real)`; expression `floor(($x - 686000) / 20) * 20 + 686010` | `Preview` shows a number ending in 10, 30, 50, 70 or 90 |
-| `OK` | — | the column `x_px` |
-| `Open Field Calculator` | `Create a new field`; name `y_px`; type `Decimal number (real)`; expression `floor(($y - 4798900) / 20) * 20 + 4798910` | |
-| `OK` | — | the column `y_px` |
-| the `Save Edits` button on the table toolbar | — | the edit is written to the file |
-| menu `Layer` → `Toggle Editing` | — | editing mode is off |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | the `check_points` table | menu `Layer` → `Toggle Editing` | editing mode |
+| 2 | `Open Field Calculator` | `Create a new field`; name `x_px`; type `Decimal number (real)`; expression `floor(($x - 686000) / 20) * 20 + 686010` | `Preview` shows a number ending in 10, 30, 50, 70 or 90 |
+| 3 | `OK` | — | the column `x_px` |
+| 4 | `Open Field Calculator` | `Create a new field`; name `y_px`; type `Decimal number (real)`; expression `floor(($y - 4798900) / 20) * 20 + 4798910` | |
+| 5 | `OK` | — | the column `y_px` |
+| 6 | the `Save Edits` button on the table toolbar | — | the edit is written to the file |
+| 7 | menu `Layer` → `Toggle Editing` | — | editing mode is off |
 
 **Check.** We close the table and open it again: the columns `x_px` and `y_px` are there. All the values end in 10, 30, 50, 70 or 90. These are the middles of pixels, not their edges.
 

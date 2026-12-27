@@ -50,7 +50,7 @@ Lo que esperamos también está escrito: que el matorral vuelva en un plazo de c
 
 ## Qué no sabremos
 
-El mapa ya hecho de las zonas quemadas omite parte de los incendios y no ve los de menos de 5 hectáreas. Por eso, el número de incendios de un sitio es un «no menos que», y los incendios de antes de 1985 seguirán siendo desconocidos. El pasto y el suelo desnudo solo los distinguiremos desde 2017: antes no había imágenes PlanetScope. Y el efecto del clima no se puede separar con una sola área.
+El mapa ya hecho de las zonas quemadas omite parte de los incendios y no ve los de menos de 5 hectáreas. Por eso, el número de incendios de un sitio es un «no menos que», y los incendios de antes de 1985 seguirán siendo desconocidos. Dos quintas partes del terreno quemado están en trozos de menos de 5 hectáreas y no entran en las respuestas: mostraremos su superficie al lado de cada respuesta. El pasto y el suelo desnudo solo los distinguiremos en las imágenes PlanetScope de 2021 a 2026. Y el efecto del clima no se puede separar con una sola área.
 
 ## Cómo leer la ruta en una lección
 

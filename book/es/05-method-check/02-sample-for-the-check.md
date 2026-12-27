@@ -99,15 +99,15 @@ Las proporciones esperadas, 0,95, 0,5 y 0,98, las fijamos ahora, antes de los pu
 
 **Data:** `effis_294223`, `EPSG:32629`; ancho de la franja, −60 m [2].
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| `Processing Toolbox` | doble clic en `Buffer` | la ventana `Buffer` |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `-60`, unidades `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | sin marcar | |
-| `Buffered` → `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `strat_inside`, tipo `GPKG files (*.gpkg)` | |
-| `Run` y después `Close` | — | la capa `strat_inside` |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | doble clic en `Buffer` | la ventana `Buffer` |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `-60`, unidades `meters` | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | sin marcar | |
+| 6 | `Buffered` → `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `strat_inside`, tipo `GPKG files (*.gpkg)` | |
+| 7 | `Run` y después `Close` | — | la capa `strat_inside` |
 
 **Comprobación.** `strat_inside` está dentro del perímetro y se separa de su borde.
 
@@ -115,28 +115,28 @@ Las proporciones esperadas, 0,95, 0,5 y 0,98, las fijamos ahora, antes de los pu
 
 **Para qué.** Una capa auxiliar: el perímetro ampliado 60 m. De ella sacaremos el «borde» y el «fuera».
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| `Processing Toolbox` | doble clic en `Buffer` | la ventana `Buffer` |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `60`, unidades `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | sin marcar | |
-| `Buffered` | dejar `[Create temporary layer]` | |
-| `Run` y después `Close` | — | la capa `Buffered` |
-| botón derecho en `Buffered` → `Rename Layer` | `effis_plus60` y después `Return` (`Enter`) | la capa `effis_plus60` |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | doble clic en `Buffer` | la ventana `Buffer` |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `60`, unidades `meters` | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | sin marcar | |
+| 6 | `Buffered` | dejar `[Create temporary layer]` | |
+| 7 | `Run` y después `Close` | — | la capa `Buffered` |
+| 8 | botón derecho en `Buffered` → `Rename Layer` | `effis_plus60` y después `Return` (`Enter`) | la capa `effis_plus60` |
 
 ### Paso 3. El estrato «borde»
 
 **Para qué.** El borde es el perímetro ampliado sin su centro. La herramienta `Difference` quita de la primera capa todo lo que cubre la segunda. Ya la usamos cuando buscamos el último incendio.
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| `Processing Toolbox`, campo de búsqueda | `Difference`; doble clic bajo `Vector overlay` | la ventana `Difference` |
-| `Input layer` | `effis_plus60` | |
-| `Overlay layer` | `strat_inside` | |
-| `Difference` → `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `strat_edge`, tipo `GPKG files (*.gpkg)` | |
-| `Run` y después `Close` | — | la capa `strat_edge` |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | `Processing Toolbox`, campo de búsqueda | `Difference`; doble clic bajo `Vector overlay` | la ventana `Difference` |
+| 2 | `Input layer` | `effis_plus60` | |
+| 3 | `Overlay layer` | `strat_inside` | |
+| 4 | `Difference` → `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `strat_edge`, tipo `GPKG files (*.gpkg)` | |
+| 5 | `Run` y después `Close` | — | la capa `strat_edge` |
 
 **Comprobación.** `strat_edge` es un anillo de 120 m de ancho a lo largo de todo el perímetro.
 
@@ -144,13 +144,13 @@ Las proporciones esperadas, 0,95, 0,5 y 0,98, las fijamos ahora, antes de los pu
 
 **Para qué.** Todo lo que, dentro del área de comprobación, queda más allá del borde.
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| `Processing Toolbox` | doble clic en `Difference` | la ventana `Difference` |
-| `Input layer` | `check_area_1km` | |
-| `Overlay layer` | `effis_plus60` | |
-| `Difference` → `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `strat_outside`, tipo `GPKG files (*.gpkg)` | |
-| `Run` y después `Close` | — | la capa `strat_outside` |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | doble clic en `Difference` | la ventana `Difference` |
+| 2 | `Input layer` | `check_area_1km` | |
+| 3 | `Overlay layer` | `effis_plus60` | |
+| 4 | `Difference` → `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `strat_outside`, tipo `GPKG files (*.gpkg)` | |
+| 5 | `Run` y después `Close` | — | la capa `strat_outside` |
 
 **Comprobación.** `strat_outside` es un anillo ancho con un agujero en el sitio de la zona quemada.
 
@@ -160,27 +160,27 @@ Las proporciones esperadas, 0,95, 0,5 y 0,98, las fijamos ahora, antes de los pu
 
 Para la capa `strat_inside`:
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| botón derecho en `strat_inside` | `Open Attribute Table`; menú `Layer` → `Toggle Editing` | modo de edición |
-| `Open Field Calculator` | `Create a new field`; nombre `stratum_ha`; tipo `Decimal number (real)`; expresión `$area` | `Preview` muestra la superficie |
-| `OK`; botón `Save Edits` de la barra de la tabla; menú `Layer` → `Toggle Editing` | — | `stratum_ha`: `609.404` |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | botón derecho en `strat_inside` | `Open Attribute Table`; menú `Layer` → `Toggle Editing` | modo de edición |
+| 2 | `Open Field Calculator` | `Create a new field`; nombre `stratum_ha`; tipo `Decimal number (real)`; expresión `$area` | `Preview` muestra la superficie |
+| 3 | `OK`; botón `Save Edits` de la barra de la tabla; menú `Layer` → `Toggle Editing` | — | `stratum_ha`: `609.404` |
 
 Para la capa `strat_edge`:
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| botón derecho en `strat_edge` | `Open Attribute Table`; menú `Layer` → `Toggle Editing` | modo de edición |
-| `Open Field Calculator` | `Create a new field`; nombre `stratum_ha`; tipo `Decimal number (real)`; expresión `$area` | |
-| `OK`; `Save Edits`; menú `Layer` → `Toggle Editing` | — | `stratum_ha`: `181.608` |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | botón derecho en `strat_edge` | `Open Attribute Table`; menú `Layer` → `Toggle Editing` | modo de edición |
+| 2 | `Open Field Calculator` | `Create a new field`; nombre `stratum_ha`; tipo `Decimal number (real)`; expresión `$area` | |
+| 3 | `OK`; `Save Edits`; menú `Layer` → `Toggle Editing` | — | `stratum_ha`: `181.608` |
 
 Para la capa `strat_outside`:
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| botón derecho en `strat_outside` | `Open Attribute Table`; menú `Layer` → `Toggle Editing` | modo de edición |
-| `Open Field Calculator` | `Create a new field`; nombre `stratum_ha`; tipo `Decimal number (real)`; expresión `$area` | |
-| `OK`; `Save Edits`; menú `Layer` → `Toggle Editing` | — | `stratum_ha`: `1374.214` |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | botón derecho en `strat_outside` | `Open Attribute Table`; menú `Layer` → `Toggle Editing` | modo de edición |
+| 2 | `Open Field Calculator` | `Create a new field`; nombre `stratum_ha`; tipo `Decimal number (real)`; expresión `$area` | |
+| 3 | `OK`; `Save Edits`; menú `Layer` → `Toggle Editing` | — | `stratum_ha`: `1374.214` |
 
 **Comprobación.** 609,40 + 181,61 + 1374,21 = 2165,22 ha. El área de comprobación es de 2165,23 ha. La diferencia de una centésima es el redondeo. Los estratos han cubierto toda el área sin solaparse.
 
@@ -209,49 +209,49 @@ Pero el protocolo exige al menos 75 en cada estrato. Con 93 puntos para tres est
 
 Para el estrato «dentro»:
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| `Processing Toolbox`, campo de búsqueda | `Random points in polygons`; doble clic bajo `Vector creation` | la ventana de la herramienta |
-| `Input polygon layer` | `strat_inside` | |
-| `Number of points for each feature` | `75` | |
-| `Minimum distance between points` | `30`, unidades `meters` | |
-| `Global minimum distance between points` | `0` | |
-| `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
-| `Random seed` | `20260406` | |
-| `Include polygon attributes` | desmarcar | |
-| `Random points in polygons` | dejar `[Create temporary layer]` | |
-| `Run` y después `Close` | — | la capa `Random points in polygons` |
-| botón derecho en ella → `Rename Layer` | `points_inside` | la capa `points_inside` |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | `Processing Toolbox`, campo de búsqueda | `Random points in polygons`; doble clic bajo `Vector creation` | la ventana de la herramienta |
+| 2 | `Input polygon layer` | `strat_inside` | |
+| 3 | `Number of points for each feature` | `75` | |
+| 4 | `Minimum distance between points` | `30`, unidades `meters` | |
+| 5 | `Global minimum distance between points` | `0` | |
+| 6 | `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
+| 7 | `Random seed` | `20260406` | |
+| 8 | `Include polygon attributes` | desmarcar | |
+| 9 | `Random points in polygons` | dejar `[Create temporary layer]` | |
+| 10 | `Run` y después `Close` | — | la capa `Random points in polygons` |
+| 11 | botón derecho en ella → `Rename Layer` | `points_inside` | la capa `points_inside` |
 
 Para el estrato «borde»:
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| `Processing Toolbox` | doble clic en `Random points in polygons` | la ventana de la herramienta |
-| `Input polygon layer` | `strat_edge` | |
-| `Number of points for each feature` | `75` | |
-| `Minimum distance between points` | `30`, unidades `meters` | |
-| `Global minimum distance between points` | `0` | |
-| `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
-| `Random seed` | `20260406` | |
-| `Include polygon attributes` | desmarcar | |
-| `Random points in polygons` | dejar `[Create temporary layer]` | |
-| `Run` y después `Close`; `Rename Layer` | `points_edge` | la capa `points_edge` |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | doble clic en `Random points in polygons` | la ventana de la herramienta |
+| 2 | `Input polygon layer` | `strat_edge` | |
+| 3 | `Number of points for each feature` | `75` | |
+| 4 | `Minimum distance between points` | `30`, unidades `meters` | |
+| 5 | `Global minimum distance between points` | `0` | |
+| 6 | `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
+| 7 | `Random seed` | `20260406` | |
+| 8 | `Include polygon attributes` | desmarcar | |
+| 9 | `Random points in polygons` | dejar `[Create temporary layer]` | |
+| 10 | `Run` y después `Close`; `Rename Layer` | `points_edge` | la capa `points_edge` |
 
 Para el estrato «fuera»:
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| `Processing Toolbox` | doble clic en `Random points in polygons` | la ventana de la herramienta |
-| `Input polygon layer` | `strat_outside` | |
-| `Number of points for each feature` | `75` | |
-| `Minimum distance between points` | `30`, unidades `meters` | |
-| `Global minimum distance between points` | `0` | |
-| `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
-| `Random seed` | `20260406` | |
-| `Include polygon attributes` | desmarcar | |
-| `Random points in polygons` | dejar `[Create temporary layer]` | |
-| `Run` y después `Close`; `Rename Layer` | `points_outside` | la capa `points_outside` |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | doble clic en `Random points in polygons` | la ventana de la herramienta |
+| 2 | `Input polygon layer` | `strat_outside` | |
+| 3 | `Number of points for each feature` | `75` | |
+| 4 | `Minimum distance between points` | `30`, unidades `meters` | |
+| 5 | `Global minimum distance between points` | `0` | |
+| 6 | `Maximum number of search attempts (for Min. dist. > 0)` | `10` | |
+| 7 | `Random seed` | `20260406` | |
+| 8 | `Include polygon attributes` | desmarcar | |
+| 9 | `Random points in polygons` | dejar `[Create temporary layer]` | |
+| 10 | `Run` y después `Close`; `Rename Layer` | `points_outside` | la capa `points_outside` |
 
 El número `20260406` es la fecha del incendio escrita de corrido. Sirve cualquier número; lo importante es apuntarlo.
 
@@ -265,25 +265,25 @@ El número `20260406` es la fecha del incendio escrita de corrido. Sirve cualqui
 
 **Para qué.** Juntar las tres capas de puntos en una sin perder de qué estrato viene cada punto. La herramienta `Merge vector layers` junta las capas en una y añade ella sola la columna `layer`, con el nombre de la capa de origen.
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| `Processing Toolbox`, campo de búsqueda | `Merge vector layers`; doble clic bajo `Vector general` | la ventana de la herramienta |
-| `Input layers` → `…` | marcar `points_inside`, `points_edge`, `points_outside` → `OK` | `3 inputs selected` |
-| `Destination CRS` | dejar vacío | |
-| `Add source layer information (layer name and path)` | marcada | |
-| `Merged` → `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `check_points`, tipo `GPKG files (*.gpkg)` | |
-| `Run` y después `Close` | — | la capa `check_points` |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | `Processing Toolbox`, campo de búsqueda | `Merge vector layers`; doble clic bajo `Vector general` | la ventana de la herramienta |
+| 2 | `Input layers` → `…` | marcar `points_inside`, `points_edge`, `points_outside` → `OK` | `3 inputs selected` |
+| 3 | `Destination CRS` | dejar vacío | |
+| 4 | `Add source layer information (layer name and path)` | marcada | |
+| 5 | `Merged` → `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `check_points`, tipo `GPKG files (*.gpkg)` | |
+| 6 | `Run` y después `Close` | — | la capa `check_points` |
 
 **Comprobación.** Abrimos la tabla de `check_points`. En el título de la ventana pone `Features Total: 225`. En la columna `layer` aparecen los nombres `points_inside`, `points_edge` y `points_outside`.
 
 Contamos un estrato. Con este truco elegimos un incendio de una capa grande.
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| barra de la tabla | `Select features using an expression` | la ventana de la expresión |
-| cuadro de la expresión | `"layer" = 'points_edge'` | |
-| `Select Features` y después `Close` | — | en el título de la tabla, `Selected: 75` |
-| barra de la tabla | `Deselect all features from the layer` | selección quitada |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | barra de la tabla | `Select features using an expression` | la ventana de la expresión |
+| 2 | cuadro de la expresión | `"layer" = 'points_edge'` | |
+| 3 | `Select Features` y después `Close` | — | en el título de la tabla, `Selected: 75` |
+| 4 | barra de la tabla | `Deselect all features from the layer` | selección quitada |
 
 ### Paso 9. El centro del píxel de cada punto
 
@@ -298,15 +298,15 @@ Cómo se calcula lo vemos con un punto. La malla de nuestro producto empieza en 
 
 La expresión de abajo hace esas mismas cuatro operaciones para cada punto. `$x` e `$y` son las coordenadas del punto. Para `y` es igual, solo que el comienzo de la malla es 4798900.
 
-| Dónde | Qué poner | Qué debe salir |
-|---|---|---|
-| tabla de `check_points` | menú `Layer` → `Toggle Editing` | modo de edición |
-| `Open Field Calculator` | `Create a new field`; nombre `x_px`; tipo `Decimal number (real)`; expresión `floor(($x - 686000) / 20) * 20 + 686010` | `Preview` muestra un número que termina en 10, 30, 50, 70 o 90 |
-| `OK` | — | la columna `x_px` |
-| `Open Field Calculator` | `Create a new field`; nombre `y_px`; tipo `Decimal number (real)`; expresión `floor(($y - 4798900) / 20) * 20 + 4798910` | |
-| `OK` | — | la columna `y_px` |
-| botón `Save Edits` de la barra de la tabla | — | la edición, escrita en el fichero |
-| menú `Layer` → `Toggle Editing` | — | modo de edición desactivado |
+| N.º | Dónde | Qué poner | Qué debe salir |
+|---|---|---|---|
+| 1 | tabla de `check_points` | menú `Layer` → `Toggle Editing` | modo de edición |
+| 2 | `Open Field Calculator` | `Create a new field`; nombre `x_px`; tipo `Decimal number (real)`; expresión `floor(($x - 686000) / 20) * 20 + 686010` | `Preview` muestra un número que termina en 10, 30, 50, 70 o 90 |
+| 3 | `OK` | — | la columna `x_px` |
+| 4 | `Open Field Calculator` | `Create a new field`; nombre `y_px`; tipo `Decimal number (real)`; expresión `floor(($y - 4798900) / 20) * 20 + 4798910` | |
+| 5 | `OK` | — | la columna `y_px` |
+| 6 | botón `Save Edits` de la barra de la tabla | — | la edición, escrita en el fichero |
+| 7 | menú `Layer` → `Toggle Editing` | — | modo de edición desactivado |
 
 **Comprobación.** Cerramos la tabla y la volvemos a abrir: las columnas `x_px` e `y_px` siguen ahí. Todos los valores terminan en 10, 30, 50, 70 o 90. Son los centros de los píxeles, no sus bordes.
 

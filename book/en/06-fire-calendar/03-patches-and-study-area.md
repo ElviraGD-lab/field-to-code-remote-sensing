@@ -1,5 +1,5 @@
 ---
-title: "Patches and the boundary of the study area"
+title: "6.3 Patches and the boundary of the study area"
 site:
   hide_footer_links: true
 ---
@@ -373,7 +373,7 @@ An example by hand. A cell at a height of 650 m: 650 ≥ 400 – 1; 650 ≤ 1200
 
 **Check.** The `Statistics` panel, layer `burnt_land_10km`, expression `area($geometry) / 10000`: `Sum` – `4495.1`.
 
-**What we saw and what it means.** Of the 5,670.9 ha of the land of the study, 4,495.1 ha have burnt at least once since 1985 – 79%. 1,175.8 ha have not burnt. Four fifths of the mountain shrub around Bustantigo has been through fire in forty years.
+**What we saw and what it means.** Of the 5,670.9 ha of the land of the study, 4,495.1 ha have burnt at least once since 1985 – 79%. 1,175.8 ha have not burnt. Four fifths of the mountain shrub around Bustantigo has been through fire since 1985.
 
 ![Figure 12. The burnt_land_10km layer: the fire history on the land of the study, 2024 pieces.](../../images/ch06-03-12-burnt-land.jpg)
 
@@ -490,6 +490,23 @@ Each group has far more than eight patches: from 64 to 75. The rule is met alrea
 ![Figure 17. The same, closer: the 2026 burnt area (blue outline) lies on patches with different histories.](../../images/ch06-03-17-map-zoom.jpg)
 
 *Figure 17. The 2026 burnt area on patches with different histories. Screenshot by the author, QGIS. Data: MFE25 © MITECO; MDT02: Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; ESFire30 (Ochoa et al. 2026); contains modified Copernicus Sentinel data (2026); base map © OpenStreetMap contributors.*
+
+### Step 19. We write it in the log
+
+**What we do and why.** The log is the memory of the project: what we took, what we did and what we got.
+
+We open `bustantigo/log.txt` and add at the end, with the date and our own numbers instead of `...`:
+
+```
+## Fire patches and the study area — <date>
+- square 10 x 10 km around the centroid of the 2026 burn (..., ...): work/square_10km.gpkg; in Allande and Tineo: ... ha
+- non-forest land, MFE25 UsoMFE = Desarbolado, in the square: ... ha; between 400 and 1200 m (MDT02 averaged to 10 m): work/land_10km.gpkg, ... ha
+- fire history on that land: work/burnt_land_10km.gpkg, ... ha burnt at least once since 1985; not burnt ... ha
+- Dissolve by fire_years, disjoint parts kept separate: ... connected pieces; patches of at least 5 ha: work/patches_10km.gpkg, ..., ... ha; smaller pieces: work/small_pieces_10km.gpkg, ..., ... ha
+- patches by number of fires: 1 fire ..., 2 fires ..., 3 or more ...; rule of 8 patches per group: met with the 10 km square
+- check: point 688474, 4801954: patch with fire_years ..., ... ha
+- limit: MFE25 is drawn on images of 2006-2007; pieces smaller than 5 ha are reported, not used in the answers
+```
 
 ## What we got and what it means
 

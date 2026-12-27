@@ -79,17 +79,17 @@ Both go wrong at the edge, and that is no accident. The edge is the weakest plac
 
 **Data:** `work/effis_294223.gpkg`, WGS 84 / UTM zone 29 (`EPSG:32629`), units – metres; strip width 1000 m [3].
 
-| Where | What to set | What we should get |
-|---|---|---|
-| menu `Processing` → `Toolbox` | — | the `Processing Toolbox` panel on the right |
-| the panel's search box | `Buffer`; double-click `Buffer` under `Vector geometry` | the `Buffer` window |
-| `Input layer` | `effis_294223`; `Selected features only` unticked | |
-| `Distance` | `1000`, units `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` – as they are when the window opens | |
-| `Dissolve result` | unticked | |
-| `Buffered` → the `…` button → `Save to File…` | folder `bustantigo/work/`, name `check_area_1km`, type `GPKG files (*.gpkg)` → `Save` | |
-| `Open output file after running algorithm` | ticked | |
-| `Run`, then `Close` | — | the layer `check_area_1km` in the layers panel |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | menu `Processing` → `Toolbox` | — | the `Processing Toolbox` panel on the right |
+| 2 | the panel's search box | `Buffer`; double-click `Buffer` under `Vector geometry` | the `Buffer` window |
+| 3 | `Input layer` | `effis_294223`; `Selected features only` unticked | |
+| 4 | `Distance` | `1000`, units `meters` | |
+| 5 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` – as they are when the window opens | |
+| 6 | `Dissolve result` | unticked | |
+| 7 | `Buffered` → the `…` button → `Save to File…` | folder `bustantigo/work/`, name `check_area_1km`, type `GPKG files (*.gpkg)` → `Save` | |
+| 8 | `Open output file after running algorithm` | ticked | |
+| 9 | `Run`, then `Close` | — | the layer `check_area_1km` in the layers panel |
 
 **Check.** On the map, a large polygon repeats the shape of the burn scar and stands back from its edge on all sides.
 
@@ -97,16 +97,16 @@ Both go wrong at the edge, and that is no accident. The edge is the weakest plac
 
 **Why.** We will build the error matrix from areas. The first is the area of the whole region.
 
-| Where | What to set | What we should get |
-|---|---|---|
-| right-click `check_area_1km` | `Open Attribute Table` | the layer's table |
-| menu `Layer` | `Toggle Editing` | editing mode |
-| table toolbar | `Open Field Calculator` | the calculator window |
-| `Create a new field` | selected | |
-| `Output field name` | `buffer_area_ha` | |
-| `Output field type` | `Decimal number (real)` | |
-| expression box | `$area` | `Preview` shows the area |
-| `OK`; menu `Layer` → `Toggle Editing` → `Save` | — | the new column is saved |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | right-click `check_area_1km` | `Open Attribute Table` | the layer's table |
+| 2 | menu `Layer` | `Toggle Editing` | editing mode |
+| 3 | table toolbar | `Open Field Calculator` | the calculator window |
+| 4 | `Create a new field` | selected | |
+| 5 | `Output field name` | `buffer_area_ha` | |
+| 6 | `Output field type` | `Decimal number (real)` | |
+| 7 | expression box | `$area` | `Preview` shows the area |
+| 8 | `OK`; menu `Layer` → `Toggle Editing` → `Save` | — | the new column is saved |
 
 The long field name is deliberate. The table already has a field `AREA_HA` from the EFFIS database, and GeoPackage does not distinguish capital and small letters: it will not accept the name `area_ha`.
 
@@ -122,19 +122,19 @@ This gives us the first numbers. The burn scar by the EFFIS outline is 700.18 ha
 
 **Why.** To build an imaginary map that draws the burn scar with room to spare, and measure it.
 
-| Where | What to set | What we should get |
-|---|---|---|
-| `Processing Toolbox` | double-click `Buffer` | the `Buffer` window |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `120`, units `meters` | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | unticked | |
-| `Buffered` | leave `[Create temporary layer]` | |
-| `Run`, then `Close` | — | the layer `Buffered` |
-| right-click `Buffered` → `Rename Layer` | `map_wide`, then `Return` (Windows, Linux: `Enter`) | the layer `map_wide` |
-| right-click `map_wide` | `Open Attribute Table`; menu `Layer` → `Toggle Editing` | editing mode |
-| `Open Field Calculator` | `Create a new field`; name `buffer_area_ha`; type `Decimal number (real)`; expression `$area` | |
-| `OK`; menu `Layer` → `Toggle Editing` → `Save` | — | the column is saved |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | double-click `Buffer` | the `Buffer` window |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `120`, units `meters` | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | unticked | |
+| 6 | `Buffered` | leave `[Create temporary layer]` | |
+| 7 | `Run`, then `Close` | — | the layer `Buffered` |
+| 8 | right-click `Buffered` → `Rename Layer` | `map_wide`, then `Return` (Windows, Linux: `Enter`) | the layer `map_wide` |
+| 9 | right-click `map_wide` | `Open Attribute Table`; menu `Layer` → `Toggle Editing` | editing mode |
+| 10 | `Open Field Calculator` | `Create a new field`; name `buffer_area_ha`; type `Decimal number (real)`; expression `$area` | |
+| 11 | `OK`; menu `Layer` → `Toggle Editing` → `Save` | — | the column is saved |
 
 **Check.** `buffer_area_ha` – `872.092` (we close and reopen the table: the column is still there). On the map, `map_wide` extends beyond the edge of `effis_294223` in a narrow strip on all sides.
 
@@ -142,19 +142,19 @@ This gives us the first numbers. The burn scar by the EFFIS outline is 700.18 ha
 
 **Why.** To build a map that draws the burn scar too tightly and loses its edge. If the strip width is negative, `Buffer` moves the edge inwards.
 
-| Where | What to set | What we should get |
-|---|---|---|
-| `Processing Toolbox` | double-click `Buffer` | the `Buffer` window |
-| `Input layer` | `effis_294223` | |
-| `Distance` | `-120`, units `meters`; the minus is essential | |
-| `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
-| `Dissolve result` | unticked | |
-| `Buffered` | leave `[Create temporary layer]` | |
-| `Run`, then `Close` | — | the layer `Buffered` |
-| right-click `Buffered` → `Rename Layer` | `map_narrow`, then `Return` (`Enter`) | the layer `map_narrow` |
-| right-click `map_narrow` | `Open Attribute Table`; menu `Layer` → `Toggle Editing` | editing mode |
-| `Open Field Calculator` | `Create a new field`; name `buffer_area_ha`; type `Decimal number (real)`; expression `$area` | |
-| `OK`; menu `Layer` → `Toggle Editing` → `Save` | — | the column is saved |
+| No. | Where | What to set | What we should get |
+|---|---|---|---|
+| 1 | `Processing Toolbox` | double-click `Buffer` | the `Buffer` window |
+| 2 | `Input layer` | `effis_294223` | |
+| 3 | `Distance` | `-120`, units `meters`; the minus is essential | |
+| 4 | `Segments`, `End cap style`, `Join style`, `Miter limit` | `5`, `Round`, `Round`, `2` | |
+| 5 | `Dissolve result` | unticked | |
+| 6 | `Buffered` | leave `[Create temporary layer]` | |
+| 7 | `Run`, then `Close` | — | the layer `Buffered` |
+| 8 | right-click `Buffered` → `Rename Layer` | `map_narrow`, then `Return` (`Enter`) | the layer `map_narrow` |
+| 9 | right-click `map_narrow` | `Open Attribute Table`; menu `Layer` → `Toggle Editing` | editing mode |
+| 10 | `Open Field Calculator` | `Create a new field`; name `buffer_area_ha`; type `Decimal number (real)`; expression `$area` | |
+| 11 | `OK`; menu `Layer` → `Toggle Editing` → `Save` | — | the column is saved |
 
 **Check.** `buffer_area_ha` – `533.824` (we close and reopen the table: the column is still there). We click `map_narrow` with the `Identify Features` tool and open `(Derived)`: `Parts` – 2. The outline was one piece, but the narrow map has split into two. Somewhere the burn scar is only 240 m wide, and moving the edge in from both sides cut it through.
 

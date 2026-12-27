@@ -1,5 +1,5 @@
 ---
-title: "La diferencia entre antes y después: dNBR y RBR"
+title: "5.6 La diferencia entre antes y después: dNBR y RBR"
 ---
 
 > **Ruta de la investigación.** Etapa 5 de 8: comprobación del método. La clave de corrección está lista: los 225 cuadros tienen sus etiquetas finales, apuntadas antes de cualquier índice. El NBR de antes y de después del incendio está calculado en cada píxel. Hoy convertimos las dos imágenes en un solo mapa de cambio y medimos lo principal: cuánto «se mueve» la ladera por sí sola, sin fuego. Sin ese número no se puede decir con honestidad dónde está el fuego y dónde, simplemente, la primavera.

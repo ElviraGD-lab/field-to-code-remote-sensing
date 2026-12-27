@@ -6,7 +6,7 @@ title: "2.1 Raster and terrain model"
 
 ## Where we are
 
-So far we have worked only with outlines: the burn scar of 6 April 2026 with an area of 700.18 ha, the concejo boundaries, the units of the forest map, the outlines of past EFFIS fires. An outline tells us where things are, but nothing about the land itself: how high it is, how steep, and which way it faces. Without that the study cannot go further. In the plan we wrote down and registered before any calculations, places on the slope are compared only within the same aspect and slope classes, and the elevation and slope illumination are recorded at every sample point. All these numbers are calculated from the heights of the ground. Heights do not come as an outline but as a grid of numbers – a raster. The question of the lesson: what is a raster, and which elevation model does our slope need?
+So far we have worked only with outlines: the burn scar of 6 April 2026 with an area of 700.18 ha, the concejo boundaries, the units of the forest map, the outlines of past EFFIS fires. An outline tells us where things are, but nothing about the land itself: how high it is, how steep, and which way it faces. Without that the study cannot go further. In the plan we wrote down and registered before any calculations, places on the slope are compared only within the same aspect and slope classes, and the elevation is recorded for every cell of the study area. All these numbers are calculated from the heights of the ground. Heights do not come as an outline but as a grid of numbers – a raster. The question of the lesson: what is a raster, and which elevation model does our slope need?
 
 ## What we will have at the end
 
@@ -33,7 +33,7 @@ In Spain, elevation models are made by the Instituto Geográfico Nacional from t
 
 CNIG also has a ready-made slope map, MDP02 [2]. There is no ready-made aspect map, and we want to calculate slope and aspect in the same way and understand how they are calculated. So we take the heights.
 
-**Our choice and why.** MDT02, second coverage. We need the steepness of the ground: water flows over it and light falls on it. So a ground model, not a surface model, and Copernicus DEM is ruled out. A 2 m grid is ample for our measurements: a 30 × 30 m sample plot is 225 cells of 2 m, and so is a 30 m Landsat pixel. A 0.5 m grid would give 16 times more data with no benefit for slope classes, and for our slope it does not exist yet anyway. The first coverage is both coarser and older. We named this model in the research plan before any calculations [5]; today we have checked that the choice still holds: nothing more recent has been released for our slope.
+**Our choice and why.** MDT02, second coverage. We need the steepness of the ground: water flows over it and light falls on it. So a ground model, not a surface model, and Copernicus DEM is ruled out. A 2 m grid is ample for our measurements: a 20 m satellite image pixel is 100 cells of 2 m, and the smallest fire patch, 5 hectares, is 12,500 cells. A 0.5 m grid would give 16 times more data with no benefit for slope classes, and for our slope it does not exist yet anyway. The first coverage is both coarser and older. We named this model in the research plan before any calculations [5]; today we have checked that the choice still holds: nothing more recent has been released for our slope.
 
 Each MDT02 sheet comes in two versions: in the UTM projection of its own zone, where the grid is in metres, and in WGS84 geographic coordinates, where the grid is in degrees [1]. Steepness is the change in height divided by the distance. In metres this division makes sense; metres divided by degrees do not. We take the UTM version, zone 29, where our slope lies.
 
@@ -244,7 +244,7 @@ We save the project: `Project` → `Save` (`Cmd+S`; Windows and Linux – `Ctrl+
 
 For the first time the project has a raster – the heights of the ground on our slope with a 2 m grid, from the 2020 laser survey. We know what is in it: a grid of cells, each with a height in metres, the grid tied to the ground by its top left corner, its cell size and its coordinate reference system. The burn scar lies where four sheets meet, and all four are on our disk, complete.
 
-For the study this is the basis of the terrain. From these heights we will calculate slope and aspect, sort them into the classes of the plan, and record the elevation, slope, aspect and illumination at every sample point. Even a piece of 4 by 4 cells has shown that the slope in the middle of the burn scar faces south-west.
+For the study this is the basis of the terrain. From these heights we will calculate slope and aspect, sort them into the classes of the plan, and compare burnt and unburnt places only within the same class. Even a piece of 4 by 4 cells has shown that the slope in the middle of the burn scar faces south-west.
 
 There is one limit to the result, and we keep it in mind: the model shows the ground as it was in 2020, and under dense shrubs it is less reliable.
 
@@ -277,7 +277,7 @@ There is one limit to the result, and we keep it in mind: the model shows the gr
 
 ## Worth knowing
 
-The laser flew over our slope in 2020 – after the 2017 fires and before the 2022–2023 fires. The point cloud from that survey holds more than the ground: points reflected from bushes are recorded in separate vegetation classes [2]. So the same survey can tell us how tall the shrubs on the slope were in 2020. We will use this when we check our labelling of plots on the aerial photographs: we will take the ready-made map of vegetation height built from these points.
+The laser flew over our slope in 2020 – after the 2017 fires and before the 2022–2023 fires. The point cloud from that survey holds more than the ground: points reflected from bushes are recorded in separate vegetation classes [2]. So the same survey can tell us how tall the shrubs on the slope were in 2020. We will use this to the full: with the vegetation height of the three laser surveys we will measure where the shrub is on the slope and how it comes back after fire.
 
 ## Programmer's tips
 

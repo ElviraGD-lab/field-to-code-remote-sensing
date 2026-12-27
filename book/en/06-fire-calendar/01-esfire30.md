@@ -1,5 +1,5 @@
 ---
-title: "ESFire30: a ready-made fire history"
+title: "6.1 ESFire30: a ready-made fire history"
 ---
 
 > **Research route.** Stage 6 of 8 – the fire calendar. The method has been checked: the 2026 fire map found all the burnt ground among the check points, and of what it called burnt, 98.5% really did burn. Today we take a ready-made burnt area map of Spain for 1985–2025, ESFire30, and check it on our own land, in Allande and Tineo. The next step is to count how many times and when each place burnt.
