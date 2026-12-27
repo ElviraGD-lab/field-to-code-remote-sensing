@@ -82,7 +82,7 @@ Both numbers match `Extent`. The origin, the cell size and the number of cells d
 
 ### Step 2. We check the join between two sheets
 
-**Why.** To make sure that the steps at the joins are a matter of colouring, not of different heights. Sheets 0026-3 and 0026-4 overlap in a strip 362 m wide: from x = 687159 to x = 687521.
+**Why.** To make sure that the steps at the joins are a matter of colouring, not of different heights. Sheets 0026-3 and 0026-4 overlap. The left edge of sheet 0026-4 we have just read in its passport: x = 687159. The right edge of sheet 0026-3 we read in the same way: right-click the layer of that sheet → `Properties…` → `Information` tab, the `Extent` line, the second x number: 687521. The width of the common strip: 687521 − 687159 = 362 m.
 
 **Data**
 
@@ -122,7 +122,7 @@ The layer `mdt02_bustantigo` has appeared in the `Layers` panel. It is coloured 
 
 ![A virtual raster is a table of contents: the four sheets lie in data/, the .vrt file in work/ holds only the paths to them and their positions, and QGIS reads it as one layer without seams](../../images/ch02-02-vrt.svg)
 
-**Check.** Right-click the layer `mdt02_bustantigo` → `Properties…` → `Information` tab. `Width` is `13823`, `Height` is `9683`. We check with arithmetic from the corners of the four sheets – from the westernmost to the easternmost edge, and from the southernmost to the northernmost:
+**Check.** Right-click the layer `mdt02_bustantigo` → `Properties…` → `Information` tab. `Width` is `13823`, `Height` is `9683`. The `Extent` line of the same window holds the edges of the whole raster: 673663…, 4790759… : 701309…, 4810125…. These are the westernmost and easternmost, the southernmost and northernmost edges of the four sheets. We check with arithmetic:
 
 ```
 Width  = (701309 - 673663) / 2 = 13823

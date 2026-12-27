@@ -100,7 +100,11 @@ Hemos escrito la predicción antes de mirar nuestros números. Es la regla princ
 | `terrain_cell` | 688474 | 4801954 | (2474 / 20 = 123,7) → 123 | (2946 / 20 = 147,3) → 147 |
 | `unburnt` | 687410 | 4802490 | (1410 / 20 = 70,5) → 70 | (2410 / 20 = 120,5) → 120 |
 
-2. La chincheta la ponemos en el centro del píxel, no en cualquier parte de él: así no quedará en el límite entre dos vecinos. El centro del píxel 127 es 127,5; en metros, 686000 + 127,5 × 20 = 688550. Así obtenemos los centros de los tres píxeles y sus coordenadas en grados:
+2. La chincheta la ponemos en el centro del píxel, no en cualquier parte de él: así no quedará en el límite entre dos vecinos. El centro del píxel 127 es 127,5; en metros, 686000 + 127,5 × 20 = 688550. Así obtenemos los centros de los tres píxeles.
+
+SNAP pide las coordenadas de la chincheta en grados, así que pasamos los metros a grados en QGIS. En el proyecto `bustantigo.qgz` abrimos la tabla de cualquier capa vectorial, por ejemplo `effis_294223`: botón derecho en la capa → `Open Attribute Table` → `Open Field Calculator`. No marcamos ninguna casilla. En el cuadro de la expresión escribimos `y(transform(make_point(688550, 4802050), 'EPSG:32629', 'EPSG:4326'))` y leemos en la línea `Preview` la latitud: `43.347648`. Cambiamos la primera letra `y` por `x` y leemos la longitud: `-6.673619`. Aquí `make_point` pone un punto con dos números, `transform` lo pasa de los metros de nuestro sistema `EPSG:32629` a los grados de `EPSG:4326`, e `y` y `x` sacan del punto la latitud y la longitud. `Preview` muestra más cifras: tomamos seis decimales. Calculamos igual los otros dos puntos y pulsamos `Cancel`: en la tabla no escribimos nada.
+
+Esto es lo que sale:
 
 | Punto | centro del píxel, x, y | `Latitude` | `Longitude` |
 |---|---|---|---|

@@ -82,7 +82,7 @@ Los dos números coinciden con `Extent`. El origen, el paso y el número de celd
 
 ### Paso 2. Comprobamos la junta de dos hojas
 
-**Para qué.** Asegurarnos de que los escalones de las juntas son el coloreado y no altitudes distintas. Las hojas 0026-3 y 0026-4 se solapan en una franja de 362 m de ancho: de x = 687159 a x = 687521.
+**Para qué.** Asegurarnos de que los escalones de las juntas son el coloreado y no altitudes distintas. Las hojas 0026-3 y 0026-4 se solapan. El borde izquierdo de la hoja 0026-4 lo acabamos de leer en su ficha: x = 687159. El borde derecho de la hoja 0026-3 lo leemos igual: botón derecho en la capa de esa hoja → `Properties…` → pestaña `Information`, línea `Extent`, el segundo número x: 687521. La anchura de la franja común: 687521 − 687159 = 362 m.
 
 **Data**
 
@@ -122,7 +122,7 @@ En el panel `Layers` ha aparecido la capa `mdt02_bustantigo`. Está coloreada co
 
 ![El ráster virtual es un índice: las cuatro hojas están en data/, el fichero .vrt de work/ solo guarda sus rutas y su posición, y QGIS lo lee como una sola capa sin costuras](../../images/ch02-02-vrt.svg)
 
-**Comprobación.** Botón derecho en la capa `mdt02_bustantigo` → `Properties…` → pestaña `Information`. `Width`, `13823`; `Height`, `9683`. Lo comprobamos con aritmética con las esquinas de las cuatro hojas, del borde más occidental al más oriental y del más meridional al más septentrional:
+**Comprobación.** Botón derecho en la capa `mdt02_bustantigo` → `Properties…` → pestaña `Information`. `Width`, `13823`; `Height`, `9683`. En la línea `Extent` de la misma ventana están los bordes de todo el ráster: 673663…, 4790759… : 701309…, 4810125…. Son el borde más occidental y el más oriental, el más meridional y el más septentrional de las cuatro hojas. Lo comprobamos con aritmética:
 
 ```
 Width  = (701309 - 673663) / 2 = 13823

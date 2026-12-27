@@ -100,7 +100,11 @@ We wrote down the forecast before looking at our numbers. This is the main rule 
 | `terrain_cell` | 688474 | 4801954 | (2474 / 20 = 123.7) → 123 | (2946 / 20 = 147.3) → 147 |
 | `unburnt` | 687410 | 4802490 | (1410 / 20 = 70.5) → 70 | (2410 / 20 = 120.5) → 120 |
 
-2. We place the pin at the centre of the pixel, not just anywhere inside it: then it will not end up on the border between two neighbours. The centre of pixel 127 is 127.5, in metres 686000 + 127.5 × 20 = 688550. This gives us the centres of the three pixels and their coordinates in degrees:
+2. We place the pin at the centre of the pixel, not just anywhere inside it: then it will not end up on the border between two neighbours. The centre of pixel 127 is 127.5, in metres 686000 + 127.5 × 20 = 688550. This gives us the centres of the three pixels.
+
+SNAP asks for the coordinates of a pin in degrees, so we convert metres to degrees in QGIS. In the project `bustantigo.qgz` we open the table of any vector layer, for example `effis_294223`: right-click the layer → `Open Attribute Table` → `Open Field Calculator`. We tick nothing. In the expression box we type `y(transform(make_point(688550, 4802050), 'EPSG:32629', 'EPSG:4326'))` and read the latitude in the `Preview` line: `43.347648`. We change the first letter `y` to `x` and read the longitude: `-6.673619`. Here `make_point` makes a point from two numbers, `transform` takes it from the metres of our system `EPSG:32629` to the degrees of `EPSG:4326`, and `y` and `x` take the latitude and the longitude out of the point. `Preview` shows more digits: we take six decimals. We calculate the other two points in the same way and press `Cancel`: nothing is written to the table.
+
+This is what we get:
 
 | Point | pixel centre, x, y | `Latitude` | `Longitude` |
 |---|---|---|---|
