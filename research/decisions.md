@@ -2,6 +2,18 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 27 December 2026, afternoon — five points fixed before the vegetation is measured
+
+The published lessons and the plan were read once more from the first page before the vegetation stage. Five points were open in the plan and could be decided either way after seeing the numbers, so they are fixed now (`analysis-plan.md`, *Changes* of 27 December 2026, afternoon).
+
+- **Unburnt patches** follow the rule of the burnt ones: connected, one class of aspect and slope, at least 5 ha. Without it the control has no number of patches and no interval.
+- **Each laser survey is read against the fire history of its own date.** The height of 2012 cannot know the fires of 2017 and 2026; years since fire are counted to the flight, not to today.
+- **NDVI thresholds are set scene by scene** on the same reference areas: one threshold for all scenes would mix the difference between scenes with the difference between grass and bare ground.
+- **Low green cover is not called pasture in the first years after a fire**: young shrub is low and green too. Q3 is read at 6 years and more, as planned.
+- **The land in pieces below 5 ha (1,789.2 ha) is shown next to every answer** as a description. It is two fifths of the burnt land, and a reader must see whether the answers hold there.
+
+Nothing had been computed for the vegetation when this was written.
+
 ## 27 December 2026, morning — the script, the patch inventory and the order of features
 
 The script promised in the entry below is `code/fire_history_patches.py`; it writes `results/fire_history_by_n_fires.csv`, `results/fire_history_2026_burn.csv`, `results/study_area_patches.csv` (the inventory of the 209 patches: fire years, number of fires, last year, area, centroid) and `results/study_area_summary.csv`. Run on the layer `esfire30_search.gpkg` made in the book, it gives every number of the two book pages (52,092 pieces after the overlay; 17,077 places; 4,884 connected pieces; 209 patches; 64, 70 and 75 by stratum).
