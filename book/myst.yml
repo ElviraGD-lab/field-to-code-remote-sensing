@@ -75,6 +75,8 @@ project:
         - title: "6. El calendario del fuego"
           children:
             - file: es/06-fire-calendar/01-esfire30.md
+            - file: es/06-fire-calendar/02-fire-history-per-place.md
+            - file: es/06-fire-calendar/03-patches-and-study-area.md
     - title: English
       children:
         - file: en/index.md
@@ -123,6 +125,8 @@ project:
         - title: "6. The fire calendar"
           children:
             - file: en/06-fire-calendar/01-esfire30.md
+            - file: en/06-fire-calendar/02-fire-history-per-place.md
+            - file: en/06-fire-calendar/03-patches-and-study-area.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -171,6 +175,8 @@ project:
         - title: "6. Календарь огня"
           children:
             - file: ru/06-fire-calendar/01-esfire30.md
+            - file: ru/06-fire-calendar/02-fire-history-per-place.md
+            - file: ru/06-fire-calendar/03-patches-and-study-area.md
 site:
   template: book-theme
   options:

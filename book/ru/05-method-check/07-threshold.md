@@ -143,6 +143,14 @@ title: "Порог: где провести границу «сгорело»"
 
 **Проверка.** Инструмент `Identify Features` (значок с буквой «i» на панели инструментов), щелчок по пикселю гари 688550, 4802050 на слое `dnbr_steps`: значение `76`. Там dNBR 0,7652: умножили на 100 — 76,52, отбросили дробную часть — 76.
 
+![Рисунок 1. Окно Raster calculator: Input layers — 1 input(s) selected; Expression "dnbr@1" * 100](../../images/ch05-07-times-100.jpg)
+
+*Рисунок 1. Умножаем dNBR на 100. Снимок экрана автора, QGIS.*
+
+![Рисунок 2. Окно Round raster: Input raster dnbr_x100, Band number Band 1 (Gray), Rounding direction Round down, Number of decimals places 0](../../images/ch05-07-round-down.jpg)
+
+*Рисунок 2. Отбрасываем дробную часть. Снимок экрана автора, QGIS.*
+
 ### Шаг 2. Гистограмма dNBR по зонам
 
 **Зачем.** Сосчитать, сколько пикселей каждой зоны лежит в каждой ступеньке.
@@ -158,6 +166,16 @@ title: "Порог: где провести границу «сгорело»"
 | 7 | окно | `Run`, затем `Close` | в `Layers` новый слой `hist_dnbr` |
 
 Если в списке типов нет `XLSX files (*.xlsx)`, сохраняем как `GPKG files (*.gpkg)` и потом в панели `Layers`: правой кнопкой по `hist_dnbr` → `Export` → `Save Features As…` → `Format`: `MS Office Open XML spreadsheet [XLSX]`, имя `hist_dnbr`, папка `bustantigo/work/` → `OK`.
+
+Во вкладке `Log` может появиться оранжевое предупреждение `The input raster is a floating-point raster` (рисунок 4). Инструмент предупреждает, что тип растра дробный. Но значения в `dnbr_steps` уже целые: дробную часть мы отбросили в шаге 1, и каждая ступенька посчитана отдельно. Внизу журнала строка `Algorithm 'Zonal histogram' finished` — таблица готова. То же предупреждение появится и у гистограммы RBR.
+
+![Рисунок 3. Окно Zonal histogram: Raster layer dnbr_steps, Band number Band 1 (Gray), Vector layer containing zones calib_areas, Output column prefix HISTO_, Output zones — hist_dnbr.xlsx в папке bustantigo/work](../../images/ch05-07-zonal-histogram.jpg)
+
+*Рисунок 3. Гистограмма dNBR по двум зонам. Снимок экрана автора, QGIS.*
+
+![Рисунок 4. Вкладка Log окна Zonal histogram: оранжевое предупреждение The input raster is a floating-point raster; ниже Results, путь к hist_dnbr.xlsx и строка Algorithm 'Zonal histogram' finished](../../images/ch05-07-histogram-warning.jpg)
+
+*Рисунок 4. Предупреждение о дробном растре, а таблица всё равно готова. Снимок экрана автора, QGIS.*
 
 ### Шаг 3. Таблица ошибок dNBR в Excel
 
@@ -214,6 +232,10 @@ title: "Порог: где провести границу «сгорело»"
 | 5 | меню `File` → `Save As…` | папка `bustantigo/work/`, имя `threshold_dnbr`, формат `Excel Workbook (.xlsx)` → `Save` | файл сохранён |
 
 Ступенька 6 — это порог dNBR **0,06**.
+
+![Рисунок 5. Лист Excel с таблицей ошибок dNBR: в столбце A ступеньки начиная с −38, в столбцах B–E счёт пикселей, в F и G две доли ошибок, в H их сумма; в строке ступеньки 6 F 0,0287, G 0,0039, H 0,0326](../../images/ch05-07-error-table.jpg)
+
+*Рисунок 5. Таблица ошибок dNBR: у ступеньки 6 сумма ошибок самая маленькая. Снимок экрана автора, Excel.*
 
 ### Шаг 4. Ступеньки RBR
 
@@ -314,6 +336,18 @@ title: "Порог: где провести границу «сгорело»"
 
 **Проверка.** `Identify Features`, пиксель гари 688550, 4802050: на `burn_dnbr` и на `burn_rbr` значение `1`. Несгоревший пиксель 687410, 4802490: на обеих картах `0` (там dNBR −0,0363).
 
+![Рисунок 6. Окно Raster calculator: Expression "dnbr@1" >= 0.06; в поле Calculated путь к файлу burn_dnbr в папке bustantigo/work](../../images/ch05-07-burn-calculator.jpg)
+
+*Рисунок 6. Порог dNBR 0,06. Снимок экрана автора, QGIS.*
+
+![Рисунок 7. Карта burn_dnbr в QGIS: белое — 1, «сгорело», чёрное — 0, «не сгорело»; большое белое пятно гари и редкие белые точки вокруг](../../images/ch05-07-burn-dnbr-map.jpg)
+
+*Рисунок 7. Карта «сгорело / не сгорело» по dNBR. Снимок экрана автора, QGIS. Данные: contains modified Copernicus Sentinel data (2026).*
+
+![Рисунок 8. Карта burn_rbr в QGIS: почти та же белая гарь на чёрном фоне](../../images/ch05-07-burn-rbr-map.jpg)
+
+*Рисунок 8. Та же карта по RBR с порогом 0,04. Снимок экрана автора, QGIS. Данные: contains modified Copernicus Sentinel data (2026).*
+
 ### Шаг 8. Проверяем карты по зонам
 
 **Зачем.** Убедиться, что карты сделали ровно то, что обещала таблица. Среднее карты из нулей и единиц — это доля единиц: если из 100 пикселей 4 равны единице, среднее 4 / 100 = 0,04.
@@ -350,6 +384,10 @@ title: "Порог: где провести границу «сгорело»"
 |---|---|---|---|
 | 1 | панель `Layers` | правой кнопкой по `dnbr_x100` → `Remove Layer…`; то же для `dnbr_steps`, `rbr_x100`, `rbr_steps`, `hist_dnbr`, `hist_rbr` | остаются `dnbr`, `rbr`, `calib_areas`, `calib_stats`, `burn_dnbr`, `burn_rbr`, `calib_burn` и прежние слои |
 | 2 | меню `Project` | `Save` | проект сохранён |
+
+![Рисунок 9. Окно Zonal statistics: Input layer calib_areas, Raster layer burn_dnbr, Output column prefix bd_, Statistics to calculate Count, Sum, Mean](../../images/ch05-07-burn-zonal.jpg)
+
+*Рисунок 9. Доля единиц карты в каждой зоне. Снимок экрана автора, QGIS. Данные: contains modified Copernicus Sentinel data (2026).*
 
 ### Шаг 9. Записываем правило и пороги в журнал
 

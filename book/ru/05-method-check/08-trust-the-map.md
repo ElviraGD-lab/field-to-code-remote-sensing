@@ -131,6 +131,14 @@ title: "Можно ли верить карте"
 
 **Проверка.** Правой кнопкой по `Joined layer` → `Open Attribute Table`: 225 строк, есть поля `layer` и `label_final`, пустых меток нет.
 
+![Рисунок 1. Окно Join Attributes by Location: Join to features in check_points; галочка только у intersect; By comparing to ref_units; Fields to add label_final; Join type Take attributes of the first matching feature only (one-to-one); Discard records which could not be joined без галочки; Joined layer — временный](../../images/ch05-08-join-labels.jpg)
+
+*Рисунок 1. Метки квадратов — к точкам выборки. Снимок экрана автора, QGIS.*
+
+![Рисунок 2. Вкладка Log окна Join Attributes by Location: Execution completed, JOINED_COUNT: 225](../../images/ch05-08-join-log.jpg)
+
+*Рисунок 2. Соединены все 225 точек. Снимок экрана автора, QGIS.*
+
 ### Шаг 2. Ответы обеих карт — к точкам
 
 **Зачем.** Взять в каждой точке значение карты: 1 — «сгорело», 0 — «не сгорело».
@@ -159,6 +167,10 @@ title: "Можно ли верить карте"
 | 7 | панель `Layers` | правой кнопкой по временным `Sampled` и `Joined layer` → `Remove Layer…` | остаётся `check_maps` |
 
 **Проверка.** Таблица `check_maps`: 225 строк, в конце поля `label_final`, `dnbr_1`, `rbr_1`. В полях карт — только 0 и 1. К имени поля QGIS добавил номер канала, `1`.
+
+![Рисунок 3. Окно Sample Raster Values: Input layer Joined layer, Raster layer burn_dnbr, Output column prefix dnbr_, Sampled — временный](../../images/ch05-08-sample-dnbr.jpg)
+
+*Рисунок 3. Ответ карты dNBR в каждой точке. Снимок экрана автора, QGIS. Данные: contains modified Copernicus Sentinel data (2026).*
 
 ### Шаг 3. Счёт по слоям
 
@@ -204,6 +216,18 @@ title: "Можно ли верить карте"
 **Проверка.** Сумма столбца — 225, в каждом слое — 75.
 
 Две таблицы совпали строка в строку: в каждой из 225 точек карты dNBR и RBR сказали одно и то же. Пороги мы выбирали отдельно для каждого индекса, но на точках выборки разница между картами не проявилась.
+
+![Рисунок 4. Окно Statistics by Categories: Input layer check_maps, Field to calculate statistics on пустое, Field(s) with categories layer, label_final, dnbr_1](../../images/ch05-08-count-settings.jpg)
+
+*Рисунок 4. Счёт точек по слою, метке и ответу карты. Снимок экрана автора, QGIS. Данные: contains modified Copernicus Sentinel data (2026).*
+
+![Рисунок 5. Таблица count_dnbr: восемь строк — layer, label_final, dnbr_1, count; points_edge burnt 1 — 38, unburnt 0 — 29, unburnt 1 — 4, unclear 1 — 4; points_inside burnt 1 — 71, unburnt 0 — 2, unclear 1 — 2; points_outside unburnt 0 — 75](../../images/ch05-08-count-dnbr.jpg)
+
+*Рисунок 5. Счёт для карты dNBR. Снимок экрана автора, QGIS. Данные: contains modified Copernicus Sentinel data (2026).*
+
+![Рисунок 6. Таблица count_rbr: те же восемь строк с теми же числами, в столбце rbr_1](../../images/ch05-08-count-rbr.jpg)
+
+*Рисунок 6. Счёт для карты RBR — строка в строку тот же. Снимок экрана автора, QGIS. Данные: contains modified Copernicus Sentinel data (2026).*
 
 ### Шаг 4. Сводим счёт без «неясно»
 
@@ -292,6 +316,10 @@ title: "Можно ли верить карте"
 | 11 | панель `Layers` | убрать оба временных `Zonal Statistics` (`Remove Layer…`) | |
 
 **Проверка.** 54141 пиксель × 0,04 = 2165,6 га — это почти ровно площадь области проверки, 2165,22 га: пиксели на её границе делятся пополам.
+
+![Рисунок 7. Окно Zonal statistics: Input layer check_area_1km, Raster layer burn_dnbr, Raster band Band 1 (Gray), Output column prefix bd_, Statistics to calculate Count, Sum](../../images/ch05-08-map-area.jpg)
+
+*Рисунок 7. Сколько пикселей «сгорело» в области проверки. Снимок экрана автора, QGIS.*
 
 ### Шаг 9. Площадь гари по выборке и её «от и до»
 

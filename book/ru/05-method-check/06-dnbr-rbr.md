@@ -164,6 +164,10 @@ NBR мы посчитали в SNAP, и SNAP сохранил его в папк
 
 Что значит `"NBR_pre@1"`: имя слоя в кавычках, а `@1` — его первый канал. В наших растрах канал один.
 
+![Рисунок 1. Окно Raster calculator: Input layers — 2 input(s) selected; Expression "NBR_pre@1" - "NBR_post@1"; Output extent, Output cell size и Output CRS пустые; в поле Calculated путь к файлу dnbr в папке bustantigo/work](../../images/ch05-06-dnbr-calculator.jpg)
+
+*Рисунок 1. Расчёт карты dNBR. Снимок экрана автора, QGIS. Данные: contains modified Copernicus Sentinel data (2026).*
+
 ### Шаг 3. Карта RBR
 
 **Зачем.** Относительная разность — вторая карта, которую мы будем проверять.
@@ -179,6 +183,10 @@ NBR мы посчитали в SNAP, и SNAP сохранил его в папк
 | 7 | окно | `Run`, затем `Close` | новый слой `rbr` |
 
 В формуле RBR нельзя пропустить скобки. Без них QGIS сначала разделит, а потом вычтет, и получится совсем другое число.
+
+![Рисунок 2. Окно Raster calculator: Expression ("NBR_pre@1" - "NBR_post@1") / ("NBR_pre@1" + 1.001)](../../images/ch05-06-rbr-calculator.jpg)
+
+*Рисунок 2. Расчёт карты RBR: обе пары скобок на месте. Снимок экрана автора, QGIS. Данные: contains modified Copernicus Sentinel data (2026).*
 
 ### Шаг 4. Проверяем на пикселе гари
 
@@ -216,6 +224,14 @@ NBR мы посчитали в SNAP, и SNAP сохранил его в папк
 
 Обе карты показывают одно пятно. Где именно провести границу «сгорело», мы пока не решаем: для этого сначала нужно число шума.
 
+![Рисунок 3. Карта dNBR в QGIS: гарь — большое светлое пятно, несгоревший склон вокруг серый, внутри гари серые островки](../../images/ch05-06-dnbr-map.jpg)
+
+*Рисунок 3. Карта dNBR. Снимок экрана автора, QGIS. Данные: contains modified Copernicus Sentinel data (2026).*
+
+![Рисунок 4. Карта RBR в QGIS: та же форма гари, оттенки немного другие](../../images/ch05-06-rbr-map.jpg)
+
+*Рисунок 4. Карта RBR. Снимок экрана автора, QGIS. Данные: contains modified Copernicus Sentinel data (2026).*
+
 ### Шаг 6. Калибровочные зоны
 
 **Зачем.** Получить несгоревшую землю и ядро гари без 225 квадратов выборки.
@@ -244,6 +260,10 @@ NBR мы посчитали в SNAP, и SNAP сохранил его в папк
 
 **Проверка глазами.** Включаем только `calib_outside` и приближаем любое место: в кольце видны маленькие квадратные дырки 20 × 20 м — это вырезанные квадраты выборки.
 
+![Рисунок 5. Окно Difference: Input layer strat_outside, Overlay layer ref_units, Difference — [Create temporary layer]](../../images/ch05-06-difference.jpg)
+
+*Рисунок 5. Из кольца несгоревшей земли вырезаем квадраты выборки. Снимок экрана автора, QGIS.*
+
 ### Шаг 7. Обе зоны в одном файле
 
 **Зачем.** Одна таблица с двумя строками удобнее двух таблиц. И файл понадобится, когда будем выбирать порог.
@@ -257,6 +277,10 @@ NBR мы посчитали в SNAP, и SNAP сохранил его в папк
 | 5 | `Merged` → `…` → `Save to File…` | папка `bustantigo/work/`, имя `calib_areas`, тип `GPKG files (*.gpkg)` → `Save` | |
 | 6 | окно | `Run`, затем `Close` | новый слой `calib_areas` |
 | 7 | панель `Layers` | правой кнопкой по `calib_outside` → `Remove Layer…`; то же для `calib_inside` | временные слои убраны; обе зоны лежат в файле `calib_areas.gpkg` |
+
+![Рисунок 6. Окно Merge Vector Layers: Input layers — 2 input(s) selected; Destination CRS пустое; галочка Add source layer information (layer name and path) стоит; Merged — calib_areas.gpkg в папке bustantigo/work](../../images/ch05-06-merge.jpg)
+
+*Рисунок 6. Две зоны в одном файле. Снимок экрана автора, QGIS.*
 
 ### Шаг 8. Считаем dNBR и RBR внутри зон
 
