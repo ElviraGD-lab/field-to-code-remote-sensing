@@ -35,7 +35,7 @@ We open the project `bustantigo/project_qgis/bustantigo.qgz`. In the `Layers` pa
 
 **What could mislead us, and how we will notice.**
 
-- **Units.** Slope is vertical metres over horizontal metres. If the heights are in metres but the grid is in degrees (as in `EPSG:4326`), the slope will come out as nonsense. We have both heights and grid in metres, so the ratio of units is 1. Check: the calculation by hand.
+- **Units.** Slope is vertical metres over horizontal metres. If the heights are in metres but the grid is in degrees (as in `EPSG:4326`), the slope will come out as nonsense. We have both heights and grid in metres, so the ratio of units is 1. Check: the calculation by hand. The sines, cosines and arctangent of the calculation by hand are taken in degrees: the calculator must be in `DEG` mode.
 - **The edge of the window.** Cells at the edge of the window lack some neighbours. GDAL leaves a border one cell wide around the edge without a value [1]. The burn scar is a kilometre from the edge, so the border does not bother us. Check: we will see it on the map.
 - **An angle on a circle.** 359° and 1° are almost the same direction, north. But in shades of grey 359 is white and 1 is black. So north-facing slopes on the aspect layer will look speckled. And the average of 359° and 1° is 180°, south. That is why aspect is sorted into classes rather than averaged. Check: we will look at the north-facing slopes.
 - **Flat ground.** If the ground is completely flat, the slope has no direction. GDAL puts −9999 there – "no value" [1]. Our "flat" class is defined differently – by a slope of less than 5°.
