@@ -2,6 +2,12 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 27 December 2026, morning — the script, the patch inventory and the order of features
+
+The script promised in the entry below is `code/fire_history_patches.py`; it writes `results/fire_history_by_n_fires.csv`, `results/fire_history_2026_burn.csv`, `results/study_area_patches.csv` (the inventory of the 209 patches: fire years, number of fires, last year, area, centroid) and `results/study_area_summary.csv`. Run on the layer `esfire30_search.gpkg` made in the book, it gives every number of the two book pages (52,092 pieces after the overlay; 17,077 places; 4,884 connected pieces; 209 patches; 64, 70 and 75 by stratum).
+
+**The order of features changes the slivers.** Built again from the ESFire30 files, the same steps give the same 2,669 polygons with identical areas but in a different order, and the self-overlay cuts the almost coinciding borders differently: 52,480 pieces and 17,144 places instead of 52,092 and 17,077; areas by number of fires within 33 ha; 4,914 connected pieces and 210 patches (64, 71, 75) instead of 4,884 and 209 (64, 70, 75); burnt land of the study 4,495.4 ha instead of 4,495.1 ha; patch areas by stratum unchanged to 0.1 ha. The rule is met with the same margin either way, so the study area does not change. The book keeps the numbers of the reader's own layer and says under "possible mistakes" that these counts can differ slightly; the patch inventory is the one from the book layer. No change to the plan or the protocol.
+
 ## 27 December 2026 — study area: the 10 km square
 
 Applies section 6 and the entry below. Centre of the square 688469.0, 4801951.5 (EPSG:32629); square 683469–693469, 4796951–4806951.

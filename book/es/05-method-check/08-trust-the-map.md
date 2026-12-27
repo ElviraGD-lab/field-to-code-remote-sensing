@@ -131,6 +131,14 @@ Fuera, los 75 puntos no ardieron: *p* = 0, variabilidad 0, contribución 0. Este
 
 **Comprobación.** Clic derecho en `Joined layer` → `Open Attribute Table`: 225 filas, con los campos `layer` y `label_final`, y ninguna etiqueta vacía.
 
+![Figura 1. La ventana Join Attributes by Location: Join to features in check_points; solo marcada la casilla intersect; By comparing to ref_units; Fields to add label_final; Join type Take attributes of the first matching feature only (one-to-one); Discard records which could not be joined sin marcar; Joined layer — temporal](../../images/ch05-08-join-labels.jpg)
+
+*Figura 1. Las etiquetas de los cuadrados, a los puntos de la muestra. Captura de pantalla de la autora, QGIS.*
+
+![Figura 2. La pestaña Log de la ventana Join Attributes by Location: Execution completed, JOINED_COUNT: 225](../../images/ch05-08-join-log.jpg)
+
+*Figura 2. Se han unido los 225 puntos. Captura de pantalla de la autora, QGIS.*
+
 ### Paso 2. Las respuestas de los dos mapas, a los puntos
 
 **Para qué.** Tomar en cada punto el valor del mapa: 1, «quemado»; 0, «no quemado».
@@ -159,6 +167,10 @@ Ahora, el mapa RBR, sobre esa capa nueva:
 | 7 | panel `Layers` | clic derecho en las capas temporales `Sampled` y `Joined layer` → `Remove Layer…` | queda `check_maps` |
 
 **Comprobación.** La tabla de `check_maps`: 225 filas y, al final, los campos `label_final`, `dnbr_1` y `rbr_1`. En los campos de los mapas solo hay 0 y 1. QGIS ha añadido al nombre del campo el número de la banda, `1`.
+
+![Figura 3. La ventana Sample Raster Values: Input layer Joined layer, Raster layer burn_dnbr, Output column prefix dnbr_, Sampled — temporal](../../images/ch05-08-sample-dnbr.jpg)
+
+*Figura 3. La respuesta del mapa dNBR en cada punto. Captura de pantalla de la autora, QGIS. Datos: contains modified Copernicus Sentinel data (2026).*
 
 ### Paso 3. El recuento por estratos
 
@@ -204,6 +216,18 @@ Tiene que salir así, tanto para dNBR como para RBR:
 **Comprobación.** La suma de la columna es 225, y en cada estrato, 75.
 
 Las dos tablas han coincidido fila por fila: en cada uno de los 225 puntos, los mapas dNBR y RBR han dicho lo mismo. Los umbrales los elegimos por separado para cada índice, pero en los puntos de la muestra la diferencia entre los mapas no se ha notado.
+
+![Figura 4. La ventana Statistics by Categories: Input layer check_maps, Field to calculate statistics on vacío, Field(s) with categories layer, label_final, dnbr_1](../../images/ch05-08-count-settings.jpg)
+
+*Figura 4. El recuento de puntos por estrato, etiqueta y respuesta del mapa. Captura de pantalla de la autora, QGIS. Datos: contains modified Copernicus Sentinel data (2026).*
+
+![Figura 5. La tabla count_dnbr: ocho filas — layer, label_final, dnbr_1, count; points_edge burnt 1 — 38, unburnt 0 — 29, unburnt 1 — 4, unclear 1 — 4; points_inside burnt 1 — 71, unburnt 0 — 2, unclear 1 — 2; points_outside unburnt 0 — 75](../../images/ch05-08-count-dnbr.jpg)
+
+*Figura 5. El recuento para el mapa dNBR. Captura de pantalla de la autora, QGIS. Datos: contains modified Copernicus Sentinel data (2026).*
+
+![Figura 6. La tabla count_rbr: las mismas ocho filas con los mismos números, en la columna rbr_1](../../images/ch05-08-count-rbr.jpg)
+
+*Figura 6. El recuento para el mapa RBR: el mismo, fila por fila. Captura de pantalla de la autora, QGIS. Datos: contains modified Copernicus Sentinel data (2026).*
 
 ### Paso 4. Resumimos el recuento sin lo «dudoso»
 
@@ -292,6 +316,10 @@ Ahora lo mismo para el mapa RBR, sobre esa capa temporal:
 | 11 | panel `Layers` | quitar las dos capas temporales `Zonal Statistics` (`Remove Layer…`) | |
 
 **Comprobación.** 54141 píxeles × 0,04 = 2165,6 ha: casi exactamente la superficie del área de comprobación, 2165,22 ha; los píxeles de su borde quedan partidos.
+
+![Figura 7. La ventana Zonal statistics: Input layer check_area_1km, Raster layer burn_dnbr, Raster band Band 1 (Gray), Output column prefix bd_, Statistics to calculate Count, Sum](../../images/ch05-08-map-area.jpg)
+
+*Figura 7. Cuántos píxeles «quemado» hay en el área de verificación. Captura de pantalla de la autora, QGIS.*
 
 ### Paso 9. La superficie de la zona quemada a partir de la muestra y su «entre tanto y tanto»
 

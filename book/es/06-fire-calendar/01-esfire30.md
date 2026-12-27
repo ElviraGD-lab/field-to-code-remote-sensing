@@ -1,7 +1,5 @@
 ---
 title: "ESFire30: un historial de incendios ya hecho"
-site:
-  hide_footer_links: true
 ---
 
 > **Ruta de la investigación.** Etapa 6 de 8: calendario del fuego. El método está comprobado: el mapa del incendio de 2026 ha encontrado toda la zona quemada entre los puntos de comprobación, y de lo que ha llamado zona quemada, el 98,5 % ardió de verdad. Hoy tomamos un mapa ya hecho de las zonas quemadas de España de 1985 a 2025, ESFire30, y lo comprobamos en nuestra tierra, en Allande y Tineo. El paso siguiente es contar cuántas veces y cuándo ardió cada sitio.
@@ -145,6 +143,10 @@ El segundo fichero de la misma página, `ESFire30_2001_2025.zip`, son las mismas
 
 **Qué vimos.** En el panel `Layers` hay exactamente cuarenta y una capas con los nombres `BA_<year>`, y nada más. El panel `Browser` muestra un shapefile en una sola línea, aunque en el disco sean varios ficheros; por eso es más cómodo seleccionar aquí que en el gestor de archivos.
 
+![Figura 1. Un proyecto nuevo de QGIS: en el panel Layers, las capas BA_1985 … BA_2025; en el mapa, las zonas quemadas de ESFire30 en toda España](../../images/ch06-01-forty-one-layers.jpg)
+
+*Figura 1. Cuarenta y un años de incendios de España en un proyecto vacío. Captura de pantalla de la autora, QGIS. Datos: ESFire30 (Ochoa et al. 2026).*
+
 ### Paso 3. Leemos el conjunto antes de juntarlo
 
 **Qué hacemos y para qué.** Antes de juntar ficheros ajenos, miramos si están hechos igual: en qué sistema de coordenadas están y qué campos tienen. Basta con abrir el primer año, el último y el penúltimo. Si los ficheros son distintos, lo sabremos ahora, y no por unos números extraños al final del trabajo.
@@ -173,7 +175,7 @@ El segundo fichero de la misma página, `ESFire30_2001_2025.zip`, son las mismas
 | 1 | menú `Processing` | `Toolbox` (en macOS, `Cmd+Alt+T`; en Windows y Linux, `Ctrl+Alt+T`) | el panel `Processing Toolbox` |
 | 2 | cuadro de búsqueda del panel | escribir `merge`; en el grupo `Vector general`, doble clic en `Merge vector layers` | la ventana `Merge Vector Layers` |
 | 3 | `Input layers`, botón `…` | `Select All` | marcadas las cuarenta y una capas |
-| 4 | la misma ventana | `OK` | en el campo, `41 inputs selected` |
+| 4 | la misma ventana | `OK` | en el campo, `41 input(s) selected` |
 | 5 | `Destination CRS`, icono para elegir el sistema, a la derecha | buscar `EPSG:32629 - WGS 84 / UTM zone 29N` → `OK` | en el campo, `EPSG:32629` |
 | 6 | `Add source layer information (layer name and path)` | está marcada; dejarla así | |
 | 7 | `Merged` | dejar `[Create temporary layer]` | |
@@ -183,6 +185,10 @@ El segundo fichero de la misma página, `ESFire30_2001_2025.zip`, son las mismas
 La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué guardarla. De ella vamos a recortar ahora nuestra tierra, y lo que guardaremos en un fichero será eso.
 
 **Qué vimos.** 128 685 incendios en toda España en cuarenta y un años. En la tabla de la capa `Merged`, los campos `area_ha`, `area_ha1`, `value1`, `layer` y `path`. La herramienta ha puesto juntos los tres campos de superficie, y en cada incendio solo está relleno el campo de su año. El campo `layer` guarda el nombre del fichero: `BA_1985`… `BA_2025`. Ahora cada incendio tiene su año, de momento como texto.
+
+![Figura 2. La ventana Merge Vector Layers: Input layers — 41 input(s) selected; Destination CRS EPSG:32629 - WGS 84 / UTM zone 29N; la casilla Add source layer information (layer name and path) marcada; Merged — [Create temporary layer]](../../images/ch06-01-merge.jpg)
+
+*Figura 2. Juntamos las cuarenta y una capas en una. Captura de pantalla de la autora, QGIS.*
 
 ### Paso 5. El límite de búsqueda: Allande y Tineo
 
@@ -199,6 +205,14 @@ La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué gua
 `IN` significa «uno de los de la lista»: se seleccionan los concejos que en el campo `CONCEJO` tienen `ALLANDE` o `TINEO`. En ese campo los nombres están en mayúsculas, así que nosotros también los escribimos en mayúsculas.
 
 **Qué vimos.** Clic derecho en la capa de concejos → `Open Attribute Table`: en el título, `Selected: 2`. El límite de búsqueda está listo.
+
+![Figura 3. La ventana Select by Expression de la capa concejos: la expresión "CONCEJO" IN ('ALLANDE', 'TINEO')](../../images/ch06-01-select-concejos.jpg)
+
+*Figura 3. Seleccionamos Allande y Tineo. Captura de pantalla de la autora, QGIS.*
+
+![Figura 4. La tabla de la capa concejos: en el título, Selected: 2; seleccionadas las filas ALLANDE y TINEO](../../images/ch06-01-two-concejos.jpg)
+
+*Figura 4. Hay dos concejos seleccionados. Captura de pantalla de la autora, QGIS.*
 
 ### Paso 6. Los incendios que tocan Allande y Tineo
 
@@ -217,6 +231,10 @@ La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué gua
 `intersect` significa «se cruza»: un incendio entra en la selección si tiene con Allande o con Tineo al menos un punto en común.
 
 **Qué vimos.** 2669 incendios de los 128 685 de toda España tocan nuestra tierra. La capa está en `EPSG:32629`: clic derecho → `Properties…` → `Information`. Esta es la historia del fuego de Allande y Tineo en cuarenta y un años, de momento sin comprobar.
+
+![Figura 5. La ventana Extract by Location: Extract features from Merged; solo marcada la casilla intersect; By comparing to the features from ideas_concejos — concejos, con la casilla Selected features only; Extracted (location) — esfire30_search.gpkg en la carpeta bustantigo/work](../../images/ch06-01-extract-by-location.jpg)
+
+*Figura 5. Tomamos los incendios que tocan nuestro terreno. Captura de pantalla de la autora, QGIS.*
 
 ### Paso 7. Volvemos a nuestro proyecto
 
@@ -249,6 +267,10 @@ La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué gua
 
 **Qué vimos.** No hay valores vacíos en `year`; el año más antiguo es 1985, y el más reciente, 2025. Ahora cada incendio tiene su año como número, y la historia se puede comprobar.
 
+![Figura 6. La tabla de esfire30_search: 2669 filas ordenadas por year, arriba 2025; campos area_ha, area_ha1, value1, layer, path, year](../../images/ch06-01-year-field.jpg)
+
+*Figura 6. Cada incendio tiene su año como número. Captura de pantalla de la autora, QGIS.*
+
 ### Paso 9. Las zonas quemadas de EFFIS de 2016–2025 en el mismo terreno
 
 **Qué hacemos y para qué.** Empezamos la primera comprobación. De EFFIS tomamos las zonas quemadas de los años en que existen las dos bases: de 2016 a 2025. Las recortamos por el mismo límite de Allande y Tineo: hay que comparar el mismo terreno, porque si no, un incendio que está a medias en el concejo vecino no se compararía entero. Y las pasamos a metros: el fichero de EFFIS está en grados, y una superficie en grados no tiene sentido. El resultado lo guardamos en un fichero: sobre él se apoya toda la comprobación, y hará falta si alguien quiere repetirla.
@@ -274,6 +296,10 @@ La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué gua
 La expresión de la fila 2 se lee así: el país es España, y el año —los cuatro primeros caracteres de la fecha `FIREDATE`— no es menor que 2016 ni mayor que 2025. `Clip` recorta las zonas quemadas por el límite y deja solo lo que queda dentro. `Clipped` la dejamos temporal: es un paso intermedio en grados, y lo que guardamos es ya el resultado en metros.
 
 **Qué vimos.** De las 7365 zonas quemadas de EFFIS en España en esos años, en Allande y Tineo han caído 210. Ahora tenemos dos bases en el mismo terreno y en los mismos metros: se pueden comparar.
+
+![Figura 7. La ventana Clip: Input layer modis.ba.poly, con la casilla Selected features only; Overlay layer ideas_concejos — concejos, con la casilla Selected features only; Clipped — [Create temporary layer]](../../images/ch06-01-clip.jpg)
+
+*Figura 7. Recortamos las zonas quemadas de EFFIS con el mismo límite. Captura de pantalla de la autora, QGIS. Datos: EFFIS © European Union.*
 
 ### Paso 10. El año y la superficie de las zonas quemadas de EFFIS
 
@@ -313,6 +339,14 @@ La expresión de la fila 2 se lee así: el país es España, y el año —los cu
 Los campos que conservamos no están elegidos al azar. `id` es el número de la zona quemada de EFFIS: con él encontraremos después las zonas quemadas omitidas. `eff_year` y `year` son los dos años que comparamos. `COUNTRY` es igual en todas las filas, `ES`: nos hará falta en el paso siguiente para sumarlo todo en una sola fila. En la expresión `"year" = "eff_year"`, los nombres de los campos van entre comillas dobles: así QGIS entiende que tiene que comparar los valores de los campos, y no dos palabras.
 
 **Qué vimos y qué significa.** Hay 2301 trozos, aunque las zonas quemadas de EFFIS son solo 210. Pasa porque una zona quemada de EFFIS la cubren zonas quemadas de ESFire30 de muchos años distintos: en la misma ladera ardió una y otra vez. Con el mismo año solo coinciden 180 trozos. Si hubiéramos contado los 2301 como coincidencia, ESFire30 parecería mucho más completo de lo que es en realidad. La regla del «mismo año» trabaja aquí a fondo.
+
+![Figura 8. La ventana Intersection: Input layer effis_search, Overlay layer esfire30_search, Input fields to keep id, COUNTRY, eff_year; Overlay fields to keep year](../../images/ch06-01-intersection.jpg)
+
+*Figura 8. Cortamos las zonas quemadas de EFFIS con las de ESFire30. Captura de pantalla de la autora, QGIS. Datos: EFFIS © European Union; ESFire30 (Ochoa et al. 2026).*
+
+![Figura 9. La tabla de effis_x_esfire: en el título, Features Total: 2301, Selected: 180; campos id, COUNTRY, eff_year, year, area_ha](../../images/ch06-01-same-year-pieces.jpg)
+
+*Figura 9. De 2301 trozos, en 180 coinciden los años de EFFIS y ESFire30. Captura de pantalla de la autora, QGIS. Datos: EFFIS © European Union; ESFire30 (Ochoa et al. 2026).*
 
 ### Paso 12. Qué proporción de las zonas quemadas de EFFIS confirma ESFire30
 
@@ -380,6 +414,14 @@ La lógica, en dos movimientos. Primero hacemos la lista de las encontradas: una
 
 La superficie de la primera es solo la parte que está en Allande y Tineo: recortamos los perímetros por el límite. Se han omitido 59 zonas quemadas de 210, pero su superficie es 402,2 ha de 18 362,0: solo el 2,2 %. Es decir, las que ESFire30 omite enteras son sobre todo zonas quemadas pequeñas. Los incendios grandes los encuentra, y lo que omite son sus bordes. Para el número de incendios de cada sitio es una buena noticia: un borde omitido lo cambia poco.
 
+![Figura 10. La tabla found_fires: en el título, Features Total: 151; campos id y count](../../images/ch06-01-found-fires.jpg)
+
+*Figura 10. Las 151 zonas quemadas de EFFIS que ESFire30 encontró. Captura de pantalla de la autora, QGIS. Datos: EFFIS © European Union; ESFire30 (Ochoa et al. 2026).*
+
+![Figura 11. La pestaña Log de la ventana Join Attributes by Field Value: 151 feature(s) from input layer were successfully matched; en rojo, 59 feature(s) from input layer could not be matched](../../images/ch06-01-join-log.jpg)
+
+*Figura 11. 151 zonas quemadas encontradas, 59 no. Captura de pantalla de la autora, QGIS.*
+
 ### Paso 14. Fuego alrededor del cual no hay zonas quemadas en ESFire30
 
 **Qué hacemos y para qué.** La segunda comprobación, con los puntos de fuego VIIRS. EFFIS empieza en 2016, y los puntos VIIRS, en 2012: comprueban cuatro años más, y de una manera completamente distinta. Un punto VIIRS es fuego que el satélite vio en el momento de pasar. Si hubo fuego y en ESFire30 no hay cerca ninguna zona quemada en los cuarenta años, ESFire30 pudo omitir ese incendio. «Cerca» es a menos de 375 m, el tamaño del píxel de VIIRS: el punto es el centro del píxel, y el fuego pudo arder en su borde.
@@ -413,6 +455,18 @@ El orden es este. Tomamos los puntos de dentro de Allande y Tineo y los guardamo
 
 **Qué vimos y qué significa.** De 2922 puntos de fuego en Allande y Tineo, solo 25 puntos de fuego de vegetación están a más de 375 m de cualquier zona quemada de ESFire30. Más de la mitad son del 30 y el 31 de marzo de 2023, los días de la gran ola de incendios. Son fuegos pequeños en los bordes de zonas quemadas grandes, o incendios pequeños que no están en ESFire30 por su regla de las cinco hectáreas. Es decir, ESFire30 casi nunca omite enteros los sitios donde hubo fuego: ni desde 2016 ni antes, desde 2012.
 
+![Figura 12. La ventana Extract by Location: Extract features from viirs_spain; solo marcada la casilla are within; By comparing to the features from ideas_concejos — concejos, con la casilla Selected features only](../../images/ch06-01-viirs-within.jpg)
+
+*Figura 12. Los puntos VIIRS dentro de Allande y Tineo. Captura de pantalla de la autora, QGIS.*
+
+![Figura 13. La ventana Select Within Distance: Select features from viirs_search, By comparing to the features from esfire30_search, Where the features are within 375 meters, Modify current selection by creating new selection](../../images/ch06-01-within-375m.jpg)
+
+*Figura 13. Los puntos a menos de 375 m de las zonas quemadas de ESFire30. Captura de pantalla de la autora, QGIS.*
+
+![Figura 14. La tabla de fechas: 13 fechas, del 20/03/2012 al 31/03/2023; el 30/03/2023 tiene 10 puntos, el 31/03/2023 tiene 4 y las demás, uno cada una](../../images/ch06-01-viirs-dates.jpg)
+
+*Figura 14. Los 25 puntos de fuego lejanos, por fechas. Captura de pantalla de la autora, QGIS.*
+
 ### Paso 15. Los sitios dudosos, en las imágenes
 
 **Qué hacemos y para qué.** La tercera comprobación. Ni EFFIS ni VIIRS son la verdad absoluta, así que donde las bases no se ponen de acuerdo, juzgan las imágenes de antes y de después del incendio. Tomamos los tres desacuerdos más claros. El primero, el incendio más grande de ESFire30 en 2016: ese año EFFIS está vacío en Allande y Tineo, así que no hay otra cosa con la que confirmarlo. El segundo y el tercero, las dos zonas quemadas de EFFIS más grandes de la lista de omitidas. Miramos en `SWIR`: ahí una zona quemada reciente es pardo rojiza, y una ladera viva, verde.
@@ -443,6 +497,38 @@ Si el cuadro de búsqueda no acepta los números, busquen el sitio por el nombre
 **La zona quemada de EFFIS 16377, febrero de 2019.** Aquí es más interesante. En el centro del perímetro de EFFIS, entre el 24 de febrero y el 11 de marzo, el color casi no ha cambiado. Y a algo más de un kilómetro hacia el noroeste ha aparecido una mancha parda reciente: allí está una pequeña zona quemada de ESFire30 de 2019, y alrededor hay muchas otras zonas quemadas recientes de aquella primavera. Hubo fuego, pero el perímetro de EFFIS no está dibujado sobre terreno quemado. No se ha equivocado ESFire30, sino EFFIS.
 
 **Qué significa.** Tres casos, tres respuestas distintas: ESFire30 tiene razón, ESFire30 ha omitido, EFFIS se ha equivocado. Si hubiéramos «arreglado» ESFire30 con EFFIS, en el tercer caso habríamos añadido a la historia un incendio donde el terreno no ardió. Por eso no corregimos una base con la otra, sino que apuntamos los desacuerdos y los tenemos en cuenta en las conclusiones.
+
+![Figura 15. La tabla de esfire30_search: Filtered: 27, Selected: 27 — los incendios de 2016, ordenados por area_ha, arriba 282.06](../../images/ch06-01-fires-2016.jpg)
+
+*Figura 15. Los incendios de ESFire30 de 2016, el mayor arriba. Captura de pantalla de la autora, QGIS.*
+
+![Figura 16. El mapa de QGIS: las zonas quemadas de ESFire30 en rojo oscuro, los incendios de 2016 seleccionados en amarillo](../../images/ch06-01-fires-2016-map.jpg)
+
+*Figura 16. Los incendios de 2016 entre todas las zonas quemadas de ESFire30. Captura de pantalla de la autora, QGIS. Datos: ESFire30 (Ochoa et al. 2026).*
+
+![Figura 17. Copernicus Browser, Sentinel-2 L2A, 23 de octubre de 2015, junto al centro del mayor incendio de ESFire30 de 2016 (43.249, -6.369)](../../images/ch06-01-fire-2016-before.jpg)
+
+*Figura 17. El lugar del incendio de ESFire30 de 2016 antes del fuego, el 23 de octubre de 2015. Captura de pantalla de la autora, Copernicus Browser. Contains modified Copernicus Sentinel data (2015).*
+
+![Figura 18. El mismo lugar el 30 de abril de 2016: las nubes tapan parte de la imagen; en los claros, junto al centro, una zona quemada reciente de color pardo rojizo](../../images/ch06-01-fire-2016-after.jpg)
+
+*Figura 18. El mismo lugar después del fuego, el 30 de abril de 2016. Captura de pantalla de la autora, Copernicus Browser. Contains modified Copernicus Sentinel data (2016).*
+
+![Figura 19. Copernicus Browser, Sentinel-2 L2A, 14 de abril de 2021, junto al centro de la zona quemada EFFIS 48938 (43.4406, -6.5768)](../../images/ch06-01-effis-48938-before.jpg)
+
+*Figura 19. La zona quemada EFFIS 48938 antes del incendio, el 14 de abril de 2021. Captura de pantalla de la autora, Copernicus Browser. Contains modified Copernicus Sentinel data (2021).*
+
+![Figura 20. El mismo lugar el 24 de abril de 2021](../../images/ch06-01-effis-48938-after.jpg)
+
+*Figura 20. La zona quemada EFFIS 48938 después del incendio, el 24 de abril de 2021. Captura de pantalla de la autora, Copernicus Browser. Contains modified Copernicus Sentinel data (2021).*
+
+![Figura 21. Copernicus Browser, Sentinel-2 L2A, 24 de febrero de 2019, junto al centro de la zona quemada EFFIS 16377 (43.3508, -6.3032)](../../images/ch06-01-effis-16377-before.jpg)
+
+*Figura 21. La zona quemada EFFIS 16377: el 24 de febrero de 2019. Captura de pantalla de la autora, Copernicus Browser. Contains modified Copernicus Sentinel data (2019).*
+
+![Figura 22. El mismo lugar el 11 de marzo de 2019, con nubes en algunas partes](../../images/ch06-01-effis-16377-after.jpg)
+
+*Figura 22. La zona quemada EFFIS 16377: el 11 de marzo de 2019. Captura de pantalla de la autora, Copernicus Browser. Contains modified Copernicus Sentinel data (2019).*
 
 ### Paso 16. Lo apuntamos en el diario y guardamos
 

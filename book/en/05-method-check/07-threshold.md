@@ -143,6 +143,14 @@ Now we drop the fractional part:
 
 **Check.** The `Identify Features` tool (the icon with the letter "i" on the toolbar), a click on the burnt pixel 688550, 4802050 on the `dnbr_steps` layer: the value `76`. dNBR there is 0.7652: multiplied by 100 it is 76.52; with the fractional part dropped, 76.
 
+![Figure 1. The Raster calculator window: Input layers — 1 input(s) selected; Expression "dnbr@1" * 100](../../images/ch05-07-times-100.jpg)
+
+*Figure 1. We multiply dNBR by 100. Screenshot by the author, QGIS.*
+
+![Figure 2. The Round raster window: Input raster dnbr_x100, Band number Band 1 (Gray), Rounding direction Round down, Number of decimals places 0](../../images/ch05-07-round-down.jpg)
+
+*Figure 2. We drop the decimal part. Screenshot by the author, QGIS.*
+
 ### Step 2. The dNBR histogram by areas
 
 **Why.** To count how many pixels of each area lie in each step.
@@ -158,6 +166,16 @@ Now we drop the fractional part:
 | 7 | window | `Run`, then `Close` | a new layer `hist_dnbr` in `Layers` |
 
 If the list of types has no `XLSX files (*.xlsx)`, we save as `GPKG files (*.gpkg)` and then, in the `Layers` panel: right-click `hist_dnbr` → `Export` → `Save Features As…` → `Format`: `MS Office Open XML spreadsheet [XLSX]`, name `hist_dnbr`, folder `bustantigo/work/` → `OK`.
+
+The `Log` tab may show an orange warning, `The input raster is a floating-point raster` (Figure 4). The tool warns that the raster type is floating-point. But the values in `dnbr_steps` are already whole numbers: we dropped the decimal part in step 1, and every step is counted separately. At the bottom of the log is the line `Algorithm 'Zonal histogram' finished`: the table is ready. The same warning will appear for the RBR histogram too.
+
+![Figure 3. The Zonal histogram window: Raster layer dnbr_steps, Band number Band 1 (Gray), Vector layer containing zones calib_areas, Output column prefix HISTO_, Output zones — hist_dnbr.xlsx in the folder bustantigo/work](../../images/ch05-07-zonal-histogram.jpg)
+
+*Figure 3. The dNBR histogram by the two areas. Screenshot by the author, QGIS.*
+
+![Figure 4. The Log tab of the Zonal histogram window: an orange warning The input raster is a floating-point raster; below it Results, the path to hist_dnbr.xlsx and the line Algorithm 'Zonal histogram' finished](../../images/ch05-07-histogram-warning.jpg)
+
+*Figure 4. The warning about a floating-point raster; the table is ready all the same. Screenshot by the author, QGIS.*
 
 ### Step 3. The dNBR error table in Excel
 
@@ -214,6 +232,10 @@ We find the threshold with the smallest sum of mistakes:
 | 5 | menu `File` → `Save As…` | folder `bustantigo/work/`, name `threshold_dnbr`, format `Excel Workbook (.xlsx)` → `Save` | the file is saved |
 
 Step 6 is the dNBR threshold **0.06**.
+
+![Figure 5. The Excel sheet with the dNBR error table: column A holds the steps from −38, columns B–E the pixel counts, F and G the two error shares, H their sum; in the row of step 6, F 0.0287, G 0.0039, H 0.0326](../../images/ch05-07-error-table.jpg)
+
+*Figure 5. The dNBR error table: at step 6 the sum of errors is the smallest. Screenshot by the author, Excel.*
 
 ### Step 4. The RBR steps
 
@@ -314,6 +336,18 @@ The comparison `>=` gives 1 in each pixel where the condition is true and 0 wher
 
 **Check.** `Identify Features`, the burnt pixel 688550, 4802050: the value `1` on both `burn_dnbr` and `burn_rbr`. The unburnt pixel 687410, 4802490: `0` on both maps (dNBR there is −0.0363).
 
+![Figure 6. The Raster calculator window: Expression "dnbr@1" >= 0.06; the Calculated field shows the path to the file burn_dnbr in the folder bustantigo/work](../../images/ch05-07-burn-calculator.jpg)
+
+*Figure 6. The dNBR threshold, 0.06. Screenshot by the author, QGIS.*
+
+![Figure 7. The burn_dnbr map in QGIS: white is 1, 'burnt', black is 0, 'not burnt'; a large white burnt patch and a few scattered white dots around it](../../images/ch05-07-burn-dnbr-map.jpg)
+
+*Figure 7. The 'burnt / not burnt' map from dNBR. Screenshot by the author, QGIS. Data: contains modified Copernicus Sentinel data (2026).*
+
+![Figure 8. The burn_rbr map in QGIS: almost the same white burnt area on a black background](../../images/ch05-07-burn-rbr-map.jpg)
+
+*Figure 8. The same map from RBR with the threshold 0.04. Screenshot by the author, QGIS. Data: contains modified Copernicus Sentinel data (2026).*
+
 ### Step 8. We check the maps by areas
 
 **Why.** To make sure the maps did exactly what the table promised. The mean of a map of zeros and ones is the share of ones: if 4 out of 100 pixels equal one, the mean is 4 / 100 = 0.04.
@@ -350,6 +384,10 @@ We remove the working layers and save the project:
 |---|---|---|---|
 | 1 | `Layers` panel | right-click `dnbr_x100` → `Remove Layer…`; the same for `dnbr_steps`, `rbr_x100`, `rbr_steps`, `hist_dnbr`, `hist_rbr` | what remains is `dnbr`, `rbr`, `calib_areas`, `calib_stats`, `burn_dnbr`, `burn_rbr`, `calib_burn` and the earlier layers |
 | 2 | menu `Project` | `Save` | the project is saved |
+
+![Figure 9. The Zonal statistics window: Input layer calib_areas, Raster layer burn_dnbr, Output column prefix bd_, Statistics to calculate Count, Sum, Mean](../../images/ch05-07-burn-zonal.jpg)
+
+*Figure 9. The share of ones on the map in each area. Screenshot by the author, QGIS. Data: contains modified Copernicus Sentinel data (2026).*
 
 ### Step 9. We write the rule and the thresholds in the log
 

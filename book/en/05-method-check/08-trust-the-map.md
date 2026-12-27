@@ -131,6 +131,14 @@ Outside, all 75 points did not burn: *p* = 0, variability 0, contribution 0. Thi
 
 **Check.** Right-click `Joined layer` → `Open Attribute Table`: 225 rows, the fields `layer` and `label_final` are there, no labels are empty.
 
+![Figure 1. The Join Attributes by Location window: Join to features in check_points; only intersect ticked; By comparing to ref_units; Fields to add label_final; Join type Take attributes of the first matching feature only (one-to-one); Discard records which could not be joined not ticked; Joined layer — temporary](../../images/ch05-08-join-labels.jpg)
+
+*Figure 1. The labels of the squares go to the sample points. Screenshot by the author, QGIS.*
+
+![Figure 2. The Log tab of the Join Attributes by Location window: Execution completed, JOINED_COUNT: 225](../../images/ch05-08-join-log.jpg)
+
+*Figure 2. All 225 points are joined. Screenshot by the author, QGIS.*
+
 ### Step 2. The answers of both maps to the points
 
 **Why.** To take the value of the map at each point: 1 – "burnt", 0 – "not burnt".
@@ -159,6 +167,10 @@ Now the RBR map – on this new layer:
 | 7 | `Layers` panel | right-click the temporary `Sampled` and `Joined layer` → `Remove Layer…` | `check_maps` remains |
 
 **Check.** The `check_maps` table: 225 rows, with the fields `label_final`, `dnbr_1`, `rbr_1` at the end. The map fields hold only 0 and 1. QGIS added the band number, `1`, to the field name.
+
+![Figure 3. The Sample Raster Values window: Input layer Joined layer, Raster layer burn_dnbr, Output column prefix dnbr_, Sampled — temporary](../../images/ch05-08-sample-dnbr.jpg)
+
+*Figure 3. The answer of the dNBR map at every point. Screenshot by the author, QGIS. Data: contains modified Copernicus Sentinel data (2026).*
 
 ### Step 3. Counting by stratum
 
@@ -204,6 +216,18 @@ The result should look like this – for both dNBR and RBR:
 **Check.** The column adds up to 225, and each stratum to 75.
 
 The two tables match row for row: at each of the 225 points the dNBR and RBR maps said the same thing. We chose the thresholds separately for each index, but at the sample points the difference between the maps did not show.
+
+![Figure 4. The Statistics by Categories window: Input layer check_maps, Field to calculate statistics on empty, Field(s) with categories layer, label_final, dnbr_1](../../images/ch05-08-count-settings.jpg)
+
+*Figure 4. Counting points by stratum, label and map answer. Screenshot by the author, QGIS. Data: contains modified Copernicus Sentinel data (2026).*
+
+![Figure 5. The count_dnbr table: eight rows — layer, label_final, dnbr_1, count; points_edge burnt 1 — 38, unburnt 0 — 29, unburnt 1 — 4, unclear 1 — 4; points_inside burnt 1 — 71, unburnt 0 — 2, unclear 1 — 2; points_outside unburnt 0 — 75](../../images/ch05-08-count-dnbr.jpg)
+
+*Figure 5. The count for the dNBR map. Screenshot by the author, QGIS. Data: contains modified Copernicus Sentinel data (2026).*
+
+![Figure 6. The count_rbr table: the same eight rows with the same numbers, in the column rbr_1](../../images/ch05-08-count-rbr.jpg)
+
+*Figure 6. The count for the RBR map: the same, row for row. Screenshot by the author, QGIS. Data: contains modified Copernicus Sentinel data (2026).*
 
 ### Step 4. We put the count together without "unclear"
 
@@ -292,6 +316,10 @@ Now the same for the RBR map – on this temporary layer:
 | 11 | `Layers` panel | remove both temporary `Zonal Statistics` layers (`Remove Layer…`) | |
 
 **Check.** 54,141 pixels × 0.04 = 2,165.6 ha – almost exactly the area checked, 2,165.22 ha: the pixels on its boundary are split in half.
+
+![Figure 7. The Zonal statistics window: Input layer check_area_1km, Raster layer burn_dnbr, Raster band Band 1 (Gray), Output column prefix bd_, Statistics to calculate Count, Sum](../../images/ch05-08-map-area.jpg)
+
+*Figure 7. How many 'burnt' pixels lie in the check area. Screenshot by the author, QGIS.*
 
 ### Step 9. The burnt area from the sample and its "from – to"
 

@@ -164,6 +164,10 @@ Los ficheros `.hdr` no hace falta arrastrarlos: QGIS lee solo los metadatos que 
 
 Qué significa `"NBR_pre@1"`: el nombre de la capa entre comillas, y `@1`, su primera banda. Nuestros rasters tienen una sola banda.
 
+![Figura 1. La ventana Raster calculator: Input layers — 2 input(s) selected; Expression "NBR_pre@1" - "NBR_post@1"; Output extent, Output cell size y Output CRS vacíos; en el campo Calculated, la ruta al fichero dnbr en la carpeta bustantigo/work](../../images/ch05-06-dnbr-calculator.jpg)
+
+*Figura 1. El cálculo del mapa dNBR. Captura de pantalla de la autora, QGIS. Datos: contains modified Copernicus Sentinel data (2026).*
+
 ### Paso 3. El mapa RBR
 
 **Para qué.** La diferencia relativa: el segundo mapa que vamos a comprobar.
@@ -179,6 +183,10 @@ Qué significa `"NBR_pre@1"`: el nombre de la capa entre comillas, y `@1`, su pr
 | 7 | ventana | `Run` y después `Close` | una capa nueva, `rbr` |
 
 En la fórmula de RBR no se pueden olvidar los paréntesis. Sin ellos, QGIS primero dividirá y después restará, y saldrá un número muy distinto.
+
+![Figura 2. La ventana Raster calculator: Expression ("NBR_pre@1" - "NBR_post@1") / ("NBR_pre@1" + 1.001)](../../images/ch05-06-rbr-calculator.jpg)
+
+*Figura 2. El cálculo del mapa RBR: los dos pares de paréntesis están en su sitio. Captura de pantalla de la autora, QGIS. Datos: contains modified Copernicus Sentinel data (2026).*
 
 ### Paso 4. Lo comprobamos en el píxel quemado
 
@@ -216,6 +224,14 @@ La última cifra puede variar en una unidad: la calculadora ha trabajado con NBR
 
 Los dos mapas muestran la misma mancha. Dónde exactamente trazar el límite de «quemado» todavía no lo decidimos: para eso primero hace falta el número del ruido.
 
+![Figura 3. El mapa dNBR en QGIS: la zona quemada es una gran mancha clara, la ladera sin quemar de alrededor es gris y dentro de la zona quemada hay islotes grises](../../images/ch05-06-dnbr-map.jpg)
+
+*Figura 3. El mapa dNBR. Captura de pantalla de la autora, QGIS. Datos: contains modified Copernicus Sentinel data (2026).*
+
+![Figura 4. El mapa RBR en QGIS: la misma forma de la zona quemada, con tonos algo distintos](../../images/ch05-06-rbr-map.jpg)
+
+*Figura 4. El mapa RBR. Captura de pantalla de la autora, QGIS. Datos: contains modified Copernicus Sentinel data (2026).*
+
 ### Paso 6. Las zonas de calibración
 
 **Para qué.** Obtener el terreno no quemado y el núcleo de la zona quemada sin los 225 cuadros de la muestra.
@@ -244,6 +260,10 @@ La zona «dentro»:
 
 **Comprobación a ojo.** Activamos solo `calib_outside` y acercamos cualquier sitio: en el anillo se ven pequeños agujeros cuadrados de 20 × 20 m. Son los cuadros de la muestra recortados.
 
+![Figura 5. La ventana Difference: Input layer strat_outside, Overlay layer ref_units, Difference — [Create temporary layer]](../../images/ch05-06-difference.jpg)
+
+*Figura 5. Del anillo de terreno sin quemar recortamos los cuadrados de la muestra. Captura de pantalla de la autora, QGIS.*
+
 ### Paso 7. Las dos zonas en un solo fichero
 
 **Para qué.** Una tabla de dos filas es más cómoda que dos tablas. Y el fichero nos hará falta cuando elijamos el umbral.
@@ -257,6 +277,10 @@ La zona «dentro»:
 | 5 | `Merged` → `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `calib_areas`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 6 | ventana | `Run` y después `Close` | una capa nueva, `calib_areas` |
 | 7 | panel `Layers` | clic derecho en `calib_outside` → `Remove Layer…`; lo mismo con `calib_inside` | las capas temporales se han quitado; las dos zonas están en el fichero `calib_areas.gpkg` |
+
+![Figura 6. La ventana Merge Vector Layers: Input layers — 2 input(s) selected; Destination CRS vacío; la casilla Add source layer information (layer name and path) marcada; Merged — calib_areas.gpkg en la carpeta bustantigo/work](../../images/ch05-06-merge.jpg)
+
+*Figura 6. Las dos zonas en un solo fichero. Captura de pantalla de la autora, QGIS.*
 
 ### Paso 8. Calculamos dNBR y RBR dentro de las zonas
 

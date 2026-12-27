@@ -143,6 +143,14 @@ Ahora quitamos la parte decimal:
 
 **Comprobación.** La herramienta `Identify Features` (el icono con la letra «i» de la barra de herramientas), con un clic en el píxel quemado 688550, 4802050 de la capa `dnbr_steps`: el valor es `76`. Allí el dNBR es 0,7652: multiplicado por 100, 76,52; sin la parte decimal, 76.
 
+![Figura 1. La ventana Raster calculator: Input layers — 1 input(s) selected; Expression "dnbr@1" * 100](../../images/ch05-07-times-100.jpg)
+
+*Figura 1. Multiplicamos dNBR por 100. Captura de pantalla de la autora, QGIS.*
+
+![Figura 2. La ventana Round raster: Input raster dnbr_x100, Band number Band 1 (Gray), Rounding direction Round down, Number of decimals places 0](../../images/ch05-07-round-down.jpg)
+
+*Figura 2. Quitamos la parte decimal. Captura de pantalla de la autora, QGIS.*
+
 ### Paso 2. El histograma de dNBR por zonas
 
 **Para qué.** Contar cuántos píxeles de cada zona hay en cada escalón.
@@ -158,6 +166,16 @@ Ahora quitamos la parte decimal:
 | 7 | ventana | `Run` y después `Close` | en `Layers`, una capa nueva, `hist_dnbr` |
 
 Si en la lista de tipos no está `XLSX files (*.xlsx)`, la guardamos como `GPKG files (*.gpkg)` y después, en el panel `Layers`: clic derecho en `hist_dnbr` → `Export` → `Save Features As…` → `Format`: `MS Office Open XML spreadsheet [XLSX]`, nombre `hist_dnbr`, carpeta `bustantigo/work/` → `OK`.
+
+En la pestaña `Log` puede salir un aviso naranja: `The input raster is a floating-point raster` (figura 4). La herramienta avisa de que el tipo del ráster es decimal. Pero los valores de `dnbr_steps` ya son enteros: la parte decimal la quitamos en el paso 1, y cada escalón se cuenta por separado. Al final del registro está la línea `Algorithm 'Zonal histogram' finished`: la tabla está hecha. El mismo aviso saldrá también en el histograma de RBR.
+
+![Figura 3. La ventana Zonal histogram: Raster layer dnbr_steps, Band number Band 1 (Gray), Vector layer containing zones calib_areas, Output column prefix HISTO_, Output zones — hist_dnbr.xlsx en la carpeta bustantigo/work](../../images/ch05-07-zonal-histogram.jpg)
+
+*Figura 3. El histograma de dNBR por las dos zonas. Captura de pantalla de la autora, QGIS.*
+
+![Figura 4. La pestaña Log de la ventana Zonal histogram: un aviso naranja The input raster is a floating-point raster; debajo, Results, la ruta a hist_dnbr.xlsx y la línea Algorithm 'Zonal histogram' finished](../../images/ch05-07-histogram-warning.jpg)
+
+*Figura 4. El aviso sobre el ráster decimal; la tabla está hecha de todos modos. Captura de pantalla de la autora, QGIS.*
 
 ### Paso 3. La tabla de errores de dNBR en Excel
 
@@ -214,6 +232,10 @@ Buscamos el umbral con la suma de errores más pequeña:
 | 5 | menú `File` → `Save As…` | carpeta `bustantigo/work/`, nombre `threshold_dnbr`, formato `Excel Workbook (.xlsx)` → `Save` | el fichero, guardado |
 
 El escalón 6 es el umbral de dNBR **0,06**.
+
+![Figura 5. La hoja de Excel con la tabla de errores de dNBR: en la columna A, los escalones desde −38; en las columnas B–E, el recuento de píxeles; en F y G, las dos proporciones de error; en H, su suma; en la fila del escalón 6, F 0,0287, G 0,0039, H 0,0326](../../images/ch05-07-error-table.jpg)
+
+*Figura 5. La tabla de errores de dNBR: en el escalón 6 la suma de errores es la menor. Captura de pantalla de la autora, Excel.*
 
 ### Paso 4. Los escalones de RBR
 
@@ -314,6 +336,18 @@ La comparación `>=` da en cada píxel 1 si la condición se cumple, y 0 si no. 
 
 **Comprobación.** `Identify Features`, píxel quemado 688550, 4802050: en `burn_dnbr` y en `burn_rbr`, el valor `1`. Píxel no quemado 687410, 4802490: en los dos mapas, `0` (allí el dNBR es −0,0363).
 
+![Figura 6. La ventana Raster calculator: Expression "dnbr@1" >= 0.06; en el campo Calculated, la ruta al fichero burn_dnbr en la carpeta bustantigo/work](../../images/ch05-07-burn-calculator.jpg)
+
+*Figura 6. El umbral de dNBR, 0,06. Captura de pantalla de la autora, QGIS.*
+
+![Figura 7. El mapa burn_dnbr en QGIS: blanco es 1, «quemado»; negro es 0, «no quemado»; una gran mancha blanca de la zona quemada y algunos puntos blancos sueltos alrededor](../../images/ch05-07-burn-dnbr-map.jpg)
+
+*Figura 7. El mapa «quemado / no quemado» según dNBR. Captura de pantalla de la autora, QGIS. Datos: contains modified Copernicus Sentinel data (2026).*
+
+![Figura 8. El mapa burn_rbr en QGIS: casi la misma zona quemada blanca sobre fondo negro](../../images/ch05-07-burn-rbr-map.jpg)
+
+*Figura 8. El mismo mapa según RBR, con el umbral 0,04. Captura de pantalla de la autora, QGIS. Datos: contains modified Copernicus Sentinel data (2026).*
+
 ### Paso 8. Comprobamos los mapas por zonas
 
 **Para qué.** Asegurarnos de que los mapas han hecho exactamente lo que prometía la tabla. La media de un mapa de ceros y unos es la proporción de unos: si de 100 píxeles 4 valen uno, la media es 4 / 100 = 0,04.
@@ -350,6 +384,10 @@ Quitamos las capas de trabajo y guardamos el proyecto:
 |---|---|---|---|
 | 1 | panel `Layers` | clic derecho en `dnbr_x100` → `Remove Layer…`; lo mismo con `dnbr_steps`, `rbr_x100`, `rbr_steps`, `hist_dnbr` y `hist_rbr` | quedan `dnbr`, `rbr`, `calib_areas`, `calib_stats`, `burn_dnbr`, `burn_rbr`, `calib_burn` y las capas de antes |
 | 2 | menú `Project` | `Save` | el proyecto, guardado |
+
+![Figura 9. La ventana Zonal statistics: Input layer calib_areas, Raster layer burn_dnbr, Output column prefix bd_, Statistics to calculate Count, Sum, Mean](../../images/ch05-07-burn-zonal.jpg)
+
+*Figura 9. La proporción de unos del mapa en cada zona. Captura de pantalla de la autora, QGIS. Datos: contains modified Copernicus Sentinel data (2026).*
 
 ### Paso 9. Apuntamos en el diario la regla y los umbrales
 

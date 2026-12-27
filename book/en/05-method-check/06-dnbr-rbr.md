@@ -164,6 +164,10 @@ There is no need to drag the `.hdr` files: QGIS reads the metadata file next to 
 
 What `"NBR_pre@1"` means: the layer name in quotation marks, and `@1` is its first band. Our rasters have one band.
 
+![Figure 1. The Raster calculator window: Input layers — 2 input(s) selected; Expression "NBR_pre@1" - "NBR_post@1"; Output extent, Output cell size and Output CRS empty; the Calculated field shows the path to the file dnbr in the folder bustantigo/work](../../images/ch05-06-dnbr-calculator.jpg)
+
+*Figure 1. Calculating the dNBR map. Screenshot by the author, QGIS. Data: contains modified Copernicus Sentinel data (2026).*
+
 ### Step 3. The RBR map
 
 **Why.** The relative difference – the second map we will check.
@@ -179,6 +183,10 @@ What `"NBR_pre@1"` means: the layer name in quotation marks, and `@1` is its fir
 | 7 | window | `Run`, then `Close` | a new layer `rbr` |
 
 The brackets in the RBR formula must not be left out. Without them QGIS divides first and subtracts afterwards, and the result is a completely different number.
+
+![Figure 2. The Raster calculator window: Expression ("NBR_pre@1" - "NBR_post@1") / ("NBR_pre@1" + 1.001)](../../images/ch05-06-rbr-calculator.jpg)
+
+*Figure 2. Calculating the RBR map: both pairs of brackets are in place. Screenshot by the author, QGIS. Data: contains modified Copernicus Sentinel data (2026).*
 
 ### Step 4. We check on the burnt pixel
 
@@ -216,6 +224,14 @@ The last digit may differ by one: the calculator worked with rounded NBR values,
 
 Both maps show one patch. Where exactly to draw the "burnt" line we do not decide yet: for that we first need the noise number.
 
+![Figure 3. The dNBR map in QGIS: the burnt area is a large light patch, the unburnt slope around it is grey, and there are grey islands inside the burnt area](../../images/ch05-06-dnbr-map.jpg)
+
+*Figure 3. The dNBR map. Screenshot by the author, QGIS. Data: contains modified Copernicus Sentinel data (2026).*
+
+![Figure 4. The RBR map in QGIS: the same shape of the burnt area, with slightly different shades](../../images/ch05-06-rbr-map.jpg)
+
+*Figure 4. The RBR map. Screenshot by the author, QGIS. Data: contains modified Copernicus Sentinel data (2026).*
+
 ### Step 6. The calibration areas
 
 **Why.** To get unburnt land and the burn core without the 225 sample squares.
@@ -244,6 +260,10 @@ The "inside" area:
 
 **Check by eye.** We turn on only `calib_outside` and zoom in anywhere: the ring shows small square holes of 20 × 20 m – these are the sample squares that were cut out.
 
+![Figure 5. The Difference window: Input layer strat_outside, Overlay layer ref_units, Difference — [Create temporary layer]](../../images/ch05-06-difference.jpg)
+
+*Figure 5. We cut the sample squares out of the ring of unburnt land. Screenshot by the author, QGIS.*
+
 ### Step 7. Both areas in one file
 
 **Why.** One table with two rows is more convenient than two tables. And the file will be needed when we choose the threshold.
@@ -257,6 +277,10 @@ The "inside" area:
 | 5 | `Merged` → `…` → `Save to File…` | folder `bustantigo/work/`, name `calib_areas`, type `GPKG files (*.gpkg)` → `Save` | |
 | 6 | window | `Run`, then `Close` | a new layer `calib_areas` |
 | 7 | `Layers` panel | right-click `calib_outside` → `Remove Layer…`; the same for `calib_inside` | the temporary layers are removed; both areas are in the file `calib_areas.gpkg` |
+
+![Figure 6. The Merge Vector Layers window: Input layers — 2 input(s) selected; Destination CRS empty; the box Add source layer information (layer name and path) ticked; Merged — calib_areas.gpkg in the folder bustantigo/work](../../images/ch05-06-merge.jpg)
+
+*Figure 6. Both areas in one file. Screenshot by the author, QGIS.*
 
 ### Step 8. We calculate dNBR and RBR inside the areas
 

@@ -1,7 +1,5 @@
 ---
 title: "ESFire30: a ready-made fire history"
-site:
-  hide_footer_links: true
 ---
 
 > **Research route.** Stage 6 of 8 – the fire calendar. The method has been checked: the 2026 fire map found all the burnt ground among the check points, and of what it called burnt, 98.5% really did burn. Today we take a ready-made burnt area map of Spain for 1985–2025, ESFire30, and check it on our own land, in Allande and Tineo. The next step is to count how many times and when each place burnt.
@@ -145,6 +143,10 @@ The second file on the same page, `ESFire30_2001_2025.zip`, holds the same burnt
 
 **What we saw.** The `Layers` panel has exactly forty-one layers named `BA_<year>` and nothing else. The `Browser` panel shows a shapefile as one line, although on disk it is several files – which is why it is convenient to select here and not in the file manager.
 
+![Figure 1. A new QGIS project: the Layers panel holds the layers BA_1985 … BA_2025, the map shows ESFire30 burnt areas all over Spain](../../images/ch06-01-forty-one-layers.jpg)
+
+*Figure 1. Forty-one years of fires in Spain in an empty project. Screenshot by the author, QGIS. Data: ESFire30 (Ochoa et al. 2026).*
+
 ### Step 3. We read the dataset before merging
 
 **What we do and why.** Before putting other people's files together, we look at whether they are built the same way: what coordinate reference system they are in and what fields they have. It is enough to open the first, the last and the second-to-last year. If the files differ, we find out now, not from strange numbers at the end of the work.
@@ -173,7 +175,7 @@ What do we do about it? Different coordinate reference systems are no problem: w
 | 1 | menu `Processing` | `Toolbox` (macOS – `Cmd+Alt+T`; Windows and Linux – `Ctrl+Alt+T`) | the `Processing Toolbox` panel |
 | 2 | the panel's search field | type `merge`; in the `Vector general` group, double-click `Merge vector layers` | the `Merge Vector Layers` window |
 | 3 | `Input layers`, the `…` button | `Select All` | all forty-one layers ticked |
-| 4 | the same window | `OK` | the field shows `41 inputs selected` |
+| 4 | the same window | `OK` | the field shows `41 input(s) selected` |
 | 5 | `Destination CRS`, the system selector icon on the right | find `EPSG:32629 - WGS 84 / UTM zone 29N` → `OK` | the field shows `EPSG:32629` |
 | 6 | `Add source layer information (layer name and path)` | the box is ticked; leave it | |
 | 7 | `Merged` | leave `[Create temporary layer]` | |
@@ -183,6 +185,10 @@ What do we do about it? Different coordinate reference systems are no problem: w
 We leave the `Merged` layer temporary: it is the whole of Spain, and we have no reason to keep it. From it we will now cut out our own land and save that to a file.
 
 **What we saw.** 128,685 fires across the whole of Spain over forty-one years. The table of the `Merged` layer has the fields `area_ha`, `area_ha1`, `value1`, `layer`, `path`. The tool put the three area fields side by side; for each fire only the field of its year is filled. The `layer` field holds the file name: `BA_1985`… `BA_2025`. Every fire now has a year – for the moment as text.
+
+![Figure 2. The Merge Vector Layers window: Input layers — 41 input(s) selected; Destination CRS EPSG:32629 - WGS 84 / UTM zone 29N; the box Add source layer information (layer name and path) ticked; Merged — [Create temporary layer]](../../images/ch06-01-merge.jpg)
+
+*Figure 2. We merge forty-one layers into one. Screenshot by the author, QGIS.*
 
 ### Step 5. The search boundary – Allande and Tineo
 
@@ -199,6 +205,14 @@ We leave the `Merged` layer temporary: it is the whole of Spain, and we have no 
 `IN` means "one of those listed": the concejos selected are those whose `CONCEJO` field holds `ALLANDE` or `TINEO`. The names in this field are written in capitals, so we write them in capitals too.
 
 **What we saw.** Right-click the concejos layer → `Open Attribute Table`: the title shows `Selected: 2`. The search boundary is ready.
+
+![Figure 3. The Select by Expression window of the layer concejos: the expression "CONCEJO" IN ('ALLANDE', 'TINEO')](../../images/ch06-01-select-concejos.jpg)
+
+*Figure 3. We select Allande and Tineo. Screenshot by the author, QGIS.*
+
+![Figure 4. The table of the layer concejos: the title shows Selected: 2, the rows ALLANDE and TINEO are selected](../../images/ch06-01-two-concejos.jpg)
+
+*Figure 4. Two concejos are selected. Screenshot by the author, QGIS.*
 
 ### Step 6. The fires that touch Allande and Tineo
 
@@ -217,6 +231,10 @@ We leave the `Merged` layer temporary: it is the whole of Spain, and we have no 
 `intersect` means "intersects": a fire gets into the selection if it has at least one point in common with Allande or Tineo.
 
 **What we saw.** 2,669 of the 128,685 fires across Spain touch our land. The layer is in `EPSG:32629`: right-click → `Properties…` → `Information`. This is the fire history of Allande and Tineo over forty-one years – not yet checked.
+
+![Figure 5. The Extract by Location window: Extract features from Merged; only intersect ticked; By comparing to the features from ideas_concejos — concejos, with Selected features only ticked; Extracted (location) — esfire30_search.gpkg in the folder bustantigo/work](../../images/ch06-01-extract-by-location.jpg)
+
+*Figure 5. We take the fires that touch our land. Screenshot by the author, QGIS.*
 
 ### Step 7. We return to our project
 
@@ -249,6 +267,10 @@ We leave the `Merged` layer temporary: it is the whole of Spain, and we have no 
 
 **What we saw.** There are no empty values in `year`; the earliest year is 1985, the latest 2025. Now every fire has its year as a number, and the history can be checked.
 
+![Figure 6. The esfire30_search table: 2669 rows sorted by year, 2025 at the top; fields area_ha, area_ha1, value1, layer, path, year](../../images/ch06-01-year-field.jpg)
+
+*Figure 6. Every fire has its year as a number. Screenshot by the author, QGIS.*
+
 ### Step 9. The EFFIS burnt areas of 2016–2025 on the same land
 
 **What we do and why.** We start the first check. From EFFIS we take the burnt areas of the years when both databases exist – 2016 to 2025. We clip them with the same boundary of Allande and Tineo: we must compare the same land, otherwise a fire lying half in a neighbouring concejo will not be compared in full. And we convert them to metres: the EFFIS file is in degrees, and an area in degrees is meaningless. We save the result to a file: the whole check rests on it, and it will be needed if anyone wants to repeat the check.
@@ -274,6 +296,10 @@ We leave the `Merged` layer temporary: it is the whole of Spain, and we have no 
 The expression in row 2 reads like this: the country is Spain, and the year – the first four characters of the date `FIREDATE` – is not less than 2016 and not more than 2025. `Clip` cuts the burnt areas along the boundary and keeps only what is inside. We leave `Clipped` temporary: it is an intermediate step in degrees, and what we save is the result in metres.
 
 **What we saw.** Of the 7,365 EFFIS burnt areas in Spain for these years, 210 fell in Allande and Tineo. Now we have two databases on the same land and in the same metres – they can be compared.
+
+![Figure 7. The Clip window: Input layer modis.ba.poly, with Selected features only ticked; Overlay layer ideas_concejos — concejos, with Selected features only ticked; Clipped — [Create temporary layer]](../../images/ch06-01-clip.jpg)
+
+*Figure 7. We clip the EFFIS burnt areas with the same boundary. Screenshot by the author, QGIS. Data: EFFIS © European Union.*
 
 ### Step 10. The year and the area of the EFFIS burnt areas
 
@@ -313,6 +339,14 @@ The expression in row 2 reads like this: the country is Spain, and the year – 
 The fields we keep were not chosen at random. `id` is the number of the EFFIS burnt area: we will use it later to find the missed burnt areas. `eff_year` and `year` are the two years to compare. `COUNTRY` is the same in all rows, `ES`: we will need it in the next step to add everything up into one row. In the expression `"year" = "eff_year"` the field names are in double quotation marks: this way QGIS understands that it should compare the values of the fields, not two words.
 
 **What we saw and what it means.** There are 2,301 pieces, although there are only 210 EFFIS burnt areas. This happens because one EFFIS burnt area is covered by ESFire30 burnt areas of many different years: the same slope burnt again and again. Only 180 pieces matched in the same year. Had we counted all 2,301 as matches, ESFire30 would look much more complete than it really is. The "same year" rule works here at full strength.
+
+![Figure 8. The Intersection window: Input layer effis_search, Overlay layer esfire30_search, Input fields to keep id, COUNTRY, eff_year; Overlay fields to keep year](../../images/ch06-01-intersection.jpg)
+
+*Figure 8. We cut the EFFIS burnt areas with the ESFire30 burnt areas. Screenshot by the author, QGIS. Data: EFFIS © European Union; ESFire30 (Ochoa et al. 2026).*
+
+![Figure 9. The effis_x_esfire table: the title shows Features Total: 2301, Selected: 180; fields id, COUNTRY, eff_year, year, area_ha](../../images/ch06-01-same-year-pieces.jpg)
+
+*Figure 9. Of 2301 pieces, 180 have the same year in EFFIS and ESFire30. Screenshot by the author, QGIS. Data: EFFIS © European Union; ESFire30 (Ochoa et al. 2026).*
 
 ### Step 12. What share of the EFFIS burnt areas ESFire30 confirms
 
@@ -380,6 +414,14 @@ Why 151 and not 180? One EFFIS burnt area may match ESFire30 with several pieces
 
 The area of the first is only the part that lies in Allande and Tineo: we clipped the outlines at the boundary. 59 burnt areas of 210 were missed, but their area is 402.2 ha of 18,362.0 – only 2.2%. So the burnt areas that ESFire30 misses entirely are mostly small ones. It finds large fires and misses their edges. For counting fires at a place this is good news: a missed edge changes the count little.
 
+![Figure 10. The found_fires table: the title shows Features Total: 151; fields id and count](../../images/ch06-01-found-fires.jpg)
+
+*Figure 10. The 151 EFFIS burnt areas that ESFire30 found. Screenshot by the author, QGIS. Data: EFFIS © European Union; ESFire30 (Ochoa et al. 2026).*
+
+![Figure 11. The Log tab of the Join Attributes by Field Value window: 151 feature(s) from input layer were successfully matched; in red, 59 feature(s) from input layer could not be matched](../../images/ch06-01-join-log.jpg)
+
+*Figure 11. 151 burnt areas found, 59 not. Screenshot by the author, QGIS.*
+
 ### Step 14. Fire with no ESFire30 burnt areas around it
 
 **What we do and why.** The second check – against VIIRS fire points. EFFIS starts in 2016, and the VIIRS points in 2012: they check four more years, and do it in a completely different way. A VIIRS point is fire that the satellite saw at the moment of the overpass. If there was fire, but ESFire30 has no burnt area nearby in all forty years, then ESFire30 may have missed that fire. "Nearby" means closer than 375 m, the size of a VIIRS pixel: the point is the centre of the pixel, and the fire may have burnt at its edge.
@@ -413,6 +455,18 @@ The order is this. We take the points inside Allande and Tineo and save them to 
 
 **What we saw and what it means.** Of the 2,922 fire points in Allande and Tineo, only 25 vegetation fire points lie farther than 375 m from any ESFire30 burnt area. More than half of them are from 30 and 31 March 2023, the days of the big wave of fires. These are small fires at the edges of large burnt areas, or small fires that are not in ESFire30 because of its five-hectare rule. So ESFire30 almost never misses whole places where there was fire – neither since 2016 nor earlier, since 2012.
 
+![Figure 12. The Extract by Location window: Extract features from viirs_spain; only are within ticked; By comparing to the features from ideas_concejos — concejos, with Selected features only ticked](../../images/ch06-01-viirs-within.jpg)
+
+*Figure 12. The VIIRS points inside Allande and Tineo. Screenshot by the author, QGIS.*
+
+![Figure 13. The Select Within Distance window: Select features from viirs_search, By comparing to the features from esfire30_search, Where the features are within 375 meters, Modify current selection by creating new selection](../../images/ch06-01-within-375m.jpg)
+
+*Figure 13. The points closer than 375 m to ESFire30 burnt areas. Screenshot by the author, QGIS.*
+
+![Figure 14. The table of dates: 13 dates from 20/03/2012 to 31/03/2023; 30/03/2023 has 10 points, 31/03/2023 has 4, each of the others one](../../images/ch06-01-viirs-dates.jpg)
+
+*Figure 14. The 25 distant fire points by date. Screenshot by the author, QGIS.*
+
 ### Step 15. Disputed cases – on images
 
 **What we do and why.** The third check. Neither EFFIS nor VIIRS is the final truth, so where the databases disagree, images before and after the fire are the judge. We take the three most striking disagreements. The first is the largest ESFire30 fire of 2016: EFFIS is empty in Allande and Tineo that year, so there is nothing else to confirm it with. The second and third are the two largest EFFIS burnt areas from the list of missed ones. We look in `SWIR`: in it, fresh burnt ground is reddish brown and a living slope is green.
@@ -443,6 +497,38 @@ If the search field does not accept the numbers, find the place by the name of t
 **EFFIS burnt area 16377, February 2019.** This one is more interesting. In the centre of the EFFIS outline the colour hardly changed between 24 February and 11 March. But a little over a kilometre to the north-west a fresh brown patch appeared – a small ESFire30 burnt area of 2019 lies there, and around it there are many other fresh burnt areas of that spring. There was fire, but the EFFIS outline was drawn not on burnt ground. It was not ESFire30 that was wrong, but EFFIS.
 
 **What this means.** Three cases, three different answers: ESFire30 right, ESFire30 missed, EFFIS wrong. If we had "repaired" ESFire30 from EFFIS, in the third case we would have added a fire to the history where the land did not burn. So we do not correct one database from the other but record the disagreements and take them into account in the conclusions.
+
+![Figure 15. The esfire30_search table: Filtered: 27, Selected: 27 — the fires of 2016, sorted by area_ha, 282.06 at the top](../../images/ch06-01-fires-2016.jpg)
+
+*Figure 15. The ESFire30 fires of 2016, the largest at the top. Screenshot by the author, QGIS.*
+
+![Figure 16. The QGIS map: ESFire30 burnt areas in dark red, the selected fires of 2016 in yellow](../../images/ch06-01-fires-2016-map.jpg)
+
+*Figure 16. The fires of 2016 among all ESFire30 burnt areas. Screenshot by the author, QGIS. Data: ESFire30 (Ochoa et al. 2026).*
+
+![Figure 17. Copernicus Browser, Sentinel-2 L2A, 23 October 2015, near the centre of the largest ESFire30 fire of 2016 (43.249, -6.369)](../../images/ch06-01-fire-2016-before.jpg)
+
+*Figure 17. The place of the 2016 ESFire30 fire before the fire, 23 October 2015. Screenshot by the author, Copernicus Browser. Contains modified Copernicus Sentinel data (2015).*
+
+![Figure 18. The same place on 30 April 2016: clouds cover part of the image; in the gaps near the centre, a fresh reddish-brown burnt area](../../images/ch06-01-fire-2016-after.jpg)
+
+*Figure 18. The same place after the fire, 30 April 2016. Screenshot by the author, Copernicus Browser. Contains modified Copernicus Sentinel data (2016).*
+
+![Figure 19. Copernicus Browser, Sentinel-2 L2A, 14 April 2021, near the centre of EFFIS burnt area 48938 (43.4406, -6.5768)](../../images/ch06-01-effis-48938-before.jpg)
+
+*Figure 19. EFFIS burnt area 48938 before the fire, 14 April 2021. Screenshot by the author, Copernicus Browser. Contains modified Copernicus Sentinel data (2021).*
+
+![Figure 20. The same place on 24 April 2021](../../images/ch06-01-effis-48938-after.jpg)
+
+*Figure 20. EFFIS burnt area 48938 after the fire, 24 April 2021. Screenshot by the author, Copernicus Browser. Contains modified Copernicus Sentinel data (2021).*
+
+![Figure 21. Copernicus Browser, Sentinel-2 L2A, 24 February 2019, near the centre of EFFIS burnt area 16377 (43.3508, -6.3032)](../../images/ch06-01-effis-16377-before.jpg)
+
+*Figure 21. EFFIS burnt area 16377: 24 February 2019. Screenshot by the author, Copernicus Browser. Contains modified Copernicus Sentinel data (2019).*
+
+![Figure 22. The same place on 11 March 2019, with clouds in places](../../images/ch06-01-effis-16377-after.jpg)
+
+*Figure 22. EFFIS burnt area 16377: 11 March 2019. Screenshot by the author, Copernicus Browser. Contains modified Copernicus Sentinel data (2019).*
 
 ### Step 16. We write it in the log and save
 
