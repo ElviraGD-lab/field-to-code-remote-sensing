@@ -2,6 +2,16 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 27 December 2026 — study area: the 10 km square
+
+Applies section 6 and the entry below. Centre of the square 688469.0, 4801951.5 (EPSG:32629); square 683469–693469, 4796951–4806951.
+
+**Land.** Square 10,000.0 ha; inside Allande and Tineo 7,680.7 ha; natural non-forest land (MFE25 `Desarbolado`) 5,736.9 ha; from 400 to 1,200 m: 5,670.9 ha, the land of the study. Burnt at least once since 1985: 4,495.1 ha; not burnt: 1,175.8 ha.
+
+**Patches.** 4,884 connected pieces with one set of fire years; 209 patches of at least 5 ha (2,705.9 ha); 4,675 pieces below 5 ha (1,789.2 ha), left out of patch counts and answers. Patches by number of fires: 1 fire 64 (1,119.4 ha); 2 fires 70 (938.3 ha); 3 or more 75 (648.1 ha; 3: 56, 4: 15, 5: 4).
+
+**Decision.** Every burnt stratum has at least 8 patches in the 10 km square, so the study area is the 10 km square (rule 3); strata are not merged (rule 4), and Q4 is answered as a trend over 1, 2 and 3 or more fires. Files of the book: `patches_10km.gpkg`, `small_pieces_10km.gpkg`, `land_10km.gpkg`. The script that recomputes these numbers and the patch inventory in `results/` are added before the page is published.
+
 ## 26 December 2026, evening — how the study-area rule is applied
 
 Applies `analysis-plan.md`, section 6, and its *Changes* of 26 December 2026, afternoon. Fixed before the study area is recorded.
