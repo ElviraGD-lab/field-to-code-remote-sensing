@@ -97,11 +97,11 @@ Tomamos seis curvas. Ninguna es de Asturias: son muestras de Estados Unidos.
 4. Movemos `ASCIIdata_splib07a.zip` de descargas a esa carpeta: en macOS, lo arrastramos en Finder desde `Downloads`. Windows: en el Explorador seleccionamos el archivo en `Downloads`, `Ctrl+X`, abrimos la carpeta nueva, `Ctrl+V`. Linux: igual, en el gestor de archivos.
 5. Lo descomprimimos: en macOS, doble clic en el archivo comprimido. Windows: botón derecho en el archivo → `Extract All…` → `Extract`. Linux: botón derecho → `Extract Here`.
 
-**Comprobación.** Junto al archivo comprimido ha aparecido la carpeta `ASCIIdata_splib07a`. Dentro están las carpetas de los capítulos (`ChapterV_Vegetation`, `ChapterS_SoilsAndMixtures` y otras) y los archivos de longitudes de onda, entre ellos `splib07a_Wavelengths_ASD_0.35-2.5_microns_2151_ch.txt`.
+**Comprobación.** Junto al archivo comprimido ha aparecido la carpeta `ASCIIdata_splib07a`. Dentro están las carpetas de los capítulos (`ChapterV_Vegetation`, `ChapterS_SoilsAndMixtures` y otras) y los ficheros de longitudes de onda, entre ellos `splib07a_Wavelengths_ASD_0.35-2.5_microns_2151_ch.txt`.
 
 ### Paso 2. La columna de longitudes de onda
 
-**Para qué.** En la biblioteca, las longitudes de onda están en un archivo aparte: uno para todas las curvas del espectrómetro ASD. Es el eje X de nuestro gráfico.
+**Para qué.** En la biblioteca, las longitudes de onda están en un fichero aparte: uno para todas las curvas del espectrómetro ASD. Es el eje X de nuestro gráfico.
 
 **Data**
 
@@ -119,7 +119,7 @@ Tomamos seis curvas. Ninguna es de Asturias: son muestras de Estados Unidos.
 
 ### Paso 3. Seis curvas
 
-**Para qué.** Poner las seis superficies una al lado de otra, sobre el mismo eje de longitudes de onda. Cada archivo tiene las mismas 2151 líneas que el de longitudes de onda, en el mismo orden, así que las filas de la tabla coinciden solas.
+**Para qué.** Poner las seis superficies una al lado de otra, sobre el mismo eje de longitudes de onda. Cada fichero tiene las mismas 2151 líneas que el de longitudes de onda, en el mismo orden, así que las filas de la tabla coinciden solas.
 
 **Data**
 
@@ -166,7 +166,7 @@ En LibreOffice: `Format` → `Cells…` → pestaña `Numbers` → `Category`: `
 
 ![Mensaje de Excel: 980 sustituciones hechas](../../images/ch03-01-replace-980.jpg)
 
-**Comprobación.** 980 sustituciones: arbusto, 295; zona quemada, 276; agua, 409; la hoja, la hierba y el limo no tienen bandas eliminadas. Con las columnas `A`–`G` seleccionadas, abajo en la ventana: `Count: 14084` (15 064 − 980).
+**Comprobación.** 980 sustituciones. Con las columnas `A`–`G` seleccionadas, abajo en la ventana: `Count: 14084` (15 064 − 980).
 
 ### Paso 6. Fijamos la fila de nombres
 
@@ -338,13 +338,13 @@ Los huecos más anchos de las curvas de campo, hacia 1,4 y 1,9 µm, están donde
 
 ## Trucos de programador
 
-- **Cómo es un archivo del USGS.** La primera línea es el nombre de la muestra y luego viene un número por línea. Las longitudes de onda están en un archivo aparte, uno para todas las curvas del mismo espectrómetro.
+- **Cómo es un archivo del USGS.** La primera línea es el nombre de la muestra y luego viene un número por línea. Las longitudes de onda están en un fichero aparte, uno para todas las curvas del mismo espectrómetro.
 - **`Count`, abajo en la ventana, es una comprobación rápida.** Seleccionas unas columnas y Excel te dice al momento cuántas celdas llenas tienen. Sin fórmulas y sin contar a ojo.
 - **`Name Box` en lugar de desplazarse.** Para seleccionar 2151 filas o saltar a la fila 1855, escribimos la dirección en `Name Box`.
 - **La fila a partir de la longitud de onda.** Si la malla es regular, el número de fila se calcula con una fórmula en vez de buscarlo a ojo: fila = (longitud de onda − inicio) / paso + número de filas de encabezado + 1.
 - **La marca de «no medido» se busca como celda entera.** Si no, la sustitución tocará trozos parecidos de otros números.
 - **Los rótulos del gráfico se cambian desde la barra de fórmulas.** Clic en el rótulo, clic en la barra de fórmulas, escribimos y `Return`.
-- **Los originales no se tocan.** Los archivos de texto de la biblioteca solo los leemos; trabajamos en nuestra propia tabla, en `work/`.
+- **Los originales no se tocan.** Los ficheros de texto de la biblioteca solo los leemos; trabajamos en nuestra propia tabla, en `work/`.
 
 ## Términos nuevos
 

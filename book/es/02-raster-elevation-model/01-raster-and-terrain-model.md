@@ -303,7 +303,6 @@ El láser sobrevoló nuestra ladera en 2020: después de los incendios de 2017 y
 | PNOA-LiDAR | el escaneo láser aerotransportado oficial de España |
 | Cobertura | una pasada completa del láser sobre todo el país |
 | MTN25, MTN50 | hojas del mapa topográfico de España; el MDT02 está cortado por hojas del MTN25 |
-| COG, Cloud Optimized GeoTIFF | un GeoTIFF organizado para que un programa pueda leerlo por trozos |
 | GeoJSON | formato de texto para perímetros; cómodo para intercambiar con sitios web |
 | Band 1 | la primera (aquí, la única) capa de números del ráster |
 | Identify Features | herramienta de QGIS: muestra los valores del objeto o de la celda que hay bajo el clic |

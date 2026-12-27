@@ -437,7 +437,7 @@ El mapa RBR ha cartografiado 707,9 ha, algo más que la estimación a partir de 
 
 ## Dato curioso
 
-Pesar las respuestas según el tamaño del estrato se inventó mucho antes que los satélites, para las encuestas. En 1936, la revista *Literary Digest* envió unos diez millones de cuestionarios antes de las elecciones presidenciales de Estados Unidos y recibió más de dos millones de respuestas. El pronóstico fracasó: los encuestados no se parecían al conjunto de los votantes. Ese mismo año, George Gallup, con una muestra mucho más pequeña, elegida de forma que los grupos entraran en ella en las proporciones correctas, acertó el ganador [6]. La moraleja es la misma que la nuestra: lo que importa no es cuántos puntos hay, sino si representan con honestidad cada parte del todo.
+Pesar las respuestas según el tamaño del estrato se inventó mucho antes que los satélites, para las encuestas. Esta historia ya la conocemos de cuando repartimos la muestra; ahora se ve qué es lo principal en ella. En 1936, la revista *Literary Digest* envió unos diez millones de cuestionarios antes de las elecciones presidenciales de Estados Unidos y recibió más de dos millones de respuestas. El pronóstico fracasó: los encuestados no se parecían al conjunto de los votantes. Ese mismo año, George Gallup, con una muestra mucho más pequeña, elegida de forma que los grupos entraran en ella en las proporciones correctas, acertó el ganador [6]. La moraleja es la misma que la nuestra: lo que importa no es cuántos puntos hay, sino si representan con honestidad cada parte del todo.
 
 ## Trucos de programador
 

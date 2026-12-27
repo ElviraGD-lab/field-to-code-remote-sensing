@@ -166,7 +166,7 @@ In LibreOffice: `Format` → `Cells…` → `Numbers` tab → `Category`: `Numbe
 
 ![Excel's message: 980 replacements made](../../images/ch03-01-replace-980.jpg)
 
-**Check.** 980 replacements: bush – 295, burn scar – 276, water – 409; the leaf, the grass and the mud have no deleted channels. With columns `A`–`G` selected, the bottom of the window shows `Count: 14084` (15064 − 980).
+**Check.** 980 replacements. With columns `A`–`G` selected, the bottom of the window shows `Count: 14084` (15064 − 980).
 
 ### Step 6. We freeze the row of names
 

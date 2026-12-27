@@ -194,7 +194,7 @@ A nosotros nos salen cinco filas (el orden de las filas puede ser otro en tu cas
 
 Las clases de 2017 y de 2022–2023 tienen dos trozos cada una: sumamos sus filas. Por ejemplo, en 2017, en la clase de pendiente 1: 1732 + 90262 = 91994 celdas. La superficie son las celdas × 4 m²: 91994 × 4 = 367976 m², es decir, 36,80 ha.
 
-Después dividimos cada número entre la suma de su fila y obtenemos las proporciones. Esto es lo que nos ha salido:
+Después dividimos cada número entre la suma de su fila —con la calculadora o en una tabla de Excel— y obtenemos las proporciones. Esto es lo que nos ha salido:
 
 **Pendiente, proporción de celdas:**
 

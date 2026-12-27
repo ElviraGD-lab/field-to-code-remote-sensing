@@ -437,7 +437,7 @@ Why is the interval wider than the standard error of the accuracies? Almost all 
 
 ## Worth knowing
 
-Weighting answers by the size of a stratum was invented long before satellites – for surveys. In 1936 the magazine *Literary Digest* sent out about ten million questionnaires before the US presidential election and received more than two million replies. The prediction failed: the people surveyed were not like the electorate as a whole. In the same year George Gallup, with a much smaller sample, chosen so that the groups were in it in the right proportions, named the winner correctly [6]. The moral is the same as ours: what matters is not how many points there are but whether they honestly represent each part of the whole.
+Weighting answers by the size of a stratum was invented long before satellites – for surveys. We met this story when we drew the sample; now we can see what matters most in it. In 1936 the magazine *Literary Digest* sent out about ten million questionnaires before the US presidential election and received more than two million replies. The prediction failed: the people surveyed were not like the electorate as a whole. In the same year George Gallup, with a much smaller sample, chosen so that the groups were in it in the right proportions, named the winner correctly [6]. The moral is the same as ours: what matters is not how many points there are but whether they honestly represent each part of the whole.
 
 ## Programmer's tips
 

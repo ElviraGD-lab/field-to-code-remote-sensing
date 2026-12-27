@@ -303,7 +303,6 @@ The laser flew over our slope in 2020 – after the 2017 fires and before the 20
 | PNOA-LiDAR | Spain's national airborne laser survey |
 | Cobertura, coverage | one complete laser survey of the country |
 | MTN25, MTN50 | sheets of the topographic map of Spain; MDT02 is cut into MTN25 sheets |
-| COG, Cloud Optimized GeoTIFF | a GeoTIFF arranged so that a program can read it in pieces |
 | GeoJSON | a text format for outlines; convenient for exchange with websites |
 | Band 1 | the first (here the only) layer of numbers in a raster |
 | Identify Features | a QGIS tool that shows the values of the feature or cell under the click |

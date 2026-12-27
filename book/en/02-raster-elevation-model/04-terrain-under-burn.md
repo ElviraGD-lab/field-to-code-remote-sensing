@@ -194,7 +194,7 @@ We have five rows (your rows may be in a different order):
 
 The 2017 and 2022–2023 classes have two pieces each: we add their rows together. For example, for 2017 in slope class 1: 1,732 + 90,262 = 91,994 cells. The area is cells × 4 m²: 91,994 × 4 = 367,976 m², that is, 36.80 ha.
 
-Then we divide each number by the total of its row and get the shares. This is what we got:
+Then we divide each number by the total of its row – on a calculator or in an Excel table – and get the shares. This is what we got:
 
 **Slope, share of cells:**
 
