@@ -201,6 +201,11 @@ References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs a
 
 ## Changes
 
+**27 December 2026, evening (after the first check of the two MDSnV2,5 rasters on the whole land of the study; before any share per patch, any NDVI value or any answer to Q2–Q4 is computed; no question, expectation, class, criterion or inference rule changes).** The check showed that the first coverage has a value on 7.7% of the land of the study and the second on 60.8% (`data-register.md`). A difference of this size between surveys of 0.5 and 1 point/m² cannot be read as growth of vegetation.
+
+1. *Which surveys carry the answer to Q2* (8.3, 8.6). The share of shrub by years since fire is read inside one survey; the surveys of 2020–21 and 2024–26 (the latter thinned to 1 point/m², 8.3, item 2) carry the answer.
+2. *The survey of 2012* (8.3, item 1). It is compared with the later surveys only if the difference between the surveys on unburnt land that shows no change on the orthophotos is small enough to tell the expected change; that difference is measured and reported first, as the limit of detectable change. If the survey of 2012 does not pass, the before–after reading that needs it is reported as not possible with these data, with the numbers.
+
 **27 December 2026, afternoon (before any vegetation height, NDVI value, cover share or answer to Q2–Q4 is computed; no question, expectation, criterion or inference rule changes).** Five points that sections 5, 6 and 8 leave open are fixed before the vegetation is measured. They are repeated in the next update of the registration.
 
 1. *Unburnt patches* (5, unit of inference). An unburnt patch is a connected area (sharing a boundary) of natural non-forest land of the study area that has no fire since 1985 and one class of aspect and slope, of at least 5 ha: the same rule of connection and the same smallest size as for the burnt patches. Unburnt pieces below 5 ha are reported with their number and area and are not used.

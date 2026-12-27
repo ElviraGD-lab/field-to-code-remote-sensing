@@ -2,6 +2,15 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 27 December 2026, evening — the first laser survey is not compared directly with the second
+
+The two published height rasters were checked on the whole land of the study before any share per patch was read (`data-register.md`, *Vegetation height*). The first survey (2012, 0.5 points/m²) has a value on 7.7% of the land, the second (2020–21, 1 point/m²) on 60.8%. On the map the values of 2012 lie almost only on forest outside the study land, and the open land, inside and around the 2026 burn, is nearly empty; in 2020–21 the same open land is covered with values.
+
+- **This difference is not read as growth.** Land that burns this often does not go from 8% to 61% in nine years; a survey with half a point per square metre misses low shrub more often than one with one point. How much of the difference is the instrument is not known yet.
+- **The answer to Q2 rests on the surveys of 2020–21 and 2024–26** and on places with different years since fire inside one survey, where the instrument is the same everywhere. The third survey is thinned to the density of the second, as planned.
+- **The survey of 2012 enters a before–after comparison only if it passes the check on unburnt land that did not change on the orthophotos** (limit of detectable change). If it does not pass, this is reported with the numbers.
+- The questions, the expectations, the classes of height and the criteria do not change (`analysis-plan.md`, *Changes* of 27 December 2026, evening).
+
 ## 27 December 2026, afternoon — five points fixed before the vegetation is measured
 
 The published lessons and the plan were read once more from the first page before the vegetation stage. Five points were open in the plan and could be decided either way after seeing the numbers, so they are fixed now (`analysis-plan.md`, *Changes* of 27 December 2026, afternoon).
