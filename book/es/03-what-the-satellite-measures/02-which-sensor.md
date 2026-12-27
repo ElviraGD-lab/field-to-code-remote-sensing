@@ -50,7 +50,7 @@ Los años del PNOA sobre la ladera los hemos comprobado nosotros en el servicio 
 2. **Solo satélite.** Hay `NIR` y `SWIR`, y una imagen cada pocos días. Pero un cuadrado de 10 o 30 m es una mezcla de todo lo que hay dentro, y a ojo no se puede encontrar en él un arbusto.
 3. **Los dos juntos.** La fotografía aérea dice *qué* hay en el cuadrado; el satélite, *con qué frecuencia* y *en qué partes del espectro* cambia.
 
-**Nuestra elección y por qué.** La tercera. Así está planteado el plan de investigación: la fotografía aérea muestra qué hay sobre el terreno, y el satélite, cómo cambia y qué se ve en la luz invisible para el ojo. Hoy lo comprobamos a ojo: pondremos sobre la ortofoto la malla de píxeles de Sentinel-2 y de Landsat y veremos qué cae dentro de un píxel.
+**Nuestra elección y por qué.** La tercera. Así está planteado el plan de la investigación: la fotografía aérea muestra qué hay sobre el terreno, y el satélite, cómo cambia y qué se ve en la luz invisible para el ojo. Hoy lo comprobamos a ojo: pondremos sobre la ortofoto la malla de píxeles de Sentinel-2 y de Landsat y veremos qué cae dentro de un píxel.
 
 **Dónde miramos.** Una ventana de 300 × 300 m: X de 688 600 a 688 900, Y de 4 801 800 a 4 802 100 (EPSG:32629). Está entera dentro de la zona quemada de 2026, casi toda en el parche que había ardido por última vez en 2017. En la ortofoto de 2023 se ven ahí matorral, hierba, manchas claras de roca y de suelo desnudo, sendas: todo lo que necesitamos distinguir.
 
@@ -170,7 +170,7 @@ A mano: 300 / 30 = 10 por fila, 10 filas, 10 × 10 = **100** cuadrados.
 
 ![La ventana entera, a unos 1:2000: cuadrados rojos de 30 m (Landsat) y azules de 10 m (Sentinel-2). PNOA 2023 CC-BY 4.0 scne.es](../../images/ch03-02-grids-2000.jpg)
 
-2. Clic derecho en `grid_10m` → `Show Feature Count`. Lo mismo con `grid_30m`.
+2. Botón derecho en `grid_10m` → `Show Feature Count`. Lo mismo con `grid_30m`.
 3. Abajo en la ventana de QGIS, en el campo `Scale`, escribimos `1:500` y pulsamos `Return` (Windows y Linux: `Enter`).
 
 **Comprobación.** Junto a los nombres de las capas: `grid_10m [900]` y `grid_30m [100]`, como calculamos a mano. Dentro de cada cuadrado rojo hay exactamente 3 × 3 azules.
@@ -260,7 +260,7 @@ Cada sensor es fuerte en lo suyo.
 
 Para toda la zona quemada queda así: 700,23 ha en el plano UTM son 7 002 300 m². En píxeles de Sentinel-2 de 100 m², son unos 70 000 píxeles; en píxeles de Landsat de 900 m², unos 7800; en píxeles del PNOA de 0,0625 m², unos 112 millones.
 
-De aquí sale la regla del plan de investigación: cada instrumento, para lo suyo. La fotografía aérea, para ver qué hay sobre el terreno y elegir sitios de referencia. El satélite, para la luz y los cambios: Sentinel-2 para el mapa de la zona quemada, y las imágenes PlanetScope, con píxel de 3 m, para distinguir la hierba del suelo desnudo. La altura del matorral la dará el láser desde avión. De PlanetScope y del láser hablaremos más adelante, de cada uno en su lección.
+De aquí sale la regla del plan de la investigación: cada instrumento, para lo suyo. La fotografía aérea, para ver qué hay sobre el terreno y elegir sitios de referencia. El satélite, para la luz y los cambios: Sentinel-2 para el mapa de la zona quemada, y las imágenes PlanetScope, con píxel de 3 m, para distinguir la hierba del suelo desnudo. La altura del matorral la dará el láser desde avión. De PlanetScope y del láser hablaremos más adelante, de cada uno en su lección.
 
 **Límites del resultado.** Nuestra malla es un modelo de los píxeles, no los píxeles reales de la imagen: el tamaño es el mismo, pero la posición de las esquinas puede ser otra. De cómo mezcla el píxel las superficies, de momento solo hablamos con palabras; los números de la mezcla los calcularemos cuando abramos la imagen.
 

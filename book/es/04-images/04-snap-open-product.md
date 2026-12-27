@@ -278,33 +278,33 @@ Miremos la hora de la toma de nuestra tesela: el 3 de abril, las 11:29:12; el 10
 
 ## Errores posibles
 
-**`Product Explorer` sigue vacío después de `Open`.** Han elegido otro fichero. Ábranlo de nuevo y elijan `MTD_MSIL2A.xml` en el primer nivel de la carpeta `.SAFE`, no un fichero de `GRANULE`.
+**`Product Explorer` sigue vacío después de `Open`.** Has elegido otro fichero. Ábrelo de nuevo y elige `MTD_MSIL2A.xml` en el primer nivel de la carpeta `.SAFE`, no un fichero de `GRANULE`.
 
-**La ventana `Information` está vacía o muestra una banda.** Está seleccionada otra fila. Hagan un clic en la fila del producto `[1]` y vuelvan a abrir `Analysis` → `Information`.
+**La ventana `Information` está vacía o muestra una banda.** Está seleccionada otra fila. Haz un clic en la fila del producto `[1]` y vuelve a abrir `Analysis` → `Information`.
 
-**El doble clic en `Product_Info` no ha abierto nada.** Hagan clic en la propia palabra, no en el triángulo de al lado.
+**El doble clic en `Product_Info` no ha abierto nada.** Haz clic en la propia palabra, no en el triángulo de al lado.
 
-**El Mac no deja abrir SNAP la primera vez.** Abran `Applications` → `esa-snap`, hagan clic con el botón derecho en `snap` y elijan `Open`.
+**El Mac no deja abrir SNAP la primera vez.** Abre `Applications` → `esa-snap`, haz clic con el botón derecho en `snap` y elige `Open`.
 
 ## Pruébalo con tus datos
 
-Abran en SNAP los productos de su incendio y reúnan sus metadatos en una tabla como esta. Si las órbitas son distintas, apúntenlo: las imágenes de órbitas distintas miran la ladera con ángulos distintos. Si las versiones de procesamiento son distintas, apúntenlo también: los números de las bandas se han calculado de forma distinta.
+Abre en SNAP los productos de tu incendio y reúne sus metadatos en una tabla como esta. Si las órbitas son distintas, apúntalo: las imágenes de órbitas distintas miran la ladera con ángulos distintos. Si las versiones de procesamiento son distintas, apúntalo también: los números de las bandas se han calculado de forma distinta.
 
 ## Tres ejercicios
 
-1. En la rama `Bands` del producto `[1]`, seleccionen la banda `B12` y abran `Analysis` → `Information`. ¿Qué tamaño de ráster tiene? ¿Por qué no es 10980?
+1. En la rama `Bands` del producto `[1]`, seleccionen la banda `B12` y abre `Analysis` → `Information`. ¿Qué tamaño de ráster tiene? ¿Por qué no es 10980?
 
 :::{dropdown} Respuesta
 `Raster width:` y `Raster height:`, 5490. La banda `B12` se toma con un píxel de 20 m, y 5490 × 20 m son los mismos 109,8 km.
 :::
 
-2. Busquen en los metadatos del producto del 10 de abril la nubosidad de la escena: `Level-2A_User_Product` → `Quality_Indicators_Info`, fila `Cloud_Coverage_Assessment`. ¿Coincide con la nubosidad de la ficha del navegador?
+2. Busca en los metadatos del producto del 10 de abril la nubosidad de la escena: `Level-2A_User_Product` → `Quality_Indicators_Info`, fila `Cloud_Coverage_Assessment`. ¿Coincide con la nubosidad de la ficha del navegador?
 
 :::{dropdown} Respuesta
 `43.175372`, el mismo número que en la ventana `PRODUCT INFO` del navegador.
 :::
 
-3. Nuestra ladera está hacia x = 688 600, y = 4 801 800. ¿A cuántos kilómetros está del borde este de la tesela? (Recuerden cómo se relacionan las coordenadas con los metros en el sistema UTM.)
+3. Nuestra ladera está hacia x = 688 600, y = 4 801 800. ¿A cuántos kilómetros está del borde este de la tesela? (Recuerda cómo se relacionan las coordenadas con los metros en el sistema UTM.)
 
 :::{dropdown} Respuesta
 El borde este de la tesela es x = 709 800. 709 800 − 688 600 = 21 200 m, unos 21 km.

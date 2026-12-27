@@ -132,7 +132,7 @@ Cómo se lee la fórmula. `(B>=5)` vale 1 donde la pendiente es de 5° o más, y
 8. `Calculated`: `…` → `Save to File…` → `bustantigo/work/`, nombre `aspect_class_2m_window.tif` → `Save`.
 9. `Run` y después `Close`.
 
-![Ventana Raster Calculator: fórmula A*(B>=5)+5*(B<5); Set output NoData value, 0; Output raster type, Byte; salida, aspect_class_2m_window en work/](../../images/ch02-04-raster-calculator.jpg)
+![Ventana Raster Calculator: fórmula A*(B>=5)+5*(B<5); Set output NoData value, 0; Output ráster type, Byte; salida, aspect_class_2m_window en work/](../../images/ch02-04-raster-calculator.jpg)
 
 Ha aparecido la capa `aspect_class_2m_window`: las clases de orientación. Bajo la zona quemada se ve lo que leímos en el sombreado: una cuerda de sur a norte y laderas orientadas al oeste y al este.
 
@@ -355,6 +355,6 @@ Lectura de apoyo: QGIS Documentation. QGIS Training Manual, 7.3 Lesson: Terrain 
 
 1. QGIS Documentation. Processing algorithms, QGIS: Raster analysis → Reclassify by table, Zonal histogram. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html> — consultado el 9 de diciembre de 2026.
 2. QGIS Documentation. Processing algorithms, GDAL: Raster miscellaneous → Raster calculator. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/gdal/rastermiscellaneous.html> — consultado el 9 de diciembre de 2026.
-3. GDAL. gdal_calc: command line raster calculator with numpy syntax. <https://gdal.org/en/stable/programs/gdal_calc.html> — consultado el 9 de diciembre de 2026.
+3. GDAL. gdal_calc: command line ráster calculator with numpy syntax. <https://gdal.org/en/stable/programs/gdal_calc.html> — consultado el 9 de diciembre de 2026.
 4. Plan de la investigación, versión 3.0: clases de orientación y de pendiente. Repositorio del proyecto, `research/analysis-plan.md`. https://doi.org/10.17605/OSF.IO/7MDUA
 5. Simmons, J. P., Nelson, L. D., Simonsohn, U. (2011). False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant. *Psychological Science* 22(11): 1359–1366.

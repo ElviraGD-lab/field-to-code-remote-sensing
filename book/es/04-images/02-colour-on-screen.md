@@ -110,7 +110,7 @@ La ladera se ha vuelto de un verde intenso, y la zona quemada, de un pardo rojiz
 4. Quitamos el rectángulo: en la barra de herramientas pulsamos el pentágono verde de la derecha, `Remove area of interest`. Si no lo hacemos, el rectángulo siguiente se sumará al primero, y la media será la de los dos.
 5. Del mismo modo ponemos un rectángulo en la ladera verde al este de la zona quemada, junto a la zona quemada antigua de La Cebedal, pero sin tocarla; a nosotros nos sale 0,21 km². Apuntamos las mismas tres bandas. Quitamos el rectángulo.
 
-**Comprobación.** A nosotros nos sale así [6] (medias de cada rectángulo; a ustedes les saldrán números algo distintos, porque su rectángulo no coincidirá con el nuestro píxel a píxel):
+**Comprobación.** A nosotros nos sale así [6] (medias de cada rectángulo; a ti te saldrán números algo distintos, porque tu rectángulo no coincidirá con el nuestro píxel a píxel):
 
 | | `B04`, banda roja → luz azul | `B8A`, `NIR` → luz verde | `B12`, `SWIR` → luz roja |
 |---|---|---|---|
@@ -254,25 +254,25 @@ La sombra de una nube no apaga la ladera del todo: la ilumina el cielo. Pero el 
 
 ## Errores posibles
 
-**El círculo de la banda no se queda en el campo.** Suelten el botón del ratón justo encima del campo `R:`, `G:` o `B:`, no al lado.
+**El círculo de la banda no se queda en el campo.** Suelta el botón del ratón justo encima del campo `R:`, `G:` o `B:`, no al lado.
 
-**La imagen sale casi negra.** En las luces hay bandas con poca reflectancia —por ejemplo, `B01`, `B02`, `B03`— o los campos no están como en el paso. Comprueben qué hay en los campos.
+**La imagen sale casi negra.** En las luces hay bandas con poca reflectancia —por ejemplo, `B01`, `B02`, `B03`— o los campos no están como en el paso. Comprueba qué hay en los campos.
 
-**El rectángulo no se dibuja: detrás del ratón se arrastra una línea.** Se pone con dos clics, no arrastrando. Hagan clic en la esquina opuesta.
+**El rectángulo no se dibuja: detrás del ratón se arrastra una línea.** Se pone con dos clics, no arrastrando. Haz clic en la esquina opuesta.
 
-**Los números de `Spectral Explorer` son raros: según ellos, la zona quemada es verde.** El rectángulo ha tocado el borde verde de la zona quemada, o se ha quedado el rectángulo anterior y se le ha sumado el nuevo. Quiten el área con el pentágono verde y vuelvan a poner el rectángulo, más pequeño.
+**Los números de `Spectral Explorer` son raros: según ellos, la zona quemada es verde.** El rectángulo ha tocado el borde verde de la zona quemada, o se ha quedado el rectángulo anterior y se le ha sumado el nuevo. Quita el área con el pentágono verde y vuelve a poner el rectángulo, más pequeño.
 
-**El 8 de abril no aparece en el calendario.** El deslizador `Max. cloud coverage` está por debajo del 100 %. Llévenlo a la derecha del todo.
+**El 8 de abril no aparece en el calendario.** El deslizador `Max. cloud coverage` está por debajo del 100 %. Llévalo a la derecha del todo.
 
 **Sale `Statistical Info` en lugar del gráfico del espectro.** Es el icono de al lado. `Spectral Explorer` es la línea quebrada; `Statistical Info` no está disponible para la capa `SWIR`, y el programa lo dice.
 
 ## Pruébalo con tus datos
 
-Abran su incendio en la primera imagen despejada después del fuego. Mírenlo en `True color`, `False color` y `SWIR`. ¿En qué capa se ve la zona quemada con más nitidez? Busquen en cualquier imagen nublada de fechas cercanas la sombra de una nube —sobre la ladera y, con suerte, sobre la zona quemada— y pongan un rectángulo en ella. Tomen el mismo sitio un día despejado. ¿Se queda `B12` / `B8A` del mismo lado de 1?
+Abre tu incendio en la primera imagen despejada después del fuego. Míralo en `True color`, `False color` y `SWIR`. ¿En qué capa se ve la zona quemada con más nitidez? Busca en cualquier imagen nublada de fechas cercanas la sombra de una nube —sobre la ladera y, con suerte, sobre la zona quemada— y pon un rectángulo en ella. Toma el mismo sitio un día despejado. ¿Se queda `B12` / `B8A` del mismo lado de 1?
 
 ## Tres ejercicios
 
-1. Monten en `Custom` la composición B08, B04, B03 y compárenla con la capa `False color`. ¿De qué color ha quedado la ladera viva y por qué? ¿Se ve la zona quemada?
+1. Monta en `Custom` la composición B08, B04, B03 y compárala con la capa `False color`. ¿De qué color ha quedado la ladera viva y por qué? ¿Se ve la zona quemada?
 
    :::{dropdown} Respuesta
    La imagen es la misma que `False color`: son sus mismas bandas. La ladera viva es roja: en la luz roja está el `NIR`, y la hoja refleja mucho en el `NIR`. La zona quemada se ve oscura, de un pardo marrón: tiene poco `NIR` (`B8`, en nuestro caso, 0,064 frente a 0,319 en la ladera), y de rojo y de verde, las dos tienen poco. La zona quemada se ve, pero en esta capa la sombra de una nube también es oscura, y distinguirlas por el color cuesta más que en `SWIR`.

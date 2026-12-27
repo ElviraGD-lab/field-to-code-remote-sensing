@@ -122,7 +122,7 @@ Antes de pulsar ningún botón, recorramos el camino entero con palabras. Despu�
 | 2 | página, apartado `Files` | en el fichero `ESFire30_1985_2025.zip`, pulsar `Download` | descargado un fichero de 22,7 MB |
 | 3 | gestor de archivos (en macOS, Finder; en Windows, el Explorador de archivos; en Linux, el gestor de archivos) | crear la carpeta `bustantigo/data/esfire30_<date>/`, donde `<date>` es la fecha de hoy con la forma `2026-12-25` | una carpeta vacía |
 | 4 | gestor de archivos | mover allí `ESFire30_1985_2025.zip` | el archivo, en la carpeta |
-| 5 | gestor de archivos | descomprimir el archivo: en macOS, doble clic; en Windows, clic derecho → `Extract All…`; en Linux, clic derecho → `Extract Here` | junto al archivo, la carpeta `ESFire30_1985_2025` |
+| 5 | gestor de archivos | descomprimir el archivo: en macOS, doble clic; en Windows, botón derecho → `Extract All…`; en Linux, botón derecho → `Extract Here` | junto al archivo, la carpeta `ESFire30_1985_2025` |
 
 El segundo fichero de la misma página, `ESFire30_2001_2025.zip`, son las mismas zonas quemadas con fechas del satélite MODIS. Nos basta con el año, así que no lo necesitamos.
 
@@ -138,7 +138,7 @@ El segundo fichero de la misma página, `ESFire30_2001_2025.zip`, son las mismas
 | 2 | menú `Project` | `New` | un proyecto vacío, sin capas |
 | 3 | panel `Browser` (si no está: `View` → `Panels` → `Browser`) | llegar hasta la carpeta `bustantigo/data/esfire30_<date>/ESFire30_1985_2025` y desplegarla con la flecha | la lista de capas `BA_1985`, `BA_1986`… `BA_2025` |
 | 4 | panel `Browser` | clic en `BA_1985` y después, con `Shift` pulsado, en `BA_2025` | seleccionadas las cuarenta y una capas |
-| 5 | panel `Browser` | clic derecho en la selección → `Add Selected Layers to Project` | en el panel `Layers`, cuarenta y una capas |
+| 5 | panel `Browser` | botón derecho en la selección → `Add Selected Layers to Project` | en el panel `Layers`, cuarenta y una capas |
 | 6 | si aparece la ventana para elegir la transformación de coordenadas | `OK` | la ventana se ha cerrado |
 
 **Qué vimos.** En el panel `Layers` hay exactamente cuarenta y una capas con los nombres `BA_<year>`, y nada más. El panel `Browser` muestra un shapefile en una sola línea, aunque en el disco sean varios ficheros; por eso es más cómodo seleccionar aquí que en el gestor de archivos.
@@ -153,22 +153,22 @@ El segundo fichero de la misma página, `ESFire30_2001_2025.zip`, son las mismas
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
-| 1 | panel `Layers` | clic derecho en `BA_1985` → `Properties…` → pestaña `Information` | la información de la capa |
+| 1 | panel `Layers` | botón derecho en `BA_1985` → `Properties…` → pestaña `Information` | la información de la capa |
 | 2 | pestaña `Information` | buscar el sistema de coordenadas y el número de objetos | `EPSG:25830`; `12672` objetos |
 | 3 | la misma pestaña, apartado de los campos | leer los campos | un solo campo, `area_ha`: la superficie del incendio en hectáreas |
 | 4 | ventana | `OK` | la ventana, cerrada |
-| 5 | panel `Layers` | clic derecho en `BA_2025` → `Properties…` → pestaña `Information` | la información de la capa |
+| 5 | panel `Layers` | botón derecho en `BA_2025` → `Properties…` → pestaña `Information` | la información de la capa |
 | 6 | pestaña `Information` | sistema de coordenadas, número de objetos y campos | `EPSG:4326`; `2428` objetos; un solo campo, `value1` |
 | 7 | ventana | `OK` | la ventana, cerrada |
 | 8 | panel `Layers` | lo mismo con `BA_2024` | `EPSG:4326`; campo `area_ha1` |
 
-**Qué vimos y qué significa.** Los ficheros de 1985–2023 están en `EPSG:25830`, metros de la zona UTM 30, y los de 2024 y 2025, en grados, `EPSG:4326`. El campo de la superficie tiene tres nombres: `area_ha`, `area_ha1` y `value1`.
+**Qué vimos y qué significa.** Los ficheros de 1985–2023 están en `EPSG:25830`, metros del huso UTM 30, y los de 2024 y 2025, en grados, `EPSG:4326`. El campo de la superficie tiene tres nombres: `area_ha`, `area_ha1` y `value1`.
 
 ¿Qué hacemos con esto? Los distintos sistemas de coordenadas no son un problema: al juntarlas fijaremos uno, y QGIS pasará a él todas las capas. Y los campos de superficie ajenos, simplemente, no los usaremos: las superficies las calculamos siempre nosotros, en un solo sistema y con una sola fórmula. Si hubiéramos sumado superficies de `area_ha` y de `value1` sin saber que son lo mismo, el error habría pasado en silencio: es precisamente de esos errores de lo que protege leer los datos antes de trabajar.
 
 ### Paso 4. Juntamos los cuarenta y un años
 
-**Qué hacemos y para qué.** Juntamos todos los años en una sola capa. Fijamos enseguida el sistema de coordenadas de nuestro proyecto, `EPSG:32629`: metros de la zona UTM 29, en la que están todas nuestras capas. Así las superficies y las distancias estarán en metros, y ESFire30 caerá en el mapa justo donde EFFIS, los puntos VIIRS y nuestra zona quemada de 2026. La herramienta añadirá sola el campo `layer` con el nombre del fichero: de él sacaremos después el año.
+**Qué hacemos y para qué.** Juntamos todos los años en una sola capa. Fijamos enseguida el sistema de coordenadas de nuestro proyecto, `EPSG:32629`: metros del huso UTM 29, en el que están todas nuestras capas. Así las superficies y las distancias estarán en metros, y ESFire30 caerá en el mapa justo donde EFFIS, los puntos VIIRS y nuestra zona quemada de 2026. La herramienta añadirá sola el campo `layer` con el nombre del fichero: de él sacaremos después el año.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -180,7 +180,7 @@ El segundo fichero de la misma página, `ESFire30_2001_2025.zip`, son las mismas
 | 6 | `Add source layer information (layer name and path)` | está marcada; dejarla así | |
 | 7 | `Merged` | dejar `[Create temporary layer]` | |
 | 8 | ventana | `Run`; esperar el mensaje de que ha terminado, abajo en la ventana (de unos segundos a un minuto), y después `Close` | una capa temporal, `Merged` |
-| 9 | panel `Layers` | clic derecho en `Merged` → `Show Feature Count` | `[128685]` |
+| 9 | panel `Layers` | botón derecho en `Merged` → `Show Feature Count` | `[128685]` |
 
 La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué guardarla. De ella vamos a recortar ahora nuestra tierra, y lo que guardaremos en un fichero será eso.
 
@@ -196,7 +196,7 @@ La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué gua
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
-| 1 | panel `Browser` | llegar hasta `bustantigo/data/ideas_<date>/ideas_concejos.gpkg`, desplegarlo, clic derecho en `concejos` → `Add Layer to Project` | la capa `concejos` (puede llamarse `ideas_concejos — concejos`) |
+| 1 | panel `Browser` | llegar hasta `bustantigo/data/ideas_<date>/ideas_concejos.gpkg`, desplegarlo, botón derecho en `concejos` → `Add Layer to Project` | la capa `concejos` (puede llamarse `ideas_concejos — concejos`) |
 | 2 | panel `Layers` | seleccionar la capa de concejos | |
 | 3 | menú `Edit` → `Select` | `Select Features by Expression…` | la ventana de expresiones |
 | 4 | cuadro izquierdo de la ventana | escribir `"CONCEJO" IN ('ALLANDE', 'TINEO')` | |
@@ -204,7 +204,7 @@ La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué gua
 
 `IN` significa «uno de los de la lista»: se seleccionan los concejos que en el campo `CONCEJO` tienen `ALLANDE` o `TINEO`. En ese campo los nombres están en mayúsculas, así que nosotros también los escribimos en mayúsculas.
 
-**Qué vimos.** Clic derecho en la capa de concejos → `Open Attribute Table`: en el título, `Selected: 2`. El límite de búsqueda está listo.
+**Qué vimos.** Botón derecho en la capa de concejos → `Open Attribute Table`: en el título, `Selected: 2`. El límite de búsqueda está listo.
 
 ![Figura 3. La ventana Select by Expression de la capa concejos: la expresión "CONCEJO" IN ('ALLANDE', 'TINEO')](../../images/ch06-01-select-concejos.jpg)
 
@@ -226,11 +226,11 @@ La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué gua
 | 4 | `By comparing to the features from` | la capa de concejos; debajo, marcar `Selected features only` | se tomarán solo Allande y Tineo |
 | 5 | `Extracted (location)`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `esfire30_search`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 6 | ventana | `Run` y después `Close` | una capa nueva, `esfire30_search` |
-| 7 | panel `Layers` | clic derecho en `esfire30_search` → `Show Feature Count` | `[2669]` |
+| 7 | panel `Layers` | botón derecho en `esfire30_search` → `Show Feature Count` | `[2669]` |
 
 `intersect` significa «se cruza»: un incendio entra en la selección si tiene con Allande o con Tineo al menos un punto en común.
 
-**Qué vimos.** 2669 incendios de los 128 685 de toda España tocan nuestra tierra. La capa está en `EPSG:32629`: clic derecho → `Properties…` → `Information`. Esta es la historia del fuego de Allande y Tineo en cuarenta y un años, de momento sin comprobar.
+**Qué vimos.** 2669 incendios de los 128 685 de toda España tocan nuestra tierra. La capa está en `EPSG:32629`: botón derecho → `Properties…` → `Information`. Esta es la historia del fuego de Allande y Tineo en cuarenta y un años, de momento sin comprobar.
 
 ![Figura 5. La ventana Extract by Location: Extract features from Merged; solo marcada la casilla intersect; By comparing to the features from ideas_concejos — concejos, con la casilla Selected features only; Extracted (location) — esfire30_search.gpkg en la carpeta bustantigo/work](../../images/ch06-01-extract-by-location.jpg)
 
@@ -244,7 +244,7 @@ La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué gua
 |---|---|---|---|
 | 1 | menú `Project` | `Close`; cuando pregunte si guardar, `Discard` | la ventana de QGIS vacía; el fichero `esfire30_search.gpkg` sigue en el disco |
 | 2 | menú `Project` → `Open Recent` | `bustantigo.qgz` | nuestro proyecto, con todas sus capas |
-| 3 | panel `Browser` | llegar hasta `bustantigo/work/esfire30_search.gpkg`, clic derecho en la capa que hay dentro → `Add Layer to Project` | la capa `esfire30_search`, en el proyecto |
+| 3 | panel `Browser` | llegar hasta `bustantigo/work/esfire30_search.gpkg`, botón derecho en la capa que hay dentro → `Add Layer to Project` | la capa `esfire30_search`, en el proyecto |
 
 **Qué vimos.** La capa temporal `Merged` ha desaparecido junto con el proyecto de trabajo, y así está pensado: no necesitamos toda España, y los ficheros de partida siguen intactos en `data/`. Nuestro proyecto tiene ahora la historia del fuego.
 
@@ -254,7 +254,7 @@ La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué gua
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
-| 1 | panel `Layers` | clic derecho en `esfire30_search` → `Open Attribute Table` | la tabla de la capa |
+| 1 | panel `Layers` | botón derecho en `esfire30_search` → `Open Attribute Table` | la tabla de la capa |
 | 2 | menú `Layer` | `Toggle Editing` | el icono del lápiz, pulsado |
 | 3 | barra de la tabla | `Open Field Calculator` (el icono del ábaco) | la ventana de la calculadora de campos |
 | 4 | ventana | marcado `Create a new field`; `Output field name`: `year`; `Output field type`: `Whole Number (integer)`, la primera línea de la lista | |
@@ -290,7 +290,7 @@ La capa `Merged` la dejamos temporal: es toda España, y no tenemos por qué gua
 | 11 | `Input layer` | `Clipped` | |
 | 12 | `Target CRS` | icono para elegir el sistema → `EPSG:32629 - WGS 84 / UTM zone 29N` → `OK` | |
 | 13 | `Reprojected`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `effis_search`, tipo `GPKG files (*.gpkg)` → `Save`; `Run`, `Close` | la capa `effis_search`, con 210 objetos |
-| 14 | panel `Layers` | clic derecho en `Clipped` → `Remove Layer…` | la capa temporal, quitada |
+| 14 | panel `Layers` | botón derecho en `Clipped` → `Remove Layer…` | la capa temporal, quitada |
 | 15 | menú `Edit` → `Select` | `Deselect Features from All Layers` | quitada la selección de todas las capas |
 
 La expresión de la fila 2 se lee así: el país es España, y el año —los cuatro primeros caracteres de la fecha `FIREDATE`— no es menor que 2016 ni mayor que 2025. `Clip` recorta las zonas quemadas por el límite y deja solo lo que queda dentro. `Clipped` la dejamos temporal: es un paso intermedio en grados, y lo que guardamos es ya el resultado en metros.
@@ -307,7 +307,7 @@ La expresión de la fila 2 se lee así: el país es España, y el año —los cu
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
-| 1 | panel `Layers` | clic derecho en `effis_search` → `Open Attribute Table`; menú `Layer` → `Toggle Editing` | |
+| 1 | panel `Layers` | botón derecho en `effis_search` → `Open Attribute Table`; menú `Layer` → `Toggle Editing` | |
 | 2 | barra de la tabla | `Open Field Calculator`; `Create a new field`; `Output field name`: `eff_year`; `Output field type`: `Whole Number (integer)`, la primera línea de la lista | |
 | 3 | cuadro de la expresión | `to_int(left("FIREDATE", 4))` → `OK` | el campo `eff_year`: años de 2017 a 2025 |
 | 4 | barra de la tabla | `Open Field Calculator`; `Create a new field`; `Output field name`: `eff_ha`; `Output field type`: `Decimal Number (real)` | |
@@ -475,7 +475,7 @@ El orden es este. Tomamos los puntos de dentro de Allande y Tineo y los guardamo
 |---|---|---|---|
 | 1 | panel `Layers` | `esfire30_search` → `Open Attribute Table`; `Edit` → `Select` → `Select Features by Expression…`; `"year" = 2016` → `Select Features`, `Close` | 27 incendios de 2016 seleccionados |
 | 2 | tabla | abajo a la izquierda, `Show Selected Features`; doble clic en el encabezado `area_ha` | arriba, un incendio de 282,06 ha |
-| 3 | tabla | clic derecho en esa fila → `Zoom to Feature` | en el mapa, el incendio de 2016 |
+| 3 | tabla | botón derecho en esa fila → `Zoom to Feature` | en el mapa, el incendio de 2016 |
 | 4 | navegador | abrir <https://browser.dataspace.copernicus.eu> e iniciar sesión | Copernicus Browser |
 | 5 | cuadro de búsqueda de lugares, arriba a la derecha | escribir `43.249, -6.369` (la latitud y la longitud del centro de ese incendio) | el mapa, junto al centro del incendio |
 | 6 | pestaña `VISUALISE` | `DATA COLLECTIONS` → `Sentinel-2` → `Sentinel-2 L2A`; nubosidad, `100%`; capa `SWIR` | |
@@ -486,7 +486,7 @@ El orden es este. Tomamos los puntos de dentro de Allande y Tineo y los guardamo
 | 11 | cuadro de búsqueda de lugares | `43.3508, -6.3032`: el centro de la zona quemada de EFFIS 16377 | |
 | 12 | `DATE` | `2019-02-24` y después `2019-03-11` | antes y después |
 
-Si el cuadro de búsqueda no acepta los números, busquen el sitio por el nombre del pueblo más cercano: en QGIS, activen la capa `OSM Standard`, acerquen el mapa al incendio y lean el nombre. Aquí, `area_ha` es la superficie que apuntaron los propios autores de ESFire30: para un solo año podemos usarla, porque todos los incendios de 2016 tienen el mismo campo.
+Si el cuadro de búsqueda no acepta los números, busca el sitio por el nombre del pueblo más cercano: en QGIS, activa la capa `OSM Standard`, acerca el mapa al incendio y lee el nombre. Aquí, `area_ha` es la superficie que apuntaron los propios autores de ESFire30: para un solo año podemos usarla, porque todos los incendios de 2016 tienen el mismo campo.
 
 **Qué vimos.**
 
@@ -551,7 +551,7 @@ Abrimos `bustantigo/log.txt` y añadimos al final la fecha y nuestros números e
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
-| 1 | panel `Layers` | quitar las tablas temporales `effis_total`, `covered_total`, `found_fires` y las dos `Statistics by category`: clic derecho → `Remove Layer…` | en el proyecto, solo capas guardadas en ficheros |
+| 1 | panel `Layers` | quitar las tablas temporales `effis_total`, `covered_total`, `found_fires` y las dos `Statistics by category`: botón derecho → `Remove Layer…` | en el proyecto, solo capas guardadas en ficheros |
 | 2 | menú `Project` | `Save` | el proyecto, guardado |
 
 **Qué vimos.** En el proyecto solo han quedado las capas que están en ficheros: `esfire30_search`, `effis_search`, `effis_x_esfire`, `effis_missed`, `viirs_search` y `viirs_far`. La próxima vez que se abra el proyecto, todo estará en su sitio. Una capa temporal solo vive en la memoria de QGIS y desaparece cuando se cierra el proyecto; por eso todo lo que podía hacer falta lo hemos guardado en ficheros en el momento de crearlo.
@@ -617,9 +617,9 @@ La mayor parte de la historia de ESFire30, de 1985 a 2011, la dibujó el satéli
 ## Trucos de programador
 
 - **Un proyecto vacío como mesa de trabajo.** Cuando una herramienta necesita marcar muchas capas y el proyecto ya tiene decenas, es más sencillo abrir un proyecto nuevo, hacer una sola operación, guardar el resultado en un fichero y volver.
-- **Muchas capas desde `Browser` de una vez.** Clic en la primera, `Shift` y clic en la última, clic derecho → `Add Selected Layers to Project`.
-- **Una capa temporal vive hasta que se cierra el proyecto.** Todo lo que pueda hacer falta, guárdenlo enseguida en un fichero: `Save to File…` en la ventana de la herramienta. Si la capa ya está creada como temporal, clic derecho → `Make Permanent…`.
-- **En GeoPackage, los nombres de los campos no distinguen mayúsculas de minúsculas.** Para él, `area_ha` y `AREA_HA` son el mismo nombre. Si en la tabla ya hay un campo parecido, den otro nombre al nuevo.
+- **Muchas capas desde `Browser` de una vez.** Clic en la primera, `Shift` y clic en la última, botón derecho → `Add Selected Layers to Project`.
+- **Una capa temporal vive hasta que se cierra el proyecto.** Todo lo que pueda hacer falta, guárdalo enseguida en un fichero: `Save to File…` en la ventana de la herramienta. Si la capa ya está creada como temporal, botón derecho → `Make Permanent…`.
+- **En GeoPackage, los nombres de los campos no distinguen mayúsculas de minúsculas.** Para él, `area_ha` y `AREA_HA` son el mismo nombre. Si en la tabla ya hay un campo parecido, da otro nombre al nuevo.
 - **El tipo de campo, según el sentido.** El año, `Whole Number (integer)`; la superficie, `Decimal Number (real)`. Un tipo con la palabra `List` guarda en una celda una lista entera y no sirve para un solo número.
 - **La suma de toda la capa.** `Statistics by categories` con un campo igual en todas las filas (aquí, `COUNTRY`) da una sola fila: la suma de toda la capa.
 - **Lo que no se ha unido.** `Join attributes by field value` tiene una segunda salida, `Unjoinable features from first layer`. Es la respuesta ya hecha a la pregunta «qué falta en la segunda lista».
@@ -642,15 +642,15 @@ La mayor parte de la historia de ESFire30, de 1985 a 2011, la dibujó el satéli
 
 ## Errores posibles
 
-- **En `Merged` hay más de 128 685 objetos, o hay campos ajenos.** En el proyecto de trabajo había alguna otra capa antes de juntar. Quiten la capa sobrante y repitan el paso 4.
-- **En `Extract by location` han salido más de 2669.** No está marcada la casilla `Selected features only` de la capa de concejos, y se ha tomado toda Asturias. Repitan el paso 6.
-- **`Clip` ha dado 0 objetos.** Se ha quitado la selección en `modis.ba.poly` o en los concejos. Repitan las filas 1–5 del paso 9.
-- **La superficie no se guarda, y QGIS da un error del campo.** Al campo nuevo le han puesto `area_ha`, y en la tabla de EFFIS ya está `AREA_HA`. Borren el campo nuevo con el botón `Delete Field` y créenlo de nuevo con el nombre `eff_ha`.
-- **En el campo del año no hay nada (`NULL`).** Se ha elegido otro tipo de campo, por ejemplo uno con la palabra `List`. Borren el campo con el botón `Delete Field` de la barra de la tabla (en modo de edición) y créenlo de nuevo con el tipo `Whole Number (integer)`.
-- **Las superficies de `eff_ha` o de `area_ha` son diminutas, como 0,0001.** La superficie se ha calculado en una capa en grados: falta `Reproject layer`. Repitan el paso 9 desde la fila 10.
-- **En `effis_x_esfire` no está el campo `year`.** En `Overlay fields to keep` no está marcado `year`. Repitan el paso 11.
+- **En `Merged` hay más de 128 685 objetos, o hay campos ajenos.** En el proyecto de trabajo había alguna otra capa antes de juntar. Quita la capa sobrante y repite el paso 4.
+- **En `Extract by location` han salido más de 2669.** No está marcada la casilla `Selected features only` de la capa de concejos, y se ha tomado toda Asturias. Repite el paso 6.
+- **`Clip` ha dado 0 objetos.** Se ha quitado la selección en `modis.ba.poly` o en los concejos. Repite las filas 1–5 del paso 9.
+- **La superficie no se guarda, y QGIS da un error del campo.** Al campo nuevo le has puesto `area_ha`, y en la tabla de EFFIS ya está `AREA_HA`. Borra el campo nuevo con el botón `Delete Field` y créalo de nuevo con el nombre `eff_ha`.
+- **En el campo del año no hay nada (`NULL`).** Se ha elegido otro tipo de campo, por ejemplo uno con la palabra `List`. Borra el campo con el botón `Delete Field` de la barra de la tabla (en modo de edición) y créalo de nuevo con el tipo `Whole Number (integer)`.
+- **Las superficies de `eff_ha` o de `area_ha` son diminutas, como 0,0001.** La superficie se ha calculado en una capa en grados: falta `Reproject layer`. Repite el paso 9 desde la fila 10.
+- **En `effis_x_esfire` no está el campo `year`.** En `Overlay fields to keep` no está marcado `year`. Repite el paso 11.
 - **Salen seleccionados 2301 trozos en lugar de 180.** La expresión está escrita con comillas simples: `'year' = 'eff_year'` compara dos palabras, no dos campos. Hacen falta comillas dobles: `"year" = "eff_year"`.
-- **Después de `Filter Current Selection` hay 0 puntos seleccionados.** En su lugar se ha pulsado `Select Features`, y la selección se ha sustituido. Repitan el paso 14 desde la fila 8.
+- **Después de `Filter Current Selection` hay 0 puntos seleccionados.** En su lugar se ha pulsado `Select Features`, y la selección se ha sustituido. Repite el paso 14 desde la fila 8.
 
 ## Ejercicio
 

@@ -101,7 +101,7 @@ Comprobemos la idea con un ejemplo pequeño. Supongamos que en el núcleo de la 
 
 ### Por qué no basta con un histograma de QGIS en pantalla
 
-En las propiedades de un raster, QGIS sabe dibujar un histograma. Pero lo dibuja de todo el raster, no de nuestras zonas, y no da números que se puedan sumar. Necesitamos recuentos exactos de píxeles en cada zona, y esos los da `Zonal histogram`.
+En las propiedades de un ráster, QGIS sabe dibujar un histograma. Pero lo dibuja de todo el ráster, no de nuestras zonas, y no da números que se puedan sumar. Necesitamos recuentos exactos de píxeles en cada zona, y esos los da `Zonal histogram`.
 
 ### Qué nos puede engañar
 
@@ -126,7 +126,7 @@ Primero multiplicamos por 100:
 | 3 | `Expression` | escribir `"dnbr@1" * 100` | |
 | 4 | `Calculated` | dejar `[Save to temporary file]` | |
 | 5 | ventana | `Run` y después `Close` | en `Layers`, una capa nueva, `Calculated` |
-| 6 | panel `Layers` | clic derecho en `Calculated` → `Rename Layer`, escribir `dnbr_x100`, `Return` | la capa se llama `dnbr_x100` |
+| 6 | panel `Layers` | botón derecho en `Calculated` → `Rename Layer`, escribir `dnbr_x100`, `Return` | la capa se llama `dnbr_x100` |
 
 Ahora quitamos la parte decimal:
 
@@ -139,7 +139,7 @@ Ahora quitamos la parte decimal:
 | 5 | `Number of decimals places` | `0` | |
 | 6 | `Output raster` | dejar `[Save to temporary file]` | |
 | 7 | ventana | `Run` y después `Close` | en `Layers`, una capa nueva, `Output raster` |
-| 8 | panel `Layers` | clic derecho en `Output raster` → `Rename Layer`, escribir `dnbr_steps`, `Return` | la capa se llama `dnbr_steps` |
+| 8 | panel `Layers` | botón derecho en `Output raster` → `Rename Layer`, escribir `dnbr_steps`, `Return` | la capa se llama `dnbr_steps` |
 
 **Comprobación.** La herramienta `Identify Features` (el icono con la letra «i» de la barra de herramientas), con un clic en el píxel quemado 688550, 4802050 de la capa `dnbr_steps`: el valor es `76`. Allí el dNBR es 0,7652: multiplicado por 100, 76,52; sin la parte decimal, 76.
 
@@ -147,7 +147,7 @@ Ahora quitamos la parte decimal:
 
 *Figura 1. Multiplicamos dNBR por 100. Captura de pantalla de la autora, QGIS.*
 
-![Figura 2. La ventana Round raster: Input raster dnbr_x100, Band number Band 1 (Gray), Rounding direction Round down, Number of decimals places 0](../../images/ch05-07-round-down.jpg)
+![Figura 2. La ventana Round ráster: Input ráster dnbr_x100, Band number Band 1 (Gray), Rounding direction Round down, Number of decimals places 0](../../images/ch05-07-round-down.jpg)
 
 *Figura 2. Quitamos la parte decimal. Captura de pantalla de la autora, QGIS.*
 
@@ -165,7 +165,7 @@ Ahora quitamos la parte decimal:
 | 6 | `Output zones` → botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `hist_dnbr`, tipo `XLSX files (*.xlsx)` → `Save` | |
 | 7 | ventana | `Run` y después `Close` | en `Layers`, una capa nueva, `hist_dnbr` |
 
-Si en la lista de tipos no está `XLSX files (*.xlsx)`, la guardamos como `GPKG files (*.gpkg)` y después, en el panel `Layers`: clic derecho en `hist_dnbr` → `Export` → `Save Features As…` → `Format`: `MS Office Open XML spreadsheet [XLSX]`, nombre `hist_dnbr`, carpeta `bustantigo/work/` → `OK`.
+Si en la lista de tipos no está `XLSX files (*.xlsx)`, la guardamos como `GPKG files (*.gpkg)` y después, en el panel `Layers`: botón derecho en `hist_dnbr` → `Export` → `Save Features As…` → `Format`: `MS Office Open XML spreadsheet [XLSX]`, nombre `hist_dnbr`, carpeta `bustantigo/work/` → `OK`.
 
 En la pestaña `Log` puede salir un aviso naranja: `The input raster is a floating-point raster` (figura 4). La herramienta avisa de que el tipo del ráster es decimal. Pero los valores de `dnbr_steps` ya son enteros: la parte decimal la quitamos en el paso 1, y cada escalón se cuenta por separado. Al final del registro está la línea `Algorithm 'Zonal histogram' finished`: la tabla está hecha. El mismo aviso saldrá también en el histograma de RBR.
 
@@ -173,7 +173,7 @@ En la pestaña `Log` puede salir un aviso naranja: `The input raster is a floati
 
 *Figura 3. El histograma de dNBR por las dos zonas. Captura de pantalla de la autora, QGIS.*
 
-![Figura 4. La pestaña Log de la ventana Zonal histogram: un aviso naranja The input raster is a floating-point raster; debajo, Results, la ruta a hist_dnbr.xlsx y la línea Algorithm 'Zonal histogram' finished](../../images/ch05-07-histogram-warning.jpg)
+![Figura 4. La pestaña Log de la ventana Zonal histogram: un aviso naranja The input ráster is a floating-point ráster; debajo, Results, la ruta a hist_dnbr.xlsx y la línea Algorithm 'Zonal histogram' finished](../../images/ch05-07-histogram-warning.jpg)
 
 *Figura 4. El aviso sobre el ráster decimal; la tabla está hecha de todos modos. Captura de pantalla de la autora, QGIS.*
 
@@ -191,7 +191,7 @@ Primero damos la vuelta a la tabla para que los escalones vayan de arriba abajo:
 | 4 | teclado | `Shift+Cmd+→` (en Windows y Linux, `Shift+Ctrl+→`) y después dos veces `Shift+↓` | seleccionadas tres filas, de `HISTO_-38` a `HISTO_94` |
 | 5 | teclado | `Cmd+C` (en Windows y Linux, `Ctrl+C`) | la selección, rodeada de un marco que se mueve |
 | 6 | abajo en la ventana | el botón `+` junto al nombre de la hoja | una hoja nueva, vacía |
-| 7 | hoja nueva | clic en la celda `A1`; menú `Edit` → `Paste Special…`; marcar `Transpose`; `OK` (en Windows: clic derecho → `Paste Special…` → `Transpose`) | tres columnas: `A`, de `HISTO_-38` a `HISTO_94`; `B` y `C`, números de píxeles; 133 filas |
+| 7 | hoja nueva | clic en la celda `A1`; menú `Edit` → `Paste Special…`; marcar `Transpose`; `OK` (en Windows: botón derecho → `Paste Special…` → `Transpose`) | tres columnas: `A`, de `HISTO_-38` a `HISTO_94`; `B` y `C`, números de píxeles; 133 filas |
 
 Si en el paso 2 la primera fila era `calib_outside`, las columnas `B` y `C` están cambiadas: entonces, más abajo, en todos los sitios donde pone `B` tomamos `C`, y al revés.
 
@@ -248,7 +248,7 @@ El escalón 6 es el umbral de dNBR **0,06**.
 | 3 | `Expression` | escribir `"rbr@1" * 100` | |
 | 4 | `Calculated` | dejar `[Save to temporary file]` | |
 | 5 | ventana | `Run` y después `Close` | una capa nueva, `Calculated` |
-| 6 | panel `Layers` | clic derecho en `Calculated` → `Rename Layer`, escribir `rbr_x100`, `Return` | |
+| 6 | panel `Layers` | botón derecho en `Calculated` → `Rename Layer`, escribir `rbr_x100`, `Return` | |
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -259,7 +259,7 @@ El escalón 6 es el umbral de dNBR **0,06**.
 | 5 | `Number of decimals places` | `0` | |
 | 6 | `Output raster` | dejar `[Save to temporary file]` | |
 | 7 | ventana | `Run` y después `Close` | una capa nueva, `Output raster` |
-| 8 | panel `Layers` | clic derecho en `Output raster` → `Rename Layer`, escribir `rbr_steps`, `Return` | |
+| 8 | panel `Layers` | botón derecho en `Output raster` → `Rename Layer`, escribir `rbr_steps`, `Return` | |
 
 **Comprobación.** `Identify Features`, píxel quemado 688550, 4802050 de la capa `rbr_steps`: el valor es `57` (RBR 0,5748 × 100 = 57,48).
 
@@ -373,8 +373,8 @@ La comparación `>=` da en cada píxel 1 si la condición se cumple, y 0 si no. 
 | 6 | `Statistics to calculate`, `…` | marcar solo `Count`, `Sum` y `Mean`; flecha `<` | |
 | 7 | `Outputs` → `Zonal Statistics` → `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `calib_burn`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 8 | ventana | `Run` y después `Close` | una capa nueva, `calib_burn` |
-| 9 | panel `Layers` | clic derecho en la capa temporal `Zonal Statistics` → `Remove Layer…` | |
-| 10 | panel `Layers` | clic derecho en `calib_burn` → `Open Attribute Table`; desplazarse a la derecha | `calib_outside`: `bd_sum` 134, `bd_mean` 0,0039; `br_sum` 117, `br_mean` 0,0034. `calib_inside`: `bd_sum` 14710, `bd_mean` 0,9713; `br_sum` 14758, `br_mean` 0,9744 |
+| 9 | panel `Layers` | botón derecho en la capa temporal `Zonal Statistics` → `Remove Layer…` | |
+| 10 | panel `Layers` | botón derecho en `calib_burn` → `Open Attribute Table`; desplazarse a la derecha | `calib_outside`: `bd_sum` 134, `bd_mean` 0,0039; `br_sum` 117, `br_mean` 0,0034. `calib_inside`: `bd_sum` 14710, `bd_mean` 0,9713; `br_sum` 14758, `br_mean` 0,9744 |
 
 **Comprobación.** En `calib_outside`, `bd_mean` es igual a la `G` de la tabla de dNBR en el escalón 6 (0,0039). En `calib_inside`, `bd_mean` más la `F` de esa misma fila es igual a 1: 0,9713 + 0,0287 = 1. Con RBR, igual: 0,9744 + 0,0256 = 1.
 
@@ -382,7 +382,7 @@ Quitamos las capas de trabajo y guardamos el proyecto:
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
-| 1 | panel `Layers` | clic derecho en `dnbr_x100` → `Remove Layer…`; lo mismo con `dnbr_steps`, `rbr_x100`, `rbr_steps`, `hist_dnbr` y `hist_rbr` | quedan `dnbr`, `rbr`, `calib_areas`, `calib_stats`, `burn_dnbr`, `burn_rbr`, `calib_burn` y las capas de antes |
+| 1 | panel `Layers` | botón derecho en `dnbr_x100` → `Remove Layer…`; lo mismo con `dnbr_steps`, `rbr_x100`, `rbr_steps`, `hist_dnbr` y `hist_rbr` | quedan `dnbr`, `rbr`, `calib_areas`, `calib_stats`, `burn_dnbr`, `burn_rbr`, `calib_burn` y las capas de antes |
 | 2 | menú `Project` | `Save` | el proyecto, guardado |
 
 ![Figura 9. La ventana Zonal statistics: Input layer calib_areas, Raster layer burn_dnbr, Output column prefix bd_, Statistics to calculate Count, Sum, Mean](../../images/ch05-07-burn-zonal.jpg)
@@ -463,7 +463,7 @@ La regla «toma el umbral con la suma de errores más pequeña» es más antigua
 ## Trucos de programador
 
 - **Escalones en lugar de cien ejecuciones.** En vez de contar los errores para cada umbral por separado, hacemos una sola vez un histograma, y después solo sumamos.
-- **Una comparación en la calculadora de rasters da 1 o 0.** La expresión `"dnbr@1" >= 0.06` es ya una máscara de «sí / no».
+- **Una comparación en la calculadora de rásteres da 1 o 0.** La expresión `"dnbr@1" >= 0.06` es ya una máscara de «sí / no».
 - **La media de una máscara es una proporción.** Cualquier mapa de «sí / no» se puede comprobar por zonas con un solo `Zonal statistics` con `Mean`.
 - **Una suma acumulada a mano.** `=D1+B1` y arrastrar hacia abajo es una suma acumulada sin ninguna función. Funciona igual en Excel y en LibreOffice, en cualquier idioma.
 
@@ -476,31 +476,31 @@ La regla «toma el umbral con la suma de errores más pequeña» es más antigua
 | quemado no detectado | zona quemada que el mapa ha llamado no quemada |
 | histograma | una tabla de cuántos valores han caído en cada escalón |
 | suma acumulada | la suma de todos los valores desde el principio de la columna hasta esa fila |
-| `Zonal histogram` | herramienta de QGIS: el histograma de un raster dentro de cada polígono |
-| `Round raster` | herramienta de QGIS: redondea los valores de un raster |
+| `Zonal histogram` | herramienta de QGIS: el histograma de un ráster dentro de cada polígono |
+| `Round raster` | herramienta de QGIS: redondea los valores de un ráster |
 
 ## Errores posibles
 
-- **En `dnbr_steps`, el píxel quemado vale `77`, no `76`.** En `Rounding direction` está elegido `Round to nearest`. Quiten la capa y háganla de nuevo con `Round down`.
-- **En la tabla de Excel hay más o menos de 133 escalones.** En el paso 3 no se ha seleccionado hasta el final de la fila, o se han incluido columnas anteriores a `HISTO_`. Empiecen con una hoja nueva.
-- **En la última fila, `D` + `B` no es igual a 15145.** La fórmula no está arrastrada hasta el final, o en `D1` no hay un 0. Revisen `D1` y arrastren `D2` hasta la fila 133.
-- **Sale resaltado un escalón lejos del 6 (para dNBR).** Lo más probable es que estén cambiadas las columnas `B` y `C`: en el paso 2, la primera fila era `calib_outside`. Cambien `B` y `C` en las fórmulas.
+- **En `dnbr_steps`, el píxel quemado vale `77`, no `76`.** En `Rounding direction` está elegido `Round to nearest`. Quita la capa y hazla de nuevo con `Round down`.
+- **En la tabla de Excel hay más o menos de 133 escalones.** En el paso 3 no se ha seleccionado hasta el final de la fila, o se han incluido columnas anteriores a `HISTO_`. Empieza con una hoja nueva.
+- **En la última fila, `D` + `B` no es igual a 15145.** La fórmula no está arrastrada hasta el final, o en `D1` no hay un 0. Revisa `D1` y arrastra `D2` hasta la fila 133.
+- **Sale resaltado un escalón lejos del 6 (para dNBR).** Lo más probable es que estén cambiadas las columnas `B` y `C`: en el paso 2, la primera fila era `calib_outside`. Cambia `B` y `C` en las fórmulas.
 - **El mapa `burn_dnbr` sale todo negro o todo blanco.** En la expresión falta `>=` o hay una coma en lugar de un punto: tiene que ser exactamente `"dnbr@1" >= 0.06`.
-- **`bd_mean` en `calib_outside` no es 0,0039.** El mapa está hecho con otro umbral o con otra capa. Revisen la expresión del paso 7.
+- **`bd_mean` en `calib_outside` no es 0,0039.** El mapa está hecho con otro umbral o con otra capa. Revisa la expresión del paso 7.
 
 ## Ejercicio
 
-Para su par de imágenes y sus zonas de calibración, encuentren el umbral de dNBR con la suma de los dos errores más pequeña. Después calculen la suma de errores para el umbral 0,10 y compárenlas.
+Para tu par de imágenes y tus zonas de calibración, encuentra el umbral de dNBR con la suma de los dos errores más pequeña. Después calcula la suma de errores para el umbral 0,10 y compáralas.
 
 :::{dropdown} Respuesta
-La señal de que ha salido bien es que en la última fila de la tabla están contados todos los píxeles de las dos zonas, y que las proporciones del mapa «quemado / no quemado» por zonas coinciden con la tabla. Si su umbral está bastante por encima de 0,10, miren cuántos días hay entre las imágenes y qué pudo cambiar en ese tiempo en el terreno no quemado.
+La señal de que ha salido bien es que en la última fila de la tabla están contados todos los píxeles de las dos zonas, y que las proporciones del mapa «quemado / no quemado» por zonas coinciden con la tabla. Si tu umbral está bastante por encima de 0,10, mira cuántos días hay entre las imágenes y qué pudo cambiar en ese tiempo en el terreno no quemado.
 :::
 
 ## Lo que ya sabemos hacer
 
 - Contar los dos errores de un mapa —el quemado de más y el no detectado— para cualquier umbral.
 - Elegir un umbral con los datos, con una regla escrita de antemano.
-- Hacer el histograma de un raster por zonas y sumas acumuladas en Excel.
+- Hacer el histograma de un ráster por zonas y sumas acumuladas en Excel.
 - Convertir un mapa de números en un mapa de «sí / no» y comprobarlo por zonas.
 
 ## Qué hemos guardado

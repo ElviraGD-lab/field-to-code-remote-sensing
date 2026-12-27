@@ -288,7 +288,7 @@ SNAP calcula la `Median` de la ventana `Statistics` a partir del histograma, as�
 | 2 | menú `File` | `Save Product` | SNAP escribe el producto en el mismo fichero, `s2_pair_20m_window.dim`, y en la carpeta `s2_pair_20m_window.data` que está a su lado. Si aun así SNAP abre la ventana para elegir el fichero o pregunta si sustituirlo, elegir la misma carpeta, `bustantigo/work/work/`, el mismo nombre, `s2_pair_20m_window`, y aceptar la sustitución |
 | 3 | Finder (en Windows, el Explorador de archivos; en Linux, el gestor de archivos) | carpeta `bustantigo/work/work/s2_pair_20m_window.data/` | dentro, los ficheros `NBR_pre.img`, `NBR_pre.hdr`, `NBR_post.img` y `NBR_post.hdr` |
 
-Si los ficheros no están, es que al crear la banda estaba marcada la casilla `Virtual`. Clic derecho en la banda → `Convert Band`, y otra vez `Save Product`.
+Si los ficheros no están, es que al crear la banda estaba marcada la casilla `Virtual`. Botón derecho en la banda → `Convert Band`, y otra vez `Save Product`.
 
 ### Paso 11. Lo apuntamos en el diario
 
@@ -364,15 +364,15 @@ NBR se inventó para las imágenes Landsat, y en el método de Key y Benson est�
 ## Errores posibles
 
 - **En `Band Maths` sale el error «expression not valid».** Hay una errata en el nombre de una banda. Los nombres, exactamente como en `Product Explorer`: `B8A_pre`, no `B8a_pre`; el signo menos es un guion normal.
-- **`NBR_pre` es negativo en el píxel quemado.** En la fórmula pone `_post` en lugar de `_pre`. Borren la banda (clic derecho → `Delete`) y créenla de nuevo.
+- **`NBR_pre` es negativo en el píxel quemado.** En la fórmula pone `_post` en lugar de `_pre`. Borra la banda (botón derecho → `Delete`) y créala de nuevo.
 - **En `Pixel Info` no aparece `NBR_pre`.** La imagen de la banda no está abierta. Doble clic en la banda.
-- **En la carpeta `.data` no está `NBR_pre.img`.** Al crear la banda estaba marcada la casilla `Virtual`. Clic derecho en la banda → `Convert Band`, y después `File` → `Save Product`.
-- **Junto al producto ha aparecido un segundo producto con un nombre ajeno**. Es que, al guardar, SNAP abrió la ventana para elegir el fichero con otro nombre, y el producto del par se escribió otra vez con ese nombre. Nuestro producto es `s2_pair_20m_window.dim`: comprueben que en su carpeta `.data` están `NBR_pre.img` y `NBR_post.img`. La copia sobrante no la borren: muévanla a la carpeta `archive/`, para que en el proyecto no haya un fichero cuyo nombre diga algo distinto de lo que contiene.
-- **En `Statistics`, la lista de máscaras está vacía.** Está seleccionado el producto o una carpeta, no una banda. Hagan clic en una banda de `Bands`.
+- **En la carpeta `.data` no está `NBR_pre.img`.** Al crear la banda estaba marcada la casilla `Virtual`. Botón derecho en la banda → `Convert Band`, y después `File` → `Save Product`.
+- **Junto al producto ha aparecido un segundo producto con un nombre ajeno**. Es que, al guardar, SNAP abrió la ventana para elegir el fichero con otro nombre, y el producto del par se escribió otra vez con ese nombre. Nuestro producto es `s2_pair_20m_window.dim`: comprueba que en su carpeta `.data` están `NBR_pre.img` y `NBR_post.img`. La copia sobrante no la borres: muévela a la carpeta `archive/`, para que en el proyecto no haya un fichero cuyo nombre diga algo distinto de lo que contiene.
+- **En `Statistics`, la lista de máscaras está vacía.** Está seleccionado el producto o una carpeta, no una banda. Haz clic en una banda de `Bands`.
 
 ## Ejercicio
 
-Con el par de imágenes de su incendio, comprueben el mapa de clases SCL: cuántos píxeles de cada clase hay en cada fecha y cuál es la reflectancia media en el infrarrojo cercano, antes y después, en los píxeles a los que SCL ha llamado sombra. Decidan qué enmascarar y calculen NBR antes y después.
+Con el par de imágenes de tu incendio, comprueba el mapa de clases SCL: cuántos píxeles de cada clase hay en cada fecha y cuál es la reflectancia media en el infrarrojo cercano, antes y después, en los píxeles a los que SCL ha llamado sombra. Decide qué enmascarar y calcula NBR antes y después.
 
 :::{dropdown} Respuesta
 La señal de que ha salido bien es que la suma de píxeles por clases es igual al número de píxeles de la ventana en cada fecha; que la decisión sobre la máscara está apuntada con su razón; que en el píxel quemado NBR es bastante más bajo después del incendio que antes, y en el no quemado casi no ha cambiado, y que SNAP da lo mismo que la calculadora.

@@ -31,7 +31,7 @@ La pregunta de hoy: **¿qué le hizo el fuego a la reflectancia de nuestra lader
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** El mapa de la zona quemada lo construiremos con una fórmula de dos bandas. En el plan de investigación son `B8A` y `B12` [1]. El plan está escrito de antemano, y esa elección se hizo a partir de la literatura. Hoy la comprobamos con nuestros datos: ¿es verdad que, en nuestra ladera, las dos bandas que el fuego más separa son precisamente estas? Si no lo es, tenemos que saberlo ahora, y no cuando el mapa ya esté hecho.
+**Para qué lo necesita el proyecto.** El mapa de la zona quemada lo construiremos con una fórmula de dos bandas. En el plan de la investigación son `B8A` y `B12` [1]. El plan está escrito de antemano, y esa elección se hizo a partir de la literatura. Hoy la comprobamos con nuestros datos: ¿es verdad que, en nuestra ladera, las dos bandas que el fuego más separa son precisamente estas? Si no lo es, tenemos que saberlo ahora, y no cuando el mapa ya esté hecho.
 
 **Qué sabemos ya.**
 
@@ -265,7 +265,7 @@ Casi todo se ha cumplido, en el sentido y en la fuerza. La ladera carbonizada se
 
 **La sorpresa: `B12`.** Esperábamos que el `SWIR` subiera, y se ha quedado donde estaba. Por qué, con un solo punto no se puede decir. Solo podemos nombrar lo que pudo pasar: nuestro matorral ya reflejaba antes del incendio más en el `SWIR` que el arbusto de la biblioteca (0,12 frente a 0,10); en un píxel de 20 × 20 m, después del incendio, se mezclan carbón, ceniza, suelo y tallos sin quemar; la muestra de zona quemada de la biblioteca no es nuestra ladera. Lo importante es otra cosa: la relación ha subido de todos modos cinco veces, porque el `NIR` se ha hundido. Es decir, en nuestra ladera el trabajo principal de la pareja de bandas lo hace `B8A`, y `B12` sirve de apoyo, porque casi no se mueve. Cómo se comporta `B12` en toda la zona quemada lo veremos en el mapa.
 
-**La respuesta a la pregunta de hoy.** Lo que más cambió el fuego fue el `NIR`, las bandas `B8`, `B8A` y `B7`: la reflectancia bajó cinco veces. Las bandas visibles `B2`–`B4` bajaron entre una vez y media y dos veces y media. `B11` bajó a menos de la mitad, de 0,2188 a 0,0975. Y `B12` casi no cambió. Una fórmula que compara `B8A` y `B12` toma la banda que el fuego más cambia y la banda que casi no toca. En nuestra ladera se ha confirmado la elección del plan de investigación.
+**La respuesta a la pregunta de hoy.** Lo que más cambió el fuego fue el `NIR`, las bandas `B8`, `B8A` y `B7`: la reflectancia bajó cinco veces. Las bandas visibles `B2`–`B4` bajaron entre una vez y media y dos veces y media. `B11` bajó a menos de la mitad, de 0,2188 a 0,0975. Y `B12` casi no cambió. Una fórmula que compara `B8A` y `B12` toma la banda que el fuego más cambia y la banda que casi no toca. En nuestra ladera se ha confirmado la elección del plan de la investigación.
 
 **El control: la ladera no quemada.** Aquí `B8A` incluso subió un poco, de 0,2227 a 0,2412, y la relación casi no cambió: 0,44 y 0,40. Es el fondo, la diferencia entre dos días y dos satélites. Al lado de los cambios de `burn` es pequeño: así que esos cambios los hizo el fuego, no la imagen.
 
@@ -329,11 +329,11 @@ Miremos en la tabla `B1`, la banda más azul, de 0,443 µm. Subió tanto en el p
 
 **La chincheta ha caído lejos de la zona quemada, y `X` e `Y` no son los esperados.** Se han confundido `Latitude` y `Longitude`, o se ha perdido el signo menos de la longitud. En nuestro caso, la latitud es 43,…, y la longitud, −6,….
 
-**En la fila `burn` no aparecen 0.2367 y 0.0461.** La chincheta está en el píxel vecino: comprueben `X` e `Y`. El número se puede corregir directamente en la tabla, con un doble clic en la celda.
+**En la fila `burn` no aparecen 0.2367 y 0.0461.** La chincheta está en el píxel vecino: comprueba `X` e `Y`. El número se puede corregir directamente en la tabla, con un doble clic en la celda.
 
-**En Excel no hay fila con los nombres de las columnas, solo números.** Se han copiado solo las filas de las chinchetas. Péguenlas a partir de la segunda fila y escriban en la primera los nombres de las columnas tal como aparecen en la cabecera de `Pin Manager`.
+**En Excel no hay fila con los nombres de las columnas, solo números.** Se han copiado solo las filas de las chinchetas. Pégalas a partir de la segunda fila y escribe en la primera los nombres de las columnas tal como aparecen en la cabecera de `Pin Manager`.
 
-**A la derecha de la tabla no hay columnas de bandas.** El filtro no se ha aplicado: vuelvan a `Filter pixel data to be displayed in table`, marquen las 24 bandas y pulsen `OK`.
+**A la derecha de la tabla no hay columnas de bandas.** El filtro no se ha aplicado: vuelve a `Filter pixel data to be displayed in table`, marca las 24 bandas y pulsa `OK`.
 
 **En el eje X del gráfico salen los números de punto 1, 2, 3…** Se ha elegido otro tipo de gráfico. Hace falta `X Y (Scatter)`: así, en el eje X van las longitudes de onda de la columna `A`.
 
@@ -341,7 +341,7 @@ Miremos en la tabla `B1`, la banda más azul, de 0,443 µm. Subió tanto en el p
 
 ## Pruébalo con tus datos
 
-Hagan para su incendio la misma comparación «antes–después con control»: una chincheta en el centro de la zona quemada y otra en una ladera parecida, no quemada, cerca. Primero escriban la predicción a partir de las curvas de la biblioteca, y después dibujen las curvas. ¿Qué banda ha cambiado más en su incendio? ¿Se ha cumplido la predicción para `B12`? Busquen dentro del perímetro un sitio donde el `SWIR` ya fuera mayor que el `NIR` antes del incendio.
+Haz para tu incendio la misma comparación «antes–después con control»: una chincheta en el centro de la zona quemada y otra en una ladera parecida, no quemada, cerca. Primero escribe la predicción a partir de las curvas de la biblioteca, y después dibujen las curvas. ¿Qué banda ha cambiado más en tu incendio? ¿Se ha cumplido la predicción para `B12`? Busca dentro del perímetro un sitio donde el `SWIR` ya fuera mayor que el `NIR` antes del incendio.
 
 ## Tres ejercicios
 
@@ -351,13 +351,13 @@ Hagan para su incendio la misma comparación «antes–después con control»: u
    En la zona quemada bajó de 0,0699 a 0,0294, 2,4 veces (0,0699 / 0,0294 = 2,38). En la ladera no quemada, `B4` subió: de 0,0451 a 0,0520.
    :::
 
-2. ¿Qué número hay en el fichero de la banda `B8A` del 10 de abril en el punto de la zona quemada, si la reflectancia es 0,0461? Recuerden la regla de los metadatos de la imagen.
+2. ¿Qué número hay en el fichero de la banda `B8A` del 10 de abril en el punto de la zona quemada, si la reflectancia es 0,0461? Recuerda la regla de los metadatos de la imagen.
 
    :::{dropdown} Respuesta
    Número = (reflectancia + 0,1) × 10 000 = (0,0461 + 0,1) × 10 000 = 1461.
    :::
 
-3. Busquen en la tabla de la biblioteca cuántas veces es mayor la reflectancia del arbusto en el `NIR` que en el `red`. ¿Y en el punto `burn` el 3 de abril, cuántas veces es mayor `B8A` que `B4`?
+3. Busca en la tabla de la biblioteca cuántas veces es mayor la reflectancia del arbusto en el `NIR` que en el `red`. ¿Y en el punto `burn` el 3 de abril, cuántas veces es mayor `B8A` que `B4`?
 
    :::{dropdown} Respuesta
    En el arbusto, 0,25 / 0,07 ≈ 3,6. En el punto `burn`, 0,2367 / 0,0699 ≈ 3,4. Por este rasgo, nuestra ladera se parecía mucho antes del incendio al arbusto de la biblioteca.
@@ -383,7 +383,7 @@ Hagan para su incendio la misma comparación «antes–después con control»: u
 
 Lectura de apoyo [SN]: ESA. SNAP Help: Pin Management (ayuda integrada de SNAP 14, menú `Help`).
 
-1. Repositorio del proyecto: plan de investigación, apartado 8.1: NBR = (B8A − B12) / (B8A + B12). <https://github.com/ElviraGD-lab/field-to-code-remote-sensing/blob/main/research/analysis-plan.md> — consultado el 17 de diciembre de 2026.
+1. Repositorio del proyecto: plan de la investigación, apartado 8.1: NBR = (B8A − B12) / (B8A + B12). <https://github.com/ElviraGD-lab/field-to-code-remote-sensing/blob/main/research/analysis-plan.md> — consultado el 17 de diciembre de 2026.
 2. Copernicus Data Space Ecosystem, Sentinel-2 L2A, tesela T29TPJ: productos del 3 de abril de 2026 (Sentinel-2B) y del 10 de abril de 2026 (Sentinel-2A); sistema de coordenadas `EPSG:32629`. Contains modified Copernicus Sentinel data (2026).
 3. EFFIS. Burnt areas, `effis_layer.zip`: perímetro del incendio 294223. <https://forest-fire.emergency.copernicus.eu/applications/data-and-services> — descargado el 2 de diciembre de 2026.
 4. Kokaly, R. F. et al., 2017. USGS Spectral Library Version 7 Data. https://doi.org/10.5066/F7RR1WDJ — curvas del arbusto, la hierba seca, el limo seco y la superficie quemada.

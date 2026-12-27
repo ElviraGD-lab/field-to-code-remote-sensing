@@ -127,7 +127,7 @@ Nuestra celda mira al suroeste, a 230°. Recibió el 99 %: casi como el terreno 
 
 Y una observación que es fácil pasar por alto. En el sombreado pusimos el «sol» al noroeste, y la vertiente oeste de nuestra loma salió clara, y la este, oscura. El Sol real estaba al sur-sureste, y todo es al revés: la vertiente este de la loma recibió el 104 %, y la oeste, el 76 % (la misma fórmula con e = 90° y e = 270°). El sombreado sirve para ver la forma del relieve. Para saber cuánta luz recibió una ladera el día de la imagen, hace falta el Sol real.
 
-¿Por qué importa esto para la investigación? El mismo brezo, en una ladera norte, recibió casi la mitad de luz solar directa que en una ladera sur, y en la imagen se verá más oscuro. El nivel L2A lo corrige en parte: el programa Sen2Cor tiene en cuenta el relieve con el modelo de elevaciones Copernicus DEM, con un paso de 30 m: así está escrito en los metadatos de nuestros productos, campo `PRODUCTION_DEM_TYPE` = `CopernicusDEM30` [5, 6]. Pero el modelo de 30 m no ve los pequeños escalones que ve nuestro modelo de 2 m, y la diferencia no se borra del todo. Por eso, lo quemado y lo no quemado los comparamos dentro de las mismas clases de orientación: norte con norte, sur con sur. Así está escrito en nuestro plan de investigación.
+¿Por qué importa esto para la investigación? El mismo brezo, en una ladera norte, recibió casi la mitad de luz solar directa que en una ladera sur, y en la imagen se verá más oscuro. El nivel L2A lo corrige en parte: el programa Sen2Cor tiene en cuenta el relieve con el modelo de elevaciones Copernicus DEM, con un paso de 30 m: así está escrito en los metadatos de nuestros productos, campo `PRODUCTION_DEM_TYPE` = `CopernicusDEM30` [5, 6]. Pero el modelo de 30 m no ve los pequeños escalones que ve nuestro modelo de 2 m, y la diferencia no se borra del todo. Por eso, lo quemado y lo no quemado los comparamos dentro de las mismas clases de orientación: norte con norte, sur con sur. Así está escrito en nuestro plan de la investigación.
 
 ### Paso 3. La regla de conversión en los metadatos del producto
 
@@ -331,19 +331,19 @@ Por eso, para la historia de la ladera compararemos imágenes de la misma época
 
 ## Errores posibles
 
-**En `Tile_Angles` no se ve `Mean_Sun_Angle`.** Es la segunda fila, justo debajo de `Sun_Angles_Grid`. Más abajo empieza la larga lista `Viewing_Incidence_Angles_Grids`; si han bajado por ella, vuelvan arriba.
+**En `Tile_Angles` no se ve `Mean_Sun_Angle`.** Es la segunda fila, justo debajo de `Sun_Angles_Grid`. Más abajo empieza la larga lista `Viewing_Incidence_Angles_Grids`; si han bajado por ella, vuelve arriba.
 
-**En la ventana `Information` no aparece la fila `Scaling factor`.** Está seleccionado el producto, no una banda. Hagan un clic en `B8A` en la rama `Bands` y vuelvan a abrir `Analysis` → `Information`.
+**En la ventana `Information` no aparece la fila `Scaling factor`.** Está seleccionado el producto, no una banda. Haz un clic en `B8A` en la rama `Bands` y vuelve a abrir `Analysis` → `Information`.
 
-**A ustedes `Scaling offset` les sale `0.0`, y en los metadatos el desplazamiento es −1000.** En la configuración de SNAP está desactivada la conversión con desplazamiento. Abran la configuración de SNAP (Windows y Linux, `Tools` → `Options`; macOS, la opción de preferencias del menú `snap`), vayan a la pestaña `OptTbx` → `Sentinel-2 Reader`, marquen la casilla `Add negative radiometric offset` y vuelvan a abrir el producto [3].
+**A ti `Scaling offset` te sale `0.0`, y en los metadatos el desplazamiento es −1000.** En la configuración de SNAP está desactivada la conversión con desplazamiento. Abre la configuración de SNAP (Windows y Linux, `Tools` → `Options`; macOS, la opción de preferencias del menú `snap`), vayan a la pestaña `OptTbx` → `Sentinel-2 Reader`, marca la casilla `Add negative radiometric offset` y vuelve a abrir el producto [3].
 
-**`Band 1` en QGIS sale algo distinto de nuestros números.** El mapa se muestra a escala pequeña, y QGIS lee una copia reducida del ráster. Pongan `1:2000` en el campo `Scale` y hagan clic justo en el centro del mapa.
+**`Band 1` en QGIS sale algo distinto de nuestros números.** El mapa se muestra a escala pequeña, y QGIS lee una copia reducida del ráster. Pon `1:2000` en el campo `Scale` y haz clic justo en el centro del mapa.
 
 **No se encuentra el fichero `B8A`.** Está en la carpeta `R20m`. En la carpeta `R10m` no hay banda `B8A`.
 
 ## Pruébalo con tus datos
 
-Abran los metadatos del producto de su incendio. Busquen el ángulo del Sol y miren qué laderas de su zona quemada miraban ese día al Sol y cuáles le daban la espalda. Busquen en `Product_Image_Characteristics` la fila `BOA_ADD_OFFSET_VALUES_LIST`. Si no está, la imagen se procesó con una versión antigua, y no hay que restar el desplazamiento.
+Abre los metadatos del producto de tu incendio. Busca el ángulo del Sol y mira qué laderas de tu zona quemada miraban ese día al Sol y cuáles le daban la espalda. Busca en `Product_Image_Characteristics` la fila `BOA_ADD_OFFSET_VALUES_LIST`. Si no está, la imagen se procesó con una versión antigua, y no hay que restar el desplazamiento.
 
 ## Tres ejercicios
 
@@ -353,13 +353,13 @@ Abran los metadatos del producto de su incendio. Busquen el ángulo del Sol y mi
    La este, con un 104 % frente a un 76 %: el Sol estaba al sur-sureste, es decir, un poco al este del sur. En el sombreado, el «sol» estaba al noroeste, y por eso salió clara la vertiente oeste.
    :::
 
-2. Abran en QGIS, de la misma manera, la banda `B12` de las dos fechas: `IMG_DATA` → `R20m` → `T29TPJ_20260403T112109_B12_20m.jp2` y `T29TPJ_20260410T112131_B12_20m.jp2`. Lean `Band 1` en el mismo punto, `688550,4802050`, y pásenlo a reflectancia. ¿Qué es mayor después del incendio, `B12` o `B8A`?
+2. Abre en QGIS, de la misma manera, la banda `B12` de las dos fechas: `IMG_DATA` → `R20m` → `T29TPJ_20260403T112109_B12_20m.jp2` y `T29TPJ_20260410T112131_B12_20m.jp2`. Lee `Band 1` en el mismo punto, `688550,4802050`, y pásalo a reflectancia. ¿Qué es mayor después del incendio, `B12` o `B8A`?
 
    :::{dropdown} Respuesta
    El 3 de abril, `Band 1` es 2192, y la reflectancia, (2192 − 1000) / 10 000 = 0,119; el 10 de abril, 2171, y la reflectancia, 0,117. `B12` casi no ha cambiado, y `B8A` ha bajado de 0,237 a 0,046. Antes del incendio, `B8A` era mayor que `B12`; después, al revés: el `SWIR` es mayor que el `NIR`, como en la zona quemada de la capa `SWIR`.
    :::
 
-3. El punto `688390,4801970` también está dentro del perímetro de la zona quemada de EFFIS. Lean en él `B8A` de las dos fechas y pásenlo a reflectancia. ¿Qué ven?
+3. El punto `688390,4801970` también está dentro del perímetro de la zona quemada de EFFIS. Lee en él `B8A` de las dos fechas y pásalo a reflectancia. ¿Qué ven?
 
    :::{dropdown} Respuesta
    El 3 de abril, 2599, con una reflectancia de 0,160; el 10 de abril, 2670, con una reflectancia de 0,167. La reflectancia en el `NIR` no ha bajado; incluso ha subido un poco: en este píxel no se ve fuego, aunque está dentro del perímetro. El perímetro de EFFIS está trazado a grandes rasgos, con imágenes de píxeles grandes, y dentro puede haber sitios que el fuego rodeó. Por eso, más adelante construiremos nuestro propio mapa de la zona quemada, píxel a píxel.

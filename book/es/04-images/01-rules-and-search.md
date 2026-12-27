@@ -394,7 +394,7 @@ Toma tu incendio. Apunta las reglas en tu diario antes de buscar: las mismas sie
    El 10 de abril rige el horario de verano, UTC + 2: las 13:21. El 24 de marzo el horario de verano todavía no había empezado (empezó el 29 de marzo), UTC + 1: las 12:21. En el reloj de la pared, la hora de la toma ha cambiado en una hora, pero a las 11:21 UTC el Sol está donde estaba.
    :::
 
-3. (Sobre las zonas UTM.) Lee en el nombre de la tesela `T29TPJ` en qué zona UTM está la imagen. ¿Habrá que reproyectarla al sistema de nuestro proyecto?
+3. (Sobre los husos UTM.) Lee en el nombre de la tesela `T29TPJ` en qué huso UTM está la imagen. ¿Habrá que reproyectarla al sistema de nuestro proyecto?
 
    :::{dropdown} Respuesta
    Las dos primeras cifras después de la `T` son el número de zona: 29. El sistema de la imagen es WGS 84 / UTM zone 29N, `EPSG:32629`: el mismo que elegimos para el proyecto precisamente por eso. No hace falta reproyectar.

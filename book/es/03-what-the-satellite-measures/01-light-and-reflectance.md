@@ -95,7 +95,7 @@ Tomamos seis curvas. Ninguna es de Asturias: son muestras de Estados Unidos.
 2. En la lista `Attached Files` hacemos clic en el nombre `ASCIIdata_splib07a.zip` (con la leyenda `“measured spectra”`, 20.8 MB). El archivo se guarda en la carpeta de descargas.
 3. En la carpeta `bustantigo/data/` creamos la carpeta `usgs_splib07_<date>` con la fecha de hoy, por ejemplo `usgs_splib07_2026-12-10`.
 4. Movemos `ASCIIdata_splib07a.zip` de descargas a esa carpeta: en macOS, lo arrastramos en Finder desde `Downloads`. Windows: en el Explorador seleccionamos el archivo en `Downloads`, `Ctrl+X`, abrimos la carpeta nueva, `Ctrl+V`. Linux: igual, en el gestor de archivos.
-5. Lo descomprimimos: en macOS, doble clic en el archivo comprimido. Windows: clic derecho en el archivo → `Extract All…` → `Extract`. Linux: clic derecho → `Extract Here`.
+5. Lo descomprimimos: en macOS, doble clic en el archivo comprimido. Windows: botón derecho en el archivo → `Extract All…` → `Extract`. Linux: botón derecho → `Extract Here`.
 
 **Comprobación.** Junto al archivo comprimido ha aparecido la carpeta `ASCIIdata_splib07a`. Dentro están las carpetas de los capítulos (`ChapterV_Vegetation`, `ChapterS_SoilsAndMixtures` y otras) y los archivos de longitudes de onda, entre ellos `splib07a_Wavelengths_ASD_0.35-2.5_microns_2151_ch.txt`.
 
@@ -107,7 +107,7 @@ Tomamos seis curvas. Ninguna es de Asturias: son muestras de Estados Unidos.
 
 - `ASCIIdata_splib07a/splib07a_Wavelengths_ASD_0.35-2.5_microns_2151_ch.txt`: la primera línea es el encabezado y luego vienen 2151 números, uno por línea. La notación `3.4999999e-001` significa 3,4999999 · 10⁻¹, es decir, 0,35 µm.
 
-1. Abrimos el archivo en el editor de texto: en macOS, clic derecho en el archivo → `Open With` → `TextEdit`. Windows: clic derecho → `Open with` → `Notepad`. Linux: clic derecho → `Open With` → `Text Editor`.
+1. Abrimos el archivo en el editor de texto: en macOS, botón derecho en el archivo → `Open With` → `TextEdit`. Windows: botón derecho → `Open with` → `Notepad`. Linux: botón derecho → `Open With` → `Text Editor`.
 2. `Edit` → `Select All` y luego `Edit` → `Copy` (macOS: `Cmd+A`, `Cmd+C`; Windows y Linux: `Ctrl+A`, `Ctrl+C`).
 3. En Excel: `File` → `New` (`Cmd+N`; Windows: `Ctrl+N`). Si Excel muestra la galería de plantillas, elegimos `Blank Workbook` → `Create`.
 4. Hacemos clic en la celda `A1` y pegamos: `Cmd+V` (Windows: `Ctrl+V`). En LibreOffice Calc, al pegar se abre la ventana `Text Import`: pulsamos `OK`.
@@ -189,7 +189,7 @@ En LibreOffice: `View` → `Freeze Cells` → `Freeze First Row`.
 2. `Insert` → `Chart` → `X Y (Scatter)`. Excel inserta un gráfico de dispersión.
 3. Con el gráfico seleccionado, en la cinta aparece la pestaña `Chart Design`. `Chart Design` → `Change Chart Type` → `X Y (Scatter)` → en la segunda fila de imágenes, la segunda: `Scatter with Straight Lines`. Los puntos se unen con líneas finas.
 4. `Chart Design` → `Move Chart` → `New sheet`, nombre `spectra_chart` → `OK`. El gráfico ocupa una hoja propia, a pantalla completa.
-5. Clic derecho en los números del eje horizontal → `Format Axis…`. A la derecha se abre el panel `Format Axis`, sección `Axis Options` → `Bounds`: `Minimum`, `0.3`; `Maximum`, `2.5`; `Units`: `Major`, `0.2`. Confirmamos cada número con `Return`. Cerramos el panel con la cruz.
+5. Botón derecho en los números del eje horizontal → `Format Axis…`. A la derecha se abre el panel `Format Axis`, sección `Axis Options` → `Bounds`: `Minimum`, `0.3`; `Maximum`, `2.5`; `Units`: `Major`, `0.2`. Confirmamos cada número con `Return`. Cerramos el panel con la cruz.
 6. `Chart Design` → `Add Chart Element` → `Axis Titles` → `Primary Horizontal`. Otra vez: `Add Chart Element` → `Axis Titles` → `Primary Vertical`.
 7. Rótulos. Hacemos clic en el rótulo del eje horizontal, `Axis Title`, y luego en la barra de fórmulas, sobre la hoja; escribimos `wavelength, um` y `Return`. Lo mismo con el rótulo del eje vertical, `reflectance (0-1)`, y con el título del gráfico, `Chart Title`: `USGS Spectral Library v7: six surfaces`.
 
@@ -294,7 +294,7 @@ Guardamos `log.txt`.
 Las seis superficies reflejan de forma distinta, y donde más se diferencian no es en el `visible`, sino en el `NIR` y el `SWIR`.
 
 - **La vegetación viva** refleja poco en el `red`, 0,665 µm, y mucho en el `NIR`, 0,833 µm. En la hoja, la reflectancia en el `NIR` es 8,5 veces mayor que en el `red`; en el arbusto, 3,9 veces.
-- **La hierba seca y el suelo desnudo** no tienen borde rojo: del `red` al `NIR` su reflectancia solo crece 1,3 y 1,1 veces. Las formas de sus curvas se parecen; se distinguen sobre todo por el nivel de reflectancia. Es el primer aviso para las preguntas sobre el pasto y el suelo desnudo: al satélite le cuesta distinguir la hierba seca del suelo, y para ellos el plan de investigación se apoya en imágenes con píxel de 3 m, tomadas en primavera y a finales de verano.
+- **La hierba seca y el suelo desnudo** no tienen borde rojo: del `red` al `NIR` su reflectancia solo crece 1,3 y 1,1 veces. Las formas de sus curvas se parecen; se distinguen sobre todo por el nivel de reflectancia. Es el primer aviso para las preguntas sobre el pasto y el suelo desnudo: al satélite le cuesta distinguir la hierba seca del suelo, y para ellos el plan de la investigación se apoya en imágenes con píxel de 3 m, tomadas en primavera y a finales de verano.
 - **La zona quemada** refleja poco en el `visible` y en el `NIR` (0,03–0,04) y algo más solo en el `SWIR` (0,16 a 2,203 µm). Es la única de las seis superficies cuya reflectancia en el `SWIR` es mayor que en el `NIR`: cuatro veces mayor. Por eso en una imagen `SWIR` la zona quemada se ve tan bien. Más adelante convertiremos esta diferencia en una fórmula.
 - **El agua** es la que menos refleja, y en el `NIR` y el `SWIR`, casi nada: absorbe.
 - **El arbusto refleja menos que la hoja.** En el `NIR`, el arbusto en el campo refleja 0,25, y la hoja en el laboratorio, 0,85. En el campo el espectrómetro mide también las sombras entre las ramas, los tallos y el suelo bajo el arbusto; además, son plantas distintas. Una celda del satélite en la ladera es una mezcla todavía mayor.
@@ -375,7 +375,7 @@ Los huecos más anchos de las curvas de campo, hacia 1,4 y 1,9 µm, están donde
 
 **En el eje X aparecen números del 1 al 2151.** No se eligió el gráfico de dispersión. Borra el gráfico y vuelve a crearlo como `X Y (Scatter)`.
 
-**Los huecos están unidos con rectas.** Excel une las celdas vacías. Clic derecho en el gráfico → `Select Data…` → `Hidden and Empty Cells` → `Show empty cells as`: `Gaps`.
+**Los huecos están unidos con rectas.** Excel une las celdas vacías. Botón derecho en el gráfico → `Select Data…` → `Hidden and Empty Cells` → `Show empty cells as`: `Gaps`.
 
 **La fila fijada no es la 1, sino otra.** Antes de `Freeze Top Row` la tabla no estaba al principio. `Freeze Panes` → `Unfreeze Panes`, luego `A1` en `Name Box` y otra vez `Freeze Top Row`.
 
@@ -402,7 +402,7 @@ La biblioteca del USGS tiene cientos de curvas. Busca en la carpeta `ChapterV_Ve
 3. Cuando hicimos el sombreado del relieve, la ladera orientada al sol salía clara y la orientada al lado contrario, oscura. ¿Por qué importa esto para la reflectancia que mide el satélite?
 
    :::{dropdown} Respuesta
-   La reflectancia es una fracción de la luz incidente. Sobre una ladera de espaldas al sol cae menos luz, y refleja menos hacia el satélite, aunque tenga el mismo matorral. Por eso la misma vegetación en una ladera norte y en una sur dará números distintos, y el plan de investigación tiene en cuenta la iluminación de la ladera en cada punto.
+   La reflectancia es una fracción de la luz incidente. Sobre una ladera de espaldas al sol cae menos luz, y refleja menos hacia el satélite, aunque tenga el mismo matorral. Por eso la misma vegetación en una ladera norte y en una sur dará números distintos, y el plan de la investigación tiene en cuenta la iluminación de la ladera en cada punto.
    :::
 
 ## Lo que ya sabemos hacer

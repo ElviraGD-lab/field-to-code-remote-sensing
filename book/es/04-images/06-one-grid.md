@@ -26,7 +26,7 @@ La pregunta de hoy: **¿cómo hacemos que dos imágenes se puedan comparar píxe
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** El mapa de la zona quemada lo construiremos con la diferencia entre «antes» y «después». Si los píxeles de las dos fechas no están celda sobre celda, la diferencia no comparará el mismo sitio, sino sitios vecinos. En el borde de la zona quemada, eso dará una «zona quemada» falsa o una ladera «sin quemar» falsa. Por eso el plan de investigación lo exige expresamente: las bandas, en una sola malla de 20 m.
+**Para qué lo necesita el proyecto.** El mapa de la zona quemada lo construiremos con la diferencia entre «antes» y «después». Si los píxeles de las dos fechas no están celda sobre celda, la diferencia no comparará el mismo sitio, sino sitios vecinos. En el borde de la zona quemada, eso dará una «zona quemada» falsa o una ladera «sin quemar» falsa. Por eso el plan de la investigación lo exige expresamente: las bandas, en una sola malla de 20 m.
 
 **Qué se sabe.** Sentinel-2 tiene bandas con tres tamaños de píxel [1]:
 
@@ -215,7 +215,7 @@ Para lo que viene, esto significa que cualquier fórmula aplicada a este product
 
 ## Dato curioso
 
-Junto a `B8A`, en el producto está `B8`, también del infrarrojo cercano: 842 nm en lugar de 865. Si abrimos `B8_pre` y `B8_post` y pasamos el ratón por el mismo píxel de la zona quemada, `Pixel Info` muestra `0.22300` y `0.04410`. Los números son algo distintos: `B8` es una banda de 10 m, y en nuestro producto su píxel es la media de cuatro. Pero el fuego se ve igual: después del incendio quedó alrededor del 20 % de la reflectancia, como en `B8A`. Para la zona quemada tomamos de todos modos `B8A`: es más estrecha, está a 20 m, como `B12`, y es la que ponemos en la fórmula del NBR. Así está escrito en el plan de investigación.
+Junto a `B8A`, en el producto está `B8`, también del infrarrojo cercano: 842 nm en lugar de 865. Si abrimos `B8_pre` y `B8_post` y pasamos el ratón por el mismo píxel de la zona quemada, `Pixel Info` muestra `0.22300` y `0.04410`. Los números son algo distintos: `B8` es una banda de 10 m, y en nuestro producto su píxel es la media de cuatro. Pero el fuego se ve igual: después del incendio quedó alrededor del 20 % de la reflectancia, como en `B8A`. Para la zona quemada tomamos de todos modos `B8A`: es más estrecha, está a 20 m, como `B12`, y es la que ponemos en la fórmula del NBR. Así está escrito en el plan de la investigación.
 
 ## Trucos de programador
 
@@ -239,7 +239,7 @@ Junto a `B8A`, en el producto está `B8`, también del infrarrojo cercano: 842 n
 
 ## Errores posibles
 
-**En `Resampling` no aparece `B8A` en la lista.** No está marcado `By reference band from source product:`. Márquenlo y la lista se activará.
+**En `Resampling` no aparece `B8A` en la lista.** No está marcado `By reference band from source product:`. Márcalo y la lista se activará.
 
 **`Subset scene width` sale `251`, no `250`.** En `Scene end X` pone `4550`. La última columna es la `4549`: las columnas se cuentan desde cero, y de la 4300 a la 4549 hay 250 columnas.
 
@@ -247,13 +247,13 @@ Junto a `B8A`, en el producto está `B8`, también del infrarrojo cercano: 842 n
 
 **En `Pixel Info` salen `0.22300` y `0.04410`, no `0.23670` y `0.04610`.** Está abierta `B8`, no `B8A`. En `Product Explorer` los nombres se parecen: `B8_pre (842.0 nm)` y `B8A_pre (865.0 nm)`.
 
-**En `Pixel Info` no está `B8A_pre`.** `Pixel Info` solo muestra las bandas abiertas. Abran `B8A_pre` con un doble clic.
+**En `Pixel Info` no está `B8A_pre`.** `Pixel Info` solo muestra las bandas abiertas. Abre `B8A_pre` con un doble clic.
 
 **SNAP tarda mucho después de `Subset`.** Está calculando `Resampling` sobre la marcha para la ventana elegida. Tardará hasta un minuto; así es más rápido que guardar toda la tesela.
 
 ## Pruébalo con tus datos
 
-Hagan un producto igual para el par de su incendio. Si las imágenes de antes y de después son de teselas distintas, las mallas no coincidirán por sí solas: entonces las ajustará en `Collocation` el producto de referencia, y habrá que comprobarlo con un camino o con el borde de un campo. Comparen el número de un píxel del producto con el número del fichero.
+Haz un producto igual para el par de tu incendio. Si las imágenes de antes y de después son de teselas distintas, las mallas no coincidirán por sí solas: entonces las ajustará en `Collocation` el producto de referencia, y habrá que comprobarlo con un camino o con el borde de un campo. Compara el número de un píxel del producto con el número del fichero.
 
 ## Tres ejercicios
 
@@ -269,7 +269,7 @@ Hagan un producto igual para el par de su incendio. Si las imágenes de antes y 
    250 × 300 = 75 000 píxeles. Un píxel de 20 × 20 m son 400 m²; en total, 30 000 000 m², es decir, 30 km²: los mismos 5 × 6 km.
    :::
 
-3. Abran `quality_scene_classification_pre` y `quality_scene_classification_post` y miren en `Pixel Info` nuestro píxel de la zona quemada. ¿Qué números hay?
+3. Abre `quality_scene_classification_pre` y `quality_scene_classification_post` y mira en `Pixel Info` nuestro píxel de la zona quemada. ¿Qué números hay?
 
    :::{dropdown} Respuesta
    El 3 de abril, `4`; el 10 de abril, `7`. Qué significan las clases de la SCL y por qué la zona quemada ha recibido la clase 7 lo veremos cuando construyamos las máscaras de nubes y sombras.

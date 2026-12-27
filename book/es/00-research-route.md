@@ -13,7 +13,7 @@ La investigación tiene una pregunta y ocho etapas. Cada lección del libro es u
 | Etapa | Qué hacemos | Con qué datos | Qué obtenemos |
 |---|---|---|---|
 | 1. El lugar y la pregunta | encontramos el incendio de 2026 en fuentes abiertas y le superponemos los límites y el mapa forestal | la base de incendios EFFIS, los límites de los municipios, el Mapa Forestal de España | el área en la que trabajamos y lo que ya se sabe de ella |
-| 2. El relieve | aprendemos a entender un raster y calculamos la pendiente y la orientación de la ladera | un modelo del relieve con paso de 2 m | clases de ladera: solo se pueden comparar laderas parecidas |
+| 2. El relieve | aprendemos a entender un ráster y calculamos la pendiente y la orientación de la ladera | un modelo del relieve con paso de 2 m | clases de ladera: solo se pueden comparar laderas parecidas |
 | 3. Qué mide el satélite | entendemos la luz, las bandas, los sensores y la atmósfera | imágenes Sentinel-2 y Landsat, puntos de fuego activo VIIRS | entender qué hay detrás del número de un píxel |
 | 4. Imágenes comparables | elegimos las imágenes de antes y de después del incendio y las ponemos en una sola malla | Sentinel-2, 3 y 10 de abril de 2026 | dos imágenes que se pueden restar |
 | 5. Comprobación del método | calculamos un índice de quema, trazamos el límite de «quemado» y comprobamos el mapa en 225 lugares etiquetados de antemano | las mismas dos imágenes | el mapa del incendio de 2026 y cuánto nos equivocamos |
@@ -35,7 +35,7 @@ Un sitio quemado lo comparamos solo con uno no quemado en una ladera igual: con 
 
 No contamos puntos, sino parches de incendio. Mil puntos dentro de un solo incendio son un solo incendio mirado con detalle.
 
-El área la elegimos con una regla. Dentro de Allande y Tineo, y solo en terrenos de monte abierto a la altura de nuestra ladera, de 400 a 1200 m. Empezamos con un cuadrado de 10 × 10 km alrededor del incendio de 2026 y lo ampliamos hasta que en cada grupo —los que ardieron una, dos, tres veces o más— haya al menos ocho parches de incendio distintos. Con menos no se puede decir si la diferencia es casual.
+El área la elegimos con una regla. Dentro de Allande y Tineo, y solo en terreno desarbolado a la altura de nuestra ladera, de 400 a 1200 m. Empezamos con un cuadrado de 10 × 10 km alrededor del incendio de 2026 y lo ampliamos hasta que en cada grupo —los que ardieron una, dos, tres veces o más— haya al menos ocho parches de incendio distintos. Con menos no se puede decir si la diferencia es casual.
 
 ## Reglas de respuesta
 

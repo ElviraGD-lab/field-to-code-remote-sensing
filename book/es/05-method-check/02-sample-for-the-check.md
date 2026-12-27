@@ -385,14 +385,14 @@ En 1936, la revista estadounidense *Literary Digest* hizo la mayor encuesta ante
 
 ## Errores posibles
 
-- **`Random points in polygons` no guarda el resultado en un fichero y habla de un `fid` repetido.** Se ha quedado marcada la casilla `Include polygon attributes`: el número del polígono se copia en cada punto, y GeoPackage no acepta números repetidos. Desmarquen la casilla.
+- **`Random points in polygons` no guarda el resultado en un fichero y habla de un `fid` repetido.** Se ha quedado marcada la casilla `Include polygon attributes`: el número del polígono se copia en cada punto, y GeoPackage no acepta números repetidos. Desmarca la casilla.
 - **En un estrato hay menos de 75 puntos.** La distancia mínima es demasiado grande. Con 30 m hay sitio de sobra en los tres estratos.
 - **En `check_points` no está la columna `layer`.** En `Merge vector layers` se ha desmarcado `Add source layer information`.
-- **Al cerrar la tabla, las columnas `x_px` e `y_px` han desaparecido.** La calculadora mostró los números, pero la edición no se escribió en el fichero: no se pulsó `Save Edits`. Repitan el paso y guarden.
+- **Al cerrar la tabla, las columnas `x_px` e `y_px` han desaparecido.** La calculadora mostró los números, pero la edición no se escribió en el fichero: no se pulsó `Save Edits`. Repite el paso y guarda.
 
 ## Ejercicio
 
-Construyan una muestra para otro incendio de la capa de EFFIS, por ejemplo para la zona quemada de 2017 en nuestra ladera: el área de comprobación, los tres estratos, sus superficies y el número de puntos según la fórmula. ¿Qué estrato aporta más a la suma, y por qué?
+Construye una muestra para otro incendio de la capa de EFFIS, por ejemplo para la zona quemada de 2017 en nuestra ladera: el área de comprobación, los tres estratos, sus superficies y el número de puntos según la fórmula. ¿Qué estrato aporta más a la suma, y por qué?
 
 :::{dropdown} Respuesta
 Los números dependen de la forma de la zona quemada. Una zona quemada alargada o recortada tiene un borde largo, y la proporción del estrato «borde» es mayor que en la nuestra. Entonces el «borde» es el que más aporta a la suma, y la fórmula pide más puntos.

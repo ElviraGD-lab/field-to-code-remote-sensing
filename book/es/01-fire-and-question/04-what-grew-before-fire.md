@@ -2,7 +2,7 @@
 title: "1.4 Qué crecía en la ladera antes del fuego"
 ---
 
-> **Ruta de la investigación.** Etapa 1 de 8: el lugar y la pregunta. Tenemos el contorno y los límites. Hoy miramos qué crecía en la ladera según el mapa forestal oficial. Es el estado de partida de la ladera y el límite de los terrenos abiertos de montaña, dentro del cual haremos toda la comparación.
+> **Ruta de la investigación.** Etapa 1 de 8: el lugar y la pregunta. Tenemos el contorno y los límites. Hoy miramos qué crecía en la ladera según el mapa forestal oficial. Es el estado de partida de la ladera y el límite del terreno desarbolado, dentro del cual haremos toda la comparación.
 
 ## Dónde estamos
 
@@ -278,7 +278,7 @@ Guardamos el proyecto: menú `Project` → `Save` (macOS, `Cmd+S`; Windows y Lin
 
 **Qué se deduce.** El mapa oficial nos da las palabras (cómo llamar al matorral, al pastizal, al suelo sin vegetación) y un punto de partida aproximado. Con él no se puede responder a nuestras preguntas. Por eso, a partir de ahora mediremos nosotros mismos: la altura de la vegetación, con el escaneo láser desde avión; la hierba y el suelo desnudo, con imágenes de satélite. Esa es precisamente la razón por la que nuestra investigación hace falta: nadie tiene datos que respondan a estas preguntas para la ladera.
 
-Y la capa `MFE_12` todavía nos servirá: según la ruta de la investigación, mostrará dónde están, en Allande y Tineo, las tierras de montaña abiertas (matorral, pastizales, roquedo) entre las que buscaremos los sitios para comparar.
+Y la capa `MFE_12` todavía nos servirá: según la ruta de la investigación, mostrará dónde está, en Allande y Tineo, el terreno desarbolado (matorral, pastizales, roquedo) en el que buscaremos los sitios para comparar.
 
 ## Tres preguntas
 

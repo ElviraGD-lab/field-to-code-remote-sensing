@@ -60,7 +60,7 @@ Nuestro terreno tiene que cumplir cuatro condiciones. Cada una recorta lo suyo.
 | terreno desarbolado | bosque, tierras de cultivo, prados de siega, pueblos: allí el terreno no lo cambia el fuego, sino el arado, la guadaña y las plantaciones | el mapa de vegetación MFE25, campo `UsoMFE` = `Desarbolado` |
 | de 400 a 1200 m | el fondo de los valles profundos y las cumbres: allí el clima es otro, y la vida de la ladera, también | el modelo del relieve MDT02 |
 
-El terreno desarbolado y los límites son perímetros. La altura es un raster. El raster lo convertiremos en perímetros igual que el mapa de la zona quemada: primero, un raster de «1, la altura sirve; 0, no sirve»; después, los perímetros de los unos.
+El terreno desarbolado y los límites son perímetros. La altura es un raster. El ráster lo convertiremos en perímetros igual que el mapa de la zona quemada: primero, un ráster de «1, la altura sirve; 0, no sirve»; después, los perímetros de los unos.
 
 El modelo MDT02 tiene celdas de 2 m. Esa precisión no hace falta para el límite de «por encima o por debajo de 400 m», y los perímetros saldrían de millones de escalones. Por eso, antes, pasamos a celdas de 10 m con la altura media. El límite se desplazará como mucho 10 m: una minucia al lado de un parche de 5 hectáreas.
 
@@ -173,7 +173,7 @@ Dividimos los parches en tres grupos: ardieron 1 vez, 2 veces, 3 o más. Si en c
 | 5 | `Intersection`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `search_square_10km`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 6 | ventana | `Run` y después `Close` | la capa `search_square_10km`, dos objetos |
 
-**Comprobación.** Clic derecho en `search_square_10km` → `Open Attribute Table`: dos filas; en el campo `CONCEJO`, `ALLANDE` y `TINEO`. Panel `Statistics` (menú `View` → `Panels` → `Statistics`), capa `search_square_10km`, botón `ε`, expresión `area($geometry) / 10000` → `OK`: `Sum`, `7680.7`.
+**Comprobación.** Botón derecho en `search_square_10km` → `Open Attribute Table`: dos filas; en el campo `CONCEJO`, `ALLANDE` y `TINEO`. Panel `Statistics` (menú `View` → `Panels` → `Statistics`), capa `search_square_10km`, botón `ε`, expresión `area($geometry) / 10000` → `OK`: `Sum`, `7680.7`.
 
 **Qué vimos y qué significa.** De las 10 000 ha del cuadrado, 7680,7 ha están en Allande y Tineo: 3202,1 ha en Allande y 4478,6 ha en Tineo (se ve si se selecciona una fila de la tabla y se mira `Sum` con la casilla `Selected features only`). Las otras 2319 ha son concejos vecinos: no son nuestra zona de búsqueda.
 
@@ -188,7 +188,7 @@ Dividimos los parches en tres grupos: ardieron 1 vez, 2 veces, 3 o más. Si en c
 **Datos**
 
 - **La capa `MFE_12`: el mapa forestal oficial de Asturias, el Mapa Forestal de España 1:25 000 (MFE25).** Lo descargamos cuando averiguamos qué crecía en la ladera antes del fuego: la página del MITECO «MFE25, base cartográfica IFN4. Principado de Asturias», el archivo `mfe_principadodeasturias.zip`; lo tenemos en `bustantigo/data/mfe25_<date>/mfe_principadodeasturias/` (fecha de descarga: 5 de diciembre de 2026). Entonces también lo leímos: el mapa lo dibuja un fotointérprete sobre la ortofoto del PNOA, divide el terreno en teselas de vegetación homogénea y describe cada una; para Asturias, el mapa más reciente está hecho con imágenes de 2006–2007 y se publicó en 2012. Licencia CC BY 4.0, con la cita «© Ministerio para la Transición Ecológica y el Reto Demográfico».
-- **El campo `UsoMFE`**: el tipo de terreno según el mapa. Entonces no lo usamos, así que lo vemos ahora. En el mapa de Asturias tiene siete valores: `Arbolado` (bosque), `Arbolado ralo` (bosque claro), `Arbolado disperso` (árboles sueltos), `Desarbolado` (terreno desarbolado: matorral, brezal, prados naturales, roquedos, canchales, suelo desnudo, terreno desarbolado quemado), `Cultivos` (tierras de cultivo y prados de siega), `Artificial` (terreno edificado, carreteras) y `Agua` (agua). Se pueden ver así: clic derecho en `MFE_12` → `Properties…` → `Symbology` → `Categorized`, `Value`, `UsoMFE` → `Classify`; aparecerán todos los valores del campo. Después, `Cancel`, para no cambiar los colores de la capa. Necesitamos uno: `Desarbolado`.
+- **El campo `UsoMFE`**: el tipo de terreno según el mapa. Entonces no lo usamos, así que lo vemos ahora. En el mapa de Asturias tiene siete valores: `Arbolado` (bosque), `Arbolado ralo` (bosque claro), `Arbolado disperso` (árboles sueltos), `Desarbolado` (terreno desarbolado: matorral, brezal, prados naturales, roquedos, canchales, suelo desnudo, terreno desarbolado quemado), `Cultivos` (tierras de cultivo y prados de siega), `Artificial` (terreno edificado, carreteras) y `Agua` (agua). Se pueden ver así: botón derecho en `MFE_12` → `Properties…` → `Symbology` → `Categorized`, `Value`, `UsoMFE` → `Classify`; aparecerán todos los valores del campo. Después, `Cancel`, para no cambiar los colores de la capa. Necesitamos uno: `Desarbolado`.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -200,7 +200,7 @@ Dividimos los parches en tres grupos: ardieron 1 vez, 2 veces, 3 o más. Si en c
 | 6 | `Extracted (attribute)`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `mfe_desarbolado`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 7 | `Extracted (non-matching)` | dejar `[Skip output]` | |
 | 8 | ventana | `Run` y después `Close` | la capa `mfe_desarbolado` |
-| 9 | panel `Layers` | clic derecho en `mfe_desarbolado` → `Show Feature Count` | `[7734]` |
+| 9 | panel `Layers` | botón derecho en `mfe_desarbolado` → `Show Feature Count` | `[7734]` |
 
 **Qué vimos y qué significa.** 7734 objetos de terreno desarbolado en toda Asturias. La capa está en el sistema de coordenadas del propio mapa, `EPSG:25830`; no pasa nada: al superponerla, QGIS la pasará solo al sistema del cuadrado.
 
@@ -249,11 +249,11 @@ Dividimos los parches en tres grupos: ardieron 1 vez, 2 veces, 3 o más. Si en c
 
 ### Paso 8. Las alturas en una malla de 10 m
 
-**Qué hacemos y para qué.** Pasamos el modelo del relieve a celdas de 10 m, con la media de las alturas. La herramienta `Warp (reproject)` sabe hacer dos cosas a la vez: pasar un raster a otro sistema de coordenadas y darle un nuevo tamaño de celda. Nuestro MDT02 está en `ETRS89 / UTM zone 29N`, y todas nuestras capas, en `EPSG:32629`; lo pasamos. El método de remuestreo es `Average`: la altura de la celda nueva es la media de todas las celdas antiguas que han caído en ella.
+**Qué hacemos y para qué.** Pasamos el modelo del relieve a celdas de 10 m, con la media de las alturas. La herramienta `Warp (reproject)` sabe hacer dos cosas a la vez: pasar un ráster a otro sistema de coordenadas y darle un nuevo tamaño de celda. Nuestro MDT02 está en `ETRS89 / UTM zone 29N`, y todas nuestras capas, en `EPSG:32629`; lo pasamos. El método de remuestreo es `Average`: la altura de la celda nueva es la media de todas las celdas antiguas que han caído en ella.
 
 **Datos**
 
-- **La capa `mdt02_bustantigo`: el modelo del relieve MDT02, segunda cobertura.** Es un modelo del propio terreno, sin vegetación ni construcciones: la altura sobre el mar en cada celda de 2 × 2 m, hecho con el vuelo láser del PNOA. Lo descargamos cuando conocimos el raster y el modelo del relieve: CNIG, Centro de Descargas, producto `MDT02 - 2ª cobertura`, las cuatro hojas que hay bajo la zona quemada —0026-3, 0026-4, 0050-1 y 0050-2—, en el sistema `ETRS89 / UTM zone 29N`; las tenemos en `bustantigo/data/mdt02_<date>/` (fecha de descarga: 8 de diciembre de 2026). Cuando miramos el raster por dentro, juntamos las cuatro hojas en un raster virtual, `work/mdt02_bustantigo.vrt`, y ese es el que usamos. Las celdas vacías (NoData) del MDT02 llevan el número −32767. Licencia CC BY 4.0, con la cita «Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es».
+- **La capa `mdt02_bustantigo`: el modelo del relieve MDT02, segunda cobertura.** Es un modelo del propio terreno, sin vegetación ni construcciones: la altura sobre el mar en cada celda de 2 × 2 m, hecho con el vuelo láser del PNOA. Lo descargamos cuando conocimos el ráster y el modelo del relieve: CNIG, Centro de Descargas, producto `MDT02 - 2ª cobertura`, las cuatro hojas que hay bajo la zona quemada —0026-3, 0026-4, 0050-1 y 0050-2—, en el sistema `ETRS89 / UTM zone 29N`; las tenemos en `bustantigo/data/mdt02_<date>/` (fecha de descarga: 8 de diciembre de 2026). Cuando miramos el ráster por dentro, juntamos las cuatro hojas en un ráster virtual, `work/mdt02_bustantigo.vrt`, y ese es el que usamos. Las celdas vacías (NoData) del MDT02 llevan el número −32767. Licencia CC BY 4.0, con la cita «Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es».
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -267,7 +267,7 @@ Dividimos los parches en tres grupos: ardieron 1 vez, 2 veces, 3 o más. Si en c
 | 8 | `Reprojected`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `dem10`, tipo `TIF files (*.tif)` → `Save` | |
 | 9 | ventana | `Run` y después `Close` | la capa `dem10` |
 
-**Comprobación.** Clic derecho en `dem10` → `Properties…` → pestaña `Information`: tamaño, `2765` × `1937` celdas; tamaño de celda, `10` × `-10`; sistema, `EPSG:32629`. `OK`.
+**Comprobación.** Botón derecho en `dem10` → `Properties…` → pestaña `Information`: tamaño, `2765` × `1937` celdas; tamaño de celda, `10` × `-10`; sistema, `EPSG:32629`. `OK`.
 
 **Qué vimos y qué significa.** Es el mismo relieve, pero con celdas veinticinco veces mayores en superficie. A ojo, la imagen casi no ha cambiado: los valles y las lomas siguen en su sitio. Se han ido los detalles pequeños, de un par de metros, que no necesitamos para el límite de 400 m.
 
@@ -275,9 +275,9 @@ Dividimos los parches en tres grupos: ardieron 1 vez, 2 veces, 3 o más. Si en c
 
 *Figura 7. El modelo del relieve en una malla de 10 m. Captura de pantalla de la autora, QGIS. Datos: MDT02: Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; ESFire30 (Ochoa et al. 2026); contains modified Copernicus Sentinel data (2026); mapa de fondo © OpenStreetMap contributors.*
 
-### Paso 9. El raster «de 400 a 1200 m»
+### Paso 9. El ráster «de 400 a 1200 m»
 
-**Qué hacemos y para qué.** En la calculadora de rasters escribimos una condición. Una comparación en la calculadora da 1 si la condición se cumple, y 0 si no. `AND` exige que las dos condiciones se cumplan a la vez. Es decir, una celda solo recibirá un 1 si su altura no es menor que 400 ni mayor que 1200 m.
+**Qué hacemos y para qué.** En la calculadora de rásteres escribimos una condición. Una comparación en la calculadora da 1 si la condición se cumple, y 0 si no. `AND` exige que las dos condiciones se cumplan a la vez. Es decir, una celda solo recibirá un 1 si su altura no es menor que 400 ni mayor que 1200 m.
 
 Un ejemplo a mano. Una celda con una altura de 650 m: 650 ≥ 400, 1; 650 ≤ 1200, 1; 1 AND 1 = 1. Una celda en un valle, a 320 m: 320 ≥ 400, 0; 0 AND cualquier cosa = 0.
 
@@ -291,13 +291,13 @@ Un ejemplo a mano. Una celda con una altura de 650 m: 650 ≥ 400, 1; 650 ≤ 12
 
 **Comprobación.** `Identify Features`, clic en una celda de `band_400_1200` en medio de la zona quemada de 2026: el valor es `1`. Clic en una celda de otro color en el fondo de cualquier valle profundo: `0`.
 
-**Qué vimos y qué significa.** En el mapa, un raster de dos colores: las laderas de altura media son unos; el fondo de los valles profundos y alguna cumbre por encima de 1200 m, ceros. Más allá del borde de las hojas del MDT02 no hay ninguna celda.
+**Qué vimos y qué significa.** En el mapa, un ráster de dos colores: las laderas de altura media son unos; el fondo de los valles profundos y alguna cumbre por encima de 1200 m, ceros. Más allá del borde de las hojas del MDT02 no hay ninguna celda.
 
 ![Figura 8. La capa band_400_1200: en blanco, la altura de 400 a 1200 m (1); en negro, más baja o más alta (0).](../../images/ch06-03-08-band.jpg)
 
-*Figura 8. El raster «de 400 a 1200 m». Captura de pantalla de la autora, QGIS. Datos: MDT02: Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; ESFire30 (Ochoa et al. 2026); contains modified Copernicus Sentinel data (2026); mapa de fondo © OpenStreetMap contributors.*
+*Figura 8. El ráster «de 400 a 1200 m». Captura de pantalla de la autora, QGIS. Datos: MDT02: Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; ESFire30 (Ochoa et al. 2026); contains modified Copernicus Sentinel data (2026); mapa de fondo © OpenStreetMap contributors.*
 
-### Paso 10. El raster de alturas, en perímetros
+### Paso 10. El ráster de alturas, en perímetros
 
 **Qué hacemos y para qué.** Rodeamos las manchas de ceros y de unos, como rodeamos el mapa de la zona quemada. Aquí no marcamos la casilla de la conectividad de 8 vecinos: solo necesitamos la superficie del terreno que sirve, no las manchas por separado, así que da igual que las partes que se tocan por una esquina sean un polígono o dos.
 
@@ -313,9 +313,9 @@ Un ejemplo a mano. Una celda con una altura de 650 m: 650 ≥ 400, 1; 650 ≤ 12
 
 **Qué vimos y qué significa.** 59 polígonos: manchas de terreno de 400 a 1200 m y manchas por encima o por debajo.
 
-![Figura 9. La capa band_polygons: el mismo raster en perímetros, 59 polígonos.](../../images/ch06-03-09-band-polygons.jpg)
+![Figura 9. La capa band_polygons: el mismo ráster en perímetros, 59 polígonos.](../../images/ch06-03-09-band-polygons.jpg)
 
-*Figura 9. El raster de alturas en perímetros. Captura de pantalla de la autora, QGIS. Datos: MDT02: Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; ESFire30 (Ochoa et al. 2026); contains modified Copernicus Sentinel data (2026); mapa de fondo © OpenStreetMap contributors.*
+*Figura 9. El ráster de alturas en perímetros. Captura de pantalla de la autora, QGIS. Datos: MDT02: Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es; ESFire30 (Ochoa et al. 2026); contains modified Copernicus Sentinel data (2026); mapa de fondo © OpenStreetMap contributors.*
 
 ### Paso 11. Nos quedamos con las alturas de 400 a 1200 m
 
@@ -393,7 +393,7 @@ Un ejemplo a mano. Una celda con una altura de 650 m: 650 ≥ 400, 1; 650 ≤ 12
 | 6 | `Dissolved`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `patches_all_10km`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 7 | ventana | `Run` y después `Close` | la capa `patches_all_10km`, `[4884]` |
 
-**Qué vimos y qué significa.** Los 2024 trozos se han unido y se han vuelto a separar en 4884 parches conectados. Hay más parches que trozos porque muchos trozos de `fire_history` son varias partes sueltas de una misma historia en sitios distintos, y ahora cada parte conectada es un parche. La superficie no ha cambiado: unir no añade ni quita nada (compruébenlo con `Sum` en el panel `Statistics`: otra vez `4495.1`).
+**Qué vimos y qué significa.** Los 2024 trozos se han unido y se han vuelto a separar en 4884 parches conectados. Hay más parches que trozos porque muchos trozos de `fire_history` son varias partes sueltas de una misma historia en sitios distintos, y ahora cada parte conectada es un parche. La superficie no ha cambiado: unir no añade ni quita nada (compruébalo con `Sum` en el panel `Statistics`: otra vez `4495.1`).
 
 ![Figura 13. La capa patches_all_10km: los trozos con la misma historia unidos en parches conectados, 4884.](../../images/ch06-03-13-patches-all.jpg)
 
@@ -411,7 +411,7 @@ Un ejemplo a mano. Una celda con una altura de 650 m: 650 ≥ 400, 1; 650 ≤ 12
 | 4 | `Matching features`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `patches_10km`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 5 | `Non-matching`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `small_pieces_10km`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 6 | ventana | `Run` y después `Close` | las capas `patches_10km` y `small_pieces_10km` |
-| 7 | panel `Layers` | clic derecho en cada una → `Show Feature Count` | `patches_10km`, `[209]`; `small_pieces_10km`, `[4675]` |
+| 7 | panel `Layers` | botón derecho en cada una → `Show Feature Count` | `patches_10km`, `[209]`; `small_pieces_10km`, `[4675]` |
 
 **Comprobación.** 209 + 4675 = 4884: todos los parches se han repartido entre los dos ficheros. Panel `Statistics`, expresión `area($geometry) / 10000`: en `patches_10km`, `Sum` es `2705.9`; en `small_pieces_10km`, `1789.2`; juntos, 4495,1.
 
@@ -429,7 +429,7 @@ Un ejemplo a mano. Una celda con una altura de 650 m: 650 ≥ 400, 1; 650 ≤ 12
 |---|---|---|---|
 | 1 | panel `Layers` | seleccionar la capa `patches_10km` | |
 | 2 | menú `Edit` → `Select` | `Select Features by Expression…`; expresión `"n_fires" = 1` → `Select Features`, `Close` | |
-| 3 | clic derecho en `patches_10km` → `Open Attribute Table` | leer el título | `Selected: 64` |
+| 3 | botón derecho en `patches_10km` → `Open Attribute Table` | leer el título | `Selected: 64` |
 | 4 | panel `Statistics`, capa `patches_10km`, expresión `area($geometry) / 10000`, casilla `Selected features only` | leer `Sum` | `1119.4` |
 | 5 | menú `Edit` → `Select` | `Select Features by Expression…`; expresión `"n_fires" = 2` → `Select Features`, `Close` | en el título de la tabla, `Selected: 70` |
 | 6 | panel `Statistics` | leer `Sum` | `938.3` |
@@ -471,13 +471,13 @@ En cada grupo hay muchos más de ocho parches: de 64 a 75. La regla se cumple ya
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
-| 1 | panel `Layers` | clic derecho en `patches_10km` → `Properties…` → pestaña `Symbology` | |
+| 1 | panel `Layers` | botón derecho en `patches_10km` → `Properties…` → pestaña `Symbology` | |
 | 2 | lista de arriba | elegir `Categorized` | |
 | 3 | `Value` | elegir `n_fires` | |
 | 4 | `Color ramp` | elegir `Reds` | |
 | 5 | botón de abajo | `Classify` | filas 1, 2, 3, 4 y 5 |
 | 6 | ventana | `OK` | los parches, coloreados |
-| 7 | panel `Layers` | clic derecho en `square_10km` → `Properties…` → `Symbology`; `Simple Fill`; `Fill style`, `No Brush`; `Stroke width`, `0.8` → `OK` | el cuadrado se ve como un solo marco |
+| 7 | panel `Layers` | botón derecho en `square_10km` → `Properties…` → `Symbology`; `Simple Fill`; `Fill style`, `No Brush`; `Stroke width`, `0.8` → `OK` | el cuadrado se ve como un solo marco |
 | 8 | panel `Layers` | desmarcar todas las capas menos `patches_10km`, `land_10km`, `square_10km` y el mapa de fondo | |
 | 9 | menú `Project` | `Save` | el proyecto, guardado |
 
@@ -574,17 +574,17 @@ El centroide de una figura no tiene por qué estar dentro de ella. En una herrad
 - **Máscara (mask)**: una capa que deja el terreno que hace falta y recorta todo lo demás.
 - **Centroide (centroid)**: el punto de equilibrio de una figura.
 - **Parche quemado**: un trozo conectado del terreno del estudio con una sola historia de fuego, de al menos 5 hectáreas.
-- **Media al agrandar las celdas (Average resampling)**: una manera de remuestrear un raster a celdas mayores en la que el valor de la celda nueva es la media de las celdas antiguas que contiene.
+- **Media al agrandar las celdas (Average resampling)**: una manera de remuestrear un ráster a celdas mayores en la que el valor de la celda nueva es la media de las celdas antiguas que contiene.
 - **Conectividad (disjoint / connected)**: si las partes se tocan por un borde; las partes no conectadas de una misma historia son parches distintos.
 
 ## Errores posibles
 
-- **La superposición se ha parado con el mensaje `has invalid geometry`.** La capa de entrada no se ha arreglado. Pásenla por `Fix geometries` (método `Structure`) y repitan la superposición con la capa arreglada.
-- **En `patches_all_10km` hay muchos menos objetos que 4884.** No estaba marcada la casilla `Keep disjoint features separate`: no se desplegó el apartado `Advanced Parameters` de la ventana `Dissolve`. Repitan el paso 14.
+- **La superposición se ha parado con el mensaje `has invalid geometry`.** La capa de entrada no se ha arreglado. Pásala por `Fix geometries` (método `Structure`) y repite la superposición con la capa arreglada.
+- **En `patches_all_10km` hay muchos menos objetos que 4884.** No estaba marcada la casilla `Keep disjoint features separate`: no se desplegó el apartado `Advanced Parameters` de la ventana `Dissolve`. Repite el paso 14.
 - **En `mfe_desarbolado` hay cero objetos.** El valor de `Value` no está escrito como en el mapa: tiene que ser `Desarbolado`, con mayúscula inicial, sin comillas ni espacios.
-- **El cuadrado ha salido diminuto o enorme.** En la ventana `Rectangles, ovals, diamonds`, a la derecha de `Width` y `Height`, no pone `meters`. Elijan `meters` y repitan el paso 2.
-- **La capa `dem10` está vacía o negra.** No se ha elegido `Target CRS`, o en `Output file resolution` no se ha escrito `10`. Repitan el paso 8.
-- **En la calculadora de rasters hay un error en la expresión.** El nombre de la capa entre comillas tiene que coincidir con el del panel `Layers` y terminar en `@1`, el número de la banda: `"dem10@1"`.
+- **El cuadrado ha salido diminuto o enorme.** En la ventana `Rectangles, ovals, diamonds`, a la derecha de `Width` y `Height`, no pone `meters`. Elige `meters` y repite el paso 2.
+- **La capa `dem10` está vacía o negra.** No se ha elegido `Target CRS`, o en `Output file resolution` no se ha escrito `10`. Repite el paso 8.
+- **En la calculadora de rásteres hay un error en la expresión.** El nombre de la capa entre comillas tiene que coincidir con el del panel `Layers` y terminar en `@1`, el número de la banda: `"dem10@1"`.
 - **Salen 210 parches y no 209 (71 y no 70 en el grupo de «dos incendios»).** Pasa si el historial de fuego se ha hecho a partir de una capa de incendios con otro orden de los objetos: las astillas de los bordes se cortan un poco distinto. La superficie del terreno del estudio es la misma, la del terreno quemado cambia menos de una hectárea, y la regla de los ocho parches se cumple con el mismo margen.
 
 ## Ejercicio
@@ -599,7 +599,7 @@ El centroide de una figura no tiene por qué estar dentro de ella. En una herrad
 
 - Construir el punto central y un cuadrado del tamaño que haga falta a su alrededor.
 - Hacer una máscara del terreno a partir de varias condiciones: límites, mapa de vegetación, alturas.
-- Agrandar las celdas de un raster con la media y convertir una condición de alturas en perímetros.
+- Agrandar las celdas de un ráster con la media y convertir una condición de alturas en perímetros.
 - Unir los trozos con el mismo valor de un campo en parches conectados.
 - Cumplir una regla de elección de la zona de estudio escrita de antemano y comprobarla por grupos.
 
@@ -615,8 +615,8 @@ En la carpeta `bustantigo/work/`:
 - `mfe_desarbolado_valid.gpkg`: lo mismo con las geometrías arregladas.
 - `mfe_square_10km.gpkg`: el terreno desarbolado en el cuadrado: 5736,9 ha.
 - `dem10.tif`: el modelo del relieve MDT02 en una malla de 10 m.
-- `band_400_1200.tif`: el raster «1, de 400 a 1200 m».
-- `band_polygons.gpkg`: ese raster en perímetros: 59 polígonos.
+- `band_400_1200.tif`: el ráster «1, de 400 a 1200 m».
+- `band_polygons.gpkg`: ese ráster en perímetros: 59 polígonos.
 - `band_in.gpkg`: el terreno de 400 a 1200 m: 24 polígonos.
 - `land_10km.gpkg`: **el terreno del estudio**: 5670,9 ha.
 - `burnt_land_10km.gpkg`: el historial de fuego en el terreno del estudio: 2024 trozos, 4495,1 ha.

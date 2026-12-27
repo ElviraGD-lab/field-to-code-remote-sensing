@@ -264,12 +264,12 @@ Cómo elegir la respuesta: la misma tabla que en la primera ronda, sin un solo c
 | Qué se ve | `label_2` | `note_2` |
 |---|---|---|
 | 3 o 4 píxeles pequeños oscuros el 10 de abril, que el 3 de abril estaban vivos (rojos) | `burnt` | `charred on most of the unit` |
-| 1 de 4 oscuro y el resto vivo en las dos fechas; o 2 de 4, y se ve que lo quemado ocupa la mitad del cuadrado o menos | `unburnt` | `charred on half or less` |
-| 2 de 4, y se ve que lo quemado ocupa más de la mitad del cuadrado | `burnt` | `charred on most of the unit` |
+| 1 de 4 oscuro y el resto vivo en las dos fechas; o 2 de 4, y se ve que lo quemado ocupa la mitad del cuadro o menos | `unburnt` | `charred on half or less` |
+| 2 de 4, y se ve que lo quemado ocupa más de la mitad del cuadro | `burnt` | `charred on most of the unit` |
 | nada ha cambiado entre las fechas | `unburnt` | `no change between dates` |
 | roca clara o un camino en las dos fechas | `unburnt` | `rock or road` |
 | oscuro en las dos fechas | `unburnt` | `dark on both dates (shadow or old burn)` |
-| no se puede decidir (2 de 4 en el borde de la quema; roca o sombra mezcladas con lo quemado) | `unclear` | la línea que mejor describe el cuadrado; en el borde de la quema, `edge, cannot decide` |
+| no se puede decidir (2 de 4 en el borde de la quema; roca o sombra mezcladas con lo quemado) | `unclear` | la línea que mejor describe el cuadro; en el borde de la quema, `edge, cannot decide` |
 
 Cada 25 puntos pulsamos `Save edits` en la barra de la tabla. Cada 30–40 minutos, una pausa, aunque no estemos cansados.
 
@@ -540,19 +540,19 @@ En el estudio de Powell y sus coautores en la Amazonia, dos especialistas coinci
 ## Errores posibles
 
 - **`Open Field Calculator` no deja crear una columna.** No está activado el modo de edición: menú `Layer` → `Toggle Editing`.
-- **La columna nueva está rellena solo en una fila, y en las demás pone `NULL`.** Al abrir la calculadora había una fila seleccionada y estaba marcada `Only update 1 selected feature(s)`. Pulsen `Deselect all`, abran otra vez `Open Field Calculator`, marquen `Update existing field`, elijan esa columna, la misma expresión y `OK`. Con la misma semilla, `rand` da los mismos números, así que la fila que ya estaba rellena no cambiará.
-- **En la celda `label_2` no hay lista.** `Value Map` está configurado para otro campo, o no se ha pulsado `Apply`. Abran `Attributes Form` y revisen `label_2`.
-- **En `Statistics by category` hay filas con `label_2` vacío.** En la segunda ronda faltan puntos. Vuelvan al paso 6.
+- **La columna nueva está rellena solo en una fila, y en las demás pone `NULL`.** Al abrir la calculadora había una fila seleccionada y estaba marcada `Only update 1 selected feature(s)`. Pulsa `Deselect all`, abre otra vez `Open Field Calculator`, marca `Update existing field`, elige esa columna, la misma expresión y `OK`. Con la misma semilla, `rand` da los mismos números, así que la fila que ya estaba rellena no cambiará.
+- **En la celda `label_2` no hay lista.** `Value Map` está configurado para otro campo, o no se ha pulsado `Apply`. Abre `Attributes Form` y revisa `label_2`.
+- **En `Statistics by category` hay filas con `label_2` vacío.** En la segunda ronda faltan puntos. Vuelve al paso 6.
 - **`label_final` está vacío en todas partes o tiene en todas partes la misma palabra, `label_1`.** En la expresión `if`, los nombres de las columnas están entre comillas simples. Hacen falta dobles: `"label_1"`, `"label_2"`.
-- **El fichero CSV tiene una sola fila.** Estaba marcada `Save only selected features`, y en la tabla había una fila seleccionada. Pulsen `Deselect all`, quiten la marca y vuelvan a guardar.
-- **En la segunda ronda se ven las columnas de la primera.** Abran `Organize Columns` y quiten la marca de las columnas con un 1 en el nombre.
+- **El fichero CSV tiene una sola fila.** Estaba marcada `Save only selected features`, y en la tabla había una fila seleccionada. Pulsa `Deselect all`, quita la marca y vuelve a guardar.
+- **En la segunda ronda se ven las columnas de la primera.** Abre `Organize Columns` y quita la marca de las columnas con un 1 en el nombre.
 
 ## Ejercicio
 
-Un día después del primer etiquetado de los puntos alrededor de su incendio, etiquétenlos por segunda vez: en un nuevo orden aleatorio, con la primera ronda escondida. Hagan la tabla de concordancia, pongan las etiquetas finales y resuelvan los puntos dudosos con una tercera revisión.
+Un día después del primer etiquetado de los puntos alrededor de tu incendio, etiquétalos por segunda vez: en un nuevo orden aleatorio, con la primera ronda escondida. Haz la tabla de concordancia, pon las etiquetas finales y resuelve los puntos dudosos con una tercera revisión.
 
 :::{dropdown} Respuesta
-La señal de que ha salido bien es que cada punto tiene tres etiquetas (las dos rondas y la final), que la suma de la tabla de concordancia es igual al número de puntos y que el número de etiquetas finales donde las rondas coinciden es igual a la suma de la diagonal. Miren dónde están los desacuerdos: si están sobre todo en el borde de la zona quemada, el etiquetado funciona como debe; si están en medio de la zona quemada o lejos de ella, vuelvan a leer su regla.
+La señal de que ha salido bien es que cada punto tiene tres etiquetas (las dos rondas y la final), que la suma de la tabla de concordancia es igual al número de puntos y que el número de etiquetas finales donde las rondas coinciden es igual a la suma de la diagonal. Mira dónde están los desacuerdos: si están sobre todo en el borde de la zona quemada, el etiquetado funciona como debe; si están en medio de la zona quemada o lejos de ella, vuelve a leer tu regla.
 :::
 
 ## Lo que ya sabemos hacer

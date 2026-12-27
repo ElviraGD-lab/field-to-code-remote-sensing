@@ -94,7 +94,7 @@ El orden lo fijaremos con un número, la semilla (*seed*), como al repartir los 
 
 Los estratos de la muestra —«dentro», «borde», «fuera»— están construidos con el perímetro de EFFIS. Si al etiquetar vemos el perímetro o el nombre del estrato de un punto, la mano tenderá a darle la razón a EFFIS. Entonces nuestras etiquetas acabarán siendo una copia del perímetro de EFFIS, y ya no comprobaríamos el mapa con la verdad, sino con EFFIS. Por eso, al etiquetar, el perímetro y los estratos de la muestra están desactivados, y en la tabla de etiquetado quedan solo el número del punto y su centro.
 
-Del todo a ciegas no se puede: en el borde de la quema los cuadrados están más juntos que dentro y fuera (75 puntos en 182 ha frente a 609 y 1374 ha), y la quema misma se ve en la imagen. Por eso decide solo lo que se ve dentro del marco, no dónde está el cuadrado.
+Del todo a ciegas no se puede: en el borde de la quema los cuadros están más juntos que dentro y fuera (75 puntos en 182 ha frente a 609 y 1374 ha), y la quema misma se ve en la imagen. Por eso decide solo lo que se ve dentro del marco, no dónde está el cuadro.
 
 ### Qué nos puede engañar
 
@@ -126,7 +126,7 @@ Si no hay ortofoto de 2026 ni acceso a PlanetScope, tomamos Sentinel-2 con píxe
 | 3 | tabla de ortofotos de la misma página | filas de Asturias | la fila `AST`, `Asturias`, `2026`, si aparece, sin √ en la columna `Mosaico Máxima Actualidad`: la ortofoto no está publicada |
 | 4 | nuestro correo | un mensaje de Planet sobre el acceso por el programa Education and Research | si no hay mensaje con el acceso, PlanetScope no está disponible |
 
-**Comprobación.** No hay ortofoto de 2026, y PlanetScope no está disponible. Así que hoy la mejor fuente es la tercera: Sentinel-2 con píxel de 10 m. Si ya tienen acceso a PlanetScope, la fuente es la segunda, y a partir de aquí toman las imágenes de ella.
+**Comprobación.** No hay ortofoto de 2026, y PlanetScope no está disponible. Así que hoy la mejor fuente es la tercera: Sentinel-2 con píxel de 10 m. Si ya tienes acceso a PlanetScope, la fuente es la segunda, y a partir de aquí tomas las imágenes de ella.
 
 ### Paso 2. Apuntamos la decisión antes de la primera etiqueta
 
@@ -340,12 +340,12 @@ Cómo elegir la respuesta:
 | Qué se ve | `label_1` | `note_1` |
 |---|---|---|
 | 3 o 4 píxeles pequeños oscuros el 10 de abril, que el 3 de abril estaban vivos (rojos) | `burnt` | `charred on most of the unit` |
-| 1 de 4 oscuro y el resto vivo en las dos fechas; o 2 de 4, y se ve que lo quemado ocupa la mitad del cuadrado o menos | `unburnt` | `charred on half or less` |
-| 2 de 4, y se ve que lo quemado ocupa más de la mitad del cuadrado | `burnt` | `charred on most of the unit` |
+| 1 de 4 oscuro y el resto vivo en las dos fechas; o 2 de 4, y se ve que lo quemado ocupa la mitad del cuadro o menos | `unburnt` | `charred on half or less` |
+| 2 de 4, y se ve que lo quemado ocupa más de la mitad del cuadro | `burnt` | `charred on most of the unit` |
 | nada ha cambiado entre las fechas | `unburnt` | `no change between dates` |
 | roca clara o un camino en las dos fechas | `unburnt` | `rock or road` |
 | oscuro en las dos fechas | `unburnt` | `dark on both dates (shadow or old burn)` |
-| no se puede decidir (2 de 4 en el borde de la quema; roca o sombra mezcladas con lo quemado) | `unclear` | la línea que mejor describe el cuadrado; en el borde de la quema, `edge, cannot decide` |
+| no se puede decidir (2 de 4 en el borde de la quema; roca o sombra mezcladas con lo quemado) | `unclear` | la línea que mejor describe el cuadro; en el borde de la quema, `edge, cannot decide` |
 
 Cada 25 puntos pulsamos el botón `Save edits` de la barra de la tabla (o `Cmd + S`; en Windows y Linux, `Ctrl + S`). Cada 30–40 minutos, una pausa, aunque no estemos cansados.
 
@@ -438,19 +438,19 @@ Olofsson y sus coautores dividen la comprobación de un mapa en tres partes: có
 
 ## Errores posibles
 
-- **En la ventana `Select Items to Add` no está la fila `10m resolution`.** No han arrastrado `MTD_MSIL2A.xml`, sino otro fichero. Hacen falta los metadatos de la raíz de la carpeta `.SAFE`, no un fichero de la carpeta `GRANULE`.
+- **En la ventana `Select Items to Add` no está la fila `10m resolution`.** No has arrastrado `MTD_MSIL2A.xml`, sino otro fichero. Hacen falta los metadatos de la raíz de la carpeta `.SAFE`, no un fichero de la carpeta `GRANULE`.
 - **La imagen en falso color sale toda gris o toda roja.** Se han confundido las bandas. `Red band`, `Band 4` (B8); `Green band`, `Band 1` (B4); `Blue band`, `Band 2` (B3).
 - **Los cuadros no coinciden con los píxeles de la imagen.** En `Geometry by expression` pone `$x` y `$y` en lugar de `"x_px"` y `"y_px"`: el cuadro se ha construido alrededor del punto aleatorio, y no del centro del píxel.
 - **En la celda `label_1` no se puede elegir de la lista.** No está activado el modo de edición (`Toggle Editing`), o `Value Map` está configurado para otro campo.
-- **Al cerrar la tabla, las etiquetas han desaparecido.** No se ha pulsado el botón `Save edits`. Activen la edición, recuperen las etiquetas y guarden.
-- **En la tabla se ve la columna `layer`.** No se ha borrado de `ref_units`. Bórrenla antes de etiquetar: al etiquetar no se puede ver el nombre del estrato de la muestra.
+- **Al cerrar la tabla, las etiquetas han desaparecido.** No se ha pulsado el botón `Save edits`. Activa la edición, recupera las etiquetas y guarda.
+- **En la tabla se ve la columna `layer`.** No se ha borrado de `ref_units`. Bórrala antes de etiquetar: al etiquetar no se puede ver el nombre del estrato de la muestra.
 
 ## Ejercicio
 
-Para su incendio, repartan unas decenas de puntos aleatorios alrededor de la zona quemada y etiquétenlos igual: la regla de «más de la mitad», dos fechas, color natural y falso color, el perímetro de la base ya hecha desactivado y orden aleatorio. Un día después, etiqueten los mismos puntos otra vez, en otro orden.
+Para tu incendio, reparte unas decenas de puntos aleatorios alrededor de la zona quemada y etiquétalos igual: la regla de «más de la mitad», dos fechas, color natural y falso color, el perímetro de la base ya hecha desactivado y orden aleatorio. Un día después, etiqueten los mismos puntos otra vez, en otro orden.
 
 :::{dropdown} Respuesta
-La señal de que ha salido bien es que cada punto tiene dos etiquetas y una final, y que está calculada la proporción de coincidencias de las dos rondas. Si los desacuerdos no están en el borde de la quema sino en su centro o lejos de ella, relean su regla.
+La señal de que ha salido bien es que cada punto tiene dos etiquetas y una final, y que está calculada la proporción de coincidencias de las dos rondas. Si los desacuerdos no están en el borde de la quema sino en su centro o lejos de ella, relee tu regla.
 :::
 
 ## Lo que ya sabemos hacer

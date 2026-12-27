@@ -46,7 +46,7 @@ El paso de L1C a L2A lo hace el programa Sen2Cor de la ESA [S2, 1]. El espesor d
 2. **Quitar el aire nosotros mismos**, con nuestro propio programa de corrección atmosférica. Es una ciencia aparte: hacen falta modelos del aire y del relieve y datos sobre la bruma. Para nuestra pregunta, un riesgo de error innecesario.
 3. **Usar la L2A ya hecha**, que la ESA publica para cada imagen con ese mismo programa, Sen2Cor.
 
-**Nuestra elección y por qué.** La tercera. El mismo método de corrección para todas las fechas, abierto y documentado [S2, 1]. Así figura en el plan de investigación: Sentinel-2 L2A. Pero la L2A es un cálculo con un modelo, no una medida directa del suelo. Por eso hoy veremos nosotros mismos cuánto cambia Sen2Cor en nuestra ladera y dónde.
+**Nuestra elección y por qué.** La tercera. El mismo método de corrección para todas las fechas, abierto y documentado [S2, 1]. Así figura en el plan de la investigación: Sentinel-2 L2A. Pero la L2A es un cálculo con un modelo, no una medida directa del suelo. Por eso hoy veremos nosotros mismos cuánto cambia Sen2Cor en nuestra ladera y dónde.
 
 **Dónde miramos.** La misma ventana de 300 × 300 m dentro de la zona quemada que la vez anterior: X 688 600–688 900, Y 4 801 800–4 802 100 (EPSG:32629). En grados, de 43,3453 a 43,3481 de latitud norte y de −6,6731 a −6,6693 de longitud. La imagen: Sentinel-2A, 10 de abril de 2026, 11:29 UTC, tesela T29TPJ.
 

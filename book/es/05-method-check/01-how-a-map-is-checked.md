@@ -55,7 +55,7 @@ Con ella se calculan tres números [1]:
 2. **Exactitud del usuario y exactitud del productor para la zona quemada, cada una de al menos el 85 %.** Dos números, y cada uno responde de un error.
 3. **Kappa.** Aparece a menudo en artículos antiguos. Olofsson y sus coautores aconsejan no usarla: no dice ni la superficie ni qué errores tiene el mapa [1].
 
-**Nuestra elección y por qué.** La segunda opción. Está escrita en el protocolo de comprobación y en el plan de investigación desde antes de que existiera un solo mapa o un solo punto [2, 3]. La exactitud global también la calcularemos y la mostraremos, pero no decidiremos con ella. Por qué, lo veremos hoy con números.
+**Nuestra elección y por qué.** La segunda opción. Está escrita en el protocolo de comprobación y en el plan de la investigación desde antes de que existiera un solo mapa o un solo punto [2, 3]. La exactitud global también la calcularemos y la mostraremos, pero no decidiremos con ella. Por qué, lo veremos hoy con números.
 
 ¿Por qué el 85 %, y no el 80 o el 90? Es un acuerdo, no una ley de la naturaleza. La cifra viene de la clasificación estadounidense de usos del suelo de 1976 para mapas hechos con imágenes. Allí hay dos condiciones: una exactitud de al menos el 85 % y una exactitud parecida en las distintas clases [4]. La segunda condición es la que cumplimos al mirar por separado la clase «zona quemada».
 
@@ -287,11 +287,11 @@ La cifra del 85 % es casi cuarenta años más antigua que los satélites Sentine
 
 - **`Buffer` ha dado un polígono enorme que ocupa medio mapa.** En `Distance` no hay `meters`, sino grados: se ha elegido una capa en grados. Hace falta `effis_294223` en UTM.
 - **El mapa estrecho ha salido más grande que el perímetro.** Se les ha olvidado el signo menos delante de `120`.
-- **La calculadora de campos dice que ese campo ya existe.** El nombre `area_ha` coincide con `AREA_HA`. Llámenlo `buffer_area_ha`.
+- **La calculadora de campos dice que ese campo ya existe.** El nombre `area_ha` coincide con `AREA_HA`. Llámalo `buffer_area_ha`.
 
 ## Ejercicio
 
-Construyan los mismos dos mapas con un error de borde de 60 m, tres píxeles, en lugar de 120. Calculen para cada uno la exactitud del usuario, la del productor y la global. ¿Cumplen nuestro criterio?
+Construye los mismos dos mapas con un error de borde de 60 m, tres píxeles, en lugar de 120. Calcula para cada uno la exactitud del usuario, la del productor y la global. ¿Cumplen nuestro criterio?
 
 :::{dropdown} Respuesta
 El mapa ancho, 791,01 ha; exactitud del usuario, 700,18 / 791,01 = 88,5 %; global, 95,8 %. El estrecho, 609,40 ha; exactitud del productor, 609,40 / 700,18 = 87,0 %; global, 95,8 %. Los dos lo cumplen, pero por poco. El criterio tolera un error de borde de unos tres píxeles, y no tolera uno de seis.
@@ -314,6 +314,6 @@ El mapa ancho, 791,01 ha; exactitud del usuario, 700,18 / 791,01 = 88,5 %; globa
 Lectura de apoyo: QGIS Documentation. User Manual, Processing algorithms: Vector geometry → Buffer; Vector overlay → Difference; Working with the Attribute Table → Field Calculator. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> — consultado el 20 de diciembre de 2026.
 
 1. Olofsson P. et al. 2014. Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment* 148: 42–57. DOI 10.1016/j.rse.2014.02.015. Manuscrito abierto: <https://nottingham-repository.worktribe.com/output/728216>
-2. Repositorio del proyecto: plan de investigación, `research/analysis-plan.md`.
+2. Repositorio del proyecto: plan de la investigación, `research/analysis-plan.md`.
 3. Repositorio del proyecto: protocolo de comprobación del mapa de la zona quemada, `research/validation-protocol.md`.
 4. Anderson J. R. et al. 1976. A Land Use and Land Cover Classification System for Use with Remote Sensor Data. U.S. Geological Survey Professional Paper 964. <https://pubs.usgs.gov/pp/0964/report.pdf> (consultado el 18 de diciembre de 2026)

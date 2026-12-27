@@ -6,7 +6,7 @@ title: "6.2 Cuántas veces y cuándo ardió cada lugar"
 
 ## Dónde estamos
 
-Tenemos dos capas de fuego. La primera, `esfire30_search`: los 2669 incendios de 1985–2025 de ESFire30 que tocan Allande y Tineo. Cada incendio tiene el campo `year`. La segunda, nuestro mapa de la zona quemada de 2026, `burn_rbr`: un raster en el que el píxel 1 es zona quemada y el 0, no quemada.
+Tenemos dos capas de fuego. La primera, `esfire30_search`: los 2669 incendios de 1985–2025 de ESFire30 que tocan Allande y Tineo. Cada incendio tiene el campo `year`. La segunda, nuestro mapa de la zona quemada de 2026, `burn_rbr`: un ráster en el que el píxel 1 es zona quemada y el 0, no quemada.
 
 Las dos capas responden a la pregunta «dónde ardió tal año». Nuestra pregunta es otra: qué ha hecho el fuego con un lugar que ha ardido muchas veces. Para eso hay que dar la vuelta a los datos: no «incendio → dónde», sino «lugar → cuándo y cuántas veces».
 
@@ -50,11 +50,11 @@ Tenemos que cortar esa pila de manera que cada trocito de terreno sepa cuántas 
 
 ### Cómo cortar la pila: las opciones
 
-1. **Un raster.** Dividir el terreno en celdas y contar, para cada celda, cuántos perímetros la cubren. Es sencillo, pero una celda no es un lugar: el límite del incendio pasará por el medio de la celda, y para decidir si la celda ardió habrá que usar una regla de «más de la mitad». Y, sobre todo, un raster no dice por sí solo qué años hay en la celda, y los años los necesitamos: de ellos se calcula el tiempo desde el incendio.
+1. **Un raster.** Dividir el terreno en celdas y contar, para cada celda, cuántos perímetros la cubren. Es sencillo, pero una celda no es un lugar: el límite del incendio pasará por el medio de la celda, y para decidir si la celda ardió habrá que usar una regla de «más de la mitad». Y, sobre todo, un ráster no dice por sí solo qué años hay en la celda, y los años los necesitamos: de ellos se calcula el tiempo desde el incendio.
 2. **Elegir los perímetros uno a uno.** Para cada lugar, seleccionar todos los perímetros que lo cubren. Para un punto funciona: así lo hicimos en lecciones anteriores. Para todo el terreno de Allande y Tineo, no: hay miles de lugares.
 3. **La superposición de perímetros (Union).** La herramienta `Union` corta todos los perímetros por las líneas de todos los demás. Al final salen trocitos, y dentro de cada uno el conjunto de perímetros es el mismo. Es exactamente lo que necesitamos, y sin perder precisión: los límites siguen siendo los límites de los incendios, no los de unas celdas.
 
-Elegimos la superposición. El raster también nos hará falta, pero más adelante: cuando midamos la altura de la vegetación en la malla del vuelo láser, pasaremos a esa misma malla el historial de fuego ya terminado.
+Elegimos la superposición. El ráster también nos hará falta, pero más adelante: cuando midamos la altura de la vegetación en la malla del vuelo láser, pasaremos a esa misma malla el historial de fuego ya terminado.
 
 ### Cómo funciona la superposición de una sola capa
 
@@ -72,7 +72,7 @@ Las copias de un mismo trozo coinciden exactamente: tienen las mismas esquinas, 
 
 ### El incendio de 2026 tiene que convertirse en un perímetro como los demás
 
-ESFire30 son perímetros. Nuestro mapa de 2026 es un raster. Para superponerlos, convertimos el raster en perímetros, y después hacemos lo que está escrito en el plan de la investigación: el incendio de 2026 entra en el historial con manchas de zona quemada de al menos 5 hectáreas. Cinco hectáreas es el incendio más pequeño que dibuja ESFire30. Si en 2026 dejáramos manchas más pequeñas, ese año «vería mejor» que los demás, y los lugares que ardieron en 2026 recibirían incendios de más en comparación con los que ardieron en 1990.
+ESFire30 son perímetros. Nuestro mapa de 2026 es un raster. Para superponerlos, convertimos el ráster en perímetros, y después hacemos lo que está escrito en el plan de la investigación: el incendio de 2026 entra en el historial con manchas de zona quemada de al menos 5 hectáreas. Cinco hectáreas es el incendio más pequeño que dibuja ESFire30. Si en 2026 dejáramos manchas más pequeñas, ese año «vería mejor» que los demás, y los lugares que ardieron en 2026 recibirían incendios de más en comparación con los que ardieron en 1990.
 
 Una mancha son píxeles quemados que se tocan entre sí. Se pueden tocar por un lado o por una esquina. Según el plan, contamos también las esquinas: es la conectividad de 8 vecinos (8-connectedness), porque un píxel tiene ocho vecinos, cuatro por los lados y cuatro por las esquinas.
 
@@ -93,7 +93,7 @@ De esos polígonos nos quedamos solo con la zona quemada, y solo con las manchas
 
 Lo juntamos con todos los incendios de ESFire30 en una sola capa. Sale una pila de 2670 perímetros de 1985–2026.
 
-Cortamos la pila con la herramienta `Union`, consigo misma. En el sitio de cada solape aparecen tantos trozos iguales como incendios lo cubrieron, y cada trozo lleva el año de su incendio. La superposición deja basura: líneas sin superficie, figuras vacías y un par de geometrías no válidas. Arreglamos las geometrías y tiramos todo lo que no tiene superficie.
+Cortamos la pila con la herramienta `Union`, consigo misma. En el sitio de cada solape aparecen tantos trozos iguales como incendios lo cubrieron, y cada trozo lleva el año de tu incendio. La superposición deja basura: líneas sin superficie, figuras vacías y un par de geometrías no válidas. Arreglamos las geometrías y tiramos todo lo que no tiene superficie.
 
 Reunimos los trozos iguales en uno solo por el texto de su forma. Para cada trozo reunido apuntamos tres campos: todos los años distintos separados por comas, el número de años distintos y el año más reciente. Por último, ordenamos los años de menor a mayor, para que las historias iguales se escriban igual.
 
@@ -120,9 +120,9 @@ Comprobamos el resultado de dos maneras. La primera, con aritmética: si multipl
 | 7 | `Use 8-connectedness` | marcar la casilla | |
 | 8 | `Vectorized`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `rbr_polygons`, tipo `GPKG files (*.gpkg)` → `Save` | en el campo, la ruta a `rbr_polygons.gpkg` |
 | 9 | ventana | `Run`; esperar el mensaje de que ha terminado, abajo en la ventana, y después `Close` | la capa `rbr_polygons` |
-| 10 | panel `Layers` | clic derecho en `rbr_polygons` → `Show Feature Count` | `[71]` |
+| 10 | panel `Layers` | botón derecho en `rbr_polygons` → `Show Feature Count` | `[71]` |
 
-**Comprobación.** Clic derecho en `rbr_polygons` → `Open Attribute Table`. En la columna `DN`, los valores 0 y 1. Menú `Edit` → `Select` → `Select Features by Expression…`, expresión `"DN" = 1` → `Select Features`, `Close`. En el título de la tabla, `Selected: 37`. Quitar la selección: menú `Edit` → `Select` → `Deselect Features from All Layers`.
+**Comprobación.** Botón derecho en `rbr_polygons` → `Open Attribute Table`. En la columna `DN`, los valores 0 y 1. Menú `Edit` → `Select` → `Select Features by Expression…`, expresión `"DN" = 1` → `Select Features`, `Close`. En el título de la tabla, `Selected: 37`. Quitar la selección: menú `Edit` → `Select` → `Deselect Features from All Layers`.
 
 **Qué vimos y qué significa.** El mapa se ha dividido en 71 manchas: 37 manchas de zona quemada y 34 de terreno no quemado. Las manchas no quemadas son el terreno alrededor del incendio y los islotes de dentro. Hay 37 manchas de zona quemada aunque el incendio es uno: junto a la mancha grande hay píxeles sueltos y grupos pequeños, bordes donde el umbral ha caído sobre el ruido o retazos que el fuego tocó por separado.
 
@@ -142,7 +142,7 @@ Un ejemplo a mano. Una mancha tiene 17 581 píxeles. Su superficie es 17 581 × 
 | 4 | `Matching features`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `fire_2026_patches`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 5 | `Non-matching` | dejar `[Skip output]` | |
 | 6 | ventana | `Run` y después `Close` | la capa `fire_2026_patches` |
-| 7 | panel `Layers` | clic derecho en `fire_2026_patches` → `Show Feature Count` | `[1]` |
+| 7 | panel `Layers` | botón derecho en `fire_2026_patches` → `Show Feature Count` | `[1]` |
 
 **Comprobación.** Panel `Statistics` (menú `View` → `Panels` → `Statistics`): en la lista de arriba, la capa `fire_2026_patches`; en la segunda lista, el botón `ε` a la derecha, y en la ventana de expresiones, escribir `area($geometry)` → `OK`. En la línea `Sum`, `7032400` m²: 17 581 píxeles × 400 m² = 703,24 ha.
 
@@ -170,7 +170,7 @@ La herramienta `Fix geometries` reescribe la figura no válida según las reglas
 
 **Qué hacemos y para qué.** Los incendios de ESFire30 tienen el campo `year`. Para que el incendio de 2026 entre con ellos en la misma pila sin perder el año, le damos un campo igual, con el mismo nombre. Usamos `Field calculator` del `Processing Toolbox`: guarda el resultado directamente en un fichero nuevo.
 
-En esta ventana, los tipos de campo tienen otros nombres que en la calculadora de campos de la tabla de atributos. Aquí, el número entero se llama `Integer (32 bit)`. Es lo mismo que `Whole Number (integer)` en la tabla de atributos: un número entero sin parte decimal. No elijan `Integer List`: es una lista de números en una sola celda, y el año no se guardará ahí.
+En esta ventana, los tipos de campo tienen otros nombres que en la calculadora de campos de la tabla de atributos. Aquí, el número entero se llama `Integer (32 bit)`. Es lo mismo que `Whole Number (integer)` en la tabla de atributos: un número entero sin parte decimal. No elijas `Integer List`: es una lista de números en una sola celda, y el año no se guardará ahí.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -183,7 +183,7 @@ En esta ventana, los tipos de campo tienen otros nombres que en la calculadora d
 | 7 | `Calculated`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `fire_2026`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 8 | ventana | `Run` y después `Close` | la capa `fire_2026` |
 
-**Comprobación.** Clic derecho en `fire_2026` → `Open Attribute Table`: una fila, con los campos `fid`, `DN` y `year`; en `year`, `2026`.
+**Comprobación.** Botón derecho en `fire_2026` → `Open Attribute Table`: una fila, con los campos `fid`, `DN` y `year`; en `year`, `2026`.
 
 **Qué vimos y qué significa.** El incendio de 2026 está apuntado ahora igual que cada incendio de ESFire30: un perímetro y un año. El campo `DN`, con su uno, ya no nos hace falta, pero tampoco molesta.
 
@@ -200,13 +200,13 @@ En esta ventana, los tipos de campo tienen otros nombres que en la calculadora d
 | 5 | `Add source layer information (layer name and path)` | desmarcar la casilla | |
 | 6 | `Merged`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `fires_1985_2026`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 7 | ventana | `Run` y después `Close` | la capa `fires_1985_2026` |
-| 8 | panel `Layers` | clic derecho en `fires_1985_2026` → `Show Feature Count` | `[2670]` |
+| 8 | panel `Layers` | botón derecho en `fires_1985_2026` → `Show Feature Count` | `[2670]` |
 
 **Qué vimos y qué significa.** 2669 + 1 = 2670: están todos los incendios. En la tabla de la capa, los incendios de ESFire30 tienen el campo `DN` vacío (`NULL`), y el incendio de 2026, vacíos los campos `layer` y `path`. A nosotros nos importa un solo campo, `year`, y está relleno en todos.
 
 ### Paso 6. Cortamos la pila: la superposición de la capa consigo misma
 
-**Qué hacemos y para qué.** La herramienta `Union` corta cada incendio con las líneas de todos los demás. La segunda capa (`Overlay layer`) no la indicamos: así la herramienta superpone la capa consigo misma. En el sitio de cada solape aparecerán tantos trozos iguales como incendios lo cubrieron, y cada trozo llevará el año de su incendio.
+**Qué hacemos y para qué.** La herramienta `Union` corta cada incendio con las líneas de todos los demás. La segunda capa (`Overlay layer`) no la indicamos: así la herramienta superpone la capa consigo misma. En el sitio de cada solape aparecerán tantos trozos iguales como incendios lo cubrieron, y cada trozo llevará el año de tu incendio.
 
 **Datos**
 
@@ -219,7 +219,7 @@ En esta ventana, los tipos de campo tienen otros nombres que en la calculadora d
 | 3 | `Overlay layer [optional]` | dejarlo vacío | |
 | 4 | `Union`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `fires_union`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 5 | ventana | `Run`; esperar alrededor de un minuto, hasta que aparezca abajo en la ventana el mensaje de que ha terminado; después, `Close` | la capa `fires_union` |
-| 6 | panel `Layers` | clic derecho en `fires_union` → `Show Feature Count` | `[52092]` |
+| 6 | panel `Layers` | botón derecho en `fires_union` → `Show Feature Count` | `[52092]` |
 
 **Qué vimos y qué significa.** De 2670 incendios han salido 52 092 trozos. Son tantos porque, en primer lugar, cada solape está apuntado varias veces, una copia por cada incendio, y en segundo lugar, los bordes de los incendios de años distintos casi coinciden y, al cortarlos, dan muchísimos trocitos diminutos. Ahora pondremos orden.
 
@@ -234,7 +234,7 @@ En esta ventana, los tipos de campo tienen otros nombres que en la calculadora d
 | 3 | `Repair method` | elegir `Structure` | |
 | 4 | `Fixed geometries`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `fires_union_valid`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 5 | ventana | `Run` y después `Close` | la capa `fires_union_valid` |
-| 6 | panel `Layers` | clic derecho en `fires_union_valid` → `Show Feature Count` | `[52092]` |
+| 6 | panel `Layers` | botón derecho en `fires_union_valid` → `Show Feature Count` | `[52092]` |
 
 **Qué vimos y qué significa.** Hay los mismos trozos: el arreglo no borra nada, solo corrige cómo están escritas las figuras. Las líneas y las figuras vacías siguen ahí: las quitaremos en el paso siguiente.
 
@@ -252,7 +252,7 @@ La expresión `geometry_type($geometry)` devuelve el tipo de la figura con una p
 | 4 | `Matching features`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `fires_union_clean`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 5 | `Non-matching` | dejar `[Skip output]` | |
 | 6 | ventana | `Run` y después `Close` | la capa `fires_union_clean` |
-| 7 | panel `Layers` | clic derecho en `fires_union_clean` → `Show Feature Count` | `[50780]` |
+| 7 | panel `Layers` | botón derecho en `fires_union_clean` → `Show Feature Count` | `[50780]` |
 
 **Qué vimos y qué significa.** Se han ido 52 092 − 50 780 = 1312 figuras: 281 líneas, 165 figuras vacías y 866 polígonos de superficie cero. Su superficie total es cero: es decir, no hemos perdido ni un metro cuadrado de terreno.
 
@@ -294,7 +294,7 @@ En la ventana `Aggregate`, la tabla `Aggregates` ya viene rellena: una fila por 
 | 22 | tercera fila, `Type` | elegir `Whole Number (integer)` | |
 | 23 | `Aggregated`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `fire_history_raw`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 24 | ventana | `Run`; esperar dos o tres minutos, hasta que aparezca abajo en la ventana el mensaje de que ha terminado; después, `Close` | la capa `fire_history_raw` |
-| 25 | panel `Layers` | clic derecho en `fire_history_raw` → `Show Feature Count` | `[17077]` |
+| 25 | panel `Layers` | botón derecho en `fire_history_raw` → `Show Feature Count` | `[17077]` |
 
 **Qué vimos y qué significa.** De 50 780 trozos han salido 17 077 lugares. Cada lugar es una fila con tres campos. En la tabla se ve que, en el campo `years`, los años están en distinto orden: aquí «2026,2017», allí «1995,2017,2005». No es un error de la herramienta, sino lo que ya hemos dicho: el orden depende de en qué orden encontró la herramienta las copias. Lo arreglamos en el último paso.
 
@@ -372,7 +372,7 @@ La última suma, 52 679,4 ha, es todo el terreno que ha ardido al menos una vez 
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
-| 1 | panel `Layers` | clic derecho en `fire_history` → `Properties…` → pestaña `Symbology` | |
+| 1 | panel `Layers` | botón derecho en `fire_history` → `Properties…` → pestaña `Symbology` | |
 | 2 | lista de arriba | elegir `Categorized` | |
 | 3 | `Value` | elegir `n_fires` | |
 | 4 | `Color ramp` | elegir `Reds` | |
@@ -435,7 +435,7 @@ Se puede calcular así: panel `Statistics`, capa `fire_history`, expresión `are
 
 646,9 de las 703,3 ha, el 92 %, habían ardido antes al menos una vez. El incendio de 2026 no llegó a un terreno nuevo, sino a una ladera que se quema una y otra vez. Precisamente por eso aquí tiene sentido la pregunta sobre los incendios repetidos. Y recordemos: ESFire30 omite parte de los incendios, así que los incendios reales no fueron menos, y quizá fueran más.
 
-**Qué no da la lección.** Por ahora es el historial de unos trozos, no una respuesta. En primer lugar, los trozos salen de Allande y Tineo e incluyen bosque, prados y tierras de cultivo, y la investigación mira solo el terreno natural desarbolado entre 400 y 1200 m. En segundo lugar, de los 17 077 lugares, 15 036 tienen menos de 5 hectáreas. La mayoría son esas astillas de los bordes, donde los incendios de años distintos casi coinciden. Cuántos parches de verdad tenemos y si bastan para las respuestas es lo que veremos a continuación.
+**Qué no da la lección.** Por ahora es el historial de unos trozos, no una respuesta. En primer lugar, los trozos salen de Allande y Tineo e incluyen bosque, prados y tierras de cultivo, y la investigación mira solo el terreno desarbolado entre 400 y 1200 m. En segundo lugar, de los 17 077 lugares, 15 036 tienen menos de 5 hectáreas. La mayoría son esas astillas de los bordes, donde los incendios de años distintos casi coinciden. Cuántos parches de verdad tenemos y si bastan para las respuestas es lo que veremos a continuación.
 
 ## Tres preguntas
 
@@ -485,17 +485,17 @@ El corte de perímetros en QGIS no lo hace el propio programa, sino la bibliotec
 
 ## Errores posibles
 
-- **La herramienta se ha parado con el mensaje `has invalid geometry`.** En la entrada hay una geometría no válida. Pasen la capa por `Fix geometries` (método `Structure`) y vuelvan a ejecutar la herramienta con la capa arreglada.
-- **En `fires_1985_2026` hay más o menos de 2670 objetos.** En la ventana `Merge vector layers` están marcadas otras capas. Abran de nuevo la ventana y revisen las casillas: solo `esfire30_search` y `fire_2026`.
+- **La herramienta se ha parado con el mensaje `has invalid geometry`.** En la entrada hay una geometría no válida. Pasa la capa por `Fix geometries` (método `Structure`) y vuelve a ejecutar la herramienta con la capa arreglada.
+- **En `fires_1985_2026` hay más o menos de 2670 objetos.** En la ventana `Merge vector layers` están marcadas otras capas. Abre de nuevo la ventana y revisa las casillas: solo `esfire30_search` y `fire_2026`.
 - **En `Aggregate` han salido tantos objetos como había en la entrada (50 780).** Lo más probable es que en `Group by expression` se haya quedado `NULL` o que la expresión tenga un error. Tiene que ser `geom_to_wkt($geometry)`.
 - **`n_fires` es mayor que el número de años de `fire_years` en algunos lugares.** En la segunda fila de la tabla `Aggregates` está elegida la función `count`, y hace falta `count_distinct`.
 - **En el campo `year` del incendio de 2026 no hay nada.** En `Field calculator` está elegido el tipo `Integer List`, o la fórmula está vacía. Hace falta `Integer (32 bit)` y la fórmula `2026`.
-- **En el paso 2 ha quedado más de una mancha.** Lo más probable es que no estuviera marcada la casilla `Use 8-connectedness` en el paso 1: entonces, las partes del incendio que se tocan por una esquina se han convertido en manchas aparte. Repitan el paso 1 con la casilla marcada.
+- **En el paso 2 ha quedado más de una mancha.** Lo más probable es que no estuviera marcada la casilla `Use 8-connectedness` en el paso 1: entonces, las partes del incendio que se tocan por una esquina se han convertido en manchas aparte. Repite el paso 1 con la casilla marcada.
 - **El número de trozos o de lugares es un poco distinto del de la lección (por ejemplo, 52 480 trozos después de la superposición y 17 144 lugares en lugar de 52 092 y 17 077).** No es un error. La superposición corta en astillas los bordes de los incendios que casi coinciden, y cómo las corta exactamente depende del orden de los objetos en la capa. Si la capa `esfire30_search` se ha hecho de nuevo o con otro orden, las astillas salen algo distintas. Las superficies por número de incendios cambian entonces en decenas de hectáreas sobre decenas de miles, y el historial del punto conocido bajo Bustantigo es el mismo: 2017 y 2026.
 
 ## Ejercicio
 
-Encuentren el lugar que más veces ha ardido. La expresión para seleccionarlo: `"n_fires" = maximum("n_fires")`. ¿Cuántas veces ardió, en qué años y qué superficie tiene? ¿Qué dice esto de los lugares más «calientes» de nuestra tabla?
+Encuentra el lugar que más veces ha ardido. La expresión para seleccionarlo: `"n_fires" = maximum("n_fires")`. ¿Cuántas veces ardió, en qué años y qué superficie tiene? ¿Qué dice esto de los lugares más «calientes» de nuestra tabla?
 
 :::{dropdown} Respuesta
 Se seleccionan dos lugares de 10 incendios. Uno tiene los años 1989, 1991, 1996, 2000, 2005, 2009, 2011, 2016, 2018 y 2021, y una superficie de 0,18 ha, menos de una quinta parte de hectárea (campo `Area (Cartesian)` de la ventana `Identify Results`: unos 1797 m²). El otro es una astilla de superficie casi nula. Ninguno de los dos es una ladera. Esos trozos son bordes donde se juntan muchos incendios, no laderas en las que se pueda medir la vegetación. Si se miran solo los lugares de 5 hectáreas o más, el máximo es de 6 incendios. Las filas más «calientes» de la tabla son, sobre todo, astillas de los bordes, y por eso, para seguir, hace falta un umbral de tamaño del parche.
@@ -503,7 +503,7 @@ Se seleccionan dos lugares de 10 incendios. Uno tiene los años 1989, 1991, 1996
 
 ## Lo que ya sabemos hacer
 
-- Convertir un raster en perímetros con conectividad de 8 vecinos y seleccionar las manchas por su número de píxeles.
+- Convertir un ráster en perímetros con conectividad de 8 vecinos y seleccionar las manchas por su número de píxeles.
 - Arreglar geometrías no válidas y quitar la basura de la superposición.
 - Superponer una capa consigo misma y reunir las copias de los trozos por el texto de su forma.
 - Apuntar para cada lugar los años de los incendios, su número y el año del último.

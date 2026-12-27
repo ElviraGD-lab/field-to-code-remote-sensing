@@ -106,7 +106,7 @@ Fuera, los 75 puntos no ardieron: *p* = 0, variabilidad 0, contribución 0. Este
 
 ### Qué nos puede engañar
 
-- **Las etiquetas y los mapas salen del mismo satélite.** Las etiquetas las pusimos con imágenes Sentinel-2, y los mapas están hechos con Sentinel-2. Es decir, comprobamos si el índice coincide con lo que se ve a ojo en las mismas imágenes, no con lo que había sobre el terreno. Así está escrito en el protocolo [3]: el resultado es el acuerdo con el mismo sensor.
+- **Las etiquetas y los mapas salen del mismo satélite.** Las etiquetas las pusimos con imágenes Sentinel-2, y los mapas están hechos con Sentinel-2. Es decir, comprobamos si el índice coincide con lo que se ve a ojo en las mismas imágenes, no con lo que había sobre el terreno. Así está escrito en el protocolo [3]: el resultado es la concordancia con el mismo satélite.
 - **Los puntos dudosos.** Si los seis resultaran ser de la misma clase, la superficie se desplazaría. Por eso calculamos las dos variantes.
 - **El borde.** Un píxel de 20 m en el borde de la zona quemada a menudo ha ardido a medias. Aquí se equivocan tanto el mapa como la vista. El estrato «borde» está precisamente para medirlo.
 
@@ -129,11 +129,11 @@ Fuera, los 75 puntos no ardieron: *p* = 0, variabilidad 0, contribución 0. Este
 | 9 | ventana | `Run` | en la pestaña `Log`, una línea que dice que se han unido 225 objetos |
 | 10 | ventana | `Close` | en `Layers`, una capa temporal nueva, `Joined layer` |
 
-**Comprobación.** Clic derecho en `Joined layer` → `Open Attribute Table`: 225 filas, con los campos `layer` y `label_final`, y ninguna etiqueta vacía.
+**Comprobación.** Botón derecho en `Joined layer` → `Open Attribute Table`: 225 filas, con los campos `layer` y `label_final`, y ninguna etiqueta vacía.
 
 ![Figura 1. La ventana Join Attributes by Location: Join to features in check_points; solo marcada la casilla intersect; By comparing to ref_units; Fields to add label_final; Join type Take attributes of the first matching feature only (one-to-one); Discard records which could not be joined sin marcar; Joined layer — temporal](../../images/ch05-08-join-labels.jpg)
 
-*Figura 1. Las etiquetas de los cuadrados, a los puntos de la muestra. Captura de pantalla de la autora, QGIS.*
+*Figura 1. Las etiquetas de los cuadros, a los puntos de la muestra. Captura de pantalla de la autora, QGIS.*
 
 ![Figura 2. La pestaña Log de la ventana Join Attributes by Location: Execution completed, JOINED_COUNT: 225](../../images/ch05-08-join-log.jpg)
 
@@ -164,7 +164,7 @@ Ahora, el mapa RBR, sobre esa capa nueva:
 | 4 | `Output column prefix` | borrar y escribir `rbr_` | |
 | 5 | `Sampled` → botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `check_maps`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 6 | ventana | `Run` y después `Close` | una capa nueva, `check_maps` |
-| 7 | panel `Layers` | clic derecho en las capas temporales `Sampled` y `Joined layer` → `Remove Layer…` | queda `check_maps` |
+| 7 | panel `Layers` | botón derecho en las capas temporales `Sampled` y `Joined layer` → `Remove Layer…` | queda `check_maps` |
 
 **Comprobación.** La tabla de `check_maps`: 225 filas y, al final, los campos `label_final`, `dnbr_1` y `rbr_1`. En los campos de los mapas solo hay 0 y 1. QGIS ha añadido al nombre del campo el número de la banda, `1`.
 
@@ -184,8 +184,8 @@ Ahora, el mapa RBR, sobre esa capa nueva:
 | 4 | `Field(s) with categories`, botón `…` | marcar `layer`, `label_final` y `dnbr_1`; volver con la flecha `<` | tres campos elegidos |
 | 5 | `Statistics by category` | dejar `[Create temporary layer]` | |
 | 6 | ventana | `Run` y después `Close` | una tabla nueva, `Statistics by category` |
-| 7 | panel `Layers` | clic derecho en ella → `Rename Layer`, escribir `count_dnbr`, `Return` | |
-| 8 | panel `Layers` | clic derecho en `count_dnbr` → `Open Attribute Table`; clic en el encabezado `layer` para ordenar | ocho filas: estrato, etiqueta, respuesta del mapa y `count` |
+| 7 | panel `Layers` | botón derecho en ella → `Rename Layer`, escribir `count_dnbr`, `Return` | |
+| 8 | panel `Layers` | botón derecho en `count_dnbr` → `Open Attribute Table`; clic en el encabezado `layer` para ordenar | ocho filas: estrato, etiqueta, respuesta del mapa y `count` |
 
 El mismo recuento para RBR:
 
@@ -197,7 +197,7 @@ El mismo recuento para RBR:
 | 4 | `Field(s) with categories`, botón `…` | marcar `layer`, `label_final` y `rbr_1`; flecha `<` | |
 | 5 | `Statistics by category` | dejar `[Create temporary layer]` | |
 | 6 | ventana | `Run` y después `Close` | una tabla nueva |
-| 7 | panel `Layers` | clic derecho → `Rename Layer`, escribir `count_rbr`, `Return` | |
+| 7 | panel `Layers` | botón derecho → `Rename Layer`, escribir `count_rbr`, `Return` | |
 | 8 | panel `Layers` | `count_rbr` → `Open Attribute Table`, ordenar por `layer` | ocho filas |
 
 Tiene que salir así, tanto para dNBR como para RBR:
@@ -311,7 +311,7 @@ Ahora lo mismo para el mapa RBR, sobre esa capa temporal:
 | 6 | `Statistics to calculate`, botón `…` | marcar solo `Count` y `Sum`; flecha `<` | |
 | 7 | `Outputs` → `Zonal Statistics` | dejar `[Create temporary layer]` | |
 | 8 | ventana | `Run` y después `Close` | una segunda capa temporal, `Zonal Statistics` |
-| 9 | panel `Layers` | clic derecho en la segunda `Zonal Statistics` → `Open Attribute Table`, desplazarse a la derecha | `bd_count` 54141, `bd_sum` 17632, `br_count` 54141, `br_sum` 17697 |
+| 9 | panel `Layers` | botón derecho en la segunda `Zonal Statistics` → `Open Attribute Table`, desplazarse a la derecha | `bd_count` 54141, `bd_sum` 17632, `br_count` 54141, `br_sum` 17697 |
 | 10 | calculadora | 17632 × 0,04 y 17697 × 0,04 | dNBR, **705,3 ha**; RBR, **707,9 ha** |
 | 11 | panel `Layers` | quitar las dos capas temporales `Zonal Statistics` (`Remove Layer…`) | |
 
@@ -319,7 +319,7 @@ Ahora lo mismo para el mapa RBR, sobre esa capa temporal:
 
 ![Figura 7. La ventana Zonal statistics: Input layer check_area_1km, Raster layer burn_dnbr, Raster band Band 1 (Gray), Output column prefix bd_, Statistics to calculate Count, Sum](../../images/ch05-08-map-area.jpg)
 
-*Figura 7. Cuántos píxeles «quemado» hay en el área de verificación. Captura de pantalla de la autora, QGIS.*
+*Figura 7. Cuántos píxeles «quemado» hay en el área de comprobación. Captura de pantalla de la autora, QGIS.*
 
 ### Paso 9. La superficie de la zona quemada a partir de la muestra y su «entre tanto y tanto»
 
@@ -442,7 +442,7 @@ Pesar las respuestas según el tamaño del estrato se inventó mucho antes que l
 ## Trucos de programador
 
 - **Unión por ubicación.** `Join attributes by location` pasa campos de una capa a otra allí donde los objetos se cruzan. Un punto dentro de un cuadro recibe su etiqueta.
-- **El valor de un raster en un punto.** `Sample raster values` añade a la tabla de puntos el valor del raster que hay debajo de cada punto. Al prefijo, QGIS le añade el número de la banda: `dnbr_1`.
+- **El valor de un ráster en un punto.** `Sample raster values` añade a la tabla de puntos el valor del ráster que hay debajo de cada punto. Al prefijo, QGIS le añade el número de la banda: `dnbr_1`.
 - **Recuentos sin tablas.** `Statistics by categories` sin campo para la estadística simplemente cuenta cuántos registros hay en cada combinación de categorías. Es ya la tabla de errores por estratos.
 
 ## Términos nuevos
@@ -452,23 +452,23 @@ Pesar las respuestas según el tamaño del estrato se inventó mucho antes que l
 | peso del estrato | la proporción de superficie del estrato en el área de comprobación |
 | estimación a partir de la muestra | un número para toda el área, calculado con puntos aleatorios |
 | intervalo (95 %) | de «la estimación menos 1,96 errores estándar» a «la estimación más 1,96 errores estándar»; con una probabilidad del 95 %, la verdad está dentro |
-| acuerdo con el mismo sensor | una comprobación con etiquetas del mismo satélite que el mapa |
+| concordancia con el mismo satélite | una comprobación con etiquetas del mismo satélite que el mapa |
 | `Join attributes by location` | herramienta de QGIS: pasa campos entre capas según su ubicación |
-| `Sample raster values` | herramienta de QGIS: el valor de un raster en cada punto |
+| `Sample raster values` | herramienta de QGIS: el valor de un ráster en cada punto |
 | `Statistics by categories` | herramienta de QGIS: recuento y estadísticas por combinaciones de categorías |
 | superficie cartografiada | la superficie de los píxeles «quemado» del mapa, sin corregir sus errores |
 
 ## Errores posibles
 
-- **En `Joined layer` hay más de 225 filas.** En `Join type` está elegido `one-to-many`. Repitan el paso 1 con `one-to-one`.
-- **Parte de los puntos tienen `label_final` vacío.** En `Features they` no está `intersect`. Repitan el paso 1.
-- **En `check_maps`, los campos se llaman `SAMPLE_1`.** No se ha cambiado el prefijo. Repitan el paso 2 con `dnbr_` y `rbr_`.
-- **En la tabla de recuento no está el campo `layer`.** En el paso 3 no se ha marcado el campo `layer`. Repítanlo con los tres campos.
-- **La suma de los pesos no es 1.** No se ha dividido entre 2165,22. Vuelvan a calcularlo.
+- **En `Joined layer` hay más de 225 filas.** En `Join type` está elegido `one-to-many`. Repite el paso 1 con `one-to-one`.
+- **Parte de los puntos tienen `label_final` vacío.** En `Features they` no está `intersect`. Repite el paso 1.
+- **En `check_maps`, los campos se llaman `SAMPLE_1`.** No se ha cambiado el prefijo. Repite el paso 2 con `dnbr_` y `rbr_`.
+- **En la tabla de recuento no está el campo `layer`.** En el paso 3 no se ha marcado el campo `layer`. Repítelo con los tres campos.
+- **La suma de los pesos no es 1.** No se ha dividido entre 2165,22. Vuelve a calcularlo.
 
 ## Ejercicio
 
-Calculen la exactitud del usuario, la exactitud del productor y la superficie de la zona quemada como si sumáramos los puntos sin pesos, simplemente los 225 puntos juntos. Compárenlas con el resultado de la lección.
+Calcula la exactitud del usuario, la exactitud del productor y la superficie de la zona quemada como si sumáramos los puntos sin pesos, simplemente los 225 puntos juntos. Compáralas con el resultado de la lección.
 
 :::{dropdown} Respuesta
 Sin lo «dudoso» quedan 219 puntos; el mapa ha llamado zona quemada a 71 + 42 = 113, y de ellos acertó en 109. Exactitud del usuario, 109 / 113 = 96,5 %; del productor, 109 / 109 = 100 %. La proporción de zona quemada por puntos es 109 / 219 = 0,498, y la superficie, 0,498 × 2165,22 = 1078 ha: una vez y media más que con los estratos. La razón: en el borde y dentro hay tantos puntos como fuera, aunque fuera está casi dos tercios de la superficie. Sin pesos, la muestra «cree» que alrededor hay mucha más zona quemada de la que hay.
@@ -476,7 +476,7 @@ Sin lo «dudoso» quedan 219 puntos; el mapa ha llamado zona quemada a 71 + 42 =
 
 ## Lo que ya sabemos hacer
 
-- Unir capas por ubicación y tomar el valor de un raster en unos puntos.
+- Unir capas por ubicación y tomar el valor de un ráster en unos puntos.
 - Calcular la tabla de errores por estratos de la muestra.
 - Calcular las exactitudes de un mapa con los pesos de los estratos.
 - Estimar una superficie a partir de la muestra y darla con su intervalo «entre tanto y tanto».

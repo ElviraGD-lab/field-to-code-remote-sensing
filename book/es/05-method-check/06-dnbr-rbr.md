@@ -25,7 +25,7 @@ La dificultad principal es una: el terreno cambia también sin fuego. En primave
 - Una tabla: la media y la dispersión de dNBR y RBR en el terreno no quemado y en el núcleo de la zona quemada.
 - Una anotación en el diario del proyecto.
 
-Lo que aprendemos a hacer: calcular en QGIS un mapa nuevo con una fórmula a partir de dos rasters, y medir los valores de un raster dentro de unos polígonos.
+Lo que aprendemos a hacer: calcular en QGIS un mapa nuevo con una fórmula a partir de dos rásteres, y medir los valores de un ráster dentro de unos polígonos.
 
 ## Preparación
 
@@ -114,11 +114,11 @@ Para cada zona calcularemos cinco números:
 - **desviación típica** (`St dev`): cuánto se dispersan los valores alrededor de la media. Pequeña: todos los píxeles están cerca de la media; grande: se separan mucho. Para el ruido, ese es precisamente su «tamaño»;
 - **mínimo** y **máximo** (`Minimum`, `Maximum`): los valores más extremos.
 
-Para zonas que son polígonos, lo más sencillo es hacerlo en QGIS: la herramienta `Zonal statistics` calcula los valores de un raster dentro de cada polígono.
+Para zonas que son polígonos, lo más sencillo es hacerlo en QGIS: la herramienta `Zonal statistics` calcula los valores de un ráster dentro de cada polígono.
 
 ### Por qué en esta lección QGIS y no SNAP
 
-NBR lo calculamos en SNAP, y SNAP lo guardó en la carpeta `.data` como ficheros raster corrientes: `NBR_pre.img`, con sus metadatos de texto `NBR_pre.hdr`, donde están el tamaño, la malla y el sistema de coordenadas. QGIS abre esos ficheros directamente. A partir de aquí necesitamos tres cosas: aritmética entre dos rasters ya hechos, trabajo con polígonos y guardar el resultado en GeoTIFF, y los resultados de la investigación los guardamos precisamente en GeoTIFF [3]. Todo eso QGIS lo hace solo, sin pasar de un programa a otro.
+NBR lo calculamos en SNAP, y SNAP lo guardó en la carpeta `.data` como ficheros ráster corrientes: `NBR_pre.img`, con sus metadatos de texto `NBR_pre.hdr`, donde están el tamaño, la malla y el sistema de coordenadas. QGIS abre esos ficheros directamente. A partir de aquí necesitamos tres cosas: aritmética entre dos rásteres ya hechos, trabajo con polígonos y guardar el resultado en GeoTIFF, y los resultados de la investigación los guardamos precisamente en GeoTIFF [3]. Todo eso QGIS lo hace solo, sin pasar de un programa a otro.
 
 ### Qué nos puede engañar
 
@@ -133,7 +133,7 @@ Cada fila de la tabla es una acción. Vamos de arriba abajo y comprobamos la col
 
 ### Paso 1. Abrimos NBR en QGIS
 
-**Para qué.** La fórmula necesita los dos rasters de NBR como capas del proyecto.
+**Para qué.** La fórmula necesita los dos rásteres de NBR como capas del proyecto.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -162,7 +162,7 @@ Los ficheros `.hdr` no hace falta arrastrarlos: QGIS lee solo los metadatos que 
 | 9 | ventana | `Run` | abajo en la ventana, un mensaje de que ha terminado |
 | 10 | ventana | `Close` | en el panel `Layers`, una capa nueva, `dnbr`; en el mapa, la zona quemada clara y alrededor, gris |
 
-Qué significa `"NBR_pre@1"`: el nombre de la capa entre comillas, y `@1`, su primera banda. Nuestros rasters tienen una sola banda.
+Qué significa `"NBR_pre@1"`: el nombre de la capa entre comillas, y `@1`, su primera banda. Nuestros rásteres tienen una sola banda.
 
 ![Figura 1. La ventana Raster calculator: Input layers — 2 input(s) selected; Expression "NBR_pre@1" - "NBR_post@1"; Output extent, Output cell size y Output CRS vacíos; en el campo Calculated, la ruta al fichero dnbr en la carpeta bustantigo/work](../../images/ch05-06-dnbr-calculator.jpg)
 
@@ -218,7 +218,7 @@ La última cifra puede variar en una unidad: la calculadora ha trabajado con NBR
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
 | 1 | panel `Layers` | desmarcar todas las capas menos `dnbr` | en el mapa, solo `dnbr` |
-| 2 | panel `Layers` | clic derecho en `dnbr` → `Zoom to Layer(s)` | se ve toda la ventana de 5 × 6 km |
+| 2 | panel `Layers` | botón derecho en `dnbr` → `Zoom to Layer(s)` | se ve toda la ventana de 5 × 6 km |
 | 3 | mapa | mirar | la zona quemada, una gran mancha clara; la ladera no quemada, un gris uniforme; dentro de la zona quemada hay islotes grises |
 | 4 | panel `Layers` | marcar `rbr` (está por encima de `dnbr`) y desmarcar `dnbr` | la misma forma de la zona quemada, solo que con tonos algo distintos |
 
@@ -245,7 +245,7 @@ La zona «fuera»:
 | 3 | `Overlay layer` | `ref_units` | |
 | 4 | `Difference` | dejar `[Create temporary layer]` | |
 | 5 | ventana | `Run` y después `Close` | una capa nueva, `Difference` |
-| 6 | panel `Layers` | clic derecho en `Difference` → `Rename Layer`, escribir `calib_outside`, `Return` | la capa `calib_outside` |
+| 6 | panel `Layers` | botón derecho en `Difference` → `Rename Layer`, escribir `calib_outside`, `Return` | la capa `calib_outside` |
 
 La zona «dentro»:
 
@@ -256,13 +256,13 @@ La zona «dentro»:
 | 3 | `Overlay layer` | `ref_units` | |
 | 4 | `Difference` | dejar `[Create temporary layer]` | |
 | 5 | ventana | `Run` y después `Close` | una capa nueva, `Difference` |
-| 6 | panel `Layers` | clic derecho en `Difference` → `Rename Layer`, escribir `calib_inside`, `Return` | la capa `calib_inside` |
+| 6 | panel `Layers` | botón derecho en `Difference` → `Rename Layer`, escribir `calib_inside`, `Return` | la capa `calib_inside` |
 
 **Comprobación a ojo.** Activamos solo `calib_outside` y acercamos cualquier sitio: en el anillo se ven pequeños agujeros cuadrados de 20 × 20 m. Son los cuadros de la muestra recortados.
 
 ![Figura 5. La ventana Difference: Input layer strat_outside, Overlay layer ref_units, Difference — [Create temporary layer]](../../images/ch05-06-difference.jpg)
 
-*Figura 5. Del anillo de terreno sin quemar recortamos los cuadrados de la muestra. Captura de pantalla de la autora, QGIS.*
+*Figura 5. Del anillo de terreno sin quemar recortamos los cuadros de la muestra. Captura de pantalla de la autora, QGIS.*
 
 ### Paso 7. Las dos zonas en un solo fichero
 
@@ -276,7 +276,7 @@ La zona «dentro»:
 | 4 | casilla `Add source layer information (layer name and path)` | tiene que estar marcada | a la tabla se añadirá una columna con el nombre de la capa de origen |
 | 5 | `Merged` → `…` → `Save to File…` | carpeta `bustantigo/work/`, nombre `calib_areas`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 6 | ventana | `Run` y después `Close` | una capa nueva, `calib_areas` |
-| 7 | panel `Layers` | clic derecho en `calib_outside` → `Remove Layer…`; lo mismo con `calib_inside` | las capas temporales se han quitado; las dos zonas están en el fichero `calib_areas.gpkg` |
+| 7 | panel `Layers` | botón derecho en `calib_outside` → `Remove Layer…`; lo mismo con `calib_inside` | las capas temporales se han quitado; las dos zonas están en el fichero `calib_areas.gpkg` |
 
 ![Figura 6. La ventana Merge Vector Layers: Input layers — 2 input(s) selected; Destination CRS vacío; la casilla Add source layer information (layer name and path) marcada; Merged — calib_areas.gpkg en la carpeta bustantigo/work](../../images/ch05-06-merge.jpg)
 
@@ -313,7 +313,7 @@ Ahora, RBR, sobre esa capa temporal:
 | 6 | `Statistics to calculate`, botón `…` | marcar solo `Count`, `Mean`, `St dev`, `Minimum` y `Maximum`; flecha `<` | en el campo, los mismos cinco puntos |
 | 7 | `Outputs` → `Zonal Statistics` → botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `calib_stats`, tipo `GPKG files (*.gpkg)` → `Save` | |
 | 8 | ventana | `Run` y después `Close` | en `Layers`, una capa nueva, `calib_stats` |
-| 9 | panel `Layers` | clic derecho en la capa temporal `Zonal Statistics` → `Remove Layer…` | la capa temporal se ha quitado; todos los números están en `calib_stats` |
+| 9 | panel `Layers` | botón derecho en la capa temporal `Zonal Statistics` → `Remove Layer…` | la capa temporal se ha quitado; todos los números están en `calib_stats` |
 
 ### Paso 9. Leemos la tabla
 
@@ -321,7 +321,7 @@ Ahora, RBR, sobre esa capa temporal:
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
-| 1 | panel `Layers` | clic derecho en `calib_stats` → `Open Attribute Table` | una tabla de dos filas |
+| 1 | panel `Layers` | botón derecho en `calib_stats` → `Open Attribute Table` | una tabla de dos filas |
 | 2 | tabla | desplazarse hasta el final a la derecha | las últimas columnas: `layer`, `path` y después `dnbr_count`, `dnbr_mean`, `dnbr_stdev`, `dnbr_min`, `dnbr_max`, `rbr_count`, `rbr_mean`, `rbr_stdev`, `rbr_min`, `rbr_max` |
 | 3 | columna `layer` | mirar qué fila es cuál | `calib_outside`, el terreno no quemado; `calib_inside`, el núcleo de la zona quemada |
 | 4 | tabla | apuntar los diez números de cada fila, con cuatro decimales | |
@@ -408,7 +408,7 @@ RBR no fue el primer índice de este tipo. Antes estaba RdNBR: la diferencia div
 
 ## Trucos de programador
 
-- **QGIS lee directamente los rasters de SNAP.** En la carpeta `.data`, cada banda es un fichero `.img` aparte con sus metadatos `.hdr`. Se arrastra el `.img` a QGIS y se trabaja, sin exportar nada.
+- **QGIS lee directamente los rásteres de SNAP.** En la carpeta `.data`, cada banda es un fichero `.img` aparte con sus metadatos `.hdr`. Se arrastra el `.img` a QGIS y se trabaja, sin exportar nada.
 - **`Zonal statistics` no toca la capa de zonas**, sino que hace una copia con columnas nuevas. Si se da esa copia como entrada de una segunda pasada con otro prefijo (`rbr_`), aparecen al lado más columnas, y todo queda en una sola tabla.
 - **El prefijo de las columnas** evita confusiones: con `dnbr_mean` y `rbr_mean` se ve enseguida a qué mapa pertenece cada número.
 
@@ -421,23 +421,23 @@ RBR no fue el primer índice de este tipo. Antes estaba RdNBR: la diferencia div
 | ruido | el cambio de los valores que no tiene que ver con el incendio: la primavera, la luz, el aire, los trabajos en el terreno |
 | zona de calibración | el terreno con el que se ajustan el ruido y el umbral; aquí, «fuera» y «dentro» sin los cuadros de la muestra |
 | desviación típica (St dev) | el número que indica cuánto se dispersan los valores alrededor de la media |
-| `Zonal statistics` | herramienta de QGIS: los números de un raster dentro de cada polígono de una capa |
+| `Zonal statistics` | herramienta de QGIS: los números de un ráster dentro de cada polígono de una capa |
 
 ## Errores posibles
 
 - **En `Raster calculator` sale un error en la expresión.** El nombre de la capa no está escrito como en el panel `Layers`, o faltan las comillas. Tiene que ser exactamente `"NBR_pre@1"`, con comillas dobles.
-- **En el píxel quemado, dNBR sale cerca de −0,77.** El orden de la resta está al revés. Borren la capa y el fichero y calculen de nuevo con `"NBR_pre@1" - "NBR_post@1"`.
-- **RBR en el píxel quemado no es 0,57.** Faltan los paréntesis. Revisen la expresión: `("NBR_pre@1" - "NBR_post@1") / ("NBR_pre@1" + 1.001)`.
-- **Se ha abierto otra `Raster calculator`, con los campos `Input layer A`, `Input layer B`.** Es la herramienta del grupo `GDAL`. Ciérrenla y abran la del grupo `Raster analysis`.
-- **`dnbr_count` es igual al número de píxeles de toda la capa `strat_outside`, sin restar los cuadros.** En `Difference`, en `Overlay layer` no está elegida `ref_units`. Repitan el paso 6.
+- **En el píxel quemado, dNBR sale cerca de −0,77.** El orden de la resta está al revés. Borra la capa y el fichero y calcula de nuevo con `"NBR_pre@1" - "NBR_post@1"`.
+- **RBR en el píxel quemado no es 0,57.** Faltan los paréntesis. Revisa la expresión: `("NBR_pre@1" - "NBR_post@1") / ("NBR_pre@1" + 1.001)`.
+- **Se ha abierto otra `Raster calculator`, con los campos `Input layer A`, `Input layer B`.** Es la herramienta del grupo `GDAL`. Ciérrala y abre la del grupo `Raster analysis`.
+- **`dnbr_count` es igual al número de píxeles de toda la capa `strat_outside`, sin restar los cuadros.** En `Difference`, en `Overlay layer` no está elegida `ref_units`. Repite el paso 6.
 - **En la tabla, las columnas se llaman `_count`, `_mean`.** No se ha cambiado el prefijo `_` por `dnbr_` o `rbr_`. Lo más sencillo es quitar `calib_stats` del proyecto y hacer de nuevo el paso 8.
 
 ## Ejercicio
 
-Para su par de imágenes, calculen dNBR y RBR. Elijan terreno no quemado bien lejos de la zona quemada y el núcleo de la zona quemada, sin tocar los puntos con los que van a comprobar el mapa. Midan la media y la desviación típica de los dos mapas en las dos zonas.
+Para tu par de imágenes, calcula dNBR y RBR. Elige terreno no quemado bien lejos de la zona quemada y el núcleo de la zona quemada, sin tocar los puntos con los que van a comprobar el mapa. Mide la media y la desviación típica de los dos mapas en las dos zonas.
 
 :::{dropdown} Respuesta
-La señal de que ha salido bien es que en el píxel quemado dNBR y RBR coinciden con la calculadora; que en el terreno no quemado la media de dNBR está cerca de cero, y que la media del núcleo de la zona quemada está separada de la del terreno no quemado por muchas desviaciones típicas del ruido. Si solo la separan una o dos, en su par el fuego es difícil de distinguir del ruido, y hay que apuntarlo.
+La señal de que ha salido bien es que en el píxel quemado dNBR y RBR coinciden con la calculadora; que en el terreno no quemado la media de dNBR está cerca de cero, y que la media del núcleo de la zona quemada está separada de la del terreno no quemado por muchas desviaciones típicas del ruido. Si solo la separan una o dos, en tu par el fuego es difícil de distinguir del ruido, y hay que apuntarlo.
 :::
 
 ## Lo que ya sabemos hacer

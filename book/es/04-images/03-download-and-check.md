@@ -29,7 +29,7 @@ El par de imágenes para el mapa de la zona quemada ya está elegido: el 3 y el 
 **Cómo lo comprobaremos.**
 
 - *Si es el producto correcto.* Cotejamos el nombre (el día, el nivel `MSIL2A`, la tesela `T29TPJ`) y miramos en el mapa que la huella del producto cubre nuestra ladera. Esa huella la muestra el propio Copernicus Browser.
-- *Si está entero.* Aquí nos ayuda el propio archivo comprimido. En un `.zip`, cada fichero lleva apuntada su suma de verificación: un número corto calculado a partir del contenido del fichero [2]. Al descomprimir, el programa la vuelve a calcular y la compara. Si la descarga se cortó o algún fichero está dañado, la descompresión se detiene con un error. Si se descomprime sin errores, los ficheros están enteros.
+- *Si está entero.* Aquí nos ayuda el propio archivo comprimido. En un `.zip`, cada fichero lleva apuntada su suma de comprobación: un número corto calculado a partir del contenido del fichero [2]. Al descomprimir, el programa la vuelve a calcular y la compara. Si la descarga se cortó o algún fichero está dañado, la descompresión se detiene con un error. Si se descomprime sin errores, los ficheros están enteros.
 
 ## Cómo se hace
 
@@ -194,7 +194,7 @@ Nuestra zona de interés la tocan dos teselas, y la primera de la lista es la ve
 2. ¿Cómo hemos sabido que el archivo comprimido se descargó sin daños, sin calcular nada nosotros?
 
 :::{dropdown} Respuesta
-En el archivo comprimido, cada fichero lleva apuntada su suma de verificación. El programa de descompresión la recalcula y la coteja él solo. Si se ha descomprimido sin errores, los ficheros están enteros.
+En el archivo comprimido, cada fichero lleva apuntada su suma de comprobación. El programa de descompresión la recalcula y la coteja él solo. Si se ha descomprimido sin errores, los ficheros están enteros.
 :::
 
 3. ¿Por qué para la ladera nos bastan las bandas de 20 m?
@@ -206,7 +206,7 @@ La ladera son unos pocos kilómetros cuadrados, y a 20 m eso son miles de píxel
 ## Por qué podemos fiarnos
 
 - **El producto es el que buscábamos.** El nombre, la hora de la toma y la tesela los hemos leído en la ficha del producto, y la huella la ha mostrado en el mapa el propio Copernicus Browser.
-- **Los ficheros están enteros.** La suma de verificación de cada fichero la apuntó el servidor en el archivo comprimido, y la ha cotejado el programa de descompresión [2].
+- **Los ficheros están enteros.** La suma de comprobación de cada fichero la apuntó el servidor en el archivo comprimido, y la ha cotejado el programa de descompresión [2].
 - **El contenido de la carpeta sale de nuestro propio disco.** Todos los nombres, el número de ficheros y los tamaños de las carpetas de las tablas están tomados de nuestro producto del 3 de abril [3].
 
 ## Dato curioso
@@ -225,7 +225,7 @@ Miremos los tamaños de las carpetas: 566, 303 y 44 MB. La carpeta `R60m` tiene 
 | Término | Explicación sencilla |
 |---|---|
 | Archivo comprimido (zip) | un solo fichero en el que va empaquetada una carpeta entera; así llega el producto desde el servidor |
-| Suma de verificación (checksum) | número corto calculado a partir del contenido de un fichero; si cambia el fichero, cambia el número |
+| Suma de comprobación (checksum) | número corto calculado a partir del contenido de un fichero; si cambia el fichero, cambia el número |
 | `.SAFE` | carpeta de un producto Sentinel-2: bandas, fichas, máscaras e inventario |
 | `Zoom to product` | botón de la mira: mostrar el producto entero en el mapa |
 | `Download product` | botón de la flecha: descargar el producto |
@@ -236,33 +236,33 @@ Miremos los tamaños de las carpetas: 566, 303 y 44 MB. La carpeta `R60m` tiene 
 
 ## Errores posibles
 
-**En la carpeta de descargas aparece directamente una carpeta, no un archivo comprimido.** Safari descomprime él solo lo que se descarga. No pasa nada: si se ha descomprimido, los ficheros están enteros. Muevan la carpeta `.SAFE` a `bustantigo/data/s2_<date>/`.
+**En la carpeta de descargas aparece directamente una carpeta, no un archivo comprimido.** Safari descomprime él solo lo que se descarga. No pasa nada: si se ha descomprimido, los ficheros están enteros. Mueve la carpeta `.SAFE` a `bustantigo/data/s2_<date>/`.
 
-**La descompresión se ha detenido con un error.** El archivo comprimido está dañado o no se ha descargado del todo. Muévanlo a `archive/` y descárguenlo de nuevo.
+**La descompresión se ha detenido con un error.** El archivo comprimido está dañado o no se ha descargado del todo. Muévelo a `archive/` y descárgalo de nuevo.
 
-**El marco de la zona de interés no está dentro de la huella.** Han elegido la tesela vecina (`T29TPH`) o un producto de otra pasada. Tomen la ficha que tiene `R037` y `T29TPJ` en el nombre.
+**El marco de la zona de interés no está dentro de la huella.** Has elegido la tesela vecina (`T29TPH`) o un producto de otra pasada. Toma la ficha que tiene `R037` y `T29TPJ` en el nombre.
 
-**En Windows, la carpeta `.SAFE` ha quedado dentro de otra carpeta con el nombre del archivo comprimido.** Windows descomprime así. Muevan `.SAFE` a `s2_<date>`, y la carpeta vacía, a `archive/`.
+**En Windows, la carpeta `.SAFE` ha quedado dentro de otra carpeta con el nombre del archivo comprimido.** Windows descomprime así. Mueve `.SAFE` a `s2_<date>`, y la carpeta vacía, a `archive/`.
 
 ## Pruébalo con tus datos
 
-Para su incendio, elijan el día según sus reglas, busquen los productos con `Find products for current view`, pasen el ratón por cada ficha y encuentren aquella cuya huella cubre su zona de interés. Si la zona queda en el límite entre dos teselas, necesitarán las dos.
+Para tu incendio, elige el día según tus reglas, busca los productos con `Find products for current view`, pasa el ratón por cada ficha y encuentra aquella cuya huella cubre tu zona de interés. Si la zona queda en el límite entre dos teselas, necesitarán las dos.
 
 ## Tres ejercicios
 
-1. Abran el `…-ql.jpg` del producto del 10 de abril. Busquen las nubes. ¿Dónde están respecto a nuestra ladera?
+1. Abre el `…-ql.jpg` del producto del 10 de abril. Busca las nubes. ¿Dónde están respecto a nuestra ladera?
 
 :::{dropdown} Respuesta
 La imagen muestra toda la tesela, y la nubosidad de la escena del 10 de abril es del 43 %, así que en ella hay nubes. La ladera se busca por la forma de los valles, cotejando con el mapa del navegador: sobre la ladera no hay nubes, y por eso se eligió este día.
 :::
 
-2. En la carpeta `R20m` del producto del 3 de abril, busquen las bandas con las que se monta la capa `SWIR` del navegador.
+2. En la carpeta `R20m` del producto del 3 de abril, busca las bandas con las que se monta la capa `SWIR` del navegador.
 
 :::{dropdown} Respuesta
 `B12`, `B8A` y `B04`: `T29TPJ_20260403T112109_B12_20m.jp2`, `…_B8A_20m.jp2` y `…_B04_20m.jp2`.
 :::
 
-3. ¿En qué se diferencia un producto L1C de uno L2A en la carpeta `IMG_DATA`? (Recuerden en qué se diferencian los niveles de procesamiento.)
+3. ¿En qué se diferencia un producto L1C de uno L2A en la carpeta `IMG_DATA`? (Recuerda en qué se diferencian los niveles de procesamiento.)
 
 :::{dropdown} Respuesta
 En la L1C todas las bandas están en una sola carpeta, cada una con su resolución original, y entre ellas está `B10`, la banda de los cirros. En la L2A las bandas están repartidas en `R10m`, `R20m` y `R60m`, no hay `B10` y, en cambio, están las capas de la corrección atmosférica: `SCL`, `AOT` y `WVP`.
@@ -287,5 +287,5 @@ En la L1C todas las bandas están en una sola carpeta, cada una con su resoluci�
 Lectura de apoyo [S2]: ESA, Copernicus SentiWiki. Sentinel-2 Products: formato SAFE, fichero `manifest.safe`, carpeta `GRANULE` con las imágenes en JPEG 2000 y los informes de calidad. <https://sentiwiki.copernicus.eu/web/s2-products> — consultado el 13 de diciembre de 2026.
 
 1. Copernicus Data Space Ecosystem. Copernicus Browser: documentation (fichas de los resultados de búsqueda; botones `Product info` y `Download`; barra de descarga). <https://documentation.dataspace.copernicus.eu/Applications/Browser.html> — consultado el 13 de diciembre de 2026. Rótulos `Zoom to product` y `Download product`: Copernicus Browser 1.67.0, 13 de diciembre de 2026.
-2. PKWARE. APPNOTE.TXT — .ZIP File Format Specification, 4.1.5: la integridad de cada fichero del archivo comprimido la garantiza una suma de verificación CRC-32. <https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT> — consultado el 13 de diciembre de 2026.
+2. PKWARE. APPNOTE.TXT — .ZIP File Format Specification, 4.1.5: la integridad de cada fichero del archivo comprimido la garantiza una suma de comprobación CRC-32. <https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT> — consultado el 13 de diciembre de 2026.
 3. Copernicus Data Space Ecosystem, Sentinel-2 L2A, tesela T29TPJ: productos del 3 y el 10 de abril de 2026; nombres, tamaños y contenido de las carpetas. Contains modified Copernicus Sentinel data (2026).
