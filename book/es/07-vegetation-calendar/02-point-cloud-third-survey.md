@@ -173,7 +173,7 @@ En los nombres pone 2024: nuestra hoja se voló en julio de 2024; lo veremos en 
 
 Todas las herramientas están en QGIS, en el panel `Processing Toolbox`. Si no se ve: menú `Processing` → `Toolbox`.
 
-Una regla para toda la lección. Cuando guardamos una nube de puntos en un fichero, en la ventana de guardar elegimos siempre el tipo de fichero con la extensión `.laz`, no `.copc.laz`. La razón la explicamos en el paso 6.
+Una regla para toda la lección. Cuando guardamos una nube de puntos en un archivo, en la ventana de guardado elegimos siempre el tipo de archivo con la extensión `.laz`, no `.copc.laz`. Así cada paso tiene un solo archivo sencillo, y la lección está comprobada con archivos de este tipo.
 
 ### Paso 1. Descargamos las hojas de la nube de puntos
 
@@ -437,11 +437,11 @@ El día del vuelo: 22 de julio de 2024. Es verano, con la vegetación en pleno d
 
 **Qué hacemos y para qué.** Igualamos el tercer vuelo con el segundo en número de puntos: había 5,3 puntos por metro cuadrado; dejamos uno. La herramienta `Thin (by skipping points)` recorre el fichero en orden y toma uno de cada cinco puntos; los demás los salta.
 
-Por qué uno de cada cinco y no «un 20 % al azar». Un fichero normal de nube guarda los puntos en el orden en que los anotó el vuelo. Uno de cada cinco puntos en ese orden es un vuelo aclarado de manera uniforme, más o menos como si el aparato hubiera destellado cinco veces menos. Y esa selección se repite: quien tome el mismo fichero obtendrá los mismos puntos.
+Por qué uno de cada cinco y no «un 20 % al azar». La herramienta recorre los puntos uno tras otro y toma uno de cada cinco: así el vuelo se aclara de forma uniforme, más o menos como si el instrumento hubiera emitido cinco veces menos pulsos.
 
-Y aquí está la razón de la regla del `.laz`. Un fichero `.laz` normal guarda los puntos en el orden del vuelo. Un fichero `.copc.laz` los reparte por celdas para dibujarlos deprisa, y el orden sale un poco distinto cada vez que se guarda. «Uno de cada cinco» de un fichero así son cada vez puntos distintos, y los números de la lección dejan de repetirse. Lo comprobamos: con un fichero `.laz`, el aclarado dio tres veces lo mismo; con `.copc.laz`, dos resultados distintos.
+Pero «uno tras otro» no quiere decir «en el orden del vuelo», y esta selección no se puede repetir con exactitud. Hay dos causas, y hemos comprobado las dos. La primera: QGIS ejecuta el aclarado en varios hilos a la vez, tantos como núcleos tiene el ordenador, y los hilos van poniendo los puntos en una sola fila en el orden en que terminan; de una ejecución a otra el orden cambia un poco. La misma herramienta con un solo hilo dio tres veces el mismo archivo; con dieciséis hilos dio archivos distintos. La segunda: para una capa cargada en el proyecto, QGIS no lee el archivo, sino su copia `.copc.laz`, donde los puntos están ordenados por celdas.
 
-Y una advertencia honrada. Incluso con el fichero `.laz`, los números de distintas personas pueden separarse un poco: la capa `pc3_crs` sale de una capa que QGIS, al cargarla, ya había repartido a su manera. A nosotros, dos pasadas de la lección nos dieron 12,0 % y 12,1 % de matorral. Si tus números de los pasos 9–11 se apartan de los nuestros en décimas de punto porcentual, no es un error: es una propiedad del método «uno de cada cinco». La apuntaremos en los límites del resultado.
+Por eso los números de personas distintas, e incluso de la misma persona en dos ejecuciones, difieren un poco. En nuestro caso las ejecuciones de esta hoja dieron entre el 12,0 % y el 12,1 % de matorral. Si tus números en los pasos 9–11 difieren de los nuestros en décimas de punto porcentual, no es un error, sino una propiedad del aclarado. Lo anotaremos en los límites del resultado.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -711,7 +711,7 @@ Pasamos a hectáreas y a partes. La hoja mide 1 km², es decir, 100 ha; una hect
 - PNOA-LiDAR third coverage, point cloud NPC01 (CNIG, CC BY 4.0): data/lidar3_<date>/, 13 sheets of 1 km x 1 km; used here: PNOA_2024_AST_688-4802_H29_NPC01.LAZ
 - sheet 688-4802: ... points (... per m2), no CRS in the file; classes: 1 ..., 2 ..., 3 ..., 4 ..., 5 ..., 7 ...
 - Assign projection EPSG:25829: work/pc3_crs.laz
-- Thin (by skipping points), every 5th point, input in .laz order: work/pc3_thin.laz, ... points
+- Thin (by skipping points), every 5th point: work/pc3_thin.laz, ... points
 - Height above ground (using triangulation), Z replaced: work/pc3_hag.laz
 - Build virtual point cloud: work/pc3_hag_vpc.vpc
 - Point cloud density, 2.5 m, tile origin 688000 / 4801000, classes 3-5: work/n_veg_2024.tif; with Z >= 0.5: work/n_h05_2024.tif; with Z >= 5: work/n_h5_2024.tif; 400 x 400 cells
@@ -744,7 +744,7 @@ Un kilómetro cuadrado alrededor del centro de la zona quemada, el 22 de julio d
 - Las clases de los puntos las puso un programa: NPC01 es una clasificación provisional. Cuando el IGN publique la definitiva, habrá que repetir el cálculo.
 - Los puntos a menos de 15 cm del suelo no cuentan como vegetación. «No hay puntos de vegetación» quiere decir «nada a más de 15 cm», no «suelo desnudo».
 - El aclarado iguala el número de puntos, pero no los aparatos.
-- «Uno de cada cinco puntos» depende del orden de los puntos. Dos pasadas dieron 12,0 % y 12,1 % de matorral: una décima de punto porcentual es la precisión del método; diferencias menores no las leemos.
+- El aclarado no se repite punto por punto: la herramienta trabaja con varios hilos. Las ejecuciones dieron entre el 12,0 % y el 12,1 % de matorral: una décima de punto porcentual es la precisión del método; no leemos diferencias menores.
 - El vuelo es de verano. La estación del segundo vuelo sobre esta hoja no se conoce.
 - El límite del matorral, 0,5 m, queda cerca de lo que el láser distingue con seguridad: según las exigencias del tercer vuelo, el error de altura de un punto llega a 10 cm. Un arbusto de 45 cm y uno de 55 cm el láser los distingue mal.
 
@@ -786,7 +786,7 @@ El reloj del aparato láser va con el tiempo de los satélites GPS, que no coinc
 
 ## Trucos de programador
 
-- **El orden de los puntos en el fichero también es un dato.** «Uno de cada cinco puntos» depende del orden en que están escritos los puntos. Un formato que recoloca los puntos para dibujarlos deprisa cambia el resultado. Antes de tomar «uno de cada N», nos preguntamos qué hay detrás del orden.
+- **El orden de los puntos también es un dato.** «Uno de cada cinco puntos» depende del orden en que los puntos llegan a la herramienta. Un programa que lee el archivo con varios hilos y un formato que reordena los puntos para dibujarlos rápido cambian ese orden. Antes de tomar «uno de cada N», nos preguntamos qué hay detrás del orden y lo comprobamos repitiendo.
 - **Contar en lugar de buscar el máximo.** La pregunta «¿el máximo no baja del umbral?» se cambia por «¿hay al menos uno que no baje del umbral?». Contar es más sencillo y no tiene la dificultad de las celdas vacías.
 - **La suma de comparaciones es la clase.** Cuando los umbrales van en orden creciente, el número de la clase es la cantidad de umbrales superados. Una expresión corta en lugar de condiciones anidadas.
 - **El índice fija la malla.** La herramienta que recibe un fichero empieza la malla en los datos. La que recibe un índice, en el número que le damos. Así todas las hojas caen en una sola malla, sin costuras.
@@ -810,7 +810,7 @@ El reloj del aparato láser va con el tiempo de los satélites GPS, que no coinc
 - **La capa `pc3_688_4802` no ha caído sobre la zona quemada, o tiene al lado un signo de interrogación.** El fichero no tiene sistema de coordenadas. Lo arregla el paso 4; después trabajamos con la capa `pc3_crs`.
 - **En la ventana `Assign projection`, la lista `Input layer` no tiene nubes de puntos.** Se ha abierto la herramienta para rásteres. Hace falta la que tiene el campo `Desired CRS`.
 - **Después del aclarado, `count` no es `1068665`.** En `Number of points to skip` no pone `5`, o la entrada no es `pc3_crs`.
-- **Los números de los pasos 9–11 se apartan de los nuestros en décimas de punto porcentual.** No es un error: «uno de cada cinco puntos» depende del orden de los puntos en el fichero. Si la diferencia pasa del uno por ciento, miramos la carpeta `work/`: los ficheros de trabajo tienen que llamarse `pc3_crs.laz` y `pc3_thin.laz`; si QGIS guardó solo `.copc.laz`, repetimos los pasos 4 y 6 con el tipo `.laz` y después los pasos 7–11.
+- **Los números de los pasos 9–11 difieren de los nuestros en décimas de punto porcentual.** No es un error: el aclarado no se repite punto por punto. Si la diferencia pasa del uno por ciento, comprobamos el paso 6: en `Number of points to skip` debe estar `5`, y la entrada debe ser la capa `pc3_crs`.
 - **El ráster contador ha salido de 401 × 401, con bordes con decimales.** En `Input layer` se eligió `pc3_hag` y no el índice `pc3_hag_vpc`. Repetimos el paso 9.
 - **El ráster `n_h05_2024` es igual que `n_veg_2024`.** En la condición falta la parte `AND Z >= 0.5`, o la entrada es una nube sin el paso 7, en la que `Z` todavía es la altura sobre el mar: entonces todos los puntos están «a más de medio metro».
 - **En la calculadora ráster hay un error en la expresión.** Los nombres de las capas entre comillas tienen que coincidir con los del panel `Layers` y terminar en `@1`.

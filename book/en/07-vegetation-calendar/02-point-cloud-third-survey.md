@@ -173,7 +173,7 @@ The names have 2024 in them: our sheet was flown in July 2024, as we will see in
 
 All the tools are in QGIS, in the `Processing Toolbox` panel. If it is not visible: menu `Processing` → `Toolbox`.
 
-One rule for the whole lesson. When we save a point cloud to a file, in the save window we always choose the file type with the extension `.laz` – not `.copc.laz`. We explain the reason in step 6.
+One rule for the whole lesson. When we save a point cloud to a file, in the save window we always choose the file type with the extension `.laz` – not `.copc.laz`. This way every step has one simple file, and the lesson is checked with files of this kind.
 
 ### Step 1. We download the sheets of the point cloud
 
@@ -437,11 +437,11 @@ The day of the flight: 22 July 2024. It is summer, with the vegetation fully gro
 
 **What we do and why.** We make the third survey equal to the second in the number of points: there were 5.3 points per square metre, we keep one. The `Thin (by skipping points)` tool goes through the file in order and takes every fifth point, skipping the rest.
 
-Why every fifth and not "a random 20 %". An ordinary cloud file keeps the points in the order in which the survey wrote them. Every fifth point in that order is an evenly thinned survey, roughly as if the instrument had pulsed five times less often. And such a selection repeats: whoever takes the same file gets the same points.
+Why every fifth and not "a random 20 %". The tool goes through the points one after another and takes every fifth: the survey is thinned evenly, roughly as if the instrument had pulsed five times less often.
 
-And here is the reason for the `.laz` rule. An ordinary `.laz` file keeps the points in the order of the survey. A `.copc.laz` file arranges them by cells for fast drawing, and the order comes out a little different each time it is saved. "Every fifth" from such a file is different points each time, and the numbers of the lesson stop repeating. We checked: from a `.laz` file thinning gave the same result three times, from `.copc.laz` two different results.
+But "one after another" does not mean "in the order of the flight", and this selection cannot be repeated exactly. There are two causes, and we checked both. First: QGIS runs the thinning in several threads at once, as many as the computer has cores, and the threads put the points into one row in the order in which they finish; from run to run the order changes a little. The same tool in one thread gave the same file three times; in sixteen threads it gave different files. Second: for a layer loaded in the project, QGIS reads not the file itself but its copy `.copc.laz`, where the points are arranged by cells.
 
-And an honest caveat. Even with a `.laz` file the numbers of different people may differ a little: the layer `pc3_crs` is made from a layer that QGIS had already arranged in its own way when loading it. For us, two runs of the lesson gave 12.0 % and 12.1 % of shrub. If your numbers in steps 9–11 differ from ours by tenths of a percentage point, it is not an error but a property of the "every fifth" method. We will write it into the limits of the result.
+So the numbers of different people, and even of one person in two runs, differ a little. For us the runs of this sheet gave from 12.0 % to 12.1 % of shrub. If your numbers in steps 9–11 differ from ours by tenths of a percentage point, it is not an error but a property of thinning. We will write it into the limits of the result.
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|
@@ -711,7 +711,7 @@ We turn them into hectares and shares. The sheet is 1 km², that is, 100 ha; a h
 - PNOA-LiDAR third coverage, point cloud NPC01 (CNIG, CC BY 4.0): data/lidar3_<date>/, 13 sheets of 1 km x 1 km; used here: PNOA_2024_AST_688-4802_H29_NPC01.LAZ
 - sheet 688-4802: ... points (... per m2), no CRS in the file; classes: 1 ..., 2 ..., 3 ..., 4 ..., 5 ..., 7 ...
 - Assign projection EPSG:25829: work/pc3_crs.laz
-- Thin (by skipping points), every 5th point, input in .laz order: work/pc3_thin.laz, ... points
+- Thin (by skipping points), every 5th point: work/pc3_thin.laz, ... points
 - Height above ground (using triangulation), Z replaced: work/pc3_hag.laz
 - Build virtual point cloud: work/pc3_hag_vpc.vpc
 - Point cloud density, 2.5 m, tile origin 688000 / 4801000, classes 3-5: work/n_veg_2024.tif; with Z >= 0.5: work/n_h05_2024.tif; with Z >= 5: work/n_h5_2024.tif; 400 x 400 cells
@@ -744,7 +744,7 @@ One square kilometre around the centre of the burnt area, 22 July 2024, the surv
 - The point classes were set by software: NPC01 is a provisional classification. When IGN publishes the final one, the computation will have to be repeated.
 - Points closer than 15 cm to the ground do not count as vegetation. "No vegetation points" means "nothing above 15 cm", not "bare ground".
 - Thinning equalises the number of points, but not the instruments.
-- "Every fifth point" depends on the order of the points. Two runs gave 12.0 % and 12.1 % of shrub: a tenth of a percentage point is the precision of the method; we do not read differences smaller than that.
+- Thinning does not repeat point for point: the tool works in several threads. The runs gave from 12.0 % to 12.1 % of shrub: a tenth of a percentage point is the precision of the method; we do not read differences smaller than that.
 - The survey is a summer one. The season of the second survey over this sheet is not known.
 - The shrub limit, 0.5 m, is close to what the laser tells apart with confidence: by the requirements of the third survey the height error of a point is up to 10 cm. The laser tells a bush of 45 cm from one of 55 cm unreliably.
 
@@ -786,7 +786,7 @@ The clock of a laser instrument runs on the time of the GPS satellites, and that
 
 ## Programmer's tips
 
-- **The order of the points in a file is data too.** "Every fifth point" depends on the order in which the points are written. A format that rearranges the points for fast drawing changes the result. Before taking "every Nth", we ask ourselves what stands behind the order.
+- **The order of the points is data too.** "Every fifth point" depends on the order in which the points reach the tool. A program that reads the file in several threads, and a format that rearranges the points for fast drawing, change this order. Before taking "every Nth", we ask ourselves what stands behind the order and check it by repeating.
 - **A count instead of the maximum.** The question "is the maximum not below the threshold?" is replaced by the question "is there at least one not below the threshold?". Counting is simpler and has no trouble with empty cells.
 - **The sum of comparisons is the class.** When the thresholds go in increasing order, the class number equals the number of thresholds passed. One short expression instead of nested conditions.
 - **The table of contents sets the grid.** A tool that gets one file starts the grid at the data. One that gets a table of contents starts it at the number we gave. So all the sheets land on one grid without seams.
@@ -810,7 +810,7 @@ The clock of a laser instrument runs on the time of the GPS satellites, and that
 - **The layer `pc3_688_4802` did not land on the burnt area, or has a question mark next to it.** The file has no coordinate reference system. Step 4 fixes this; after it we work with the layer `pc3_crs`.
 - **In the `Assign projection` window the `Input layer` list has no point clouds.** The tool for rasters is open. We need the one with the field `Desired CRS`.
 - **After thinning `count` is not `1068665`.** `Number of points to skip` is not `5`, or the input is not `pc3_crs`.
-- **The numbers in steps 9–11 differ from ours by tenths of a percentage point.** This is not an error: "every fifth point" depends on the order of the points in the file. If the difference is more than one per cent, we look into the folder `work/`: the working files must be called `pc3_crs.laz` and `pc3_thin.laz`; if QGIS saved only `.copc.laz`, we repeat steps 4 and 6 with the type `.laz`, then steps 7–11.
+- **The numbers in steps 9–11 differ from ours by tenths of a percentage point.** This is not an error: thinning does not repeat point for point. If the difference is more than one per cent, we check step 6: `Number of points to skip` must be `5`, and the input must be the layer `pc3_crs`.
 - **A counter raster came out 401 × 401, with fractional edges.** `pc3_hag` was chosen in `Input layer`, not the table of contents `pc3_hag_vpc`. We repeat step 9.
 - **The raster `n_h05_2024` is the same as `n_veg_2024`.** The part `AND Z >= 0.5` is missing in the condition, or the input is a cloud without step 7, in which `Z` is still height above sea level: then all points are "above half a metre".
 - **The raster calculator reports an error in the expression.** The layer names in quotes must match the names in the `Layers` panel and end in `@1`.

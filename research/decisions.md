@@ -12,6 +12,10 @@ The method was worked out on one sheet (688-4802, the centre of the 2026 burn, f
 - **Thinning is not exactly repeatable.** "Every fifth point" depends on the order of the points in the file. Two independent runs gave 12.0% and 12.1% of shrub on the sheet. Differences of this size are not read.
 - **Limits.** NPC01 is an automatic, provisional classification. Points closer than 15 cm to the ground are not vegetation in it, so "no vegetation point" means "nothing above 15 cm". The class limits of IGN (1 m and 3 m) are not used; only "vegetation" (classes 3–5) is taken from the classification.
 
+**Thinning is not repeatable point for point (found 28 December, night, before the whole area is processed).** The thinning tool of QGIS works in several threads, and the order in which the points reach it changes from run to run; in one thread the result is identical. A layer loaded in a project is read from its COPC copy. The lesson on one sheet said that thinning from a `.laz` file repeats exactly; this was wrong and is corrected in the book. For the whole area the published sheets are thinned first, read from the folder, and the spread between two complete runs is reported.
+
+**Where the limit of detectable change is measured.** On all unburnt land of the study area (1,175.8 ha), because it cannot all be inspected on orthophotos; the largest unburnt piece is inspected on the orthophotos of 2020 and 2024 and the changes seen are reported. Decided before the difference is computed.
+
 ## 27 December 2026, evening — the first laser survey is not compared directly with the second
 
 The two published height rasters were checked on the whole land of the study before any share per patch was read (`data-register.md`, *Vegetation height*). The first survey (2012, 0.5 points/m²) has a value on 7.7% of the land, the second (2020–21, 1 point/m²) on 60.8%. On the map the values of 2012 lie almost only on forest outside the study land, and the open land, inside and around the 2026 burn, is nearly empty; in 2020–21 the same open land is covered with values.
