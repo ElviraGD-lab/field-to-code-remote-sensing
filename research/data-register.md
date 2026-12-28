@@ -254,6 +254,34 @@ All 102 sheets: thinned to every fifth point, EPSG:25829 written, height above g
 
 Sheet 688-4802 in the whole-area run, cells by class 0 / 1 / 2 / 3: 39,997 / 100,753 / 19,234 / 16 (single-sheet run: 40,085 / 100,657 / 19,240 / 18). Flight days of the sheets are still to be read from the points and are entered here before years since fire are counted.
 
+## PlanetScope images (Planet, Education and Research programme)
+
+Ortho scenes, surface reflectance, 4 bands (blue, green, red, near-infrared), 3 m, EPSG:32629, clipped to the 10 km square, each with its usable data mask (UDM2); all taken by PSB.SD instruments. Searched and ordered on 28 December 2026 (order `f488e06d-0463-4f12-9f95-4d9e54c21c19`). The image files and the NDVI rasters are not in this repository (licence of the programme).
+
+| Window | Scene | Acquired (UTC) | Sun elevation | Days from the middle of the window | Over the square |
+|---|---|---|---|---|---|
+| spring 2021 | `20210520_111905_49_2401` | 20 May 2021, 11:19 | 63.3° | 5 | clear |
+| late summer 2021 | `20210825_103018_41_2434` | 25 August 2021, 10:30 | 48.2° | 6 | clear |
+| spring 2024 | `20240601_103324_08_24c3` | 1 June 2024, 10:33 | 59.1° | 17 | one small cloud and its shadow at the east edge, masked |
+| late summer 2024 | `20240826_113221_40_2523` | 26 August 2024, 11:32 | 54.8° | 5 | clear |
+| spring 2026 | `20260520_120242_18_24f7` | 20 May 2026, 12:02 | 66.2° | 5 | clear |
+| late summer 2026 | `20260905_111903_78_255f`, `20260905_111901_43_255f` | 5 September 2026, 11:19 | 50.7° | 5 | clear; two scenes of one pass |
+
+Days rejected closer to the middle of a window: 31 August 2021 (a streak of haze inside the square), 28 August 2021 (three scenes of an older instrument, pale over the whole square, clearness could not be judged), 26 August 2021 (haze in one of two passes); 9 May 2024 (cloudy), 29 April 2024 (clouds inside the square); 27 August 2024 (scattered clouds); 31 August 2026 (clouds over the square).
+
+NDVI on the analysis grid (4001 × 4001 cells of 2.5 m); cells of the land of the study: 9,073,723.
+
+| Date | Cells of the land with a value | Median NDVI, land of the study | Median NDVI, unburnt land |
+|---|---|---|---|
+| 20 May 2021 | 9,073,295 | 0.683 | 0.687 |
+| 25 August 2021 | 9,009,307 | 0.731 | 0.731 |
+| 1 June 2024 | 8,993,712 | 0.729 | 0.731 |
+| 26 August 2024 | 8,992,524 | 0.739 | 0.736 |
+| 20 May 2026 | 8,893,906 | 0.698 | 0.704 |
+| 5 September 2026 | 9,051,582 | 0.640 | 0.646 |
+
+No threshold is set at this point.
+
 ## Fire history (ESFire30)
 
 Source: Ochoa, C. et al., ESFire30, version 3 of 26 May 2026, Zenodo, CC BY 4.0, https://doi.org/10.5281/zenodo.20257001 (`analysis-plan.md`, 8.2, reference 24). Yearly shapefiles of burnt area polygons for 1985–2025 (`BA_<year>`, field `area_ha`) and MODIS-dated polygons for 2001–2025 (`burned_areas_<year>_MODIS`, fields with the date). Coordinate system EPSG:25830. Downloaded on 24 December 2026.
