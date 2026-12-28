@@ -2,6 +2,16 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 28 December 2026 — third laser survey: how the vegetation class is computed from the points
+
+The method was worked out on one sheet (688-4802, the centre of the 2026 burn, flown on 22 July 2024) before any other sheet was read.
+
+- **Height of every point above the ground, then counts per cell.** The tool that writes a raster from a point cloud in QGIS 4.4 interpolates (inverse distance) and does not write the highest point, and its grid starts at the data. So the height above ground is computed for every point (triangulation of the ground points), and for each 2.5 m cell three counts are taken: vegetation points (classes 3–5), those at 0.5 m or more, those at 5 m or more. "The highest vegetation point is at least 0.5 m" is the same statement as "at least one vegetation point is at 0.5 m or more", so the classes of the plan follow from the counts without a raster of the maximum. The counts are written through a virtual point cloud with a stated origin, which puts them exactly on the analysis grid.
+- **Thinning: every fifth point, before the height above ground.** The sheet has 5.3 points/m²; every fifth point leaves 1.07 points/m², the density of the second survey. Ground and vegetation are both thinned, as a survey of that density would see them.
+- **What density alone does (one sheet, same flight, same day):** with all points, shrub (0.5 m to below 5 m) covers 21.8% of the sheet and 8.1% of the cells have no vegetation point; with every fifth point, 12.0% and 25.1%. This measures directly what the entry of 27 December (evening) assumed: a sparser survey finds less low vegetation. It is a check of the method, not an answer.
+- **Thinning is not exactly repeatable.** "Every fifth point" depends on the order of the points in the file. Two independent runs gave 12.0% and 12.1% of shrub on the sheet. Differences of this size are not read.
+- **Limits.** NPC01 is an automatic, provisional classification. Points closer than 15 cm to the ground are not vegetation in it, so "no vegetation point" means "nothing above 15 cm". The class limits of IGN (1 m and 3 m) are not used; only "vegetation" (classes 3–5) is taken from the classification.
+
 ## 27 December 2026, evening — the first laser survey is not compared directly with the second
 
 The two published height rasters were checked on the whole land of the study before any share per patch was read (`data-register.md`, *Vegetation height*). The first survey (2012, 0.5 points/m²) has a value on 7.7% of the land, the second (2020–21, 1 point/m²) on 60.8%. On the map the values of 2012 lie almost only on forest outside the study land, and the open land, inside and around the 2026 burn, is nearly empty; in 2020–21 the same open land is covered with values.

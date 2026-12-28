@@ -201,6 +201,12 @@ References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs a
 
 ## Changes
 
+**28 December 2026 (after the method was tried on one sheet of the third coverage, 688-4802; before any share per patch, any NDVI value or any answer to Q2–Q4 is computed; no question, expectation, class, criterion or inference rule changes).**
+
+1. *Vegetation class at the third date* (8.3, item 2). Before: the highest vegetation point and the ground are rasterised and subtracted. Now: the points are thinned to every fifth (1.07 points/m²), the height above ground is computed for every point by triangulation of the ground points, and for each cell of the analysis grid the vegetation points (classes 3–5) are counted: all, at 0.5 m or more, at 5 m or more. A cell is shrub if it has a vegetation point at 0.5 m or more and none at 5 m or more; trees if it has one at 5 m or more; low if it has vegetation points only below 0.5 m; and it has no vegetation point otherwise. These are the classes of item 4, read from the highest point without writing it. Reason: the raster export of the software interpolates and cannot be placed on the analysis grid; the counts can.
+2. *Analysis grid* (8.3). The 2.5 m grid in EPSG:25829 whose lines are multiples of 2.5 m (the grid of the height rasters cut to the square). The published MDSnV2,5 values are moved to it by nearest neighbour (at most half a cell).
+3. *Repeatability of thinning* (9). Every-fifth-point thinning depends on the order of the points; two runs on one sheet differed by 0.1 percentage point of shrub. This is reported as a limit next to the limit of detectable change.
+
 **27 December 2026, evening (after the first check of the two MDSnV2,5 rasters on the whole land of the study; before any share per patch, any NDVI value or any answer to Q2–Q4 is computed; no question, expectation, class, criterion or inference rule changes).** The check showed that the first coverage has a value on 7.7% of the land of the study and the second on 60.8% (`data-register.md`). A difference of this size between surveys of 0.5 and 1 point/m² cannot be read as growth of vegetation.
 
 1. *Which surveys carry the answer to Q2* (8.3, 8.6). The share of shrub by years since fire is read inside one survey; the surveys of 2020–21 and 2024–26 (the latter thinned to 1 point/m², 8.3, item 2) carry the answer.
