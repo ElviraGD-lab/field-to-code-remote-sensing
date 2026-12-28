@@ -241,6 +241,19 @@ The sheet name gives the west edge (x, km) and the north edge (y, km) in ETRS89 
 | `PNOA_2024_AST_693-4806_H29_NPC01.LAZ` | 56883986 | 28 Dec | `af8d7ad33f35bdf83b07168e809cdbe4b69abb2ebc8fde7a492588ccc68ee27b` |
 | `PNOA_2024_AST_693-4807_H29_NPC01.LAZ` | 48981749 | 28 Dec | `ac8c2d4542875531e3025892b3e96941f7ffb480bfd9fb3c4cef68898b9f959d` |
 
+### Third laser coverage: processing of the whole study area (28 December 2026)
+
+All 102 sheets: thinned to every fifth point, EPSG:25829 written, height above ground by triangulation of the ground points; one virtual point cloud; counts of vegetation points (classes 3–5) per 2.5 m cell with tile origin 683000 / 4796000: all (71,015,741 points), at 0.5 m or more (42,165,570), at 5 m or more (23,299,832); raster of 4400 × 4400 cells, 683000, 4796000 : 694000, 4807000. Classes of the three dates: `class_2012`, `class_2021` (from MDSnV2,5), `class_2024` (from the counts). Unburnt land: land of the study minus burnt land, 1,175.8 ha, 511 pieces.
+
+| Cells on unburnt land (1,881,466) | 2012 | 2020–21 | 2024, thinned |
+|---|---|---|---|
+| no vegetation point | 1,694,771 | 731,848 | 449,746 |
+| low, below 0.5 m | 16,102 | 769,215 | 894,404 |
+| shrub, 0.5 m to below 5 m | 152,820 | 355,132 | 477,039 |
+| trees, 5 m or more | 17,773 | 25,271 | 60,277 |
+
+Sheet 688-4802 in the whole-area run, cells by class 0 / 1 / 2 / 3: 39,997 / 100,753 / 19,234 / 16 (single-sheet run: 40,085 / 100,657 / 19,240 / 18). Flight days of the sheets are still to be read from the points and are entered here before years since fire are counted.
+
 ## Fire history (ESFire30)
 
 Source: Ochoa, C. et al., ESFire30, version 3 of 26 May 2026, Zenodo, CC BY 4.0, https://doi.org/10.5281/zenodo.20257001 (`analysis-plan.md`, 8.2, reference 24). Yearly shapefiles of burnt area polygons for 1985–2025 (`BA_<year>`, field `area_ha`) and MODIS-dated polygons for 2001–2025 (`burned_areas_<year>_MODIS`, fields with the date). Coordinate system EPSG:25830. Downloaded on 24 December 2026.

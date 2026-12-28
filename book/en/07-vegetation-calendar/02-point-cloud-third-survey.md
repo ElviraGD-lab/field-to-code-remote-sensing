@@ -439,7 +439,7 @@ The day of the flight: 22 July 2024. It is summer, with the vegetation fully gro
 
 Why every fifth and not "a random 20 %". The tool goes through the points one after another and takes every fifth: the survey is thinned evenly, roughly as if the instrument had pulsed five times less often.
 
-But "one after another" does not mean "in the order of the flight", and this selection cannot be repeated exactly. There are two causes, and we checked both. First: QGIS runs the thinning in several threads at once, as many as the computer has cores, and the threads put the points into one row in the order in which they finish; from run to run the order changes a little. The same tool in one thread gave the same file three times; in sixteen threads it gave different files. Second: for a layer loaded in the project, QGIS reads not the file itself but its copy `.copc.laz`, where the points are arranged by cells.
+But "one after another" does not mean "in the order of the flight", and this selection cannot be repeated exactly. There are two causes. First: QGIS runs the thinning in several threads at once, as many as the computer has cores, and the threads put the points into one row in the order in which they finish; from run to run the order changes a little. Second: for a layer loaded in the project, QGIS reads not the file itself but its copy `.copc.laz`, where the points are arranged by cells.
 
 So the numbers of different people, and even of one person in two runs, differ a little. For us the runs of this sheet gave from 12.0 % to 12.1 % of shrub. If your numbers in steps 9–11 differ from ours by tenths of a percentage point, it is not an error but a property of thinning. We will write it into the limits of the result.
 

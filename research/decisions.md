@@ -2,6 +2,12 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 28 December 2026, evening — the limit of detectable change and the choice of PlanetScope images
+
+**Limit of detectable change: 6.5 percentage points of shrub share** between the second laser coverage and the third thinned to 1 point/m², measured on all unburnt land of the study area (1,175.8 ha): 18.9% against 25.4%. The first coverage gives 8.1% and is left out of comparisons between dates. The limit holds growth over about three and a half years, clearing by people and what thinning did not remove of the difference between the surveys; these are not separated. Seen on the orthophotos of 2020 and of the 2024 flight: the largest unburnt piece (274.4 ha) is a ridge with wind turbines and short grass on both dates; on the neighbouring unburnt piece, near 685450, 4800650, vegetation was cleared by machine between the two dates. The main answer on shrub will rest on burnt against unburnt patches within one survey; before–after between surveys is read only above the limit.
+
+**PlanetScope images are chosen by a rule written before the search** (analysis plan, *Changes*, 28 December, evening): one day per window, whole square covered, clear over the square by eye, closest to 15 May or 31 August. The same 4-band surface reflectance product for every date, so that images of different satellites of 2021–2026 are handled alike. The image files stay outside this repository (licence of the Education and Research programme); figures, thresholds, tables and statistics are published.
+
 ## 28 December 2026 — third laser survey: how the vegetation class is computed from the points
 
 The method was worked out on one sheet (688-4802, the centre of the 2026 burn, flown on 22 July 2024) before any other sheet was read.
