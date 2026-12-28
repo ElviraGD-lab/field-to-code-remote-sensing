@@ -1,7 +1,5 @@
 ---
 title: "6.3 Los parches y el límite de la zona de estudio"
-site:
-  hide_footer_links: true
 ---
 
 > **Ruta de la investigación.** Etapa 6 de 8: calendario del fuego. Ya conocemos el historial de fuego de cada lugar: en qué años ha ardido desde 1985 y cuántas veces. Hoy nos quedamos solo con el terreno del que trata nuestra investigación, lo dividimos en parches quemados y encontramos la zona de estudio en la que responderemos a las preguntas. Después viene la etapa de la vegetación.

@@ -1,7 +1,5 @@
 ---
 title: "6.3 Patches and the boundary of the study area"
-site:
-  hide_footer_links: true
 ---
 
 > **Research route.** Stage 6 of 8 – the fire calendar. We already know the fire history of every place: in which years since 1985 it burnt and how many times. Today we keep only the land our study is about, divide it into fire patches and find the study area in which we will answer the questions. Next comes the vegetation stage.

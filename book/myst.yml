@@ -77,6 +77,10 @@ project:
             - file: es/06-fire-calendar/01-esfire30.md
             - file: es/06-fire-calendar/02-fire-history-per-place.md
             - file: es/06-fire-calendar/03-patches-and-study-area.md
+        - title: "7. El calendario de la vegetación"
+          children:
+            - file: es/07-vegetation-calendar/01-vegetation-height-laser.md
+            - file: es/07-vegetation-calendar/02-point-cloud-third-survey.md
     - title: English
       children:
         - file: en/index.md
@@ -127,6 +131,10 @@ project:
             - file: en/06-fire-calendar/01-esfire30.md
             - file: en/06-fire-calendar/02-fire-history-per-place.md
             - file: en/06-fire-calendar/03-patches-and-study-area.md
+        - title: "7. The vegetation calendar"
+          children:
+            - file: en/07-vegetation-calendar/01-vegetation-height-laser.md
+            - file: en/07-vegetation-calendar/02-point-cloud-third-survey.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -177,6 +185,10 @@ project:
             - file: ru/06-fire-calendar/01-esfire30.md
             - file: ru/06-fire-calendar/02-fire-history-per-place.md
             - file: ru/06-fire-calendar/03-patches-and-study-area.md
+        - title: "7. Календарь растительности"
+          children:
+            - file: ru/07-vegetation-calendar/01-vegetation-height-laser.md
+            - file: ru/07-vegetation-calendar/02-point-cloud-third-survey.md
 site:
   template: book-theme
   options:
