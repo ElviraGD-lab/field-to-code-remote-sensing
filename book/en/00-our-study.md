@@ -12,7 +12,7 @@ A teaching exercise and a study differ not in difficulty but in their rules. A s
 - **The plan is written down before we see the data.** What we compare, how we calculate and what each result will mean – all of it is decided in advance.
 - **We test the method first.** Before answering the main question, we make sure we can find burnt ground in images, and we know how far wrong we can be.
 - **Every result is published.** The one we expected and the one we did not.
-- **The work can be repeated.** The data are open, every step is described, and every number can be recalculated.
+- **The work can be repeated.** The data are open, except the PlanetScope images; every step is described, and every number can be recalculated.
 
 ## How we fixed the plan: OSF
 

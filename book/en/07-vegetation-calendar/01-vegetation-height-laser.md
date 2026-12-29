@@ -482,7 +482,7 @@ We look at two points. The first is on the slope a kilometre west of the centre 
 | 5 | toolbar | switch on `Identify Features` (the icon with an arrow and the letter "i") | |
 | 6 | `Layers` panel | click `veg_height_2012` so that it is selected; then click the centre of the map | in the `Identify Results` panel: `Band 1` is `2.075` |
 | 7 | `Layers` panel | click `veg_height_2021`; then click the centre of the map | `Band 1` — `3.225` |
-| 8 | the `Coordinate` field | type `688474,4801954`, `Return` | the centre of the 2026 burnt area |
+| 8 | the `Coordinate` field | type `688474,4801954`, `Return` | the point near the centre of the 2026 burnt area |
 | 9 | `Layers` panel | click `veg_height_2012`; then click the centre of the map | `Band 1` — `no data` |
 | 10 | `Layers` panel | click `veg_height_2021`; then click the centre of the map | `Band 1` — `no data` |
 
@@ -683,7 +683,7 @@ We read the table in order.
 
 **On the map this is seen without counting.** In figure 7 the open land of the first survey is almost empty, and the values stand in the forest. In figure 8, in the second survey, the open land is all in specks. The 7.7 % against 60.8 % is the same picture, only measured.
 
-**This is not growth of vegetation.** Could the land have grown over from 8 % to 61 % in nine years? No. These are slopes that burn regularly: by the fire history we assembled, 4,495.1 ha of 5,670.9 ha, that is, 79 % of this land, burnt at least once since 1985. Such land does not grow over eightfold in nine years. But the expectation we wrote down at the start of the lesson does fit: an instrument with half a point per square metre seldom hits a low bush, an instrument with one point does so more often.
+**This is not growth of vegetation.** Could the land have grown over from 8 % to 61 % in nine years? Hardly. These are slopes that burn regularly: by the fire history we assembled, 4,495.1 ha of 5,670.9 ha, that is, 79 % of this land, burnt at least once since 1985. Such land does not grow over eightfold in nine years. But the expectation we wrote down at the start of the lesson does fit: an instrument with half a point per square metre seldom hits a low bush, an instrument with one point does so more often.
 
 **So "there is twice as much shrub" is a wrong conclusion.** The numbers 6.1 % and 13.4 % cannot be subtracted from each other. Two things are mixed in their difference: what grew on the slope and what the first instrument simply did not notice. How much there is of each, we do not know yet.
 

@@ -12,7 +12,7 @@ Un ejercicio de aprendizaje y una investigación no se diferencian por la dificu
 - **El plan se escribe antes de ver los datos.** Qué comparamos, cómo calculamos y qué significará cada resultado: todo eso se decide de antemano.
 - **Primero se comprueba el método.** Antes de responder a la pregunta principal, nos aseguramos de que sabemos encontrar lo quemado en las imágenes, y sabemos cuánto nos podemos equivocar.
 - **Se publica cualquier resultado.** El que esperábamos y el que no esperábamos.
-- **El trabajo se puede repetir.** Los datos son abiertos, cada paso está descrito y todos los números se pueden volver a calcular.
+- **El trabajo se puede repetir.** Los datos son abiertos, salvo las imágenes de PlanetScope; cada paso está descrito y todos los números se pueden volver a calcular.
 
 ## Cómo fijamos el plan: OSF
 

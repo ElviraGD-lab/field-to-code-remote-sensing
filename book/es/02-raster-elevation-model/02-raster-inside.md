@@ -241,7 +241,7 @@ En la ficha de la hoja está la línea `AREA_OR_POINT=Point`. Es una pequeña pe
 | GDAL | biblioteca abierta para leer y procesar rásteres; con ella funcionan las herramientas ráster de QGIS |
 | Virtual ráster, VRT | un índice de texto de varios rásteres que se lee como un solo ráster |
 | Build virtual ráster | la herramienta que construye ese índice |
-| Clip ráster by extent | la herramienta que recorta un rectángulo de un ráster |
+| Clip raster by extent | la herramienta que recorta un rectángulo de un ráster |
 | Clipping extent | el rectángulo del recorte: x izquierda, x derecha, y abajo, y arriba, y el sistema |
 | `EPSG:3041` | ETRS89 / UTM zone 29N con el orden de ejes «norte, este»; la misma proyección que `EPSG:25829` |
 
@@ -309,4 +309,4 @@ Lectura de apoyo [GI]: QGIS Documentation. A Gentle Introduction to GIS, 6. Rast
 2. GDAL. VRT — GDAL Virtual Format. <https://gdal.org/en/stable/drivers/raster/vrt.html> — consultado el 8 de diciembre de 2026.
 3. Ordnance Survey. A guide to coordinate systems in Great Britain: European Terrestrial Reference System 1989 (ETRS89). <https://docs.os.uk/more-than-maps/a-guide-to-coordinate-systems-in-great-britain/modern-gnss-coordinate-systems/european-terrestrial-reference-system-1989-etrs89> — consultado el 8 de diciembre de 2026.
 4. QGIS Documentation. Processing algorithms, GDAL: Raster miscellaneous → Build virtual raster. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/gdal/rastermiscellaneous.html> — consultado el 8 de diciembre de 2026.
-5. QGIS Documentation. Processing algorithms, GDAL: Raster extraction → Clip ráster by extent. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/gdal/rasterextraction.html> — consultado el 8 de diciembre de 2026.
+5. QGIS Documentation. Processing algorithms, GDAL: Raster extraction → Clip raster by extent. <https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/gdal/rasterextraction.html> — consultado el 8 de diciembre de 2026.

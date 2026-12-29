@@ -18,7 +18,7 @@ La pregunta de la lección: **¿cómo sacamos nosotros la altura de la vegetaci�
 
 Necesitamos el matorral en la tercera fecha, lo más cerca posible del incendio de 2026. Es lo último que el avión vio en la ladera antes del fuego.
 
-Pero la lección anterior nos enseñó a ser prudentes: cuanto más denso es el vuelo, más vegetación baja encuentra. Si calculamos sin más el matorral con cinco puntos por metro y lo comparamos con el segundo vuelo, volveremos a tomar la diferencia entre aparatos por crecimiento. Por eso en el plan está escrito de antemano: los puntos del tercer vuelo primero se aclaran hasta la densidad del segundo, un punto por metro cuadrado, y solo después se calcula la altura [1].
+Pero la lección anterior nos enseñó a ser prudentes: cuanto más denso es el vuelo, más vegetación baja encuentra. Si calculamos sin más el matorral con cinco puntos por metro y lo comparamos con el segundo vuelo, volveremos a tomar la diferencia entre aparatos por crecimiento. Por eso en el plan está escrito: los puntos del tercer vuelo primero se aclaran hasta la densidad del segundo, un punto por metro cuadrado, y solo después se calcula la altura [1].
 
 ## Qué tendremos al final
 
@@ -36,7 +36,7 @@ Qué aprendemos: a leer una nube de puntos, a calcular la altura sobre el terren
 
 - QGIS con el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el proyecto tienen que estar las capas de la lección anterior: `veg_height_2021`, `shrub_2021` y también `square_10km`, `land_10km` y el contorno de la zona quemada, `effis_294223`.
 - El fichero `work/effis_294223_wgs84.geojson`: el contorno de la zona quemada en grados, para buscar en la página del CNIG.
-- Unos 1,5 GB de espacio en el disco: 0,9 GB las hojas y otro tanto los ficheros de trabajo.
+- Alrededor de 1 GB de espacio en el disco: 0,9 GB las hojas y unos 120 MB los ficheros de trabajo.
 - Una calculadora.
 - Tiempo: dos horas y media. De ellas, media hora de descarga y unos veinte minutos en los que el ordenador calcula solo.
 
@@ -70,7 +70,7 @@ La clase es un número. Qué significa cada número está escrito en las especif
 
 Dos detalles que nos importan.
 
-El primero: los puntos a menos de 15 cm del suelo no cuentan como vegetación [2]. Una hierba de un palmo, para el láser, es suelo. Ya vimos la huella de esta regla: en los rásteres de la lección anterior, la altura más pequeña era 0,1 m, no cero.
+El primero: los puntos a menos de 15 cm del suelo no cuentan como vegetación [2]. Una hierba de un palmo, para el láser, es suelo.
 
 El segundo: los límites de las clases del IGN, 1 m y 3 m, no coinciden con los nuestros, 0,5 m y 5 m. Por eso no se pueden usar las clases 3, 4 y 5 ya hechas como «bajo, matorral, árbol». De ellas tomamos una sola cosa: «esto es vegetación». Y la altura de cada punto la calculamos nosotros.
 
@@ -228,7 +228,7 @@ Cómo se lee el nombre del fichero:
 | `H29` | huso UTM 29 |
 | `NPC01` | la primera clasificación de los puntos, automática |
 
-El centro de la zona quemada de 2026 es el punto 688474, 4801954. En x está entre 688000 y 689000; en y, entre 4801000 y 4802000. Así que cae en la hoja `688-4802`. Con ella trabajamos.
+Nuestro punto junto al centro de la zona quemada de 2026 es 688474, 4801954; el centro mismo, la capa `burn_centre`, está a seis metros de él. En x está entre 688000 y 689000; en y, entre 4801000 y 4802000. Así que cae en la hoja `688-4802`. Con ella trabajamos.
 
 Los ficheros tienen tamaños distintos, aunque las hojas tienen la misma superficie. No es un error: el número de puntos de cada hoja es distinto. En el bosque, un destello da varios retornos —de ramas a distinta altura y del suelo—, y salen más puntos. Nuestra hoja es la más pequeña de las trece.
 
@@ -277,7 +277,7 @@ Junto al nombre de la capa puede haber un icono con un signo de interrogación, 
 
 ![Figura 2. La capa pc3_688_4802 dentro del contorno de la zona quemada: un cuadrado de 1 × 1 km dibujado con puntos en el color de la cámara.](../../images/ch07-02-02-sheet-loaded.jpg)
 
-*Figura 2. La hoja de la nube de puntos en el proyecto. La línea azul es el contorno de la zona quemada de 2026. Captura de pantalla de la autora, QGIS. Datos: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
+*Figura 2. La hoja de la nube de puntos en el proyecto. La línea azul es el contorno de la zona quemada de 2026. Captura de pantalla de la autora, QGIS. Datos: LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
 
 ### Paso 3. Comprobamos la hoja: la ficha de la nube
 
@@ -340,7 +340,7 @@ Y las clases. Cerca de la mitad de los puntos son suelo; más de un tercio, vege
 
 ![Figura 3. La ventana Layer Properties, pestaña Statistics: las tablas Attribute Statistics y Classification Statistics; abajo, la línea que avisa de que los números son una estimación por muestreo.](../../images/ch07-02-03-statistics.jpg)
 
-*Figura 3. Las clases de los puntos según la estimación de QGIS. La línea de abajo de la ventana avisa: los números se han calculado con una parte de los puntos. Captura de pantalla de la autora, QGIS. Datos: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
+*Figura 3. Las clases de los puntos según la estimación de QGIS. La línea de abajo de la ventana avisa: los números se han calculado con una parte de los puntos. Captura de pantalla de la autora, QGIS. Datos: LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
 
 ### Paso 4. Anotamos el sistema de coordenadas
 
@@ -365,7 +365,7 @@ En QGIS hay dos herramientas con el nombre `Assign projection`: una para ráster
 
 ![Figura 4. La capa pc3_crs sobre el contorno de la zona quemada; el punto amarillo, el centro de la zona quemada, junto al borde norte de la hoja.](../../images/ch07-02-04-crs.jpg)
 
-*Figura 4. La hoja con el sistema de coordenadas anotado. El centro de la zona quemada es el punto amarillo, junto al borde norte. Captura de pantalla de la autora, QGIS. Datos: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
+*Figura 4. La hoja con el sistema de coordenadas anotado. El centro de la zona quemada es el punto amarillo, junto al borde norte. Captura de pantalla de la autora, QGIS. Datos: LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
 
 ### Paso 5. Miramos la nube: las clases, el corte y el día del vuelo
 
@@ -431,7 +431,7 @@ El día del vuelo: 22 de julio de 2024. Es verano, con la vegetación en pleno d
 
 ![Figura 5. Arriba, el mapa con la línea del corte; a la derecha, Identify Results con la línea GpsTime 2024-07-22T16:54; abajo, el panel Elevation Profile: una franja inclinada de puntos, la ladera.](../../images/ch07-02-05-profile-gpstime.jpg)
 
-*Figura 5. El corte de la ladera y la hora de un punto. Abajo, la ladera de lado: una franja densa de puntos sube de izquierda a derecha. A la derecha, las propiedades de un punto: clase `2 (Ground)` y hora `2024-07-22T16:54`. Captura de pantalla de la autora, QGIS. Datos: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
+*Figura 5. El corte de la ladera y la hora de un punto. Abajo, la ladera de lado: una franja densa de puntos sube de izquierda a derecha. A la derecha, las propiedades de un punto: clase `2 (Ground)` y hora `2024-07-22T16:54`. Captura de pantalla de la autora, QGIS. Datos: LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
 
 ### Paso 6. Aclaramos: uno de cada cinco puntos
 
@@ -441,7 +441,7 @@ Por qué uno de cada cinco y no «un 20 % al azar». La herramienta recorre los 
 
 Pero «uno tras otro» no quiere decir «en el orden del vuelo», y esta selección no se puede repetir con exactitud. Hay dos causas. La primera: QGIS ejecuta el aclarado en varios hilos a la vez, tantos como núcleos tiene el ordenador, y los hilos van poniendo los puntos en una sola fila en el orden en que terminan; de una ejecución a otra el orden cambia un poco. La segunda: para una capa cargada en el proyecto, QGIS no lee el archivo, sino su copia `.copc.laz`, donde los puntos están ordenados por celdas.
 
-Por eso los números de personas distintas, e incluso de la misma persona en dos ejecuciones, difieren un poco. En nuestro caso las ejecuciones de esta hoja dieron entre el 12,0 % y el 12,1 % de matorral. Si tus números en los pasos 9–11 difieren de los nuestros en décimas de punto porcentual, no es un error, sino una propiedad del aclarado. Lo anotaremos en los límites del resultado.
+Por eso los números de personas distintas, e incluso de la misma persona en dos ejecuciones, difieren un poco. Si tus números en los pasos 9–11 difieren de los nuestros en décimas de punto porcentual, no es un error, sino una propiedad del aclarado. Lo anotaremos en los límites del resultado.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -461,7 +461,7 @@ Si los parámetros `Filter expression` y `Cropping extent` no se ven en la venta
 
 ![Figura 6. La capa pc3_thin de cerca: la misma hoja, con los puntos más separados.](../../images/ch07-02-06-thinned.jpg)
 
-*Figura 6. La hoja aclarada: un punto por metro cuadrado. Captura de pantalla de la autora, QGIS. Datos: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
+*Figura 6. La hoja aclarada: un punto por metro cuadrado. Captura de pantalla de la autora, QGIS. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
 
 ### Paso 7. La altura sobre el terreno
 
@@ -490,7 +490,7 @@ Dos números extraños de la ficha piden explicación. Menos 1,8 m: un punto por
 
 ![Figura 7. La capa pc3_hag y el panel Identify Results: un punto de la clase 2 (Ground) con Z igual a 0.](../../images/ch07-02-07-hag-identify.jpg)
 
-*Figura 7. La altura sobre el terreno. En un punto de suelo, `Z` es cero. Captura de pantalla de la autora, QGIS. Datos: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
+*Figura 7. La altura sobre el terreno. En un punto de suelo, `Z` es cero. Captura de pantalla de la autora, QGIS. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
 
 ### Paso 8. El índice de la nube
 
@@ -610,7 +610,7 @@ En el ráster `n_veg_2024` se ven franjas finas y claras de norte a sur. Lo más
 
 ![Figura 8. La capa n_veg_2024: un cuadrado casi negro con franjas finas y claras de norte a sur.](../../images/ch07-02-08-n-veg.jpg)
 
-*Figura 8. El contador de puntos de vegetación. El ráster es casi negro: la mayoría de las celdas tienen unos pocos puntos, y la escala llega hasta decenas. Las franjas claras son lugares con más puntos. Captura de pantalla de la autora, QGIS. Datos: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
+*Figura 8. El contador de puntos de vegetación. El ráster es casi negro: la mayoría de las celdas tienen unos pocos puntos, y la escala llega hasta decenas. Las franjas claras son lugares con más puntos. Captura de pantalla de la autora, QGIS. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
 
 ### Paso 10. Sumamos los contadores en la clase
 
@@ -643,11 +643,11 @@ Encendemos debajo `shrub_2021`, de la lección anterior, y comparamos con los oj
 
 ![Figura 9. La capa veg_class_2024 en cuatro colores: gris, sin puntos de vegetación; amarillo, bajo; naranja, matorral.](../../images/ch07-02-09-veg-class.jpg)
 
-*Figura 9. La clase de cada celda de la hoja, 22 de julio de 2024. Lo gris no tiene puntos de vegetación; lo amarillo es bajo; lo naranja, matorral. Captura de pantalla de la autora, QGIS. Datos: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
+*Figura 9. La clase de cada celda de la hoja, 22 de julio de 2024. Lo gris no tiene puntos de vegetación; lo amarillo es bajo; lo naranja, matorral. Captura de pantalla de la autora, QGIS. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
 
 ![Figura 10. La capa veg_class_2024 sobre shrub_2021: alrededor de la hoja, el ráster en blanco y negro del segundo vuelo.](../../images/ch07-02-10-class-over-shrub-2021.jpg)
 
-*Figura 10. La misma hoja sobre el ráster de matorral del segundo vuelo. Alrededor: lo blanco es matorral de 2020–21; lo negro, otra altura. Datos del segundo vuelo: MDSnVegetación2,5 2015-2021 CC-BY 4.0 scne.es. Captura de pantalla de la autora, QGIS. Datos: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
+*Figura 10. La misma hoja sobre el ráster de matorral del segundo vuelo. Alrededor: lo blanco es matorral de 2020–21; lo negro, otra altura. Captura de pantalla de la autora, QGIS. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es y MDSnVegetación2,5 2015-2021 CC-BY 4.0 scne.es; mapa de fondo © OpenStreetMap contributors.*
 
 ### Paso 11. Calculamos las superficies de las clases
 
@@ -744,7 +744,7 @@ Un kilómetro cuadrado alrededor del centro de la zona quemada, el 22 de julio d
 - Las clases de los puntos las puso un programa: NPC01 es una clasificación provisional. Cuando el IGN publique la definitiva, habrá que repetir el cálculo.
 - Los puntos a menos de 15 cm del suelo no cuentan como vegetación. «No hay puntos de vegetación» quiere decir «nada a más de 15 cm», no «suelo desnudo».
 - El aclarado iguala el número de puntos, pero no los aparatos.
-- El aclarado no se repite punto por punto: la herramienta trabaja con varios hilos. Las ejecuciones dieron entre el 12,0 % y el 12,1 % de matorral: una décima de punto porcentual es la precisión del método; no leemos diferencias menores.
+- El aclarado no se repite punto por punto: la herramienta trabaja con varios hilos. Las partes de las clases pueden diferir en décimas de punto porcentual entre dos ejecuciones; no leemos diferencias tan pequeñas.
 - El vuelo es de verano. La estación del segundo vuelo sobre esta hoja no se conoce.
 - El límite del matorral, 0,5 m, queda cerca de lo que el láser distingue con seguridad: según las exigencias del tercer vuelo, el error de altura de un punto llega a 10 cm. Un arbusto de 45 cm y uno de 55 cm el láser los distingue mal.
 
@@ -774,7 +774,6 @@ Un kilómetro cuadrado alrededor del centro de la zona quemada, el 22 de julio d
 - **La ficha se leyó antes del cálculo:** número de puntos, bordes de la hoja, sistema de coordenadas, clases. La densidad cuadró con la prometida.
 - **El día del vuelo se leyó en los propios puntos** y se apuntó en el diario antes de calcular la altura.
 - **La regla del aclarado estaba escrita en el plan de antemano** [1], antes de ver los datos.
-- **Se comprobó si el aclarado se repite:** dos pasadas independientes de la lección dieron 12,0 % y 12,1 % de matorral.
 - **La malla se comprobó con números:** 400 × 400 celdas; los bordes son los de la hoja; las líneas son múltiplos de 2,5 m, como en los rásteres anteriores.
 - **La regla de la clase se comprobó a mano** en cuatro celdas y en dos celdas de la hoja.
 - **Los números cuadran:** las celdas de las clases suman 160 000.
@@ -822,7 +821,6 @@ Mide tú cuánto matorral «esconde» un vuelo ralo. Repite los pasos 7–11 sin
 
 :::{dropdown} Respuesta
 Con todos los puntos, 5,3 por metro cuadrado, sale esto.
-:::
 
 | Clase | Un punto por m² | Todos los puntos, 5,3 por m² |
 |---|---|---|
@@ -836,6 +834,7 @@ Es la misma ladera, el mismo vuelo, el mismo día. Solo cambia el número de pun
 Este es el precio de la densidad, medido directamente. En la lección anterior solo supusimos que un vuelo ralo se deja vegetación baja; ahora lo vemos con un número. Y es la respuesta a la pregunta de para qué aclarar: sin aclarar, el tercer vuelo muestra casi el doble de matorral que él mismo con un punto por metro, en la misma ladera y el mismo día.
 
 A los árboles la densidad casi no les afecta: 18 y 22 celdas. Un objeto grande lo ve cualquier vuelo.
+:::
 
 ## Lo que ya sabemos hacer
 

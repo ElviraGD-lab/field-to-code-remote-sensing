@@ -27,7 +27,7 @@ El matorral lo reconocemos por su altura. El láser desde el avión mide la altu
 
 Por debajo de medio metro, el láser no distingue la hierba del suelo desnudo. Ahí ayuda la luz: en primavera la hierba está verde, y el suelo desnudo y la roca, no. Se ve en las imágenes de satélite PlanetScope, con un detalle de unos 3 m. Dónde está el límite entre el pasto y el suelo desnudo lo ajustamos con sitios en los que la fotografía aérea de 2023 muestra con seguridad un prado, roca o matorral denso.
 
-Los tres vuelos láser son distintos: en cada uno hay más puntos que en el anterior. Por eso, antes de buscar cambios en las zonas quemadas, comparamos los vuelos en terreno donde las fotografías aéreas no muestran ningún cambio. La diferencia que sale allí es el límite por debajo del cual no se puede distinguir un cambio.
+Los tres vuelos láser son distintos: en cada uno hay más puntos que en el anterior. El primero es demasiado ralo y no entra en la comparación; el tercero lo aclaramos hasta la densidad del segundo. Y antes de buscar cambios en las zonas quemadas, comparamos el segundo y el tercer vuelo en terreno no quemado. La diferencia que sale allí es el límite por debajo del cual no se puede distinguir un cambio.
 
 ## Cómo comparamos
 

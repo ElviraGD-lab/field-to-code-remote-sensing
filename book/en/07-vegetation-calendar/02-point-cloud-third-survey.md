@@ -18,7 +18,7 @@ The question of the lesson: **how do we get vegetation height from a point cloud
 
 We need the shrub at the third date – as close as possible to the fire of 2026. It is the last thing the aircraft saw on the slope before the fire.
 
-But the previous lesson taught us caution: the denser the survey, the more low vegetation it finds. If we simply compute shrub from five points per metre and compare it with the second survey, we will again take the difference between instruments for growth. So the plan says in advance: the points of the third survey are first thinned to the density of the second, one point per square metre, and only then is the height computed [1].
+But the previous lesson taught us caution: the denser the survey, the more low vegetation it finds. If we simply compute shrub from five points per metre and compare it with the second survey, we will again take the difference between instruments for growth. So the plan says: the points of the third survey are first thinned to the density of the second, one point per square metre, and only then is the height computed [1].
 
 ## What we will have at the end
 
@@ -36,7 +36,7 @@ What we learn: to read a point cloud, to compute height above the ground, to thi
 
 - QGIS with the project `bustantigo/project_qgis/bustantigo.qgz`. The project must have the layers of the previous lesson: `veg_height_2021`, `shrub_2021`, and also `square_10km`, `land_10km` and the outline of the burnt area, `effis_294223`.
 - The file `work/effis_294223_wgs84.geojson` – the outline of the burnt area in degrees, for the search on the CNIG site.
-- About 1.5 GB of disk space: 0.9 GB for the sheets and as much again for the working files.
+- About 1 GB of disk space: 0.9 GB for the sheets and about 120 MB for the working files.
 - A calculator.
 - Time: two and a half hours. Half an hour of it is the download, and for another twenty minutes or so the computer works by itself.
 
@@ -70,7 +70,7 @@ A class is a number. What each number means is written in IGN's specifications f
 
 Two details that matter to us.
 
-First: points closer than 15 cm to the ground do not count as vegetation [2]. Grass a hand high is ground for the laser. We have already seen the trace of this rule: in the rasters of the previous lesson the smallest height was 0.1 m, not zero.
+First: points closer than 15 cm to the ground do not count as vegetation [2]. Grass a hand high is ground for the laser.
 
 Second: the class limits of IGN – 1 m and 3 m – are not ours, 0.5 m and 5 m. So the ready-made classes 3, 4, 5 cannot be used as "low, shrub, tree". We take only one thing from them: "this is vegetation". And we compute the height of every point ourselves.
 
@@ -228,7 +228,7 @@ How to read the file name:
 | `H29` | UTM zone 29 |
 | `NPC01` | the first, automatic classification of the points |
 
-The centre of the 2026 burnt area is the point 688474, 4801954. In x it is between 688000 and 689000, in y between 4801000 and 4802000. So it lies on sheet `688-4802`. That is the one we work with.
+Our point near the centre of the 2026 burnt area is 688474, 4801954; the centre itself, the layer `burn_centre`, is six metres from it. In x it is between 688000 and 689000, in y between 4801000 and 4802000. So it lies on sheet `688-4802`. That is the one we work with.
 
 The files differ in size, although the sheets have the same area. This is not an error: the number of points differs from sheet to sheet. In forest one pulse gives several returns – from branches at different heights and from the ground – and there are more points. Our sheet is the smallest of the thirteen.
 
@@ -277,7 +277,7 @@ There may be an icon with a question mark next to the layer name, and the layer 
 
 ![Figure 2. The pc3_688_4802 layer inside the outline of the burnt area: a 1 × 1 km square drawn as points in the colour from the camera.](../../images/ch07-02-02-sheet-loaded.jpg)
 
-*Figure 2. The sheet of the point cloud in the project. The blue line is the outline of the 2026 burnt area. Screenshot by the author, QGIS. Data: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
+*Figure 2. The sheet of the point cloud in the project. The blue line is the outline of the 2026 burnt area. Screenshot by the author, QGIS. Data: LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
 
 ### Step 3. We check the sheet: the passport of the cloud
 
@@ -340,7 +340,7 @@ And the classes. About half of the points are ground, more than a third are low 
 
 ![Figure 3. The Layer Properties window, Statistics tab: the tables Attribute Statistics and Classification Statistics; at the bottom, the line saying that the numbers are an estimate from a sample.](../../images/ch07-02-03-statistics.jpg)
 
-*Figure 3. The point classes as estimated by QGIS. The line at the bottom of the window warns: the numbers are computed over a part of the points. Screenshot by the author, QGIS. Data: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
+*Figure 3. The point classes as estimated by QGIS. The line at the bottom of the window warns: the numbers are computed over a part of the points. Screenshot by the author, QGIS. Data: LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
 
 ### Step 4. We write in the coordinate reference system
 
@@ -365,7 +365,7 @@ QGIS has two tools named `Assign projection`: one for rasters, one for point clo
 
 ![Figure 4. The pc3_crs layer on the outline of the burnt area; the yellow dot, the centre of the burnt area, is near the north edge of the sheet.](../../images/ch07-02-04-crs.jpg)
 
-*Figure 4. The sheet with the coordinate reference system written in. The centre of the burnt area is the yellow dot near the north edge. Screenshot by the author, QGIS. Data: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
+*Figure 4. The sheet with the coordinate reference system written in. The centre of the burnt area is the yellow dot near the north edge. Screenshot by the author, QGIS. Data: LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
 
 ### Step 5. We look at the cloud: classes, section and the day of the flight
 
@@ -431,7 +431,7 @@ The day of the flight: 22 July 2024. It is summer, with the vegetation fully gro
 
 ![Figure 5. At the top, the map with the section line; on the right, Identify Results with the line GpsTime 2024-07-22T16:54; at the bottom, the Elevation Profile panel: a slanting band of points, the slope.](../../images/ch07-02-05-profile-gpstime.jpg)
 
-*Figure 5. A section of the slope and the time of a point. At the bottom, the slope from the side: a dense band of points rises from left to right. On the right, the properties of one point: class `2 (Ground)` and time `2024-07-22T16:54`. Screenshot by the author, QGIS. Data: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
+*Figure 5. A section of the slope and the time of a point. At the bottom, the slope from the side: a dense band of points rises from left to right. On the right, the properties of one point: class `2 (Ground)` and time `2024-07-22T16:54`. Screenshot by the author, QGIS. Data: LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
 
 ### Step 6. We thin: every fifth point
 
@@ -441,7 +441,7 @@ Why every fifth and not "a random 20 %". The tool goes through the points one af
 
 But "one after another" does not mean "in the order of the flight", and this selection cannot be repeated exactly. There are two causes. First: QGIS runs the thinning in several threads at once, as many as the computer has cores, and the threads put the points into one row in the order in which they finish; from run to run the order changes a little. Second: for a layer loaded in the project, QGIS reads not the file itself but its copy `.copc.laz`, where the points are arranged by cells.
 
-So the numbers of different people, and even of one person in two runs, differ a little. For us the runs of this sheet gave from 12.0 % to 12.1 % of shrub. If your numbers in steps 9–11 differ from ours by tenths of a percentage point, it is not an error but a property of thinning. We will write it into the limits of the result.
+So the numbers of different people, and even of one person in two runs, differ a little. If your numbers in steps 9–11 differ from ours by tenths of a percentage point, it is not an error but a property of thinning. We will write it into the limits of the result.
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|
@@ -461,7 +461,7 @@ If the parameters `Filter expression` and `Cropping extent` are not visible in t
 
 ![Figure 6. The pc3_thin layer close up: the same sheet, the points stand further apart.](../../images/ch07-02-06-thinned.jpg)
 
-*Figure 6. The thinned sheet: one point per square metre. Screenshot by the author, QGIS. Data: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
+*Figure 6. The thinned sheet: one point per square metre. Screenshot by the author, QGIS. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
 
 ### Step 7. Height above the ground
 
@@ -490,7 +490,7 @@ Two strange numbers in the passport need an explanation. Minus 1.8 m: a point be
 
 ![Figure 7. The pc3_hag layer and the Identify Results panel: a point of class 2 (Ground) with Z equal to 0.](../../images/ch07-02-07-hag-identify.jpg)
 
-*Figure 7. Height above the ground. For a ground point `Z` is zero. Screenshot by the author, QGIS. Data: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
+*Figure 7. Height above the ground. For a ground point `Z` is zero. Screenshot by the author, QGIS. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
 
 ### Step 8. The table of contents of the cloud
 
@@ -610,7 +610,7 @@ The raster `n_veg_2024` shows thin light stripes running from north to south. Th
 
 ![Figure 8. The n_veg_2024 layer: an almost black square with thin light stripes from north to south.](../../images/ch07-02-08-n-veg.jpg)
 
-*Figure 8. The counter of vegetation points. The raster is almost black: most cells have a few points, and the scale is stretched to tens. The light stripes are places with more points. Screenshot by the author, QGIS. Data: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
+*Figure 8. The counter of vegetation points. The raster is almost black: most cells have a few points, and the scale is stretched to tens. The light stripes are places with more points. Screenshot by the author, QGIS. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
 
 ### Step 10. We add the counters into the class
 
@@ -643,11 +643,11 @@ Let us switch on `shrub_2021` of the previous lesson under it and compare by eye
 
 ![Figure 9. The veg_class_2024 layer in four colours: grey – no vegetation points, yellow – low, orange – shrub.](../../images/ch07-02-09-veg-class.jpg)
 
-*Figure 9. The class of every cell of the sheet, 22 July 2024. Grey is no vegetation points, yellow is low, orange is shrub. Screenshot by the author, QGIS. Data: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
+*Figure 9. The class of every cell of the sheet, 22 July 2024. Grey is no vegetation points, yellow is low, orange is shrub. Screenshot by the author, QGIS. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
 
 ![Figure 10. The veg_class_2024 layer over shrub_2021: around the sheet, the black-and-white raster of the second survey.](../../images/ch07-02-10-class-over-shrub-2021.jpg)
 
-*Figure 10. The same sheet over the shrub raster of the second survey. Around it: white is shrub of 2020–21, black is another height. Data of the second survey: MDSnVegetación2,5 2015-2021 CC-BY 4.0 scne.es. Screenshot by the author, QGIS. Data: LiDAR 3ª Cobertura 2022-2025 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
+*Figure 10. The same sheet over the shrub raster of the second survey. Around it: white is shrub of 2020–21, black is another height. Screenshot by the author, QGIS. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 scne.es and MDSnVegetación2,5 2015-2021 CC-BY 4.0 scne.es; base map © OpenStreetMap contributors.*
 
 ### Step 11. We compute the areas of the classes
 
@@ -744,7 +744,7 @@ One square kilometre around the centre of the burnt area, 22 July 2024, the surv
 - The point classes were set by software: NPC01 is a provisional classification. When IGN publishes the final one, the computation will have to be repeated.
 - Points closer than 15 cm to the ground do not count as vegetation. "No vegetation points" means "nothing above 15 cm", not "bare ground".
 - Thinning equalises the number of points, but not the instruments.
-- Thinning does not repeat point for point: the tool works in several threads. The runs gave from 12.0 % to 12.1 % of shrub: a tenth of a percentage point is the precision of the method; we do not read differences smaller than that.
+- Thinning does not repeat point for point: the tool works in several threads. The shares of the classes can differ by tenths of a percentage point between two runs; we do not read differences that small.
 - The survey is a summer one. The season of the second survey over this sheet is not known.
 - The shrub limit, 0.5 m, is close to what the laser tells apart with confidence: by the requirements of the third survey the height error of a point is up to 10 cm. The laser tells a bush of 45 cm from one of 55 cm unreliably.
 
@@ -774,7 +774,6 @@ One square kilometre around the centre of the burnt area, 22 July 2024, the surv
 - **The passport was read before the computation:** number of points, edges of the sheet, coordinate reference system, classes. The density agreed with the promised one.
 - **The day of the flight was read from the points themselves** and written in the log before the height was computed.
 - **The thinning rule was written in the plan in advance** [1], before we saw the data.
-- **Thinning was checked for repeatability:** two independent runs of the lesson gave 12.0 % and 12.1 % of shrub.
 - **The grid was checked by numbers:** 400 × 400 cells, the edges are the edges of the sheet, the lines are multiples of 2.5 m, as in the earlier rasters.
 - **The class rule was checked by hand** on four cells and on two cells of the sheet.
 - **The numbers agree:** the cells of the classes add up to 160,000.
@@ -822,7 +821,6 @@ Measure for yourself how much shrub a sparse survey "hides". Repeat steps 7–11
 
 :::{dropdown} Answer
 With all the points, 5.3 per square metre, we get this.
-:::
 
 | Class | One point per m² | All points, 5.3 per m² |
 |---|---|---|
@@ -836,6 +834,7 @@ This is one and the same slope, one and the same flight, one and the same day. O
 This is the price of density, measured directly. In the previous lesson we only supposed that a sparse survey misses low vegetation – now we see it as a number. And it is the answer to the question of why to thin: without thinning the third survey shows almost twice as much shrub as it does itself with one point per metre – on the same slope, on the same day.
 
 Density hardly touches the trees: 18 and 22 cells. A large object is seen by any survey.
+:::
 
 ## What we can do now
 

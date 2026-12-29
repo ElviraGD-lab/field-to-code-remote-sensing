@@ -482,7 +482,7 @@ Miramos en dos puntos. El primero está en la ladera, a un kilómetro al oeste d
 | 5 | barra de herramientas | activar `Identify Features` (el icono con la flecha y la letra «i») | |
 | 6 | panel `Layers` | clic en `veg_height_2012` para que quede seleccionada; después, clic en el centro del mapa | en el panel `Identify Results`: `Band 1`, `2.075` |
 | 7 | panel `Layers` | clic en `veg_height_2021`; después, clic en el centro del mapa | `Band 1` — `3.225` |
-| 8 | campo `Coordinate` | escribir `688474,4801954`, `Return` | el centro de la zona quemada de 2026 |
+| 8 | campo `Coordinate` | escribir `688474,4801954`, `Return` | el punto junto al centro de la zona quemada de 2026 |
 | 9 | panel `Layers` | clic en `veg_height_2012`; después, clic en el centro del mapa | `Band 1` — `no data` |
 | 10 | panel `Layers` | clic en `veg_height_2021`; después, clic en el centro del mapa | `Band 1` — `no data` |
 
@@ -683,7 +683,7 @@ Leemos la tabla por orden.
 
 **En el mapa se ve sin contar.** En la figura 7, el terreno abierto del primer vuelo está casi vacío, y los valores están en el bosque. En la figura 8, en el segundo vuelo, el terreno abierto está todo lleno de motas. El 7,7 % frente al 60,8 % es esa misma imagen, pero medida.
 
-**No es crecimiento de la vegetación.** ¿Pudo el terreno cubrirse en nueve años del 8 % al 61 %? No. Son laderas que arden con regularidad: según el historial de fuego que reunimos, 4495,1 ha de 5670,9 ha, es decir, el 79 % de este terreno, ardieron al menos una vez desde 1985. Un terreno así no se cubre ocho veces más en nueve años. En cambio, sí cuadra la expectativa que apuntamos al principio de la lección: un aparato con medio punto por metro cuadrado da pocas veces en un arbusto bajo; un aparato con un punto, más veces.
+**No es crecimiento de la vegetación.** ¿Pudo el terreno cubrirse en nueve años del 8 % al 61 %? Difícilmente. Son laderas que arden con regularidad: según el historial de fuego que reunimos, 4495,1 ha de 5670,9 ha, es decir, el 79 % de este terreno, ardieron al menos una vez desde 1985. Un terreno así no se cubre ocho veces más en nueve años. En cambio, sí cuadra la expectativa que apuntamos al principio de la lección: un aparato con medio punto por metro cuadrado da pocas veces en un arbusto bajo; un aparato con un punto, más veces.
 
 **Por eso «hay el doble de matorral» es una conclusión equivocada.** Los números 6,1 % y 13,4 % no se pueden restar uno de otro. En su diferencia se mezclan dos cosas: lo que creció en la ladera y lo que el primer aparato sencillamente no vio. Cuánto hay de una y cuánto de otra, todavía no lo sabemos.
 

@@ -151,7 +151,7 @@ We wrote the burn scar number in the EFFIS database in single quotes, `'294223'`
 
 ![Tesela 260372 selected (yellow) in full, with burn scar 294223 (green) inside it. Data © Ministerio para la Transición Ecológica y el Reto Demográfico; outline © European Union, EFFIS.](../../images/ch01-04-tesela-selected.jpg)
 
-**Check.** One tesela is selected. It fits into a rectangle 22.2 km from west to east and 28.5 km from north to south (the calculation is in the same repository file), and our burn scar is a small patch inside it.
+**Check.** One tesela is selected. It fits into a rectangle 22.2 km from west to east and 28.5 km from north to south (the calculation is in the repository file `research/results/area_by_mfe25_294223.csv`), and our burn scar is a small patch inside it.
 
 Now we measure it in the same way as everything else – on the ellipsoid. We switch on `Identify Features`, click the selected tesela and expand the `(Derived)` section in `Identify Results`. The `Area (Ellipsoidal)` line gives us 17,627 ha. We divide: `17627 / 700.18 = 25.2`. The tesela is twenty-five times larger than the burn scar.
 

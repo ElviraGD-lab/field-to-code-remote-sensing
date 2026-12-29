@@ -151,7 +151,7 @@ Fijémonos: el número de la zona quemada en la base de EFFIS lo escribimos entr
 
 ![La tesela 260372 seleccionada (amarilla) entera y la zona quemada 294223 (verde) dentro de ella. Datos © Ministerio para la Transición Ecológica y el Reto Demográfico; perímetro © European Union, EFFIS.](../../images/ch01-04-tesela-selected.jpg)
 
-**Comprobación.** Hay una tesela seleccionada. Cabe en un rectángulo de 22,2 km de oeste a este y 28,5 km de norte a sur (el cálculo está en el mismo fichero del repositorio), y nuestra zona quemada es una mancha pequeña dentro de ella.
+**Comprobación.** Hay una tesela seleccionada. Cabe en un rectángulo de 22,2 km de oeste a este y 28,5 km de norte a sur (el cálculo está en el fichero `research/results/area_by_mfe25_294223.csv` del repositorio), y nuestra zona quemada es una mancha pequeña dentro de ella.
 
 Ahora la medimos igual que todo lo demás: sobre el elipsoide. Activamos `Identify Features`, hacemos clic en la tesela seleccionada y desplegamos en `Identify Results` el apartado `(Derived)`. En la línea `Area (Ellipsoidal)` a nosotros nos sale 17 627 ha. Dividimos: `17627 / 700.18 = 25.2`. La tesela es veinticinco veces mayor que la zona quemada.
 

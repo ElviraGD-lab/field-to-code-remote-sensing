@@ -27,15 +27,15 @@ We recognise shrub by its height. The laser on the aircraft measures the height 
 
 Below half a metre, the laser cannot tell grass from bare ground. Here light helps: in spring grass is green, and bare ground and rock are not. This shows on PlanetScope satellite images, with a detail of about 3 m. Where the line between grass and bare ground runs, we set by places where the 2023 aerial photograph certainly shows meadow, certainly rock and certainly dense shrub.
 
-The three laser surveys are different: each later one has more points. So before we look for changes on burnt land, we compare the surveys on ground where nothing changed on the aerial photographs. The difference there is the limit below which a change cannot be told apart.
+The three laser surveys are different: each later one has more points. The first is too sparse and does not enter the comparison; the third we thin to the density of the second. And before we look for changes on burnt land, we compare the second and the third survey on unburnt land. The difference there is the limit below which a change cannot be told apart.
 
 ## How we compare
 
 We compare a burnt place only with an unburnt place on a similar slope: the same steepness and the same aspect. People do not burn just anywhere but where it suits them – and places that have burnt many times differ from the rest even without fire. Where a place was measured by laser before the fire and after it, we look at how it changed next to how the unburnt land changed over the same years.
 
-We count not points but fire plots. A thousand points inside one fire are one fire, looked at in detail.
+We count not points but fire patches. A thousand points inside one fire are one fire, looked at in detail.
 
-We choose the study area by a rule. Inside Allande and Tineo, only on open mountain land at the height of our slope, from 400 to 1,200 m. We start with a 10 × 10 km square around the 2026 fire and widen it until each group – burnt once, twice, three times or more – has at least eight separate fire plots. With fewer, we cannot say whether a difference is due to chance.
+We choose the study area by a rule. Inside Allande and Tineo, only on open mountain land at the height of our slope, from 400 to 1,200 m. We start with a 10 × 10 km square around the 2026 fire and widen it until each group – burnt once, twice, three times or more – has at least eight separate fire patches. With fewer, we cannot say whether a difference is due to chance.
 
 ## The rules for the answer
 
