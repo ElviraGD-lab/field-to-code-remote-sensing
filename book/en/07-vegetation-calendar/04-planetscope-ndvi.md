@@ -1,7 +1,5 @@
 ---
 title: "7.4 PlanetScope: spring and late summer"
-site:
-  hide_footer_links: true
 ---
 
 > **Research route.** Stage 7 of 8 – the vegetation calendar. From the laser survey we determined the height of the vegetation in each cell and divided the cells into classes: trees, shrub and low vegetation. Height does not allow the last class to be divided further: grass and bare ground are equally low. In this lesson we bring in a second source of data, satellite images, and use them to calculate the vegetation index NDVI for spring and for late summer.

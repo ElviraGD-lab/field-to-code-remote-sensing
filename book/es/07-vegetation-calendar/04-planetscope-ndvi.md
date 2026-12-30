@@ -1,7 +1,5 @@
 ---
 title: "7.4 PlanetScope: primavera y final del verano"
-site:
-  hide_footer_links: true
 ---
 
 > **Ruta de la investigación.** Etapa 7 de 8: calendario de la vegetación. Con el vuelo láser determinamos la altura de la vegetación en cada celda y repartimos las celdas en clases: árboles, matorral y vegetación baja. La altura no permite dividir más esta última clase: la hierba y el suelo desnudo son igual de bajos. En esta lección incorporamos una segunda fuente de datos, las imágenes de satélite, y calculamos con ellas el índice de vegetación NDVI para la primavera y para el final del verano.
