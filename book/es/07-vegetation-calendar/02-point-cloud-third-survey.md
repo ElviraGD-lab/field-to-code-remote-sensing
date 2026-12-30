@@ -1,7 +1,5 @@
 ---
 title: "7.2 La nube de puntos del tercer vuelo"
-site:
-  hide_footer_links: true
 ---
 
 > **Ruta de la investigación.** Etapa 7 de 8: calendario de la vegetación. Tenemos la altura de la vegetación de dos vuelos láser, los de 2012 y 2020–21, y sabemos que no se pueden comparar directamente: el primero casi no ve la vegetación baja. Hoy tomamos el tercer vuelo. De él no hay un mapa de alturas ya hecho: hay los propios puntos. Calculamos la altura nosotros, y lo hacemos de modo que el tercer vuelo se pueda poner honradamente junto al segundo.

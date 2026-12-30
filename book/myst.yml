@@ -81,6 +81,8 @@ project:
           children:
             - file: es/07-vegetation-calendar/01-vegetation-height-laser.md
             - file: es/07-vegetation-calendar/02-point-cloud-third-survey.md
+            - file: es/07-vegetation-calendar/03-where-shrub.md
+            - file: es/07-vegetation-calendar/04-planetscope-ndvi.md
     - title: English
       children:
         - file: en/index.md
@@ -135,6 +137,8 @@ project:
           children:
             - file: en/07-vegetation-calendar/01-vegetation-height-laser.md
             - file: en/07-vegetation-calendar/02-point-cloud-third-survey.md
+            - file: en/07-vegetation-calendar/03-where-shrub.md
+            - file: en/07-vegetation-calendar/04-planetscope-ndvi.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -189,6 +193,8 @@ project:
           children:
             - file: ru/07-vegetation-calendar/01-vegetation-height-laser.md
             - file: ru/07-vegetation-calendar/02-point-cloud-third-survey.md
+            - file: ru/07-vegetation-calendar/03-where-shrub.md
+            - file: ru/07-vegetation-calendar/04-planetscope-ndvi.md
 site:
   template: book-theme
   options:

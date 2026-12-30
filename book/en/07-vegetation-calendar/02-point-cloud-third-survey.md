@@ -1,7 +1,5 @@
 ---
 title: "7.2 The point cloud of the third survey"
-site:
-  hide_footer_links: true
 ---
 
 > **Research route.** Stage 7 of 8 – the vegetation calendar. We have the vegetation height of two laser surveys, of 2012 and 2020–21, and we know that they cannot be compared directly: the first hardly sees low vegetation. Today we take the third survey. There is no ready-made height map for it – there are the points themselves. We compute the height ourselves, and we do it so that the third survey can fairly be put next to the second.
