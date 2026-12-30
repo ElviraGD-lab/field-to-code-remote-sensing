@@ -33,7 +33,7 @@ The problem, the questions, the data, the methods and the pass criteria are writ
 - [`validation-protocol.md`](research/validation-protocol.md) — how the burn map of 2026 is checked;
 - [`data-register.md`](research/data-register.md) — every input file with its checksum;
 - [`decisions.md`](research/decisions.md) — why the project is designed this way;
-- [`code/`](research/code/) and [`results/`](research/results/) — scripts and tables of the screening and, as they are computed, of the study results (see the plan, section 11).
+- [`results/`](research/results/) — tables of the screening and of the study results (see the plan, section 11).
 
 ## Read and build
 

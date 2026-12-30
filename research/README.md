@@ -9,7 +9,6 @@ Everything needed to check and repeat the research behind the book.
 | [`image-selection-criteria.md`](image-selection-criteria.md) | Rules for choosing the images of the burn map, written before the search. |
 | [`validation-protocol.md`](validation-protocol.md) | How the burn map of 2026 is checked: what counts as burnt, the sample, the reference data, the labelling. Written before the sample is drawn. |
 | [`data-register.md`](data-register.md) | Every input file: name, source, download date, checksum; and the data still to be obtained. |
-| [`code/`](code/) | Working scripts of the project, such as the screening of the EFFIS records cited in `decisions.md`. |
 | [`results/`](results/) | Tables with the published numbers, one file per result. |
 
 Rules:

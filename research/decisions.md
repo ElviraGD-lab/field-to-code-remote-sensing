@@ -56,9 +56,9 @@ The published lessons and the plan were read once more from the first page befor
 
 Nothing had been computed for the vegetation when this was written.
 
-## 27 December 2026, morning — the script, the patch inventory and the order of features
+## 27 December 2026, morning — the patch inventory and the order of features
 
-The script promised in the entry below is `code/fire_history_patches.py`; it writes `results/fire_history_by_n_fires.csv`, `results/fire_history_2026_burn.csv`, `results/study_area_patches.csv` (the inventory of the 209 patches: fire years, number of fires, last year, area, centroid) and `results/study_area_summary.csv`. Run on the layer `esfire30_search.gpkg` made in the book, it gives every number of the two book pages (52,092 pieces after the overlay; 17,077 places; 4,884 connected pieces; 209 patches; 64, 70 and 75 by stratum).
+The tables promised in the entry below are `results/fire_history_by_n_fires.csv`, `results/fire_history_2026_burn.csv`, `results/study_area_patches.csv` (the inventory of the 209 patches: fire years, number of fires, last year, area, centroid) and `results/study_area_summary.csv`. Computed on the layer `esfire30_search.gpkg` made in the book, they give every number of the two book pages (52,092 pieces after the overlay; 17,077 places; 4,884 connected pieces; 209 patches; 64, 70 and 75 by stratum).
 
 **The order of features changes the slivers.** Built again from the ESFire30 files, the same steps give the same 2,669 polygons with identical areas but in a different order, and the self-overlay cuts the almost coinciding borders differently: 52,480 pieces and 17,144 places instead of 52,092 and 17,077; areas by number of fires within 33 ha; 4,914 connected pieces and 210 patches (64, 71, 75) instead of 4,884 and 209 (64, 70, 75); burnt land of the study 4,495.4 ha instead of 4,495.1 ha; patch areas by stratum unchanged to 0.1 ha. The rule is met with the same margin either way, so the study area does not change. The book keeps the numbers of the reader's own layer and says under "possible mistakes" that these counts can differ slightly; the patch inventory is the one from the book layer. No change to the plan or the protocol.
 
@@ -70,7 +70,7 @@ Applies section 6 and the entry below. Centre of the square 688469.0, 4801951.5 
 
 **Patches.** 4,884 connected pieces with one set of fire years; 209 patches of at least 5 ha (2,705.9 ha); 4,675 pieces below 5 ha (1,789.2 ha), left out of patch counts and answers. Patches by number of fires: 1 fire 64 (1,119.4 ha); 2 fires 70 (938.3 ha); 3 or more 75 (648.1 ha; 3: 56, 4: 15, 5: 4).
 
-**Decision.** Every burnt stratum has at least 8 patches in the 10 km square, so the study area is the 10 km square (rule 3); strata are not merged (rule 4), and Q4 is answered as a trend over 1, 2 and 3 or more fires. Files of the book: `patches_10km.gpkg`, `small_pieces_10km.gpkg`, `land_10km.gpkg`. The script that recomputes these numbers and the patch inventory in `results/` are added before the page is published.
+**Decision.** Every burnt stratum has at least 8 patches in the 10 km square, so the study area is the 10 km square (rule 3); strata are not merged (rule 4), and Q4 is answered as a trend over 1, 2 and 3 or more fires. Files of the book: `patches_10km.gpkg`, `small_pieces_10km.gpkg`, `land_10km.gpkg`. The patch inventory in `results/` is added before the page is published.
 
 ## 26 December 2026, evening — how the study-area rule is applied
 
@@ -92,7 +92,7 @@ Decided before the fire history is counted per place. Details in `analysis-plan.
 
 ## 26 December 2026 — fire history: ESFire30 checked on Allande and Tineo; the 2026 fire in the history
 
-Applies `analysis-plan.md`, 8.2, step 2, and its *Changes* entry of the same date. Numbers: `results/esfire30_check_allande_tineo.csv` (`code/esfire30_check.py`).
+Applies `analysis-plan.md`, 8.2, step 2, and its *Changes* entry of the same date. Numbers: `results/esfire30_check_allande_tineo.csv`.
 
 **ESFire30 on the search area.** 2669 polygons of 1985–2025 touch Allande and Tineo. The yearly files differ (1985–2023 in EPSG:25830 with `area_ha`; 2024 and 2025 in EPSG:4326 with `area_ha1` and `value1`); their area fields are not used.
 
@@ -106,7 +106,7 @@ Applies `analysis-plan.md`, 8.2, step 2, and its *Changes* entry of the same dat
 
 ## 25 December 2026, night — result of the check of the 2026 burn maps
 
-Applies the entry below, written before the comparison. Counts, accuracies and areas: `results/burn_map_check_2026.csv` (`code/burn_map_check_2026.py`).
+Applies the entry below, written before the comparison. Counts, accuracies and areas: `results/burn_map_check_2026.csv`.
 
 **Agreement.** The dNBR and RBR maps give the same answer at all 225 sample units, so their accuracies are equal. Unclear units: 6, left out of the accuracies. User's accuracy of the burnt class 0.985 (standard error 0.007), producer's accuracy 1.000, overall accuracy 0.995 (0.002), stratified ratio estimators. The only errors are 4 edge units mapped burnt and labelled unburnt.
 
@@ -168,7 +168,7 @@ Written after the labels were committed (8b731ad, 41330ca) and before any burn i
 
 **Agreement is one person against themselves.** The 99.6% (224 of 225) is intra-rater agreement, which measures consistency, not correctness, and is not comparable with agreement between different interpreters.
 
-**Before the labels.** Lesson 4.7 (19 December 2026) computed the ratio B12/B8A — the two bands of NBR — at three hand-picked pixels on 3 and 10 April 2026. None of the three lies in a sample unit (the nearest unit centre is 113 m away). No index was computed over the area or at any sample unit, and the labels were made without looking at it.
+**Before the labels.** On 19 December 2026 the ratio B12/B8A — the two bands of NBR — was computed at three hand-picked pixels of the images of 3 and 10 April 2026. None of the three lies in a sample unit (the nearest unit centre is 113 m away). No index was computed over the area or at any sample unit, and the labels were made without looking at it.
 
 **PNOA 2026.** On 22 December 2026 the PNOA status page lists an Asturias 2026 orthophoto row (0.20 m; expedited and rapid orthophotos: "cambio a no disponible"; Máxima Actualidad mosaic: not available). On 20 December it was not listed (entry below); no copy of the page of that day was kept. The source of the labels stays as recorded on the day labelling started.
 
@@ -232,7 +232,7 @@ All three are recorded under *Changes* in `analysis-plan.md` and repeated in the
 
 ## 11 December 2026 — two wording corrections in the plan
 
-A review of the book found two wording errors in `analysis-plan.md`: "twice" for 6 years against 4 years (it is one and a half times) and the third PNOA-LiDAR coverage given as 2022–2026 (it is 2022–2025). Both are corrected and recorded under *Changes* in the plan. Nothing in the method changes; the OSF registration of 7 December 2026 keeps the old wording.
+Two wording errors in `analysis-plan.md`: "twice" for 6 years against 4 years (it is one and a half times) and the third PNOA-LiDAR coverage given as 2022–2026 (it is 2022–2025). Both are corrected and recorded under *Changes* in the plan. Nothing in the method changes; the OSF registration of 7 December 2026 keeps the old wording.
 
 ## 9 December 2026 — a question for the discussion, outside this study
 
@@ -246,9 +246,9 @@ The plan was read as a reviewer reads a registration: everything that decides ho
 
 ## 6 December 2026 — design revised before any computation (research plan, version 2)
 
-An internal review read the plan as a referee, a remote-sensing engineer, a scientist and a regional environmental administrator would. Its findings and the changes are listed in `analysis-plan.md` (*Changes*, 6 December). The main ones:
+The plan was read as a referee, a remote-sensing engineer, a scientist and a regional environmental administrator would read it. The findings and the changes are listed in `analysis-plan.md` (*Changes*, 6 December). The main ones:
 
-**The fire history must come from one method.** EFFIS holds 7 records for 2000–2015 and 48 for 2016–2026 in the 10 km square around the 2026 burn (*screening*, `code/screening_effis_study_square.py`, `results/screening_effis_study_square.csv`). Its detection changed (MODIS, then Sentinel-2 from 2018), so a fire count from EFFIS would mix fire with the year of mapping. The history is now built from Landsat for all years with one threshold and a 5 ha minimum; EFFIS and VIIRS only check it.
+**The fire history must come from one method.** EFFIS holds 7 records for 2000–2015 and 48 for 2016–2026 in the 10 km square around the 2026 burn (*screening*, `results/screening_effis_study_square.csv`). Its detection changed (MODIS, then Sentinel-2 from 2018), so a fire count from EFFIS would mix fire with the year of mapping. The history is now built from Landsat for all years with one threshold and a 5 ha minimum; EFFIS and VIIRS only check it.
 
 **The study area is set by the number of fire patches, not fixed in advance.** In the same square, land burnt three or more times (2026 included) covers about 122 ha (*screening*). With the fire patch as the unit of inference, that is too few patches. The area now grows by a written rule within Allande and Tineo; if a stratum stays below 8 patches, strata are merged and Q4 becomes a comparison.
 
