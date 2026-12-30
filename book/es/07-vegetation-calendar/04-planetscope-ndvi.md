@@ -624,7 +624,7 @@ Apuntamos la lección en el diario. Abrimos el fichero `bustantigo/log.txt` en u
 
 - **La regla de selección está escrita antes de buscar** y publicada [4]; la excepción es una, y está nombrada.
 - **Cada día descartado está apuntado** junto con su motivo.
-- **Las siete imágenes las han tomado instrumentos del mismo tipo,** PSB.SD (campo `instrument` de los ficheros de metadatos), y pertenecen a un mismo producto: reflectancia de superficie, cuatro bandas.
+- **Las siete imágenes las han tomado instrumentos del mismo tipo,** `PSB.SD` (campo `instrument` de los ficheros de metadatos), y pertenecen a un mismo producto: reflectancia de superficie, cuatro bandas.
 - **Las nubes las ha excluido la máscara,** no una selección a ojo; la proporción de celdas excluidas está calculada.
 - **Cada tabla del procesamiento por lotes se ha cotejado con la tabla de control** antes de ejecutarla: en cada fila, a la imagen le corresponde la máscara del mismo día.
 - **La malla se ha comprobado dos veces:** con las propiedades de los rasters, 4001 × 4001 celdas con los mismos límites que los rasters de altura, y con el número de celdas del terreno no quemado, que ha diferido del conocido en 16 de 1 881 466.

@@ -234,7 +234,7 @@ area($geometry) / 10000
 | sobre el elipsoide WGS 84 | 700,18 ha | 16,29 km |
 | en el plano UTM 29N | 700,23 ha | 16,29 km |
 
-El perímetro de la tabla sale del cálculo del repositorio del proyecto (`research/code/area_effis_294223.py`); la expresión para calcularlo la veremos cuando midamos el límite.
+El perímetro se calcula en la misma ventana `Open Field Calculator`: la expresión `$perimeter` da la longitud del borde sobre el elipsoide en kilómetros, y `perimeter($geometry) / 1000`, en el plano. El resultado se ve en la línea `Preview`; no creamos un campo para él y cerramos la ventana con `Cancel`.
 
 ### Paso 8. Lo anotamos
 

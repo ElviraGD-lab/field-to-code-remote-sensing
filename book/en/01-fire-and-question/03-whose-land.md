@@ -302,7 +302,7 @@ We save the project: menu `Project` → `Save` (macOS – `Cmd+S`, Windows and L
 ## Why we can trust it
 
 - **Data.** The boundaries come from the official layer of the government of Asturias. Our dated copy is in `data/`, unchanged; all 78 concejos arrived.
-- **The line itself.** Inside the region IDEAS repeats the national BDLJE database [5]. We checked this on our boundary (the calculation is in the project repository, `research/code/border_allande_tineo.py`): the vertices of the IDEAS line inside the burn scar lie no more than 6 cm from the line in the national IGN database. In that database the stretch of the Allande–Tineo boundary near the burn scar is marked as agreed, that is, not provisional [7].
+- **The line itself.** Inside the region IDEAS repeats the national BDLJE database [5]. In that database the stretch of the Allande–Tineo boundary near the burn scar is marked as agreed, that is, not provisional [7].
 - **The sum.** The sum of the pieces equals the area of the whole burn scar, both on the ellipsoid and on the plane.
 - **Sensitivity.** The answer is robust to a shift in the boundary: a metre of shift moves 0.43 ha.
 - **What has not been checked.** We do not know where the boundary runs on the ground: the accuracy of its drawing is at best 1:25,000 [6]. And we are still dividing the EFFIS outline, not the real burn scar: how well the two match, our own burn scar map will show.
@@ -370,7 +370,7 @@ Take your own outline – a burn scar, a plot, a forest compartment – and the 
 2. (On ellipsoidal and plane areas.) In the table of the layer `ideas_concejos — concejos`, the field `st_area_shape_` for Allande holds 339859611.6 – that is square metres, or 33,986.0 ha – while on the ellipsoid we got 33,937.1 ha. Where does a difference of almost 49 hectares come from?
 
    :::{dropdown} Answer
-   `st_area_shape_` is a plane area calculated in the IDEAS system, `EPSG:25830`, that is, in UTM zone 30. Allande lies west of 6° W, outside zone 30, where the projection distorts areas more. The area on the ellipsoid does not depend on the zone, so that is the one we take, and we keep the plane area only as a check. On the plane of zone 29 we get 33,938.7 ha (the calculation is in the project repository, `research/code/area_by_concejo_294223.py`) – almost the same as on the ellipsoid.
+   `st_area_shape_` is a plane area calculated in the IDEAS system, `EPSG:25830`, that is, in UTM zone 30. Allande lies west of 6° W, outside zone 30, where the projection distorts areas more. The area on the ellipsoid does not depend on the zone, so that is the one we take, and we keep the plane area only as a check.
    :::
 
 3. (On the project's coordinates.) In which concejo is the centre of the burn scar, the point `688473, 4801954` in EPSG:32629? Find it on the map with the `Coordinate` field at the bottom of the window and click the layer `effis_294223_by_concejo` with the `Identify Features` tool.

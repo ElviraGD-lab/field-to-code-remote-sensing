@@ -18,8 +18,8 @@ The study has one question and eight stages. Every lesson of the book is a step 
 | 4. Comparable images | we choose images before and after the fire and put them on one grid | Sentinel-2, 3 and 10 April 2026 | two images that can be subtracted |
 | 5. Method check | we calculate a burn index, draw the "burnt" line and check the map at 225 places labelled in advance | the same two images | the 2026 fire map and how far wrong we are |
 | 6. The fire calendar | we take a ready-made burnt area map of Spain and check it on our own area | ESFire30 – burnt areas for every year from 1985 to 2025 [1]; EFFIS, VIIRS, images | how many times and when each place burnt; the boundary of the study area |
-| 7. The vegetation calendar | we measure the height of the vegetation, tell grass from bare ground among the low cover, and put together the record of the slope | airborne laser scanning of 2012, 2020–21 and 2024–26 [2]; PlanetScope images [3]; aerial photographs of 1956–2023 | where there is shrub, grass and bare ground; a film of how the slope changed |
-| 8. Answers | we compare burnt plots with unburnt ones | both calendars | the answers to the three questions and a note for Asturias |
+| 7. The vegetation calendar | we measure the height of the vegetation by laser scanning and the greenness of the slope on images of spring and late summer | airborne laser scanning of 2012, 2020–21 and 2024–26 [2]; PlanetScope images [3] | where there is shrub, trees and low vegetation on three dates; the greenness of the slope on six dates |
+| 8. Answers | we draw up the fire calendar of the slope, compare burnt plots with unburnt ones, tell grass from bare ground among the low cover, and put together the record of the slope | both calendars; aerial photographs of 1956–2024 | the answers to the three questions and a film of how the slope changed |
 
 ## How to tell shrub from grass
 

@@ -18,8 +18,8 @@ La investigación tiene una pregunta y ocho etapas. Cada lección del libro es u
 | 4. Imágenes comparables | elegimos las imágenes de antes y de después del incendio y las ponemos en una sola malla | Sentinel-2, 3 y 10 de abril de 2026 | dos imágenes que se pueden restar |
 | 5. Comprobación del método | calculamos un índice de quema, trazamos el límite de «quemado» y comprobamos el mapa en 225 lugares etiquetados de antemano | las mismas dos imágenes | el mapa del incendio de 2026 y cuánto nos equivocamos |
 | 6. Calendario del fuego | tomamos un mapa ya hecho de las zonas quemadas de España y lo comprobamos en nuestra área | ESFire30, las zonas quemadas de cada año de 1985 a 2025 [1]; EFFIS, VIIRS, imágenes | cuántas veces y cuándo ardió cada sitio; el límite del área |
-| 7. Calendario de la vegetación | medimos la altura de la vegetación, distinguimos en lo bajo el pasto del suelo desnudo y montamos la crónica de la ladera | escaneo láser desde avión de 2012, 2020–21 y 2024–26 [2]; imágenes PlanetScope [3]; fotografías aéreas de 1956–2023 | dónde hay matorral, pasto y suelo desnudo; una película de cómo cambió la ladera |
-| 8. Las respuestas | comparamos los parches quemados con los no quemados | los dos calendarios | las respuestas a las tres preguntas y una nota para Asturias |
+| 7. Calendario de la vegetación | medimos la altura de la vegetación con el escaneo láser y el verdor de la ladera con imágenes de primavera y de finales de verano | escaneo láser desde avión de 2012, 2020–21 y 2024–26 [2]; imágenes PlanetScope [3] | dónde hay matorral, árboles y vegetación baja en tres fechas; el verdor de la ladera en seis fechas |
+| 8. Las respuestas | elaboramos el calendario del fuego de la ladera, comparamos los parches quemados con los no quemados, distinguimos en lo bajo el pasto del suelo desnudo y montamos la crónica de la ladera | los dos calendarios; fotografías aéreas de 1956–2024 | las respuestas a las tres preguntas y una película de cómo cambió la ladera |
 
 ## Cómo distinguir el matorral del pasto
 

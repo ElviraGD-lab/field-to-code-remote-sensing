@@ -234,7 +234,7 @@ area($geometry) / 10000
 | on the WGS 84 ellipsoid | 700.18 ha | 16.29 km |
 | on the UTM 29N plane | 700.23 ha | 16.29 km |
 
-The perimeter in the table comes from the calculation in the project repository (`research/code/area_effis_294223.py`); the expression for it comes when we measure the boundary.
+The perimeter is calculated in the same `Open Field Calculator` window: the expression `$perimeter` gives the length of the boundary on the ellipsoid in kilometres, and `perimeter($geometry) / 1000` gives it on the plane. The result shows in the `Preview` line; we do not create a field for it and close the window with `Cancel`.
 
 ### Step 8. We write it down
 

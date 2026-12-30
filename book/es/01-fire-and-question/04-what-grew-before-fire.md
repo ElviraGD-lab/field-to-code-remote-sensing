@@ -161,7 +161,7 @@ Quitamos la selección: menú `Edit` → `Select` → `Deselect Features from Al
 
 **Para qué.** Preparar el mapa para la intersección: si no, `Intersection` se detendrá con un error.
 
-Qué es una **geometría no válida**. Un polígono tiene reglas: el borde no se cruza consigo mismo, un hueco está dentro del borde exterior, etc. Imaginemos un perímetro dibujado como un ocho: ¿dónde está el «dentro» de esa figura? Su superficie no está definida, y no hay nada con lo que intersecarla. En la capa `MFE_12` hay 15 teselas así entre 33 726. Ninguna toca nuestra zona quemada (el cálculo está en el repositorio del proyecto, `research/code/area_by_mfe25_294223.py`), pero `Intersection` revisa por defecto toda la capa y se detiene en el primer error.
+Qué es una **geometría no válida**. Un polígono tiene reglas: el borde no se cruza consigo mismo, un hueco está dentro del borde exterior, etc. Imaginemos un perímetro dibujado como un ocho: ¿dónde está el «dentro» de esa figura? Su superficie no está definida, y no hay nada con lo que intersecarla. En la capa `MFE_12` hay 15 teselas así entre 33 726. Aunque estén lejos de nuestra zona quemada, `Intersection` revisa por defecto toda la capa y se detiene en el primer error.
 
 El orden correcto de trabajo: primero reparar la geometría, después intersecar. Para eso QGIS tiene la herramienta `Fix geometries` [6].
 

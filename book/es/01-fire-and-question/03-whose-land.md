@@ -302,7 +302,7 @@ Guardamos el proyecto: menú `Project` → `Save` (macOS, `Cmd+S`; Windows y Lin
 ## Por qué podemos fiarnos
 
 - **Los datos.** Los límites vienen de la capa oficial del Gobierno de Asturias. La copia con fecha está en nuestra carpeta `data/` sin cambios; han llegado los 78 concejos.
-- **La propia línea.** Dentro de la región, IDEAS reproduce la base nacional BDLJE [5]. Lo hemos comprobado en nuestro límite (el cálculo está en el repositorio del proyecto, `research/code/border_allande_tineo.py`): los vértices de la línea de IDEAS dentro de la zona quemada están a no más de 6 cm de la línea de la base nacional del IGN. En esa base, el tramo del límite Allande–Tineo junto a la zona quemada está marcado como línea acordada, es decir, no provisional [7].
+- **La propia línea.** Dentro de la región, IDEAS reproduce la base nacional BDLJE [5]. En esa base, el tramo del límite Allande–Tineo junto a la zona quemada está marcado como línea acordada, es decir, no provisional [7].
 - **La suma.** La suma de los trozos es igual a la superficie de la zona quemada entera, tanto sobre el elipsoide como en el plano.
 - **La sensibilidad.** La respuesta aguanta un desplazamiento del límite: un metro de desplazamiento, 0,43 ha.
 - **Qué no está comprobado.** No sabemos por dónde pasa el límite sobre el terreno: la precisión de su dibujo es, en el mejor de los casos, de escala 1:25 000 [6]. Y seguimos repartiendo el perímetro de EFFIS, no la zona quemada real: hasta qué punto coinciden lo mostrará nuestro propio mapa de la zona quemada.
@@ -370,7 +370,7 @@ Coge tu propio perímetro (una zona quemada, una parcela, un cuartel forestal) y
 2. (Sobre la superficie sobre el elipsoide y en el plano.) En la tabla de la capa `ideas_concejos — concejos`, el campo `st_area_shape_` de Allande pone 339859611.6: son metros cuadrados, es decir, 33 986,0 ha, y sobre el elipsoide nos han salido 33 937,1 ha. ¿De dónde sale una diferencia de casi 49 hectáreas?
 
    :::{dropdown} Respuesta
-   `st_area_shape_` es la superficie en el plano calculada en el sistema de IDEAS, `EPSG:25830`, es decir, en el huso UTM 30. Allande está al oeste de 6° W, fuera del huso 30, donde la proyección deforma más las superficies. La superficie sobre el elipsoide no depende del huso; por eso es la que usamos, y la plana la guardamos solo como comprobación. Si se usa el plano del huso 29, salen 33 938,7 ha (el cálculo está en el repositorio del proyecto, `research/code/area_by_concejo_294223.py`), casi lo mismo que sobre el elipsoide.
+   `st_area_shape_` es la superficie en el plano calculada en el sistema de IDEAS, `EPSG:25830`, es decir, en el huso UTM 30. Allande está al oeste de 6° W, fuera del huso 30, donde la proyección deforma más las superficies. La superficie sobre el elipsoide no depende del huso; por eso es la que usamos, y la plana la guardamos solo como comprobación.
    :::
 
 3. (Sobre las coordenadas del proyecto.) ¿En qué concejo está el centro de la zona quemada, el punto `688473, 4801954` en EPSG:32629? Búscalo en el mapa con el campo `Coordinate` de la parte inferior de la ventana y haz clic con la herramienta `Identify Features` en la capa `effis_294223_by_concejo`.

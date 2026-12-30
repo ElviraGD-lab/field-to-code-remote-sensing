@@ -624,7 +624,7 @@ We record the lesson in the log. We open the file `bustantigo/log.txt` in a text
 
 - **The rule for choosing the image was recorded before the search** and published [4]; there is one departure from it, and it is stated.
 - **Every rejected day has been recorded** together with the reason.
-- **All seven images were acquired by instruments of the same type,** PSB.SD (the `instrument` field in the metadata files), and belong to the same product: surface reflectance, four bands.
+- **All seven images were acquired by instruments of the same type,** `PSB.SD` (the `instrument` field in the metadata files), and belong to the same product: surface reflectance, four bands.
 - **Clouds were excluded by the mask,** not by selection by eye; the share of excluded cells has been calculated.
 - **Each batch table was compared with the control table** before the run: in each row the image corresponds to the mask of the same day.
 - **The grid was checked twice:** from the raster properties, 4,001 × 4,001 cells within the same extent as the height rasters, and from the number of cells of unburnt land, which differed from the known value by 16 out of 1,881,466.
