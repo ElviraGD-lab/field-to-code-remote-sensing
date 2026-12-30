@@ -23,6 +23,7 @@ Results:
 - `fire_calendar_interval.csv` - land that burnt twice or more by the interval between the last fire and the one before it, with the cumulative share (same script).
 - `fire_calendar_months_effis.csv` - EFFIS outlines of 2017-2024 that touch the 10 km square by month: number of fires and area of the whole outlines (same script).
 - `third_coverage_flight_days.csv` - points of every sheet of the third laser coverage by flight day, from the GPS time of the points (`../code/third_coverage_flight_days.py`; `../data-register.md`).
+- `reference_areas.csv` - the reference areas for the grass and bare thresholds: 20 of bare ground, 20 of grass and 20 of shrub, chosen on the orthophotos with the NDVI layers switched off. Centre in EPSG:32629, quarter of the 10 km square (1 north-west, 2 south-west, 3 north-east, 4 south-east), side of the area (15 m) and of the guard square around it (21 m). No guard square touches the burnt land of the study or the burn of 2026 (`../analysis-plan.md`, *Changes*, 30 December 2026, late night).
 
 Screening tables (not results; used only for design decisions):
 
