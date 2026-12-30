@@ -212,7 +212,7 @@ El límite del resultado: la ventana abarca la zona quemada con sus alrededores,
 
 - **La ficha está comprobada con aritmética.** El origen, el paso y el número de celdas dan las mismas esquinas que figuran en `Extent`: en la hoja, en el ráster virtual y en la ventana.
 - **Las juntas están comprobadas.** En un punto de la franja común, las dos hojas dan la misma altitud, y en el ráster virtual no hay escalones en ninguna costura: la costura solo estaba en el coloreado.
-- **La ventana está comprobada.** Su tamaño, sus esquinas y su peso coinciden con el cálculo en papel: 2500 × 3000 celdas, 30 000 000 bytes de números. El margen alrededor de la zona quemada también se calcula con las fichas: de 687016,5 − 685999 = 1017,5 m a 690999 − 689900,9 = 1098,1 m; el más estrecho, arriba: 4804899 − 4803890,9 = 1008,1 m.
+- **La ventana está comprobada.** Su tamaño, sus esquinas y su peso coinciden con el cálculo en papel: 2500 × 3000 celdas, 30 000 000 bytes de números. El margen alrededor de la zona quemada también se calcula con las fichas: a la izquierda, 687016,5 − 685999 = 1017,5 m; a la derecha, 690999 − 689900,9 = 1098,1 m; el más estrecho, arriba: 4804899 − 4803890,9 = 1008,1 m.
 - **Qué no está comprobado.** Con estos datos no se puede saber hasta qué punto es correcto el propio modelo bajo el matorral; ese límite lo dijimos al elegir el modelo.
 
 ## Dato curioso

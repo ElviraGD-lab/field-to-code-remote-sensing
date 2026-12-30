@@ -212,7 +212,7 @@ The limit of the result: the window covers the burn scar and its surroundings, b
 
 - **The metadata are checked with arithmetic.** The origin, the cell size and the number of cells give the same corners as recorded in `Extent` – for the sheet, for the virtual raster and for the window.
 - **The joins are checked.** At a point in the shared strip the two sheets give the same height, and the virtual raster has no steps at any of the seams: the seam was only in the colouring.
-- **The window is checked.** Its size, corners and weight matched the calculation on paper: 2,500 × 3,000 cells, 30,000,000 bytes of numbers. The margin around the burn scar is also calculated from the metadata: from 687016.5 − 685999 = 1017.5 m to 690999 − 689900.9 = 1098.1 m; the narrowest is at the top, 4804899 − 4803890.9 = 1008.1 m.
+- **The window is checked.** Its size, corners and weight matched the calculation on paper: 2,500 × 3,000 cells, 30,000,000 bytes of numbers. The margin around the burn scar is also calculated from the metadata: on the left 687016.5 − 685999 = 1017.5 m, on the right 690999 − 689900.9 = 1098.1 m; the narrowest is at the top, 4804899 − 4803890.9 = 1008.1 m.
 - **What has not been checked.** How accurate the model itself is under the shrubs these data cannot tell us; we named this limit when we chose the model.
 
 ## Worth knowing
