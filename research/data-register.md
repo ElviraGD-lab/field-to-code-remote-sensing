@@ -252,7 +252,7 @@ All 102 sheets: thinned to every fifth point, EPSG:25829 written, height above g
 | shrub, 0.5 m to below 5 m | 152,820 | 355,132 | 477,039 |
 | trees, 5 m or more | 17,773 | 25,271 | 60,277 |
 
-Sheet 688-4802 in the whole-area run, cells by class 0 / 1 / 2 / 3: 39,997 / 100,753 / 19,234 / 16 (single-sheet run: 40,085 / 100,657 / 19,240 / 18). Flight days of the sheets are still to be read from the points and are entered here before years since fire are counted.
+Sheet 688-4802 in the whole-area run, cells by class 0 / 1 / 2 / 3: 39,997 / 100,753 / 19,234 / 16 (single-sheet run: 40,085 / 100,657 / 19,240 / 18). Flight days of the sheets, read from the GPS time of the points (`results/third_coverage_flight_days.csv`, 30 December 2026): three days, 22 July 2024 (48.5% of the points of the 102 sheets), 26 August 2024 (45.1%) and 3 August 2025 (6.3%). 32 sheets hold points of 22 July 2024 only and 43 of 26 August 2024 only; 11 hold both days of 2024; in 16 sheets (x 684–689, y 4802–4805) points of 3 August 2025 are added to those of 22 July 2024, from 0.1% to 43.4% of the points of a sheet. Sheet 688-4802 holds points of 22 July 2024 only.
 
 ## PlanetScope images (Planet, Education and Research programme)
 

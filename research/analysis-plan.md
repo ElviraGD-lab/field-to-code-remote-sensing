@@ -201,6 +201,11 @@ References 3, 5–8 and 10–16 were found from abstracts; full texts and DOIs a
 
 ## Changes
 
+**30 December 2026 (after the fire calendar of the land of the study was described and the flight days of the third laser coverage were read; before any shrub, grass or bare share is read on burnt land or per patch; no question, expectation, class, criterion or inference rule changes).**
+
+1. *Fire calendar* (8.2; descriptive, exploratory). Area burnt per year, burnt land by number of fires and by year of the last fire, the interval between the last two fires of a place and the months of the EFFIS outlines are tabulated (`results/fire_calendar_*.csv`; `decisions.md`, 30 December 2026). A prediction for the land that last burnt in 2017 is written there before the shrub is read on burnt land; it is exploratory and is judged with the criteria of 8.6 and the limit of detectable change.
+2. *Flight dates of the third coverage* (8.3, item 3). Before: the month of flight of each sheet is read from the CNIG auxiliary information. Now: the flight day is read from the GPS time of the points of each sheet (`results/third_coverage_flight_days.csv`): 22 July 2024, 26 August 2024 and, in 16 sheets, a strip of 3 August 2025 (6.3% of all points). Years since fire at the third survey are counted to the summer of 2024; the strip of 2025 is reported as a limit. Why: the points carry the day itself, and the sheets of one product hold more than one flight.
+
 **28 December 2026, night (after the PlanetScope images were chosen and NDVI was computed for six dates; before any threshold, any class of grass or bare ground or any class on burnt land is read; no question, expectation, class, criterion or inference rule changes).**
 
 1. *Spring 2024, departure from the selection rule* (8.4, item 1; rule (b) of the entry below). No day of the window 1 April – 30 June 2024 has full coverage of the square and no cloud over it: 9 May is cloudy, 29 April and 22 April have clouds inside the square, 10 April has haze, 26 June is 63% clear. The day closest to 15 May with the least cloud is taken, 1 June 2024: one small cloud with its shadow at the east edge of the square, masked with the usable data mask. In the other five windows the rule was applied as written; the days rejected closer to the middle of a window are listed in `data-register.md`.

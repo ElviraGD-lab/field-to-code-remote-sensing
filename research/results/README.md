@@ -18,6 +18,11 @@ Results:
 - `fire_history_2026_burn.csv` - the land of the 2026 burn by the number of earlier fires since 1985 (same script).
 - `study_area_patches.csv` - inventory of the 209 fire patches of at least 5 ha in the 10 km study area: fire years, number of fires, last year, area (ha, planar EPSG:32629) and centroid (same script; `../decisions.md`, 27 December 2026).
 - `study_area_summary.csv` - the numbers of the study area: square, land of the study, burnt land, connected pieces, patches by stratum, small pieces, the patch at the point below Bustantigo (same script).
+- `fire_calendar_by_year.csv` - area burnt per year on the land of the study, 1985-2026 (`../code/fire_calendar.py`; `../decisions.md`, 30 December 2026).
+- `fire_calendar_burnt_land.csv` - the burnt land of the study by number of fires and by year of the last fire (same script).
+- `fire_calendar_interval.csv` - land that burnt twice or more by the interval between the last fire and the one before it, with the cumulative share (same script).
+- `fire_calendar_months_effis.csv` - EFFIS outlines of 2017-2024 that touch the 10 km square by month: number of fires and area of the whole outlines (same script).
+- `third_coverage_flight_days.csv` - points of every sheet of the third laser coverage by flight day, from the GPS time of the points (`../code/third_coverage_flight_days.py`; `../data-register.md`).
 
 Screening tables (not results; used only for design decisions):
 
