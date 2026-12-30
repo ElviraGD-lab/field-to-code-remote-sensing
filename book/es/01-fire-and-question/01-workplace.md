@@ -163,7 +163,7 @@ X = 688473 m
 Y = 4801954 m
 ```
 
-`X` es la distancia hacia el este e `Y`, hacia el norte, las dos en metros. El número `Y` se lee fácil: del ecuador a nuestra ladera hay 4802 kilómetros.
+`X` es la distancia hacia el este e `Y`, hacia el norte, las dos en metros. El número `Y` se lee fácil: del ecuador a nuestra ladera hay unos 4802 kilómetros.
 
 1. En la parte inferior de la ventana de QGIS buscamos el campo `Coordinate`.
 2. Borramos lo que tiene escrito, tecleamos `688473,4801954` y pulsamos Enter. El mapa se centra en ese punto.
@@ -291,10 +291,10 @@ Las carpetas y la regla de nombres, cógelas tal cual: no dependen del lugar.
    `lon = -5.85`; `(-5.85 + 180) / 6 = 29.03`; quitamos la parte decimal, `29`; más uno, huso `30`; `EPSG = 32600 + 30 = 32630`.
    :::
 
-2. (Sobre la ruta de la investigación.) ¿Por qué el incendio de 2026 lo dibujamos con imágenes Sentinel-2 y la historia de incendios desde 1985 la tomamos de un mapa hecho con imágenes Landsat?
+2. (Sobre la ruta de la investigación.) ¿En qué etapa de la ruta comparamos los sitios quemados con los no quemados, y qué sitio no quemado sirve para la comparación?
 
    :::{dropdown} Respuesta
-   Sentinel-2 tiene más detalle, pero solo toma imágenes desde 2015, y Landsat, sin interrupción desde 1972. Para el incendio de 2026 usamos las imágenes más detalladas, y una historia de cuarenta años solo la puede dar Landsat.
+   En la última, la octava, cuando están listos los dos calendarios, el del fuego y el de la vegetación. Un sitio quemado lo comparamos solo con uno no quemado de una ladera igual: de la misma pendiente y de la misma orientación. La gente no quema en cualquier parte, y los sitios que han ardido muchas veces se distinguen de los demás también sin fuego.
    :::
 
 3. (Sobre la ruta de la investigación.) Pronto descargaremos el archivo con la base de incendios de EFFIS y recortaremos de ella el perímetro de nuestro incendio. ¿Dónde va el archivo y dónde el perímetro recortado? ¿Por qué?

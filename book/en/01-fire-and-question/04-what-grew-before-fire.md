@@ -151,7 +151,7 @@ We wrote the burn scar number in the EFFIS database in single quotes, `'294223'`
 
 ![Tesela 260372 selected (yellow) in full, with burn scar 294223 (green) inside it. Data © Ministerio para la Transición Ecológica y el Reto Demográfico; outline © European Union, EFFIS.](../../images/ch01-04-tesela-selected.jpg)
 
-**Check.** One tesela is selected. It fits into a rectangle 22.2 km from west to east and 28.5 km from north to south (the calculation is in the repository file `research/results/area_by_mfe25_294223.csv`), and our burn scar is a small patch inside it.
+**Check.** One tesela is selected. It stretches over tens of kilometres, and our burn scar is a small patch inside it.
 
 Now we measure it in the same way as everything else – on the ellipsoid. We switch on `Identify Features`, click the selected tesela and expand the `(Derived)` section in `Identify Results`. The `Area (Ellipsoidal)` line gives us 17,627 ha. We divide: `17627 / 700.18 = 25.2`. The tesela is twenty-five times larger than the burn scar.
 
@@ -161,7 +161,7 @@ We clear the selection: menu `Edit` → `Select` → `Deselect Features from All
 
 **Why.** To prepare the map for the intersection: otherwise `Intersection` will stop with an error.
 
-What **invalid geometry** is. A polygon has rules: its boundary does not cross itself, a hole lies inside the outer boundary, and so on. Let us imagine an outline drawn as a figure of eight: where is the "inside" of such a shape? Its area is undefined, and there is nothing to intersect it with. The layer `MFE_12` has 15 such teselas out of 33,726. Even if they lie far from our burn scar, by default `Intersection` checks the whole layer and stops at the first error.
+What **invalid geometry** is. A polygon has rules: its boundary does not cross itself, a hole lies inside the outer boundary, and so on. Let us imagine an outline drawn as a figure of eight: where is the "inside" of such a shape? Its area is undefined, and there is nothing to intersect it with. How many such teselas our map has, the `Check validity` tool tells us. Menu `Processing` → `Toolbox`; in the search field of the `Processing Toolbox` panel we type `validity` and, in the group `Vector geometry`, double-click `Check validity`. `Input layer`: `MFE_12`. `Method`: `GEOS`. We leave the rest as it is: the three output layers stay temporary. `Run`, then `Close`. Three layers appear in the `Layers` panel; right-click the layer `Invalid output` → `Show Feature Count`: `[15]`. There are 15 invalid teselas out of 33,726. Right-click `Invalid output` → `Zoom to Layer(s)`: none of them lies on our burn scar. But by default `Intersection` checks the whole layer and stops at the first error, wherever it is. The three layers of the check are no longer needed: we remove them with a right-click → `Remove Layer…`.
 
 The right order of work: first repair the geometry, then intersect. QGIS has the tool `Fix geometries` for this [6].
 

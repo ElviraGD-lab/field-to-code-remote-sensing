@@ -151,7 +151,7 @@ Fijémonos: el número de la zona quemada en la base de EFFIS lo escribimos entr
 
 ![La tesela 260372 seleccionada (amarilla) entera y la zona quemada 294223 (verde) dentro de ella. Datos © Ministerio para la Transición Ecológica y el Reto Demográfico; perímetro © European Union, EFFIS.](../../images/ch01-04-tesela-selected.jpg)
 
-**Comprobación.** Hay una tesela seleccionada. Cabe en un rectángulo de 22,2 km de oeste a este y 28,5 km de norte a sur (el cálculo está en el fichero `research/results/area_by_mfe25_294223.csv` del repositorio), y nuestra zona quemada es una mancha pequeña dentro de ella.
+**Comprobación.** Hay una tesela seleccionada. Se extiende a lo largo de decenas de kilómetros, y nuestra zona quemada es una mancha pequeña dentro de ella.
 
 Ahora la medimos igual que todo lo demás: sobre el elipsoide. Activamos `Identify Features`, hacemos clic en la tesela seleccionada y desplegamos en `Identify Results` el apartado `(Derived)`. En la línea `Area (Ellipsoidal)` a nosotros nos sale 17 627 ha. Dividimos: `17627 / 700.18 = 25.2`. La tesela es veinticinco veces mayor que la zona quemada.
 
@@ -161,7 +161,7 @@ Quitamos la selección: menú `Edit` → `Select` → `Deselect Features from Al
 
 **Para qué.** Preparar el mapa para la intersección: si no, `Intersection` se detendrá con un error.
 
-Qué es una **geometría no válida**. Un polígono tiene reglas: el borde no se cruza consigo mismo, un hueco está dentro del borde exterior, etc. Imaginemos un perímetro dibujado como un ocho: ¿dónde está el «dentro» de esa figura? Su superficie no está definida, y no hay nada con lo que intersecarla. En la capa `MFE_12` hay 15 teselas así entre 33 726. Aunque estén lejos de nuestra zona quemada, `Intersection` revisa por defecto toda la capa y se detiene en el primer error.
+Qué es una **geometría no válida**. Un polígono tiene reglas: el borde no se cruza consigo mismo, un hueco está dentro del borde exterior, etc. Imaginemos un perímetro dibujado como un ocho: ¿dónde está el «dentro» de esa figura? Su superficie no está definida, y no hay nada con lo que intersecarla. Cuántas teselas así hay en nuestro mapa lo dice la herramienta `Check validity`. Menú `Processing` → `Toolbox`; en el campo de búsqueda del panel `Processing Toolbox` escribimos `validity` y, en el grupo `Vector geometry`, abrimos con doble clic `Check validity`. `Input layer`: `MFE_12`. `Method`: `GEOS`. Lo demás no lo tocamos: las tres capas de salida quedan como temporales. `Run` y luego `Close`. En el panel `Layers` han aparecido tres capas; botón derecho sobre la capa `Invalid output` → `Show Feature Count`: `[15]`. Hay 15 teselas no válidas entre 33 726. Botón derecho sobre `Invalid output` → `Zoom to Layer(s)`: ninguna está sobre nuestra zona quemada. Pero `Intersection` revisa por defecto toda la capa y se detiene en el primer error, esté donde esté. Las tres capas de la comprobación ya no hacen falta: las quitamos con botón derecho → `Remove Layer…`.
 
 El orden correcto de trabajo: primero reparar la geometría, después intersecar. Para eso QGIS tiene la herramienta `Fix geometries` [6].
 

@@ -118,7 +118,7 @@ Desmontamos la expresión por partes, porque en QGIS todo se escribe así:
 
 ![La zona quemada 294223 seleccionada en amarillo entre otros perímetros de la base de EFFIS; solo se ve una parte: el resto lo tapan los perímetros de incendios anteriores, sobre todo el gran perímetro del incendio del 20 de abril de 2017, al suroeste. Perímetros © European Union, EFFIS; mapa base © colaboradores de OpenStreetMap.](../../images/ch01-02-selected-294223.jpg)
 
-Miramos el mapa con más atención: lo amarillo es solo una parte de nuestra zona quemada. En la base de EFFIS los perímetros se superponen, y QGIS los dibuja en el orden en que están escritos en el fichero. Nuestro perímetro está escrito antes que sus vecinos, así que los vecinos quedan encima y lo tapan. El gran perímetro verde oscuro del suroeste es el incendio del 20 de abril de 2017: tapa casi la mitad de nuestra zona quemada. Veremos nuestro perímetro entero cuando lo guardemos en un fichero aparte. De momento nos quedamos con lo principal: esta parte de la ladera ardió también en 2017. Es la primera prueba de que la ladera no arde por primera vez.
+Miramos el mapa con más atención: lo amarillo es solo una parte de nuestra zona quemada. En la base de EFFIS los perímetros se superponen, y QGIS los dibuja en el orden en que están escritos en el fichero. Nuestro perímetro está escrito antes que sus vecinos, así que los vecinos quedan encima y lo tapan. El gran perímetro verde oscuro del suroeste es el incendio del 20 de abril de 2017: tapa casi la mitad de nuestra zona quemada. La fecha está en el campo `FIREDATE` de ese perímetro; cómo se leen los campos lo veremos en nuestro propio perímetro. Veremos nuestro perímetro entero cuando lo guardemos en un fichero aparte. De momento nos quedamos con lo principal: esta parte de la ladera ardió también en 2017. Es la primera prueba de que la ladera no arde por primera vez.
 
 ### Paso 5. Lo guardamos en un fichero aparte
 
@@ -234,7 +234,7 @@ area($geometry) / 10000
 | sobre el elipsoide WGS 84 | 700,18 ha | 16,29 km |
 | en el plano UTM 29N | 700,23 ha | 16,29 km |
 
-El perímetro se calcula en la misma ventana `Open Field Calculator`: la expresión `$perimeter` da la longitud del borde sobre el elipsoide en kilómetros, y `perimeter($geometry) / 1000`, en el plano. El resultado se ve en la línea `Preview`; no creamos un campo para él y cerramos la ventana con `Cancel`.
+El perímetro se calcula en la misma ventana `Open Field Calculator`: la expresión `$perimeter` da la longitud del borde sobre el elipsoide en kilómetros, `16.285…`, y `perimeter($geometry) / 1000`, en el plano, `16.2857…`. El resultado se ve en la línea `Preview`; no creamos un campo para él y cerramos la ventana con `Cancel`.
 
 ### Paso 8. Lo anotamos
 
@@ -266,7 +266,7 @@ En lugar de `<date>` y `<today's date>` ponemos nuestras fechas. La última lín
 band_ha = perimeter_m × shift_m / 10000
 ```
 
-`perimeter_m` es el perímetro en metros, y `shift_m`, el desplazamiento del borde en metros. Sustituimos: `16286 × 20 / 10000 = 32.6` hectáreas. Es casi el 5 % de 700. No es un error de EFFIS, sino el orden de magnitud de la incertidumbre de cualquier perímetro de este tamaño y esta forma. Y es una estimación aproximada, no el error real: el error real lo mediremos cuando hagamos nuestro propio mapa de la zona quemada y lo comprobemos con una muestra al azar.
+`perimeter_m` es el perímetro en metros, y `shift_m`, el desplazamiento del borde en metros. Sustituimos el perímetro en el plano, redondeado al metro: `16286 × 20 / 10000 = 32.6` hectáreas. Es casi el 5 % de 700. No es un error de EFFIS, sino el orden de magnitud de la incertidumbre de cualquier perímetro de este tamaño y esta forma. Y es una estimación aproximada, no el error real: el error real lo mediremos cuando hagamos nuestro propio mapa de la zona quemada y lo comprobemos con una muestra al azar.
 
 **Dentro del perímetro no todo es zona quemada.** En la imagen Sentinel-2 de después del incendio se ven islas verdes dentro de la zona quemada (la figura del prólogo). Pero el perímetro de EFFIS no tiene ni un hueco. Es decir, las 700 hectáreas incluyen también las islas sin quemar: EFFIS dice claramente que no recorta las islas pequeñas. Nuestro propio mapa de la zona quemada, hecho con imágenes Sentinel-2, las tendrá en cuenta.
 

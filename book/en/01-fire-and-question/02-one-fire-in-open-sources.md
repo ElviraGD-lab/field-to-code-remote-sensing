@@ -118,7 +118,7 @@ Why is the number in quotes, as text? Because in this database all fields are st
 
 ![Burn scar 294223 selected in yellow among other outlines of the EFFIS database; only part of it is visible, because the rest is covered by the outlines of past fires, above all the large outline of the fire of 20 April 2017 in the south-west. Outlines © European Union, EFFIS; basemap © OpenStreetMap contributors.](../../images/ch01-02-selected-294223.jpg)
 
-We look at the map more closely: only part of our burn scar is yellow. Outlines in the EFFIS database overlap, and QGIS draws them in the order in which they are stored in the file. Our outline is stored before its neighbours, so the neighbours are drawn on top and cover it. The large dark green outline in the south-west is the fire of 20 April 2017: it covers almost half of our burn scar. We will see our outline in full once we save it as a separate file. For now we note the main thing: this part of the slope also burnt in 2017. This is the first evidence that the slope is not burning for the first time.
+We look at the map more closely: only part of our burn scar is yellow. Outlines in the EFFIS database overlap, and QGIS draws them in the order in which they are stored in the file. Our outline is stored before its neighbours, so the neighbours are drawn on top and cover it. The large dark green outline in the south-west is the fire of 20 April 2017: it covers almost half of our burn scar. The date is in the field `FIREDATE` of that outline; how to read the fields we will see on our own outline. We will see our outline in full once we save it as a separate file. For now we note the main thing: this part of the slope also burnt in 2017. This is the first evidence that the slope is not burning for the first time.
 
 ### Step 5. We save it as a separate file
 
@@ -234,7 +234,7 @@ area($geometry) / 10000
 | on the WGS 84 ellipsoid | 700.18 ha | 16.29 km |
 | on the UTM 29N plane | 700.23 ha | 16.29 km |
 
-The perimeter is calculated in the same `Open Field Calculator` window: the expression `$perimeter` gives the length of the boundary on the ellipsoid in kilometres, and `perimeter($geometry) / 1000` gives it on the plane. The result shows in the `Preview` line; we do not create a field for it and close the window with `Cancel`.
+The perimeter is calculated in the same `Open Field Calculator` window: the expression `$perimeter` gives the length of the boundary on the ellipsoid in kilometres, `16.285…`, and `perimeter($geometry) / 1000` gives it on the plane, `16.2857…`. The result shows in the `Preview` line; we do not create a field for it and close the window with `Cancel`.
 
 ### Step 8. We write it down
 
@@ -266,7 +266,7 @@ In place of `<date>` and `<today's date>` we put our own dates. We explain the l
 band_ha = perimeter_m × shift_m / 10000
 ```
 
-`perimeter_m` is the perimeter in metres, `shift_m` the shift of the edge in metres. We substitute: `16286 × 20 / 10000 = 32.6` hectares. That is almost 5% of 700. This is not an EFFIS error but the scale of uncertainty of any outline of this size and shape. And it is a rough estimate, not the real error: we will measure the real one when we build our own burn scar map and check it against a random sample.
+`perimeter_m` is the perimeter in metres, `shift_m` the shift of the edge in metres. We substitute the perimeter on the plane, rounded to the metre: `16286 × 20 / 10000 = 32.6` hectares. That is almost 5% of 700. This is not an EFFIS error but the scale of uncertainty of any outline of this size and shape. And it is a rough estimate, not the real error: we will measure the real one when we build our own burn scar map and check it against a random sample.
 
 **There is more than burnt ground inside the outline.** In the Sentinel-2 image after the fire, green islands are visible inside the burn scar (the figure in the prologue). But the EFFIS outline has not a single hole. So the 700 hectares include the unburnt islands too – EFFIS says directly that it does not cut out small islands. Our own burn scar map from Sentinel-2 images will take them into account.
 

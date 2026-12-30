@@ -61,7 +61,7 @@ Cada lección es un trozo de la investigación, no el manual de un programa. Por
 - **Trucos de programador**: recursos que ahorran tiempo y evitan perder el trabajo.
 - **Términos nuevos**: cada palabra con una explicación sencilla.
 - **Errores posibles**: qué suele fallar y cómo arreglarlo.
-- **Pruébalo con tus datos** y **Tres ejercicios**, en las lecciones de las partes 1–4: dónde poner tu incendio y tu imagen, y ejercicios sobre el tema de la lección y sobre las anteriores, para que no se olviden.
+- **Pruébalo con tus datos** y **Tres ejercicios**, en las lecciones anteriores a la comprobación del método: dónde poner tu incendio y tu imagen, y ejercicios sobre el tema de la lección y sobre las anteriores, para que no se olviden.
 - **Ejercicio**, a partir de la comprobación del método: uno solo, la destreza principal de la lección con tus propios datos.
 - **Lo que ya sabemos hacer**, **Qué hemos guardado**, **Fuentes**.
 

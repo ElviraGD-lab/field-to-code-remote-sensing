@@ -163,7 +163,7 @@ X = 688473 m
 Y = 4801954 m
 ```
 
-`X` is the distance east, `Y` the distance north, both in metres. The number `Y` is easy to read: from the equator to our slope it is 4,802 kilometres.
+`X` is the distance east, `Y` the distance north, both in metres. The number `Y` is easy to read: from the equator to our slope it is about 4,802 kilometres.
 
 1. At the bottom of the QGIS window we find the `Coordinate` field.
 2. We delete what is written in it, type `688473,4801954` and press Enter. The map centres on this point.
@@ -291,10 +291,10 @@ Take the folders and the naming rule as they are: they do not depend on the plac
    `lon = -5.85`; `(-5.85 + 180) / 6 = 29.03`; we drop the fractional part – `29`; plus one – zone `30`; `EPSG = 32600 + 30 = 32630`.
    :::
 
-2. (From the research route.) Why do we map the 2026 fire from Sentinel-2 images, but take the fire history since 1985 from a map built from Landsat images?
+2. (From the research route.) At which stage of the route do we compare burnt places with unburnt ones, and which unburnt place is fit for the comparison?
 
    :::{dropdown} Answer
-   Sentinel-2 shows more detail but has only been imaging since 2015, while Landsat has imaged continuously since 1972. For the 2026 fire we use the more detailed images; a forty-year history can come only from Landsat.
+   At the last, eighth stage – when both calendars, of fire and of vegetation, are ready. We compare a burnt place only with an unburnt one on the same kind of slope: of the same steepness and the same aspect. People do not burn just anywhere, and places that have burnt many times differ from the rest even without fire.
    :::
 
 3. (From the research route.) Soon we will download an archive with the EFFIS fire database and cut the outline of our fire out of it. Where do the archive and the cut-out outline go? Why?
