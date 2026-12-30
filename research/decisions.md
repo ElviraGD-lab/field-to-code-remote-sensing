@@ -2,6 +2,10 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 30 December 2026, night — the control is all unburnt land of the same slope class
+
+Counted before any vegetation was read on burnt land: by the rule of 27 December there are 29 unburnt patches (297.2 ha of 1,175.8 ha); east-facing slopes above 15° have none, and 52 of the 209 burnt patches lie there. A control that is missing for a quarter of the burnt patches is not a control. From now on a burnt patch is compared with all unburnt land of its class of aspect and slope (13 classes, 47 to 166 ha each); the 29 patches are shown next to it. The price is stated: the control has no spread of its own, so an interval describes the burnt patches only (analysis plan, *Changes*, 30 December, night).
+
 ## 30 December 2026 — the fire calendar of the slope, and a prediction written before the shrub is read on burnt land
 
 **Described, not tested** (`results/fire_calendar_*.csv`; land of the study, 5,670.9 ha; ESFire30 1985–2025 and the 2026 burn map). There was a fire somewhere on the land in 41 of 42 years; 9,241.7 ha burnt in total, 220 ha a year on average and 353 ha a year in 2015–2026; nine years with at least 400 ha hold 66.6% of that area, 2017 alone 1,597.2 ha. Of the 4,495.1 ha of burnt land, 76.0% last burnt in 2017 or later. On the 2,877.8 ha that burnt twice or more, the interval between the last fire and the one before it has a median of 13 years by area; the most frequent interval is 9 years (412.3 ha, of which 366.0 ha are the fires of 2017 and 2026); 21.0% of that land burnt again within 8 years. Of 45 EFFIS outlines of 2017–2024 that touch the square, 34 fall in January–April (89% of the area of the outlines) and none in June–September.
