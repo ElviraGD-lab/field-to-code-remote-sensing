@@ -157,7 +157,7 @@ Miramos los tipos de los campos: cerramos la tabla, botón derecho en la capa `f
 
 En el proyecto ha aparecido la capa `viirs_spain`. Las dos capas de origen ya no hacen falta: botón derecho en `fire_archive_SV-C2_<number>` → `Remove Layer…`; lo mismo con `fire_archive_J1V-C2_<number>`. Los ficheros se quedan en `data/`, intactos.
 
-**Comprobación.** Botón derecho en la capa `viirs_spain` → `Show Feature Count`. A nosotros nos da `[389222]`: 236 881 + 152 341 = 389 222, no se ha perdido ni un punto. A ti, la suma de tus dos contadores. Botón derecho en la capa → `Properties…` → pestaña `Information`: en el apartado `Coordinate Reference System (CRS)`, `EPSG:32629`. Al final de la tabla de la capa han aparecido dos campos nuevos: `layer`, el nombre de la capa de la que viene el punto, y `path`, la ruta de su fichero. Los ha añadido la propia herramienta, igual que la otra vez.
+**Comprobación.** Botón derecho en la capa `viirs_spain` → `Show Feature Count`. A nosotros nos da `[389222]`: 236 881 + 152 341 = 389 222, no se ha perdido ni un punto. A ti, la suma de tus dos contadores. Botón derecho en la capa → `Properties…` → pestaña `Information`: en el apartado `Coordinate Reference System (CRS)`, `EPSG:32629`. Al final de la tabla de la capa han aparecido dos campos nuevos: `layer`, el nombre de la capa de la que viene el punto, y `path`, la ruta de su fichero. Los ha añadido la propia herramienta, igual que cuando montamos las clases del último incendio.
 
 ### Paso 5. Los puntos junto a nuestra zona quemada
 

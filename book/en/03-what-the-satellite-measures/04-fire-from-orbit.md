@@ -157,7 +157,7 @@ We look at the field types: we close the table, right-click the layer `fire_arch
 
 A layer `viirs_spain` has appeared in the project. We no longer need the two source layers: right-click `fire_archive_SV-C2_<number>` → `Remove Layer…`; the same for `fire_archive_J1V-C2_<number>`. The files stay in `data/`, untouched.
 
-**Check.** Right-click the layer `viirs_spain` → `Show Feature Count`. Ours shows `[389222]`: 236,881 + 152,341 = 389,222, not a single point lost. Yours shows the sum of your two counts. Right-click the layer → `Properties…` → the `Information` tab: under `Coordinate Reference System (CRS)` it says `EPSG:32629`. At the end of the layer's table there are two new fields: `layer`, the name of the layer the point came from, and `path`, the path to its file. The tool added them itself, as it did last time.
+**Check.** Right-click the layer `viirs_spain` → `Show Feature Count`. Ours shows `[389222]`: 236,881 + 152,341 = 389,222, not a single point lost. Yours shows the sum of your two counts. Right-click the layer → `Properties…` → the `Information` tab: under `Coordinate Reference System (CRS)` it says `EPSG:32629`. At the end of the layer's table there are two new fields: `layer`, the name of the layer the point came from, and `path`, the path to its file. The tool added them itself, as it did when we assembled the classes of the last fire.
 
 ### Step 5. The points near our burn scar
 

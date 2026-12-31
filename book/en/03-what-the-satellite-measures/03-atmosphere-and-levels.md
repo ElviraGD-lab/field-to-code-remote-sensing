@@ -48,7 +48,7 @@ The step from L1C to L2A is done by ESA's program Sen2Cor [S2, 1]. It estimates 
 
 **Our choice and why.** The third. The same correction method for every date, open and documented [S2, 1]. This is what the research plan says: Sentinel-2 L2A. But L2A is a calculation from a model, not a direct measurement of the ground. So today we see for ourselves how much Sen2Cor changes on our slope, and where.
 
-**Where we look.** The same 300 × 300 m window inside the burn scar as last time: X 688,600–688,900, Y 4,801,800–4,802,100 (EPSG:32629). In degrees, that is from 43.3453 to 43.3481 north latitude and from −6.6731 to −6.6693 longitude. The image: Sentinel-2A, 10 April 2026, 11:29 UTC, tile T29TPJ.
+**Where we look.** The same 300 × 300 m window inside the burn scar as when we compared the sensors: X 688,600–688,900, Y 4,801,800–4,802,100 (EPSG:32629). In degrees, that is from 43.3453 to 43.3481 north latitude and from −6.6731 to −6.6693 longitude. The image: Sentinel-2A, 10 April 2026, 11:29 UTC, tile T29TPJ.
 
 **What could mislead us, and how we will notice.**
 

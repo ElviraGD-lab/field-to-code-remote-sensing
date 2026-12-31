@@ -293,7 +293,7 @@ We save `log.txt`.
 
 The six surfaces reflect differently, and the difference is greatest not in `visible` but in `NIR` and `SWIR`.
 
-- **Live green vegetation** reflects little in `red`, 0.665 µm, and a lot in `NIR`, 0.833 µm. The leaf's reflectance in `NIR` is 8.5 times its reflectance in `red`; the bush's, 3.9 times.
+- **Live green vegetation** reflects little in `red`, 0.665 µm, and a lot in `NIR`, 0.833 µm. The leaf's reflectance in `NIR` is 8.5 times its reflectance in `red`; the bush's, 3.9 times (from the unrounded values: 0.2539 / 0.0658).
 - **Dry grass and bare ground** have no red edge: from `red` to `NIR` their reflectance rises only 1.3 and 1.1 times. The shapes of their curves are similar; they differ mainly in the level of reflectance. This is the first warning for the questions about pasture and bare ground: dry grass and ground are hard for the satellite to tell apart, and for them the research plan relies on images with 3 m pixels, taken in spring and in late summer.
 - **The burn scar** reflects little in `visible` and `NIR` (0.03–0.04) and more only in `SWIR` (0.16 at 2.203 µm). It is the only one of the six surfaces whose reflectance in `SWIR` is greater than in `NIR` – four times greater. That is why the burn scar shows up so well in a `SWIR` image. Later in the book we will turn this difference into a formula.
 - **Water** reflects least of all, and almost nothing in `NIR` and `SWIR`: it absorbs.

@@ -293,7 +293,7 @@ Guardamos `log.txt`.
 
 Las seis superficies reflejan de forma distinta, y donde más se diferencian no es en el `visible`, sino en el `NIR` y el `SWIR`.
 
-- **La vegetación viva** refleja poco en el `red`, 0,665 µm, y mucho en el `NIR`, 0,833 µm. En la hoja, la reflectancia en el `NIR` es 8,5 veces mayor que en el `red`; en el arbusto, 3,9 veces.
+- **La vegetación viva** refleja poco en el `red`, 0,665 µm, y mucho en el `NIR`, 0,833 µm. En la hoja, la reflectancia en el `NIR` es 8,5 veces mayor que en el `red`; en el arbusto, 3,9 veces (con los valores sin redondear: 0,2539 / 0,0658).
 - **La hierba seca y el suelo desnudo** no tienen borde rojo: del `red` al `NIR` su reflectancia solo crece 1,3 y 1,1 veces. Las formas de sus curvas se parecen; se distinguen sobre todo por el nivel de reflectancia. Es el primer aviso para las preguntas sobre el pasto y el suelo desnudo: al satélite le cuesta distinguir la hierba seca del suelo, y para ellos el plan de la investigación se apoya en imágenes con píxel de 3 m, tomadas en primavera y a finales de verano.
 - **La zona quemada** refleja poco en el `visible` y en el `NIR` (0,03–0,04) y algo más solo en el `SWIR` (0,16 a 2,203 µm). Es la única de las seis superficies cuya reflectancia en el `SWIR` es mayor que en el `NIR`: cuatro veces mayor. Por eso en una imagen `SWIR` la zona quemada se ve tan bien. Más adelante convertiremos esta diferencia en una fórmula.
 - **El agua** es la que menos refleja, y en el `NIR` y el `SWIR`, casi nada: absorbe.
