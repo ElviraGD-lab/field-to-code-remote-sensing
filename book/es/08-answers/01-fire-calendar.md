@@ -315,7 +315,7 @@ Comprobemos la primera fila: 407,3 + 9,4 + 131,3 + 36,1 + 563,3 + 53,7 + 201,4 +
 De la tabla y del diagrama se siguen cuatro observaciones.
 
 1. **En algún punto de la ladera arde casi todos los años.** Hubo incendio en el terreno del estudio en 41 años de 42. No significa que cada lugar arda todos los años: en un año corriente, el fuego recorre menos de 100 ha de 5670,9.
-2. **La mayor parte de la superficie la aportan unos pocos años.** En nueve años ardieron al menos 400 ha: 1985, 1989, 1995, 1997, 2012, 2017, 2020, 2023 y 2026. A ellos corresponden 6157,8 ha, es decir, el 66,6 % de toda la superficie de los 42 años. En los 32 años restantes, el fuego recorrió de media 96 ha.
+2. **La mayor parte de la superficie la aportan unos pocos años.** En nueve años ardieron al menos 400 ha: 1985, 1989, 1995, 1997, 2012, 2017, 2020, 2023 y 2026. A ellos corresponden 6157,8 ha, es decir, el 66,6 % de toda la superficie de los 42 años. En los 32 años restantes con incendios, el fuego recorrió de media 96 ha.
 3. **Un año destaca.** En 2017 ardieron 1597,2 ha: el 28 % del terreno del estudio en un solo año.
 4. **En los últimos doce años arde el doble.** De media, 353 ha al año, frente a 155–189 ha en los decenios anteriores. Parte de esta diferencia puede deberse a que el historial de los últimos años es más completo. Con nuestros datos no se pueden separar estas dos causas.
 
@@ -484,6 +484,8 @@ La tabla `stat_last_year` tiene 41 filas, una por año. Las sumamos con la calcu
 | 2005–2016 | 528,6 | 11,8 % |
 | 1985–2004 | 548,8 | 12,2 % |
 
+La suma de las tres filas, 4494,8 ha, es 0,3 ha menor que 4495,1 ha: las filas están redondeadas a la décima de hectárea antes de sumar.
+
 Las cinco filas más grandes de la tabla: 2017, 1079,8 ha; 2023, 757,3 ha; 2026, 691,3 ha; 2020, 382,7 ha; 2022, 259,9 ha.
 
 Qué se ve en la tabla. Tres cuartas partes del terreno quemado ardieron por última vez en 2017 o después. La ladera es «joven»: en la mayor parte de ella han pasado menos de diez años desde el fuego. Estos cinco años, 2017, 2020, 2022, 2023 y 2026, nos harán falta cuando midamos cómo vuelve la vegetación después de un incendio.
@@ -505,6 +507,8 @@ La tabla `stat_gap` tiene 40 filas. En 39 de ellas figura un intervalo, de 1 a 4
 | 21 años o más | 888,7 | 30,9 % |
 | total de lo que ardió más de una vez | 2877,8 | 100 % |
 
+El total de 2877,8 ha resulta de sumar las filas redondeadas; con las superficies sin redondear es de 2878,0 ha, es decir, 4495,1 − 1617,1.
+
 ![Figura 16. Una franja de proporciones y cinco barras de superficie por grupos de intervalo: de 1 a 5 años, 285,3 ha; de 6 a 8 años, 318,9 ha; de 9 a 12 años, 787,7 ha; de 13 a 20 años, 597,2 ha; 21 años o más, 888,7 ha.](../../images/ch08-01-gap-groups.svg)
 
 *Figura 16. El terreno que ardió más de una vez, en cinco grupos según el intervalo entre el último incendio y el anterior. Arriba, las proporciones; abajo, la superficie. Construido con la tabla `stat_gap`.*
@@ -525,7 +529,7 @@ La misma suma en orden se puede dibujar. Para cada intervalo representamos la pr
 
 En la figura se leen los mismos números que en la tabla de grupos: en 5 años volvió a arder el 9,9 % de este terreno; en 8 años, 9,9 + 11,1 = 21,0 %; en 12 años, 21,0 + 27,4 = 48,4 %.
 
-La fila más grande de la tabla es la de 9 años, 412,3 ha. Ningún otro intervalo llega ni a la mitad de esa superficie. Averigüemos qué terreno es. Nueve años antes de 2026 es 2017, el año del mayor incendio. Comprobemos la suposición: seleccionamos las piezas cuyo intervalo es de 9 años y cuyo último incendio fue en 2026.
+La fila más grande de la tabla es la de 9 años, 412,3 ha. El intervalo que le sigue en superficie, 14 años, da 219,8 ha, casi la mitad. Averigüemos qué terreno es. Nueve años antes de 2026 es 2017, el año del mayor incendio. Comprobemos la suposición: seleccionamos las piezas cuyo intervalo es de 9 años y cuyo último incendio fue en 2026.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|

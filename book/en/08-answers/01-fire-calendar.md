@@ -315,7 +315,7 @@ We check the first row: 407.3 + 9.4 + 131.3 + 36.1 + 563.3 + 53.7 + 201.4 + 64.8
 Four observations follow from the table and the chart.
 
 1. **Somewhere on the slope it burns almost every year.** There was a fire on the study land in 41 years out of 42. This does not mean that every place burns every year: in an ordinary year fire passes over less than 100 ha out of 5,670.9.
-2. **Most of the area comes from a few years.** In nine years at least 400 ha burnt: 1985, 1989, 1995, 1997, 2012, 2017, 2020, 2023 and 2026. They account for 6,157.8 ha, that is, 66.6% of the whole area over 42 years. In the other 32 years fire passed over 96 ha on average.
+2. **Most of the area comes from a few years.** In nine years at least 400 ha burnt: 1985, 1989, 1995, 1997, 2012, 2017, 2020, 2023 and 2026. They account for 6,157.8 ha, that is, 66.6% of the whole area over 42 years. In the other 32 years with fires, fire passed over 96 ha on average.
 3. **One year stands out.** In 2017, 1,597.2 ha burnt: 28% of the study land in a single year.
 4. **In the last twelve years twice as much burns.** An average of 353 ha a year, against 155–189 ha in the previous decades. Part of this difference may be due to the history being more complete for recent years. The two causes cannot be separated with our data.
 
@@ -484,6 +484,8 @@ The table `stat_last_year` has 41 rows, one per year. We add them up into three 
 | 2005–2016 | 528.6 | 11.8% |
 | 1985–2004 | 548.8 | 12.2% |
 
+The sum of the three rows, 4,494.8 ha, is 0.3 ha less than 4,495.1 ha: the rows are rounded to a tenth of a hectare before they are added.
+
 The five largest rows of the table: 2017 – 1,079.8 ha; 2023 – 757.3 ha; 2026 – 691.3 ha; 2020 – 382.7 ha; 2022 – 259.9 ha.
 
 What the table shows. Three quarters of the burnt land last burnt in 2017 or later. The slope is "young": on most of it less than ten years have passed since the fire. These five years, 2017, 2020, 2022, 2023 and 2026, we shall need when we measure how vegetation returns after fire.
@@ -505,6 +507,8 @@ The table `stat_gap` has 40 rows. In 39 of them there is an interval, from 1 to 
 | 21 years or more | 888.7 | 30.9% |
 | total burnt twice or more | 2,877.8 | 100% |
 
+The total of 2,877.8 ha is the sum of the rounded rows; with unrounded areas it is 2,878.0 ha, that is, 4,495.1 − 1,617.1.
+
 ![Figure 16. A bar of shares and five columns of area by interval group: 1 to 5 years – 285.3 ha, 6 to 8 years – 318.9 ha, 9 to 12 years – 787.7 ha, 13 to 20 years – 597.2 ha, 21 years or more – 888.7 ha.](../../images/ch08-01-gap-groups.svg)
 
 *Figure 16. Land that burnt twice or more, in five groups by the interval between the last fire and the one before it. Above, the shares; below, the area. Built from the table `stat_gap`.*
@@ -525,7 +529,7 @@ The same cumulative addition can be drawn. For each interval we plot the share o
 
 The figure gives the same numbers as the table of groups: within 5 years 9.9% of this land burnt again, within 8 years 9.9 + 11.1 = 21.0%, within 12 years 21.0 + 27.4 = 48.4%.
 
-The largest row of the table is 9 years, 412.3 ha. No other interval gives even half that area. We find out what this land is. Nine years before 2026 is 2017, the year of the largest fire. We test the guess: we select the pieces whose interval is 9 years and whose last fire was in 2026.
+The largest row of the table is 9 years, 412.3 ha. The next largest interval, 14 years, gives 219.8 ha, almost half as much. We find out what this land is. Nine years before 2026 is 2017, the year of the largest fire. We test the guess: we select the pieces whose interval is 9 years and whose last fire was in 2026.
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|
