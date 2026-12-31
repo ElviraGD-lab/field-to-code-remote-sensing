@@ -2,6 +2,10 @@
 
 Why the project is designed the way it is. Each entry states what was decided and why. New entries are added at the top with their date. Findings marked *screening* are not results.
 
+## 31 December 2026 — a check added to the burn-map check: the unclear units counted as unburnt
+
+The validation protocol leaves the six unclear units out of the accuracies and counts the burnt area twice. Both maps call all six units burnt, so the accuracies alone do not show what happens if these units did not burn. Added after the comparison; not in the protocol and not a criterion: with the six units counted as unburnt, user's accuracy of the burnt class is 0.9494 (standard error 0.0186, the same stratified ratio estimator) for both maps, and producer's accuracy stays 1.0. The 85% criterion is met either way, and the choice of 25 December 2026 does not change (`results/burn_map_check_2026.csv`).
+
 ## 30 December 2026, night — the control is all unburnt land of the same slope class
 
 Counted before any vegetation was read on burnt land: by the rule of 27 December there are 29 unburnt patches (297.2 ha of 1,175.8 ha); east-facing slopes above 15° have none, and 52 of the 209 burnt patches lie there. A control that is missing for a quarter of the burnt patches is not a control. From now on a burnt patch is compared with all unburnt land of its class of aspect and slope (13 classes, 47 to 166 ha each); the 29 patches are shown next to it. The price is stated: the control has no spread of its own, so an interval describes the burnt patches only (analysis plan, *Changes*, 30 December, night).
