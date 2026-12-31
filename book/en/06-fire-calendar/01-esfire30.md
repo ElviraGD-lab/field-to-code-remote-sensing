@@ -8,7 +8,7 @@ title: "6.1 ESFire30: a ready-made fire history"
 
 We can find burnt ground from two images, and we know how far wrong we are when we do. But our question is about repeated fires. To answer it, we need a fire history over many years: where it burnt in 1989, where in 2005, where in 2017.
 
-To make such a history ourselves would mean repeating the work of the past lessons for every year since 1985: choosing Landsat images, putting them together, calculating the index, drawing the threshold, checking. That is forty maps. This work has already been done and published: the ESFire30 dataset, the burnt areas of peninsular Spain year by year [1, 2]. Our task today is not to take it on trust but to check how it sees our land.
+To make such a history ourselves would mean repeating the whole check of the method for every year since 1985: choosing Landsat images, putting them together, calculating the index, drawing the threshold, checking. That is forty maps. This work has already been done and published: the ESFire30 dataset, the burnt areas of peninsular Spain year by year [1, 2]. Our task today is not to take it on trust but to check how it sees our land.
 
 ## Why this matters for the whole study
 
@@ -532,7 +532,7 @@ If the search field does not accept the numbers, find the place by the name of t
 
 ### Step 16. We write it in the log and save
 
-**What we do and why.** The log is the memory of the project. We write in it where we took the data from, what we did with them, what we got and what decision we made. In a month none of these numbers will be remembered, and the paper and the note for Asturias will rest precisely on them.
+**What we do and why.** The log is the memory of the project. We write in it where we took the data from, what we did with them, what we got and what decision we made. In a month none of these numbers will be remembered, and the paper and the answers of the study will rest precisely on them.
 
 We open `bustantigo/log.txt` and add at the end, putting the date and our own numbers in place of `...`:
 

@@ -70,7 +70,7 @@ But neighbouring pieces with the **same** years are one slope. They were cut by 
 
 Only pieces that **touch** each other may be joined. Two pieces with the history "2017,2026" at opposite ends of the square are two different slopes, two patches. The `Keep disjoint features separate` box takes care of this.
 
-Here the sorting of the years from last time comes in useful: for the program, "2017,2026" and "2026,2017" are different values, and such pieces would not be joined.
+Here the sorting of the years in the history of the places comes in useful: for the program, "2017,2026" and "2026,2017" are different values, and such pieces would not be joined.
 
 ### Third: count
 
@@ -80,7 +80,7 @@ We divide the patches into three groups: burnt once, twice, three or more times.
 
 ### What could mislead us
 
-- **Invalid geometries.** If the vegetation map has a shape with an invalid boundary, the overlay will stop. We fix it in advance, as last time.
+- **Invalid geometries.** If the vegetation map has a shape with an invalid boundary, the overlay will stop. We fix it in advance, as we fixed the burn patch.
 - **The edge of the terrain model.** Our MDT02 is four sheets around the fire. The 10 km square lies inside them. A larger square would need more sheets to be downloaded.
 - **A forgotten 5 hectare threshold.** Without it there would be thousands of patches, and the rule would be "met" on rubbish.
 
@@ -208,7 +208,7 @@ We divide the patches into three groups: burnt once, twice, three or more times.
 
 ### Step 6. We fix the geometries of the non-forest land
 
-**What we do and why.** The vegetation map has a feature with invalid geometry. The overlay would stop on it with the message `has invalid geometry`, so we fix it in advance with the same tool and the same method as last time.
+**What we do and why.** The vegetation map has a feature with invalid geometry. The overlay would stop on it with the message `has invalid geometry`, so we fix it in advance with the same tool and the same method as the burn patch.
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|
@@ -523,18 +523,18 @@ We open `bustantigo/log.txt` and add at the end, with the date and our own numbe
 
 **What this means for the questions.**
 
-- We have all three groups, and each has dozens of patches. So we can compare places with one, two and three fires, and the intervals based on patches will be honest.
+- We have all three groups, and each has dozens of patches. So we can compare places with one, two and three fires, and we will calculate the intervals from patches.
 - The land of the study is almost entirely shrub. It is the very slope the question is about: shrub, fire and what comes after it.
 - Four fifths of this land has burnt in forty years. Repeated fire here is not the exception but the ordinary life of the slope.
 
-**What the lesson does not give.** Two fifths of the burnt land lies in pieces smaller than 5 hectares and will not go into the answers. That is the price of an honest rule: no comparison can be built on slivers. For now the unburnt land is one piece – 1,175.8 ha; we will divide it into patches of the same aspect and slope when we compare burnt and unburnt patches.
+**What the lesson does not give.** Two fifths of the burnt land lies in pieces smaller than 5 hectares and will not go into the answers. That is the price of an honest rule: no comparison can be built on slivers. For now the unburnt land is one piece – 1,175.8 ha; we will divide it by classes of aspect and slope when we compare burnt land with unburnt land.
 
 ## Three questions
 
 1. Why do we count patches and not cells or hectares?
 
    :::{dropdown} Answer
-   The cells of one patch burnt in the same years and grow in the same conditions, so they are not independent – they are one observation broken into thousands of parts. If we counted cells, it would seem that there are millions of observations, and the intervals would come out deceptively narrow. A patch is an independent unit: different patches have lived through different histories.
+   The cells of one patch burnt in the same years and grow in the same conditions, so they are not independent – they are one observation broken into thousands of parts. If we counted cells, it would seem that there are millions of observations, and the intervals would come out deceptively narrow. A patch is far more independent than a cell: different patches have lived through different histories. But patches are not fully independent either: the patches of one large fire burnt on the same day. We will take this into account in the conclusions.
    :::
 
 2. What is the `Keep disjoint features separate` box in `Dissolve` for?

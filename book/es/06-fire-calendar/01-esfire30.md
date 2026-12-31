@@ -8,7 +8,7 @@ title: "6.1 ESFire30: un historial de incendios ya hecho"
 
 Sabemos encontrar una zona quemada con dos imágenes y sabemos cuánto nos equivocamos al hacerlo. Pero nuestra pregunta es sobre los incendios repetidos. Para responderla hace falta la historia del fuego de muchos años: dónde ardió en 1989, dónde en 2005, dónde en 2017.
 
-Hacer esa historia nosotros mismos supondría repetir el trabajo de las lecciones anteriores para cada año desde 1985: elegir las imágenes Landsat, ponerlas en una malla, calcular el índice, trazar el umbral, comprobar. Son cuarenta mapas. Ese trabajo ya está hecho y publicado: el conjunto ESFire30, las zonas quemadas de la España peninsular año por año [1, 2]. Nuestra tarea hoy no es creérnoslo sin más, sino comprobar cómo ve nuestra tierra.
+Hacer esa historia nosotros mismos supondría repetir toda la comprobación del método para cada año desde 1985: elegir las imágenes Landsat, ponerlas en una malla, calcular el índice, trazar el umbral, comprobar. Son cuarenta mapas. Ese trabajo ya está hecho y publicado: el conjunto ESFire30, las zonas quemadas de la España peninsular año por año [1, 2]. Nuestra tarea hoy no es creérnoslo sin más, sino comprobar cómo ve nuestra tierra.
 
 ## Para qué sirve a la investigación
 
@@ -532,7 +532,7 @@ Si el cuadro de búsqueda no acepta los números, busca el sitio por el nombre d
 
 ### Paso 16. Lo apuntamos en el diario y guardamos
 
-**Qué hacemos y para qué.** El diario es la memoria del proyecto. En él apuntamos de dónde hemos sacado los datos, qué hemos hecho con ellos, qué hemos obtenido y qué decisión hemos tomado. Dentro de un mes no recordaremos ninguno de estos números, y el artículo y la nota para Asturias se apoyarán precisamente en ellos.
+**Qué hacemos y para qué.** El diario es la memoria del proyecto. En él apuntamos de dónde hemos sacado los datos, qué hemos hecho con ellos, qué hemos obtenido y qué decisión hemos tomado. Dentro de un mes no recordaremos ninguno de estos números, y el artículo y las respuestas de la investigación se apoyarán precisamente en ellos.
 
 Abrimos `bustantigo/log.txt` y añadimos al final la fecha y nuestros números en lugar de `...`:
 

@@ -51,7 +51,7 @@ We need to cut this stack so that each little piece of land knows how many sheet
 ### How to cut the stack: the options
 
 1. **A raster.** We could divide the land into cells and count, for each cell, how many outlines cover it. This is simple, but a cell is not a place: the boundary of a fire will run through the middle of a cell, and whether the cell burnt would have to be decided by a "more than half" rule. Above all, a raster does not say by itself which years lie in a cell, and we need the years: the time since a fire is calculated from them.
-2. **Picking outlines one by one.** For each place we could select all the outlines that cover it. For one point this works – that is what we did in past lessons. For all the land of Allande and Tineo it does not: there are thousands of places.
+2. **Picking outlines one by one.** For each place we could select all the outlines that cover it. For one point this works – that is what we have done before. For all the land of Allande and Tineo it does not: there are thousands of places.
 3. **An overlay of outlines (Union).** The `Union` tool cuts every outline along the lines of all the others. What comes out is pieces, inside each of which the set of outlines is the same. This is exactly what we need, and with no loss of precision: the boundaries remain the boundaries of fires, not of cells.
 
 We choose the overlay. We will need a raster too, but later: when we measure the height of vegetation on the laser-scanning grid, we will move the finished fire history onto the same grid.
@@ -97,7 +97,7 @@ We cut the stack with the `Union` tool, overlaying it on itself. In each overlap
 
 We gather identical pieces into one by the text of their shape. For each gathered piece we write three fields: all the different years separated by commas, the number of different years, and the latest year. Finally we sort the years in ascending order, so that identical histories are written identically.
 
-We check the result in two ways. The first is arithmetic: if we multiply each piece by its number of fires and add them up, we should get the sum of the areas of all the original fires, since each fire has been cut into pieces with nothing left over. The second is a point we know from past lessons: on the slope below Bustantigo the history should show the 2017 fire known from EFFIS, and the 2026 fire.
+We check the result in two ways. The first is arithmetic: if we multiply each piece by its number of fires and add them up, we should get the sum of the areas of all the original fires, since each fire has been cut into pieces with nothing left over. The second is a point we already know: on the slope below Bustantigo the history should show the 2017 fire known from EFFIS, and the 2026 fire.
 
 ## How to do it
 

@@ -51,7 +51,7 @@ Tenemos que cortar esa pila de manera que cada trocito de terreno sepa cuántas 
 ### Cómo cortar la pila: las opciones
 
 1. **Un raster.** Dividir el terreno en celdas y contar, para cada celda, cuántos perímetros la cubren. Es sencillo, pero una celda no es un lugar: el límite del incendio pasará por el medio de la celda, y para decidir si la celda ardió habrá que usar una regla de «más de la mitad». Y, sobre todo, un ráster no dice por sí solo qué años hay en la celda, y los años los necesitamos: de ellos se calcula el tiempo desde el incendio.
-2. **Elegir los perímetros uno a uno.** Para cada lugar, seleccionar todos los perímetros que lo cubren. Para un punto funciona: así lo hicimos en lecciones anteriores. Para todo el terreno de Allande y Tineo, no: hay miles de lugares.
+2. **Elegir los perímetros uno a uno.** Para cada lugar, seleccionar todos los perímetros que lo cubren. Para un punto funciona: así lo hemos hecho ya. Para todo el terreno de Allande y Tineo, no: hay miles de lugares.
 3. **La superposición de perímetros (Union).** La herramienta `Union` corta todos los perímetros por las líneas de todos los demás. Al final salen trocitos, y dentro de cada uno el conjunto de perímetros es el mismo. Es exactamente lo que necesitamos, y sin perder precisión: los límites siguen siendo los límites de los incendios, no los de unas celdas.
 
 Elegimos la superposición. El ráster también nos hará falta, pero más adelante: cuando midamos la altura de la vegetación en la malla del vuelo láser, pasaremos a esa misma malla el historial de fuego ya terminado.
@@ -97,7 +97,7 @@ Cortamos la pila con la herramienta `Union`, consigo misma. En el sitio de cada 
 
 Reunimos los trozos iguales en uno solo por el texto de su forma. Para cada trozo reunido apuntamos tres campos: todos los años distintos separados por comas, el número de años distintos y el año más reciente. Por último, ordenamos los años de menor a mayor, para que las historias iguales se escriban igual.
 
-Comprobamos el resultado de dos maneras. La primera, con aritmética: si multiplicamos cada trozo por su número de incendios y sumamos, debe salir la suma de las superficies de todos los incendios de partida, porque cada incendio está cortado en trozos sin que sobre nada. La segunda, con un punto que conocemos de lecciones anteriores: en la ladera bajo Bustantigo, el historial debe mostrar el incendio de 2017, conocido por EFFIS, y el de 2026.
+Comprobamos el resultado de dos maneras. La primera, con aritmética: si multiplicamos cada trozo por su número de incendios y sumamos, debe salir la suma de las superficies de todos los incendios de partida, porque cada incendio está cortado en trozos sin que sobre nada. La segunda, con un punto que ya conocemos: en la ladera bajo Bustantigo, el historial debe mostrar el incendio de 2017, conocido por EFFIS, y el de 2026.
 
 ## Cómo se hace
 

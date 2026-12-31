@@ -70,7 +70,7 @@ Pero los trozos vecinos con los **mismos** años son una misma ladera. Los han c
 
 Pero solo se pueden unir los trozos que se **tocan** entre sí. Dos trozos con la historia «2017,2026» en extremos opuestos del cuadrado son dos laderas distintas, dos parches. De eso se encarga la casilla `Keep disjoint features separate`.
 
-Aquí nos sirve haber ordenado los años en la lección anterior: para el programa, «2017,2026» y «2026,2017» son valores distintos, y esos trozos no se unirían.
+Aquí nos sirve haber ordenado los años en el historial de los lugares: para el programa, «2017,2026» y «2026,2017» son valores distintos, y esos trozos no se unirían.
 
 ### Tercero: contar
 
@@ -80,7 +80,7 @@ Dividimos los parches en tres grupos: ardieron 1 vez, 2 veces, 3 o más. Si en c
 
 ### Qué nos puede engañar
 
-- **Geometrías no válidas.** Si en el mapa de vegetación hay una figura con un límite no válido, la superposición se parará. La arreglamos de antemano, como la vez anterior.
+- **Geometrías no válidas.** Si en el mapa de vegetación hay una figura con un límite no válido, la superposición se parará. La arreglamos de antemano, como arreglamos la mancha de la zona quemada.
 - **El borde del modelo del relieve.** Nuestro MDT02 son cuatro hojas alrededor del incendio. El cuadrado de 10 km cae dentro de ellas. Para un cuadrado mayor habría que descargar más hojas.
 - **Olvidar el umbral de 5 hectáreas.** Sin él saldrán miles de parches, y la regla «se cumplirá» sobre la basura.
 
@@ -208,7 +208,7 @@ Dividimos los parches en tres grupos: ardieron 1 vez, 2 veces, 3 o más. Si en c
 
 ### Paso 6. Arreglamos las geometrías del terreno desarbolado
 
-**Qué hacemos y para qué.** En el mapa de vegetación hay un objeto con la geometría no válida. La superposición se pararía en él con el mensaje `has invalid geometry`, así que lo arreglamos de antemano con la misma herramienta y el mismo método que la vez anterior.
+**Qué hacemos y para qué.** En el mapa de vegetación hay un objeto con la geometría no válida. La superposición se pararía en él con el mensaje `has invalid geometry`, así que lo arreglamos de antemano con la misma herramienta y el mismo método que la mancha de la zona quemada.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -523,18 +523,18 @@ Abrimos `bustantigo/log.txt` y añadimos al final la fecha y nuestros números e
 
 **Qué significa esto para las preguntas.**
 
-- Tenemos los tres grupos, y en cada uno hay decenas de parches. Es decir, se pueden comparar lugares con uno, dos y tres incendios, y los intervalos por parches serán honestos.
+- Tenemos los tres grupos, y en cada uno hay decenas de parches. Es decir, se pueden comparar lugares con uno, dos y tres incendios, y los intervalos los calcularemos por parches.
 - El terreno del estudio es casi todo matorral. Es justo la ladera de la que trata la pregunta: el matorral, el fuego y lo que viene después.
 - Cuatro quintas partes de este terreno han ardido en cuarenta años. Aquí el fuego repetido no es una excepción, sino la vida normal de la ladera.
 
-**Qué no da la lección.** Dos quintas partes del terreno quemado están en trozos de menos de 5 hectáreas y no entrarán en las respuestas. Es el precio de una regla honesta: con astillas no se construye una comparación. El terreno no quemado, de momento, es un solo bloque, de 1175,8 ha; lo dividiremos en parches de igual orientación y pendiente cuando comparemos los parches quemados con los no quemados.
+**Qué no da la lección.** Dos quintas partes del terreno quemado están en trozos de menos de 5 hectáreas y no entrarán en las respuestas. Es el precio de una regla honesta: con astillas no se construye una comparación. El terreno no quemado, de momento, es un solo bloque, de 1175,8 ha; lo dividiremos por clases de orientación y pendiente cuando comparemos el terreno quemado con el no quemado.
 
 ## Tres preguntas
 
 1. ¿Por qué contamos parches, y no celdas ni hectáreas?
 
    :::{dropdown} Respuesta
-   Las celdas de un mismo parche ardieron en los mismos años y crecen en las mismas condiciones, así que no son independientes: son una sola observación partida en miles de pedazos. Si contáramos celdas, parecería que hay millones de observaciones, y los intervalos saldrían engañosamente estrechos. Un parche es una unidad independiente: parches distintos han vivido historias distintas.
+   Las celdas de un mismo parche ardieron en los mismos años y crecen en las mismas condiciones, así que no son independientes: son una sola observación partida en miles de pedazos. Si contáramos celdas, parecería que hay millones de observaciones, y los intervalos saldrían engañosamente estrechos. Un parche es mucho más independiente que una celda: parches distintos han vivido historias distintas. Pero tampoco los parches son del todo independientes: los parches de un mismo incendio grande ardieron el mismo día. Lo tendremos en cuenta en las conclusiones.
    :::
 
 2. ¿Para qué sirve la casilla `Keep disjoint features separate` de `Dissolve`?
