@@ -29,7 +29,7 @@ The question of the lesson: **what does "the map is accurate" mean – and why i
 
 ## Research
 
-**Why the project needs this.** The method we are checking will map the 2026 burn, and knowing how to check a burn map will be needed later too: we will assemble the fire calendar from a ready-made burnt-area map, and it has to be checked as well. The errors we see here will show where the fire calendar can go wrong too, and from there the answers. It can go wrong in two ways, and they do different harm.
+**Why the project needs this.** The errors we see in our own map will show where the fire calendar can go wrong too, and the answers of the study depend on it. It can go wrong in two ways, and they do different harm.
 
 - **Missing a burn.** A place burnt, but it is not on the map. In the calendar it will have fewer fires than it really had. Worse, it may end up among the unburnt places we compare against.
 - **Drawing a false burn.** A place did not burn, but the map says it did. The calendar will give it a fire that never happened.

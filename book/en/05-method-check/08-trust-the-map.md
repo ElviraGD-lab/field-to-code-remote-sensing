@@ -44,7 +44,7 @@ Skill: checking a map against a stratified random sample, calculating accuracies
 
 At each of the 225 points we now have two answers. The label is what is really there, as far as we could see in the images. The map is what our index with its threshold said. If they agree, the map is right at that point. If they do not, it is wrong, and then it matters how: it called unburnt ground burnt (extra burn) or it missed burnt ground (missed burn).
 
-We already know user's accuracy and producer's accuracy from the lessons on checking a map:
+We already know user's accuracy and producer's accuracy already:
 
 - **user's accuracy** – what share of what the map called burnt really did burn;
 - **producer's accuracy** – what share of the real burnt ground the map found.
@@ -69,7 +69,7 @@ This is how Olofsson and co-authors recommend calculating [1], and, for the case
 
 Say that in a stratum of 73 points, 71 both burnt and were called burnt by the map. The share of such points in the stratum is 71 / 73 = 0.9726. We multiply it by the stratum weight: 0.9726 × 0.2814 = 0.2737. This is the share of the whole area checked where the map said "burnt" and was right – as seen in this stratum. We do this in each stratum and add up.
 
-After that everything is as in the lesson on checking a map, only with shares of the area instead of hectares:
+After that everything is as in the thought experiment with the two maps, only with shares of the area instead of hectares:
 
 - user's accuracy = (share "map burnt, label burnt") / (share "map burnt");
 - producer's accuracy = (share "map burnt, label burnt") / (share "label burnt");
@@ -315,7 +315,7 @@ Now the same for the RBR map – on this temporary layer:
 | 10 | calculator | 17632 × 0.04 and 17697 × 0.04 | dNBR – **705.3 ha**, RBR – **707.9 ha** |
 | 11 | `Layers` panel | remove both temporary `Zonal Statistics` layers (`Remove Layer…`) | |
 
-**Check.** 54,141 pixels × 0.04 = 2,165.6 ha – almost exactly the area checked, 2,165.22 ha: the pixels on its boundary are split in half.
+**Check.** 54,141 pixels × 0.04 = 2,165.6 ha – almost exactly the area checked, 2,165.22 ha: a pixel is counted whole if its centre lies inside the area, so along the boundary the count differs slightly from the area.
 
 ![Figure 7. The Zonal statistics window: Input layer check_area_1km, Raster layer burn_dnbr, Raster band Band 1 (Gray), Output column prefix bd_, Statistics to calculate Count, Sum](../../images/ch05-08-map-area.jpg)
 
@@ -395,13 +395,15 @@ We save the project:
 
 **Both maps passed, with room to spare.** Of everything the map called burnt, 98.5% really did burn. There is no missed burn among the points at all. The only mistakes are four points on the edge, where the map said "burnt" and from the image we decided "not burnt". On the edge a pixel is often half burnt, and this is the expected place for disputes.
 
+**And if the unclear points did not burn?** The map called all six unclear points burnt. They are left out of the accuracies, as the protocol requires. We check the worst case for the map: we count all six as not burnt. Then the extra burn is ten points instead of four, and user's accuracy is 94.9% (standard error 1.9 percentage points); producer's accuracy stays at 100%. The 85% criterion is met this way too. We added this check after the comparison and it was not in the protocol; the number is recorded in the table of results in the project repository.
+
 **The RBR map.** The maps agreed at all 225 points, so by the rule written before the comparison, RBR stays.
 
 **The burnt area.** From the sample it is 694.8 ha if the unclear points burnt (with a probability of 95%, between 664.5 and 725.1 ha), and 668.8 ha if they did not (between 631.4 and 706.2 ha). The calculation without rounding the intermediate steps gives 694.9 and 668.9 ha; these numbers are recorded in the project repository. EFFIS recorded this fire as 700 ha: that number is inside both intervals.
 
-The RBR map drew 707.9 ha – slightly more than the sample-based estimate. This is how it should be, given its mistakes: there is little extra burn (user's accuracy 98.5%) and no missed burn. If we take the extra out of what was drawn, 707.9 × 0.985 = 697 ha – right between the two versions of the estimate.
+The RBR map drew 707.9 ha – slightly more than the sample-based estimate. This is how it should be, given its mistakes: there is little extra burn (user's accuracy 98.5%) and no missed burn. If we take the extra out of what was drawn, 707.9 × 0.985 = 697 ha – close to the upper version of the estimate and inside both intervals.
 
-Why is the interval wider than the standard error of the accuracies? Almost all the uncertainty comes from the edge: half the points there burnt, the variability is the largest, and 75 points on 181 hectares is not many.
+The accuracies have standard errors too: 0.7 percentage points for user's accuracy and 0.2 for overall accuracy (the calculation is in the table of results in the project repository, `research/results/burn_map_check_2026.csv`). Why then is the interval of the area so wide when the accuracies are high? Almost all the uncertainty comes from the edge: half the points there burnt, the variability is the largest, and 75 points on 181 hectares is not many.
 
 **What this means for the method.** The principle "burnt ground is a strong drop in NBR between two images" works on our slopes: the map almost never misses burnt ground and almost never invents extra. Now we can make a burn scar map, check it and give its area with a "from – to" – and we can check someone else's ready-made burnt area map in the same way.
 

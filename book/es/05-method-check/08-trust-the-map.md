@@ -44,7 +44,7 @@ Lo que aprendemos a hacer: comprobar un mapa con una muestra aleatoria estratifi
 
 En cada uno de los 225 puntos tenemos ahora dos respuestas. La etiqueta: lo que hay allí de verdad, hasta donde hemos podido verlo en las imágenes. El mapa: lo que ha dicho nuestro índice con su umbral. Si coinciden, el mapa tiene razón en ese punto. Si no coinciden, se ha equivocado, y entonces importa cómo: ha llamado zona quemada a lo no quemado (quemado de más) o ha pasado por alto lo quemado (quemado no detectado).
 
-La exactitud del usuario y la del productor ya las conocemos de las lecciones sobre la comprobación de un mapa:
+La exactitud del usuario y la del productor ya las conocemos:
 
 - **exactitud del usuario**: qué proporción de lo que el mapa ha llamado zona quemada ardió de verdad;
 - **exactitud del productor**: qué proporción de la zona quemada de verdad ha encontrado el mapa.
@@ -69,7 +69,7 @@ Así recomiendan calcularlo Olofsson y sus coautores [1], y, para el caso en que
 
 Supongamos que en un estrato de 73 puntos hay 71 que ardieron y que el mapa ha llamado zona quemada. La proporción de esos puntos en el estrato es 71 / 73 = 0,9726. La multiplicamos por el peso del estrato: 0,9726 × 0,2814 = 0,2737. Es la proporción de toda el área de comprobación en la que el mapa ha dicho «zona quemada» y ha acertado, según lo que se ve en ese estrato. Hacemos lo mismo en cada estrato y sumamos.
 
-Lo demás es como en la lección sobre la comprobación de un mapa, solo que en lugar de hectáreas, con proporciones del área:
+Lo demás es como en el experimento mental con los dos mapas, solo que en lugar de hectáreas, con proporciones del área:
 
 - exactitud del usuario = (proporción «mapa: zona quemada, etiqueta: zona quemada») / (proporción «mapa: zona quemada»);
 - exactitud del productor = (proporción «mapa: zona quemada, etiqueta: zona quemada») / (proporción «etiqueta: zona quemada»);
@@ -315,7 +315,7 @@ Ahora lo mismo para el mapa RBR, sobre esa capa temporal:
 | 10 | calculadora | 17632 × 0,04 y 17697 × 0,04 | dNBR, **705,3 ha**; RBR, **707,9 ha** |
 | 11 | panel `Layers` | quitar las dos capas temporales `Zonal Statistics` (`Remove Layer…`) | |
 
-**Comprobación.** 54141 píxeles × 0,04 = 2165,6 ha: casi exactamente la superficie del área de comprobación, 2165,22 ha; los píxeles de su borde quedan partidos.
+**Comprobación.** 54141 píxeles × 0,04 = 2165,6 ha: casi exactamente la superficie del área de comprobación, 2165,22 ha; un píxel cuenta entero si su centro está dentro del área, así que en el borde la cuenta se aparta un poco de la superficie.
 
 ![Figura 7. La ventana Zonal statistics: Input layer check_area_1km, Raster layer burn_dnbr, Raster band Band 1 (Gray), Output column prefix bd_, Statistics to calculate Count, Sum](../../images/ch05-08-map-area.jpg)
 
@@ -395,13 +395,15 @@ Guardamos el proyecto:
 
 **Los dos mapas han aprobado, y con margen.** De todo lo que el mapa ha llamado zona quemada, el 98,5 % ardió de verdad. Entre los puntos no hay nada de quemado no detectado. Los únicos errores son cuatro puntos del borde, donde el mapa ha dicho «zona quemada» y nosotros, por la imagen, decidimos «no quemado». En el borde, un píxel muchas veces ha ardido a medias, y es el sitio esperado para las dudas.
 
+**¿Y si los puntos dudosos no ardieron?** El mapa ha llamado zona quemada a los seis puntos dudosos. En las exactitudes están apartados, como pide el protocolo. Comprobamos el peor caso para el mapa: contamos los seis como no quemados. Entonces el quemado de más no son cuatro puntos, sino diez, y la exactitud del usuario es del 94,9 % (error estándar de 1,9 puntos porcentuales); la exactitud del productor sigue en el 100 %. El criterio del 85 % se cumple también así. Esta comprobación la hemos añadido después del cotejo y no estaba en el protocolo; el número está apuntado en la tabla de resultados del repositorio del proyecto.
+
 **El mapa RBR.** Los mapas han coincidido en los 225 puntos, así que, según la regla escrita antes del cotejo, se queda RBR.
 
 **La superficie de la zona quemada.** A partir de la muestra, 694,8 ha si los puntos dudosos ardieron (con una probabilidad del 95 %, entre 664,5 y 725,1 ha), y 668,8 ha si no (entre 631,4 y 706,2 ha). El cálculo sin redondear los pasos intermedios da 694,9 y 668,9 ha; esos números están apuntados en el repositorio del proyecto. EFFIS registró este incendio con 700 ha: ese número está dentro de los dos intervalos.
 
-El mapa RBR ha cartografiado 707,9 ha, algo más que la estimación a partir de la muestra. Así tiene que ser con sus errores: hay poco quemado de más (exactitud del usuario del 98,5 %) y nada de quemado no detectado. Si quitamos de lo cartografiado lo que sobra, 707,9 × 0,985 = 697 ha: justo entre las dos variantes de la estimación.
+El mapa RBR ha cartografiado 707,9 ha, algo más que la estimación a partir de la muestra. Así tiene que ser con sus errores: hay poco quemado de más (exactitud del usuario del 98,5 %) y nada de quemado no detectado. Si quitamos de lo cartografiado lo que sobra, 707,9 × 0,985 = 697 ha: cerca de la variante alta de la estimación y dentro de los dos intervalos.
 
-¿Por qué el intervalo es más ancho que el error de las exactitudes? Casi toda la incertidumbre la da el borde: allí ardió la mitad de los puntos, la variabilidad es la mayor, y 75 puntos para 181 hectáreas no son muchos.
+Las exactitudes también tienen su error estándar: 0,7 puntos porcentuales la del usuario y 0,2 la global (el cálculo está en la tabla de resultados del repositorio del proyecto, `research/results/burn_map_check_2026.csv`). ¿Por qué entonces el intervalo de la superficie es tan ancho, si las exactitudes son altas? Casi toda la incertidumbre la da el borde: allí ardió la mitad de los puntos, la variabilidad es la mayor, y 75 puntos para 181 hectáreas no son muchos.
 
 **Qué significa esto para el método.** El principio «la zona quemada es una fuerte caída de NBR entre dos imágenes» funciona en nuestras laderas: el mapa casi no deja zona quemada sin detectar y casi no se inventa zona quemada de más. Ahora sabemos hacer un mapa de la zona quemada, comprobarlo y dar su superficie con su «entre tanto y tanto», y podemos comprobar igual un mapa ajeno de zonas quemadas ya hecho.
 

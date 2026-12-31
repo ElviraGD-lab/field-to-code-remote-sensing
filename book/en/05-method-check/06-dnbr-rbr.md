@@ -95,7 +95,7 @@ Key and Benson give an example: unburnt land usually gives a dNBR of roughly −
 
 We already have suitable layers. When we prepared the sample for the check, we divided the area checked into three strata:
 
-- `strat_outside` – "outside": everything more than 60 m beyond the EFFIS burn scar outline. This land did not burn.
+- `strat_outside` – "outside": everything more than 60 m beyond the EFFIS burn scar outline. By the EFFIS outline, this land did not burn.
 - `strat_inside` – "inside": everything more than 60 m inside the outline. This is the burn core.
 - `strat_edge` – the edge, 120 m wide, where the boundary is uncertain. We do not use it.
 
@@ -398,7 +398,7 @@ Limits. We measured the noise on one pair of images a week apart. On a pair a ye
 
 - **The formulas come from the study plan** [3]: dNBR follows the method of Key and Benson [1], RBR follows Parks and co-authors [2].
 - **Checked on the calculator:** in the burnt pixel QGIS gave the same dNBR and RBR as we got by hand.
-- **Calibration areas without the sample:** the squares were cut out and the labels were not opened. The procedure was written in the study plan before this lesson.
+- **Calibration areas without the sample:** the squares were cut out and the labels were not opened. The procedure was written in the study plan before the indices were calculated.
 - **The count adds up:** the number of dNBR and RBR pixels in each area is the same.
 - **What has not been checked.** Whether all the "outside" land really did not burn. The extreme values say there are strongly changed pixels there. We will look at them when we build the distribution of values.
 

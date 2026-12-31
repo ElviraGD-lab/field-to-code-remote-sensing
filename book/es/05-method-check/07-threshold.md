@@ -417,7 +417,7 @@ A nosotros nos ha salido así:
 | Quemado de más en el terreno no quemado | 0,0039 (134 píxeles) | 0,0034 (117 píxeles) |
 | Suma | 0,0326 | 0,0290 |
 
-**Hay pocos errores con cualquier umbral razonable.** Con el umbral de dNBR 0,10, la suma es 0,0399; con 0,06, 0,0326. La diferencia es menor que un uno por ciento. Es una buena noticia: la zona quemada y el terreno no quemado están separados con tanta claridad que el mapa casi no depende de en qué punto exacto de esa franja se trace el límite.
+**Hay pocos errores con cualquier umbral razonable.** Con el umbral de dNBR 0,10, la suma es 0,0399; con 0,06, 0,0326. La diferencia es menor que un punto porcentual. Es una buena noticia: la zona quemada y el terreno no quemado están separados con tanta claridad que el mapa casi no depende de en qué punto exacto de esa franja se trace el límite.
 
 **Por qué el umbral está tan bajo.** Nuestro umbral de dNBR, 0,06, está dentro de la franja que Key y Benson llaman «no quemado» (hasta +0,099) [1]. La razón está en nuestras imágenes: entre ellas solo hay una semana, y en una semana la ladera no quemada casi no ha cambiado. Nuestro ruido es pequeño —una dispersión de 0,066 alrededor de −0,05—, y el límite puede estar más cerca de cero sin abarcar lo que no debe. La tabla de Key y Benson está hecha en otros sitios y con imágenes Landsat, donde el ruido puede ser otro. Por eso los propios autores llaman flexibles a sus umbrales: se ajustan a cada sitio y a cada imagen.
 
@@ -449,7 +449,7 @@ A nosotros nos ha salido así:
 
 ## Por qué podemos fiarnos
 
-- **La regla está escrita antes del cotejo.** La manera de elegir el umbral y los dos umbrales están en el diario del proyecto, y las etiquetas no se han abierto. El orden «primero el umbral con las zonas, después las etiquetas» está escrito en el plan de la investigación desde antes de esta lección [3].
+- **La regla está escrita antes del cotejo.** La manera de elegir el umbral y los dos umbrales están en el diario del proyecto, y las etiquetas no se han abierto. El orden «primero el umbral con las zonas, después las etiquetas» está escrito en el plan de la investigación desde antes de calcular los índices [3].
 - **Cada número es un recuento de píxeles.** La tabla de Excel es la suma de los recuentos del histograma, sin funciones ya hechas.
 - **Las cuentas cuadran:** en la última fila de la tabla están contados los 15 145 y los 34 299 píxeles.
 - **El mapa repite la tabla:** las proporciones de unos de los mapas por zonas han coincidido con las de Excel hasta el cuarto decimal.

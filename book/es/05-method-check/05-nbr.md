@@ -126,7 +126,7 @@ Cada fila de la tabla es una acción. Vamos de arriba abajo y comprobamos la col
 | 3 | `Product Explorer` | desplegar el producto → `Bands` | entre las bandas, `B8A_pre`, `B12_pre`, `B8A_post`, `B12_post`, `quality_scene_classification_pre`, `quality_scene_classification_post` |
 | 4 | `Product Explorer` | desplegar `Masks` | máscaras con los nombres `scl_…_pre` y `scl_…_post`, doce por fecha |
 
-Si el producto ya está abierto desde la vez anterior, nos saltamos este paso.
+Si el producto ya está abierto, nos saltamos este paso.
 
 ### Paso 2. Miramos el mapa de clases
 

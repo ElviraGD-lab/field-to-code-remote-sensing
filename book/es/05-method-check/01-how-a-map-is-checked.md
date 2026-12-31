@@ -29,7 +29,7 @@ La pregunta de hoy: **¿qué significa que un mapa es exacto, y por qué no nos 
 
 ## Investigación
 
-**Para qué lo necesita el proyecto.** El método que comprobamos dibujará la zona quemada de 2026, y saber comprobar un mapa de zonas quemadas nos hará falta también después: el calendario del fuego lo montaremos a partir de un mapa ya hecho, y también hay que comprobarlo. Los errores que veamos aquí indicarán dónde puede equivocarse también el calendario del fuego y, de ahí, las respuestas. Se puede equivocar de dos maneras, y cada una hace un daño distinto.
+**Para qué lo necesita el proyecto.** Los errores que veamos en nuestro mapa indicarán dónde puede equivocarse también el calendario del fuego, y de él dependen las respuestas de la investigación. Se puede equivocar de dos maneras, y cada una hace un daño distinto.
 
 - **Omitir zona quemada.** El sitio ardió, y en el mapa no aparece. En el calendario tendrá menos incendios de los que hubo. Peor aún: puede acabar entre los sitios no quemados con los que comparamos.
 - **Añadir zona quemada por error.** El sitio no ardió, y el mapa dice que sí. El calendario le atribuirá un incendio que no existió.

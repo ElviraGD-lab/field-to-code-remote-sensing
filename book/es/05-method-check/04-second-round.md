@@ -25,7 +25,7 @@ Lo que aprendemos a hacer: medir lo constante que es nuestro propio etiquetado y
 
 - El proyecto `bustantigo/project_qgis/bustantigo.qgz`, abierto.
 - La capa `ref_units` (fichero `bustantigo/work/ref_units.gpkg`) con las etiquetas de la primera ronda: columnas `order_1`, `label_1`, `note_1`, `comment_1`.
-- Las cuatro capas de imágenes del etiquetado anterior: `s2_0403_10m` y `s2_0410_10m` en falso color con los mismos límites de brillo, y `s2_0403_tci` y `s2_0410_tci` en color natural.
+- Las cuatro capas de imágenes de la primera ronda: `s2_0403_10m` y `s2_0410_10m` en falso color con los mismos límites de brillo, y `s2_0403_tci` y `s2_0410_tci` en color natural.
 - La segunda ronda no empieza antes del día siguiente a la primera, después de una noche de sueño.
 - Tiempo: unos 20 minutos de preparación, alrededor de hora y media para la segunda ronda y unos 30 minutos para la comparación y la tercera revisión. Cada 30–40 minutos, una pausa.
 
@@ -456,7 +456,7 @@ En la figura 4 está toda la tabla antes de la tercera revisión, ordenada por `
 | 12 | ventana de la tabla | cerrarla | |
 | 13 | panel `Layers` | botón derecho en `reference_labels_<date>` → `Remove Layer…` → `OK` | la capa se ha quitado; el fichero sigue en la carpeta `work/` |
 
-En la investigación de verdad, este fichero va el mismo día al historial de versiones del proyecto, antes de la primera lección con índices. La fecha de registro demuestra que la clave de corrección estaba puesta antes que el mapa.
+En la investigación de verdad, este fichero va el mismo día al historial de versiones del proyecto, antes del primer cálculo de índices. La fecha de registro demuestra que la clave de corrección estaba puesta antes que el mapa.
 
 ### Paso 12. Lo apuntamos en el diario
 
@@ -481,7 +481,7 @@ El único desacuerdo es un punto que el primer día llamamos dudoso (una mancha 
 
 Conviene entender qué número es este. Es la concordancia de una persona consigo misma (*intra-rater agreement*): los mismos ojos, la misma imagen, un día después. Habla de constancia, no de acierto, y no se puede poner al lado del 30 % de desacuerdo de Powell y sus coautores: allí discutían cinco personas distintas, y ni siquiera las dos que más coincidían llegaron al 90 % de las muestras [2]. La concordancia entre personas distintas (*inter-rater agreement*) suele ser más baja, pero en nuestro estudio etiqueta una sola persona, y así lo escribimos junto al número.
 
-Qué significa esto para la investigación. La clave de corrección está lista y guardada antes de cualquier mapa. Cuando existan los mapas dNBR y RBR, los compararemos con `label_final` y calcularemos la exactitud del usuario y la exactitud del productor para la clase «zona quemada». Los puntos dudosos los contaremos dos veces —una como zona quemada y otra como no quemada— y publicaremos los dos resultados.
+Qué significa esto para la investigación. La clave de corrección está lista y guardada antes de cualquier mapa. Cuando existan los mapas de la zona quemada, los compararemos con `label_final` y calcularemos la exactitud del usuario y la exactitud del productor para la clase «zona quemada». Los puntos dudosos los contaremos dos veces —una como zona quemada y otra como no quemada— y publicaremos los dos resultados.
 
 La concordancia entre rondas también la publicaremos, junto a la exactitud del mapa. Muestra cuánto tiembla nuestra clave de corrección: la exactitud del mapa no se puede conocer con más precisión que la constancia de la propia clave.
 

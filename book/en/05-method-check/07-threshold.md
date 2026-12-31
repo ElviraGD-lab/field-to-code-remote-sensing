@@ -417,7 +417,7 @@ This is what we got:
 | Extra burn on unburnt land | 0.0039 (134 pixels) | 0.0034 (117 pixels) |
 | Sum | 0.0326 | 0.0290 |
 
-**There are few mistakes at any reasonable threshold.** At the dNBR threshold 0.10 the sum is 0.0399; at 0.06 it is 0.0326. The difference is less than one per cent. This is good news: burnt ground and unburnt land are separated so clearly that the map hardly depends on where exactly in this band the line is drawn.
+**There are few mistakes at any reasonable threshold.** At the dNBR threshold 0.10 the sum is 0.0399; at 0.06 it is 0.0326. The difference is less than one percentage point. This is good news: burnt ground and unburnt land are separated so clearly that the map hardly depends on where exactly in this band the line is drawn.
 
 **Why the threshold is so low.** Our dNBR threshold of 0.06 lies inside the band that Key and Benson call "unburnt" (up to +0.099) [1]. The reason is our images: there is only a week between them, and in a week the unburnt slope hardly changed. Our noise is small – a spread of 0.066 around −0.05 – and the line can stand closer to zero without taking in anything extra. The Key and Benson table was put together from other places and from Landsat images, where the noise may be different. That is why the authors themselves call its thresholds flexible: they are adjusted to the place and the images.
 
@@ -449,7 +449,7 @@ This is what we got:
 
 ## Why we can trust it
 
-- **The rule was written before the comparison.** The way of choosing the threshold and both thresholds are in the project log; the labels were not opened. The order "first the threshold from the areas, then the labels" was written in the study plan before this lesson [3].
+- **The rule was written before the comparison.** The way of choosing the threshold and both thresholds are in the project log; the labels were not opened. The order "first the threshold from the areas, then the labels" was written in the study plan before the indices were calculated [3].
 - **Every number is a count of pixels.** The Excel table is the adding up of counts from the histogram, with no ready-made functions.
 - **The count adds up:** the last row of the table accounts for all 15,145 and 34,299 pixels.
 - **The map repeats the table:** the shares of ones on the maps by area agree with the shares from Excel to four decimal places.

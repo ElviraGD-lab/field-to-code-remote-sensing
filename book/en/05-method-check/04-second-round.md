@@ -25,7 +25,7 @@ Skill: measuring the consistency of our own labelling, and settling disputed poi
 
 - The project `bustantigo/project_qgis/bustantigo.qgz` is open.
 - The layer `ref_units` (the file `bustantigo/work/ref_units.gpkg`) with the round 1 labels: the columns `order_1`, `label_1`, `note_1`, `comment_1`.
-- The four image layers from the previous labelling: `s2_0403_10m` and `s2_0410_10m` in false colour with the same brightness limits, `s2_0403_tci` and `s2_0410_tci` in true colour.
+- The four image layers from the first round: `s2_0403_10m` and `s2_0410_10m` in false colour with the same brightness limits, `s2_0403_tci` and `s2_0410_tci` in true colour.
 - We start the second round no earlier than the day after the first, after a night's sleep.
 - Time: about 20 minutes to prepare, about an hour and a half for the second round, and about 30 minutes for the comparison and the third look. A break every 30–40 minutes.
 
@@ -456,7 +456,7 @@ Figure 4 shows the whole table before the third look, sorted by `order_2` in des
 | 12 | the table window | close it | |
 | 13 | the `Layers` panel | right-click `reference_labels_<date>` → `Remove Layer…` → `OK` | the layer is removed; the file stays in the `work/` folder |
 
-In the real study, this file goes into the project's version history on the same day, before the first lesson with indices. The date of the record proves that the answer key was there before the map.
+In the real study, this file goes into the project's version history on the same day, before the first index is calculated. The date of the record proves that the answer key was there before the map.
 
 ### Step 12. We write it in the log
 
@@ -481,7 +481,7 @@ Why is the agreement so high? Because everything is clearly visible on these ima
 
 It matters what kind of number this is. It is the agreement of one person with themselves (*intra-rater agreement*): the same eyes, the same image, a day later. It speaks of consistency, not of correctness, and it cannot be set beside the 30% disagreement of Powell and colleagues: there, five different people disagreed, and even the two who agreed most matched on fewer than 90% of the samples [2]. Agreement between different people (*inter-rater agreement*) is usually lower, but in our study one person labels, and we say so next to the number.
 
-What this means for the study. The answer key for the check is ready and saved before any map. When the dNBR and RBR maps appear, we will compare them with `label_final` and calculate user's accuracy and producer's accuracy for the burn class. We will count the unclear points twice – once as burnt, once as not burnt – and publish both results.
+What this means for the study. The answer key for the check is ready and saved before any map. When the burn maps appear, we will compare them with `label_final` and calculate user's accuracy and producer's accuracy for the burn class. We will count the unclear points twice – once as burnt, once as not burnt – and publish both results.
 
 We will also publish the agreement between the rounds next to the accuracy of the map. It shows anyone reading how much our answer key wobbles: the accuracy of a map cannot be known more precisely than the answer key itself is consistent.
 

@@ -382,7 +382,7 @@ Añadimos en `log.txt`, debajo de la anotación del paso 2, la fecha y los tres 
 
 Cada uno de los 225 puntos de comprobación tiene ya una etiqueta, puesta antes de cualquier mapa y de cualquier índice, a ciegas y en orden aleatorio. Después, otro día, etiquetaremos los mismos puntos por segunda vez, en otro orden, obtendremos la etiqueta final de cada punto y sabremos lo constante que es nuestro etiquetado.
 
-Qué significa esto para la investigación. Cuando existan los mapas dNBR y RBR, los compararemos con estas etiquetas y calcularemos la exactitud del usuario y la del productor para la clase «zona quemada». De esos dos números depende que aceptemos el método cuyo principio se usará para el calendario del fuego.
+Qué significa esto para la investigación. Cuando existan los mapas de la zona quemada, los compararemos con estas etiquetas y calcularemos la exactitud del usuario y la del productor para la clase «zona quemada». De esos dos números depende que aceptemos el método cuyo principio se usará para el calendario del fuego.
 
 Límites. Las etiquetas están puestas con el mismo satélite con el que se dibujará el mapa. Es decir, mediremos la concordancia del mapa con una vista atenta sobre las mismas imágenes, no una exactitud independiente. Así lo escribiremos junto a cada número.
 
@@ -416,7 +416,7 @@ Límites. Las etiquetas están puestas con el mismo satélite con el que se dibu
 
 ## Dato curioso
 
-Olofsson y sus coautores dividen la comprobación de un mapa en tres partes: cómo elegir los puntos, cómo poner en ellos la verdad y cómo calcular después [1]. A la segunda parte la llaman *response design*, el «diseño de la respuesta». El diseño de la muestra lo hicimos la otra vez; el diseño de la respuesta, hoy, y calcularemos cuando exista el mapa.
+Olofsson y sus coautores dividen la comprobación de un mapa en tres partes: cómo elegir los puntos, cómo poner en ellos la verdad y cómo calcular después [1]. A la segunda parte la llaman *response design*, el «diseño de la respuesta». El diseño de la muestra lo hicimos al repartir los puntos; el diseño de la respuesta, hoy, y calcularemos cuando exista el mapa.
 
 ## Trucos de programador
 

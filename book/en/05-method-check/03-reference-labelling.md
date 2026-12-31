@@ -382,7 +382,7 @@ We add to `log.txt`, under the entry from step 2, putting in the date and the th
 
 Each of the 225 check points now has a label, set before any map and any index, blind and in random order. Next we will label the same points a second time, in a different order, get the final label of each point, and find out how consistent our labelling is.
 
-What this means for the study. When the dNBR and RBR maps appear, we will compare them with these labels and calculate user's and producer's accuracy for the burn class. On these two numbers depends whether we accept the method whose principle will go into the fire calendar.
+What this means for the study. When the burn maps appear, we will compare them with these labels and calculate user's and producer's accuracy for the burn class. On these two numbers depends whether we accept the method whose principle will go into the fire calendar.
 
 Limits. The labels were set from the same satellite the map will be drawn from. So we will measure the agreement of the map with a careful eye on the same images, not independent accuracy. That is what we will write next to every number.
 
@@ -416,7 +416,7 @@ Limits. The labels were set from the same satellite the map will be drawn from. 
 
 ## Worth knowing
 
-Olofsson and colleagues divide checking a map into three parts: how to choose the points, how to set the truth at them, and how to calculate afterwards [1]. They call the second part the *response design*. We made the sampling design last time, the response design today, and we will calculate once the map exists.
+Olofsson and colleagues divide checking a map into three parts: how to choose the points, how to set the truth at them, and how to calculate afterwards [1]. They call the second part the *response design*. We made the sampling design when we drew the points, the response design today, and we will calculate once the map exists.
 
 ## Programmer's tips
 

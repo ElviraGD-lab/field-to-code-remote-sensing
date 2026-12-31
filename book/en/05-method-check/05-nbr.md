@@ -126,7 +126,7 @@ Each row of a table is one action. We go from top to bottom and check against th
 | 3 | `Product Explorer` | expand the product → `Bands` | among the bands: `B8A_pre`, `B12_pre`, `B8A_post`, `B12_post`, `quality_scene_classification_pre`, `quality_scene_classification_post` |
 | 4 | `Product Explorer` | expand `Masks` | masks named `scl_…_pre` and `scl_…_post`, twelve for each date |
 
-If the product is still open from last time, we skip this step.
+If the product is already open, we skip this step.
 
 ### Step 2. We look at the class map
 

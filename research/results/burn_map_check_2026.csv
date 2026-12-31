@@ -10,6 +10,7 @@ count,dNBR,outside/unburnt/0,75,
 users_accuracy_burnt,dNBR,,0.9854,0.0071
 producers_accuracy_burnt,dNBR,,1.0,0.0
 overall_accuracy,dNBR,,0.9953,0.0023
+users_accuracy_burnt_unclear_as_unburnt,dNBR,all 225 units; the 6 unclear units counted as unburnt,0.9494,0.0186
 mapped_area_ha,dNBR,17632 of 54141 pixels x 0.04 ha,705.28,
 count,RBR,edge/burnt/1,38,
 count,RBR,edge/unburnt/0,29,
@@ -22,6 +23,7 @@ count,RBR,outside/unburnt/0,75,
 users_accuracy_burnt,RBR,,0.9854,0.0071
 producers_accuracy_burnt,RBR,,1.0,0.0
 overall_accuracy,RBR,,0.9953,0.0023
+users_accuracy_burnt_unclear_as_unburnt,RBR,all 225 units; the 6 unclear units counted as unburnt,0.9494,0.0186
 mapped_area_ha,RBR,17697 of 54141 pixels x 0.04 ha,707.88,
 burnt_area_ha_unclear_as_burnt,sample,95% interval,694.9,15.5
 burnt_area_ha_unclear_as_burnt_lower,sample,,664.5,

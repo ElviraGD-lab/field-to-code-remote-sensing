@@ -126,7 +126,7 @@ NBR честен только там, где спутник видел саму 
 | 3 | `Product Explorer` | раскрыть продукт → `Bands` | среди каналов `B8A_pre`, `B12_pre`, `B8A_post`, `B12_post`, `quality_scene_classification_pre`, `quality_scene_classification_post` |
 | 4 | `Product Explorer` | раскрыть `Masks` | маски с именами `scl_…_pre` и `scl_…_post`, по двенадцать на дату |
 
-Если продукт уже открыт с прошлого раза, шаг пропускаем.
+Если продукт уже открыт, шаг пропускаем.
 
 ### Шаг 2. Смотрим на карту классов
 

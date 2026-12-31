@@ -95,7 +95,7 @@ Key y Benson dan un ejemplo: el terreno no quemado suele dar un dNBR de más o m
 
 Ya tenemos capas adecuadas. Cuando preparamos la muestra para la comprobación, dividimos el área de comprobación en tres estratos:
 
-- `strat_outside`, «fuera»: todo lo que está a más de 60 m del perímetro de la zona quemada de EFFIS. Este terreno no ardió.
+- `strat_outside`, «fuera»: todo lo que está a más de 60 m del perímetro de la zona quemada de EFFIS. Según el perímetro de EFFIS, este terreno no ardió.
 - `strat_inside`, «dentro»: todo lo que está a más de 60 m hacia dentro del perímetro. Es el núcleo de la zona quemada.
 - `strat_edge`, un borde de 120 m de ancho donde el límite es impreciso. Ese no lo usamos.
 
@@ -398,7 +398,7 @@ Límites. El ruido lo hemos medido en un solo par de imágenes separadas una sem
 
 - **Las fórmulas salen del plan de la investigación** [3]; dNBR, del método de Key y Benson [1]; RBR, de Parks y sus coautores [2].
 - **Comprobado con la calculadora:** en el píxel quemado, QGIS ha dado los mismos dNBR y RBR que nosotros a mano.
-- **Zonas de calibración sin la muestra:** los cuadros están recortados y las etiquetas no se han abierto. El orden está escrito en el plan de la investigación desde antes de esta lección.
+- **Zonas de calibración sin la muestra:** los cuadros están recortados y las etiquetas no se han abierto. El orden está escrito en el plan de la investigación desde antes de calcular los índices.
 - **Las cuentas cuadran:** el número de píxeles de dNBR y de RBR es igual en cada zona.
 - **Qué no se ha comprobado.** Si de verdad todo el terreno de «fuera» no ardió. Los valores extremos dicen que hay píxeles que cambiaron mucho. Los miraremos cuando construyamos el reparto de los valores.
 
