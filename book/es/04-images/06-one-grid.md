@@ -6,7 +6,7 @@ title: "4.6 Una sola malla"
 
 ## Dónde estamos
 
-Tenemos un par de imágenes, del 3 y del 10 de abril, y sabemos leer en ellas la reflectancia. Pero de momento cada imagen va por su cuenta, y en cada una hay bandas de tres tamaños: 10, 20 y 60 m. Y a partir de ahora vamos a calcular con fórmulas en las que las bandas aparecen juntas. El NBR, por ejemplo, toma `B8A` y `B12` de una misma imagen, y la diferencia, un mismo píxel en dos fechas.
+Tenemos un par de imágenes, del 3 y del 10 de abril, y sabemos leer en ellas la reflectancia. Pero de momento cada imagen va por su cuenta, y en cada una hay bandas de tres tamaños: 10, 20 y 60 m. Y a partir de ahora vamos a calcular con fórmulas en las que las bandas aparecen juntas. El índice de quemado NBR (Normalized Burn Ratio), que calcularemos más adelante, toma `B8A` y `B12` de una misma imagen, y la diferencia, un mismo píxel en dos fechas.
 
 La fórmula trabaja píxel con píxel. Así que todas las bandas de las dos fechas tienen que estar en una sola malla, celda sobre celda.
 
@@ -16,7 +16,7 @@ La pregunta de hoy: **¿cómo hacemos que dos imágenes se puedan comparar píxe
 
 - Un solo producto de SNAP con las dos imágenes dentro: todas las bandas en la malla de 20 m, en una ventana de 5 × 6 km alrededor de la zona quemada.
 - Las bandas, con la fecha en el nombre: `B8A_pre`, antes del incendio; `B8A_post`, después.
-- La comprobación de que las mallas coinciden: en un píxel de la zona quemada, los dos números son los mismos que leímos en los ficheros la otra vez.
+- La comprobación de que las mallas coinciden: en un píxel de la zona quemada, los dos números son los mismos que leímos en los ficheros con QGIS.
 
 ## Preparación
 
@@ -91,7 +91,7 @@ La buena noticia: nuestras dos imágenes son de la misma tesela, T29TPJ. Vimos e
 
 **Para qué.** Recortar de la tesela una ventana alrededor de la zona quemada.
 
-La ventana la damos con números de píxel. Los calculamos con la regla con la que encontramos el píxel la otra vez: el número es la distancia a la esquina de la tesela dividida entre 20 m.
+La ventana la damos con números de píxel. Los calculamos nosotros: el número es la distancia a la esquina de la tesela dividida entre 20 m. La esquina de la tesela la leímos en los metadatos: x = 600 000, y = 4 900 020.
 
 ```
 column of x = 686000:  (686000 - 600000) / 20 = 4300
@@ -160,7 +160,7 @@ El formato `BEAM-DIMAP` es el formato propio de SNAP: un fichero `.dim` con los 
 3. Menú `View` → `Tool Windows` → `Pixel Info`. Se abre una ventana con los apartados `Position` y `Bands`.
 4. Movemos el ratón por la imagen `B8A_post` hacia nuestro píxel de la zona quemada, hasta que en el apartado `Position` aparezca `Map-X` cerca de `688550` y `Map-Y` cerca de `4802050`. En ese momento, en las filas `Image-X` e `Image-Y` pone `127` y `142`.
 
-**Comprobación.** En el apartado `Bands`: `B8A_pre`, `0.23670`; `B8A_post`, `0.04610`. Al lado aparece `dl`: así escribe SNAP «sin unidades», porque la reflectancia es una fracción. Son los mismos números que obtuvimos la otra vez a partir de los ficheros: 3367 y 1461 con la regla (DN − 1000) / 10 000. Es decir, en nuestro producto, el píxel del 3 de abril y el del 10 de abril son el mismo sitio, y sus números no han cambiado.
+**Comprobación.** En el apartado `Bands`: `B8A_pre`, `0.23670`; `B8A_post`, `0.04610`. Al lado aparece `dl`: así escribe SNAP «sin unidades», porque la reflectancia es una fracción. Son los mismos números que obtuvimos a partir de los ficheros con QGIS: 3367 y 1461 con la regla (DN − 1000) / 10 000. Es decir, en nuestro producto, el píxel del 3 de abril y el del 10 de abril son el mismo sitio, y sus números no han cambiado.
 
 En los píxeles vecinos de la zona quemada los números son otros, pero el cuadro es el mismo. Por ejemplo, en el píxel `Image-X` 130, `Image-Y` 103 (`Map-X` 688610, `Map-Y` 4802830), `Pixel Info` muestra `B8A_pre`, `0.26490`, y `B8A_post`, `0.05690` (figura 9): después del incendio quedó alrededor del 21 % de la reflectancia.
 
@@ -211,7 +211,7 @@ Para lo que viene, esto significa que cualquier fórmula aplicada a este product
 ## Por qué podemos fiarnos
 
 - **Una sola malla, según los metadatos [2].** Las dos imágenes son de la tesela T29TPJ, con la misma esquina de malla, 600 000 y 4 900 020, y el mismo sistema de coordenadas. No hemos movido nada: solo hemos agregado, desagregado y recortado.
-- **El píxel, comprobado con un número.** En el píxel de la zona quemada, el producto ha dado 0,2367 y 0,0461: exactamente lo que leímos la otra vez en los ficheros con QGIS.
+- **El píxel, comprobado con un número.** En el píxel de la zona quemada, el producto ha dado 0,2367 y 0,0461: exactamente lo que leímos en los ficheros con QGIS.
 
 ## Dato curioso
 
@@ -257,7 +257,7 @@ Haz un producto igual para el par de tu incendio. Si las imágenes de antes y de
 
 ## Tres ejercicios
 
-1. La ventana empieza en la columna 4300. ¿Qué número tiene en la ventana la columna 4419, la del segundo punto dentro de la zona quemada que vimos la otra vez?
+1. La ventana empieza en la columna 4300. ¿Qué número tiene en la ventana la columna 4419, la del punto `688390,4801970` dentro de la zona quemada?
 
    :::{dropdown} Respuesta
    4419 − 4300 = 119.

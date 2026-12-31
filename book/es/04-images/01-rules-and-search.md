@@ -385,7 +385,7 @@ Toma tu incendio. Apunta las reglas en tu diario antes de buscar: las mismas sie
 1. Supón que la mirada en el `SWIR` ha encontrado la sombra de una nube en la imagen del 10 de abril. ¿Qué imagen posterior al incendio dan las reglas? Abre en el calendario los días siguientes, uno por uno, y comprueba la zona del marco. ¿Cuántos días habrá entre las imágenes del par y cómo se llama eso en la regla 3?
 
    :::{dropdown} Respuesta
-   El día siguiente es el 13 de abril, y después el 18: los dos días la zona está bajo las nubes. El 20 de abril la escena tiene un 77,9 % de nubes, y una nube pequeña está justo sobre el centro de la zona quemada. La regla 4 no se cumple. Los siguientes días del calendario son el 23 y el 28 de abril, y hay que comprobarlos del mismo modo. Y cualquier par así sería más débil que el nuestro: cuantos más días entre las imágenes, más crece la hierba y más ceniza se lleva la lluvia.
+   El día siguiente es el 13 de abril, y después el 18: los dos días la zona está bajo las nubes. El 20 de abril la escena tiene un 77,9 % de nubes, y una nube pequeña está justo sobre el centro de la zona quemada. La regla 4 no se cumple. Los siguientes días del calendario son el 23 y el 28 de abril, y hay que comprobarlos del mismo modo. Si valiera la imagen del 23 de abril, entre las imágenes habría 20 días: según la regla 3 eso ya no es «bien» (hasta 2 semanas), sino «aceptable» (hasta 6 semanas). Y cualquier par así sería más débil que el nuestro: cuantos más días entre las imágenes, más crece la hierba y más ceniza se lleva la lluvia.
    :::
 
 2. (Sobre el tiempo universal.) En todas las imágenes de nuestra lista, la toma de la franja empieza hacia las 11:21 UTC. ¿Qué hora local es el 10 de abril? ¿Y qué hora sería el 24 de marzo?

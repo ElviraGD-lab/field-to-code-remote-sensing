@@ -385,7 +385,7 @@ Take your own fire. Write the rules in your log before the search – the same s
 1. Imagine that the look in `SWIR` found a cloud shadow on the image of 10 April. Which post-fire image do the rules give then? Open the following days in the calendar one by one and check the area inside the frame. How many days would there be between the images of the pair, and what does rule 3 call that?
 
    :::{dropdown} Answer
-   The next day is 13 April, then 18 April: on both days the area is under cloud. On 20 April the scene has 77.9% cloud, and one small cloud sits right over the middle of the burn scar. Rule 4 is not met. The next days in the calendar are 23 and 28 April, and they have to be checked in the same way. And any such pair would be weaker than ours: the more days between the images, the more the grass grows and the more ash the rain washes away.
+   The next day is 13 April, then 18 April: on both days the area is under cloud. On 20 April the scene has 77.9% cloud, and one small cloud sits right over the middle of the burn scar. Rule 4 is not met. The next days in the calendar are 23 and 28 April, and they have to be checked in the same way. If the image of 23 April passed, there would be 20 days between the images: by rule 3 that is no longer "good" (up to 2 weeks) but "acceptable" (up to 6 weeks). And any such pair would be weaker than ours: the more days between the images, the more the grass grows and the more ash the rain washes away.
    :::
 
 2. (On universal time.) For all the images on our list, the strip starts at about 11:21 UTC. What local time is that on 10 April? And what would it have been on 24 March?

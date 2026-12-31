@@ -8,7 +8,7 @@ title: "4.7 The spectrum of one point before and after"
 
 There is a lot of work behind us, and all of it was preparation. We chose a pair of images, 3 and 10 April [2], learned to read reflectance in them by the rule in the metadata, and brought both dates into one product, `s2_pair_20m_window`, where each pixel is the same place on the ground on both days.
 
-About the burn scar itself we still know little, and all of it in pieces. In the `SWIR` colour composite it is red-brown. In one of its pixels, `B8A` fell from 0.2367 to 0.0461 – a fifth of the reflectance was left. But the image has twelve bands, and we have not yet seen what the fire did to the other ten.
+About the burn scar itself we still know little, and all of it in pieces. In the `SWIR` colour composite it is red-brown. In one of its pixels, `B8A` fell from 0.2367 to 0.0461 – a fifth of the reflectance was left. But the image has twelve bands, and we have not yet seen what the fire did to the others.
 
 Soon we will choose the formula with which we build the burn scar map. The formula will squeeze the twelve numbers of each pixel into one. Before squeezing anything, an engineer looks at the raw data as a whole: what is in it, what changes a lot, what hardly changes. That is what we do today – on three points, chosen with a purpose.
 
@@ -364,7 +364,7 @@ For your own fire, make the same "before and after, with a control" comparison: 
 3. Find in the library table how many times greater the bush's reflectance is in `NIR` than in `red`. And at the `burn` point on 3 April, how many times greater is `B8A` than `B4`?
 
    :::{dropdown} Answer
-   For the bush, 0.25 / 0.07 ≈ 3.6. At the `burn` point, 0.2367 / 0.0699 ≈ 3.4. By this signature, our slope before the fire is very like the library bush.
+   For the bush, 0.25 / 0.07 ≈ 3.6 (from the rounded numbers of the table; unrounded, 3.9). At the `burn` point, 0.2367 / 0.0699 ≈ 3.4. By this signature, our slope before the fire is very like the library bush.
    :::
 
 ## What we can do now

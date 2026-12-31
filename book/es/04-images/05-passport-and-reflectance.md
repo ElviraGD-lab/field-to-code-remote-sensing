@@ -23,7 +23,7 @@ La pregunta de hoy: **¿dónde estaba el Sol cuando se tomó nuestra ladera, y c
 
 ## Preparación
 
-- SNAP con los productos `[1]` (3 de abril) y `[2]` (10 de abril) abiertos. Si SNAP está cerrado, los volvemos a abrir como la otra vez: `File` → `Open Product...` → el fichero `MTD_MSIL2A.xml` de la carpeta del producto.
+- SNAP con los productos `[1]` (3 de abril) y `[2]` (10 de abril) abiertos. Si SNAP está cerrado, los volvemos a abrir: `File` → `Open Product...` → el fichero `MTD_MSIL2A.xml` de la carpeta del producto.
 - El proyecto `bustantigo.qgz` en QGIS.
 - Una calculadora.
 - El fichero `bustantigo/log.txt`.
@@ -74,7 +74,7 @@ Primero restamos 1000: quitamos el desplazamiento. Después dividimos entre 10 0
 
 **Para qué.** Leer los dos ángulos del Sol en los metadatos de nuestra tesela.
 
-Los ángulos están en los metadatos de la tesela, junto al sistema de coordenadas que leímos la otra vez.
+Los ángulos están en los metadatos de la tesela, junto al sistema de coordenadas que leímos en `Tile_Geocoding`.
 
 1. En `Product Explorer` desplegamos `[1]` → `Metadata` → `Granules` → `Level-2A_Tile_29TPJ` → `Geometric_Info`.
 2. Dentro hay dos ramas: `Tile_Geocoding` (ya la abrimos) y `Tile_Angles`, «ángulos de la tesela». Desplegamos `Tile_Angles` con un clic en el triángulo de su izquierda.

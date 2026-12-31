@@ -8,7 +8,7 @@ title: "4.7 El espectro de un punto, antes y después"
 
 Tenemos mucho trabajo detrás, y todo ha sido preparación. Elegimos el par de imágenes, del 3 y del 10 de abril [2]; aprendimos a leer en ellas la reflectancia con la regla de los metadatos, y juntamos las dos fechas en un solo producto, `s2_pair_20m_window`, donde cada píxel es el mismo sitio del terreno los dos días.
 
-De la zona quemada en sí sabemos todavía poco, y todo a trozos. En la composición en color `SWIR` es pardo rojiza. En uno de sus píxeles, `B8A` bajó de 0,2367 a 0,0461: quedó la quinta parte de la reflectancia. Pero la imagen tiene doce bandas, y qué hizo el fuego con las otras diez todavía no lo hemos visto.
+De la zona quemada en sí sabemos todavía poco, y todo a trozos. En la composición en color `SWIR` es pardo rojiza. En uno de sus píxeles, `B8A` bajó de 0,2367 a 0,0461: quedó la quinta parte de la reflectancia. Pero la imagen tiene doce bandas, y qué hizo el fuego con las demás todavía no lo hemos visto.
 
 Pronto elegiremos la fórmula con la que construiremos el mapa de la zona quemada. La fórmula comprimirá los doce números de cada píxel en uno solo. Antes de comprimir nada, un ingeniero mira los datos en bruto enteros: qué hay en ellos, qué cambia mucho, qué casi no cambia. Eso es lo que hacemos hoy, con tres puntos que no están elegidos al azar.
 
@@ -364,7 +364,7 @@ Haz para tu incendio la misma comparación «antes–después con control»: una
 3. Busca en la tabla de la biblioteca cuántas veces es mayor la reflectancia del arbusto en el `NIR` que en el `red`. ¿Y en el punto `burn` el 3 de abril, cuántas veces es mayor `B8A` que `B4`?
 
    :::{dropdown} Respuesta
-   En el arbusto, 0,25 / 0,07 ≈ 3,6. En el punto `burn`, 0,2367 / 0,0699 ≈ 3,4. Por este rasgo, nuestra ladera se parecía mucho antes del incendio al arbusto de la biblioteca.
+   En el arbusto, 0,25 / 0,07 ≈ 3,6 (con los números redondeados de la tabla; sin redondear, 3,9). En el punto `burn`, 0,2367 / 0,0699 ≈ 3,4. Por este rasgo, nuestra ladera se parecía mucho antes del incendio al arbusto de la biblioteca.
    :::
 
 ## Lo que ya sabemos hacer

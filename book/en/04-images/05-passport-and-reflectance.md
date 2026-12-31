@@ -23,7 +23,7 @@ The question of the lesson: **where was the sun when our slope was imaged, and h
 
 ## Before we start
 
-- SNAP with the products `[1]` (3 April) and `[2]` (10 April) open. If SNAP is closed, we open them again as last time: `File` → `Open Product...` → the file `MTD_MSIL2A.xml` in the product folder.
+- SNAP with the products `[1]` (3 April) and `[2]` (10 April) open. If SNAP is closed, we open them again: `File` → `Open Product...` → the file `MTD_MSIL2A.xml` in the product folder.
 - The project `bustantigo.qgz` in QGIS.
 - A calculator.
 - The file `bustantigo/log.txt`.
@@ -74,7 +74,7 @@ First we subtract 1000 – removing the shift. Then we divide by 10,000 – remo
 
 **Why.** To read the sun's two angles in the metadata of our tile.
 
-The angles are in the tile metadata, next to the coordinate reference system we read last time.
+The angles are in the tile metadata, next to the coordinate reference system we read in `Tile_Geocoding`.
 
 1. In `Product Explorer` we open `[1]` → `Metadata` → `Granules` → `Level-2A_Tile_29TPJ` → `Geometric_Info`.
 2. Inside are two branches: `Tile_Geocoding` (we have opened it already) and `Tile_Angles` – "the tile angles". We open `Tile_Angles` by clicking the triangle to its left.

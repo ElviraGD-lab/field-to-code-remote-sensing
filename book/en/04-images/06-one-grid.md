@@ -6,7 +6,7 @@ title: "4.6 One grid"
 
 ## Where we are
 
-We have a pair of images, 3 and 10 April, and we can read reflectance in them. But for now each image lives on its own, and each has bands of three sizes: 10, 20 and 60 m. From here on we will calculate with formulas in which bands come together. NBR, for example, takes `B8A` and `B12` from one image, and a difference takes the same pixel on two dates.
+We have a pair of images, 3 and 10 April, and we can read reflectance in them. But for now each image lives on its own, and each has bands of three sizes: 10, 20 and 60 m. From here on we will calculate with formulas in which bands come together. The burn index NBR (Normalized Burn Ratio), which we will calculate later, takes `B8A` and `B12` from one image, and a difference takes the same pixel on two dates.
 
 A formula works pixel by pixel. So all the bands of both dates must lie on one grid, cell over cell.
 
@@ -16,7 +16,7 @@ The question of the lesson: **how do we make two images comparable pixel by pixe
 
 - One SNAP product holding both images: all bands on a 20 m grid, in a 5 × 6 km window around the burn scar.
 - The bands in it labelled with the date: `B8A_pre` – before the fire, `B8A_post` – after it.
-- A check that the grids match: in one burn scar pixel, both numbers are the same as those we read from the files in the previous lesson.
+- A check that the grids match: in one burn scar pixel, both numbers are the same as those we read from the files in QGIS.
 
 ## Before we start
 
@@ -91,7 +91,7 @@ The good news: both our images are the same tile, T29TPJ. We saw in the metadata
 
 **Why.** To cut a window around the burn scar out of the tile.
 
-We give the window as pixel numbers. We work them out by the rule we used to find a pixel in the previous lesson: the number is the distance from the corner of the tile divided by 20 m.
+We give the window as pixel numbers. We work them out ourselves: the number is the distance from the corner of the tile divided by 20 m. We read the corner of the tile in the metadata: x = 600,000, y = 4,900,020.
 
 ```
 column of x = 686000:  (686000 - 600000) / 20 = 4300
@@ -160,7 +160,7 @@ The `BEAM-DIMAP` format is SNAP's own format: a `.dim` file with the metadata an
 3. Menu `View` → `Tool Windows` → `Pixel Info`. A window opens with the sections `Position` and `Bands`.
 4. We move the mouse over the `B8A_post` image towards our burn scar pixel until the `Position` section shows `Map-X` near `688550` and `Map-Y` near `4802050`. At that moment, the `Image-X` and `Image-Y` rows show `127` and `142`.
 
-**Check.** In the `Bands` section: `B8A_pre` – `0.23670`, `B8A_post` – `0.04610`. Next to them is `dl`: this is how SNAP writes "no units" – reflectance is a share. These are the same numbers we got from the files in the previous lesson: 3367 and 1461 by the rule (DN − 1000) / 10,000. So the 3 April pixel and the 10 April pixel in our product are the same place, and the numbers in them have not changed.
+**Check.** In the `Bands` section: `B8A_pre` – `0.23670`, `B8A_post` – `0.04610`. Next to them is `dl`: this is how SNAP writes "no units" – reflectance is a share. These are the same numbers we got from the files in QGIS: 3367 and 1461 by the rule (DN − 1000) / 10,000. So the 3 April pixel and the 10 April pixel in our product are the same place, and the numbers in them have not changed.
 
 Neighbouring burn scar pixels have their own numbers, but the picture is the same. For example, in pixel `Image-X` 130, `Image-Y` 103 (`Map-X` 688610, `Map-Y` 4802830), `Pixel Info` shows `B8A_pre` – `0.26490`, `B8A_post` – `0.05690` (figure 9): about 21% of the reflectance is left after the fire.
 
@@ -211,7 +211,7 @@ For the work ahead, this means that any formula applied to this product compares
 ## Why we can trust it
 
 - **One grid, according to the metadata [2].** Both images are tile T29TPJ, with the same grid corner, 600,000 and 4,900,020, and the same coordinate reference system. We shifted nothing; we only downsampled, upsampled and cut.
-- **The pixel was checked with a number.** In the burn scar pixel, the product gave 0.2367 and 0.0461 – exactly what we read from the files in QGIS in the previous lesson.
+- **The pixel was checked with a number.** In the burn scar pixel, the product gave 0.2367 and 0.0461 – exactly what we read from the files in QGIS.
 
 ## Worth knowing
 
@@ -257,7 +257,7 @@ Make the same kind of product for the pair of images of your own fire. If your "
 
 ## Three exercises
 
-1. The window starts at column 4300. What number does column 4419 have in the window – the second point inside the burn scar from the previous lesson?
+1. The window starts at column 4300. What number does column 4419 have in the window – the point `688390,4801970` inside the burn scar?
 
    :::{dropdown} Answer
    4419 − 4300 = 119.
