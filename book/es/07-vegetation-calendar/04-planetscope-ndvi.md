@@ -6,7 +6,7 @@ title: "7.4 PlanetScope: primavera y final del verano"
 
 ## Dónde estamos
 
-En la lección anterior, cada celda del terreno del estudio recibió una clase de altura en las tres fechas del vuelo láser. En el terreno no quemado, casi la mitad de las celdas pertenecen a la clase «vegetación baja», y otra cuarta parte, a la clase «sin puntos de vegetación».
+Hasta aquí, cada celda del terreno del estudio recibió una clase de altura en las tres fechas del vuelo láser. En el terreno no quemado, casi la mitad de las celdas pertenecen a la clase «vegetación baja», y otra cuarta parte, a la clase «sin puntos de vegetación».
 
 Qué hay en esas celdas, pasto o suelo desnudo, no se puede determinar con el vuelo láser. Y, sin embargo, de eso tratan dos preguntas de nuestra investigación: si después del incendio se queda el pasto y si aumenta la proporción de suelo desnudo.
 
@@ -164,7 +164,7 @@ El resultado de la selección está en la tabla. En la última columna figuran l
 | Ventana | Día elegido | Días desde el centro de la ventana | Estado sobre el cuadrado | Días descartados |
 |---|---|---|---|---|
 | primavera de 2021 | 20 de mayo de 2021 | 5 | sin nubes | — |
-| final del verano de 2021 | 25 de agosto de 2021 | 6 | sin nubes | 31 de agosto: una franja de bruma dentro del cuadrado; 28 de agosto: contraste reducido en todo el cuadrado; 26 de agosto: bruma |
+| final del verano de 2021 | 25 de agosto de 2021 | 6 | sin nubes | 31 de agosto: una franja de bruma dentro del cuadrado; 28 de agosto: contraste reducido en todo el cuadrado; 26 de agosto: bruma; 30 de agosto, 3 y 4 de septiembre: nubes dentro del cuadrado; 29 de agosto: una franja de nube o bruma en el este del cuadrado; 27 de agosto y 5 de septiembre: el cuadrado no está cubierto por completo (35 % y 77 %); 1 y 2 de septiembre: no hay imágenes |
 | primavera de 2024 | 1 de junio de 2024 | 17 | una nube pequeña con su sombra junto al borde este | 9 de mayo: nubosidad; 29 de abril: nubes dentro del cuadrado |
 | final del verano de 2024 | 26 de agosto de 2024 | 5 | sin nubes | 27 de agosto: nubes dispersas |
 | primavera de 2026 | 20 de mayo de 2026 | 5 | sin nubes | — |

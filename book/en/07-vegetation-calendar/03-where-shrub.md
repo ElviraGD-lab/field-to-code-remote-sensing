@@ -6,7 +6,7 @@ title: "7.3 Where the shrub is"
 
 ## Where we are
 
-In the previous lesson we went through the whole procedure on one square kilometre. We thinned a sheet of the point cloud to one point per square metre, calculated the height of the points above the ground, distributed the points among the cells of a 2.5 m grid and obtained the class of each cell. The method is described step by step and has been checked. It must now be applied to all the sheets that contain study land. There are one hundred and two such sheets.
+So far we have gone through the whole procedure on one square kilometre. We thinned a sheet of the point cloud to one point per square metre, calculated the height of the points above the ground, distributed the points among the cells of a 2.5 m grid and obtained the class of each cell. The method is described step by step and has been checked. It must now be applied to all the sheets that contain study land. There are one hundred and two such sheets.
 
 The question of the lesson: **where on the study land are shrub, trees and low vegetation found on the three survey dates, and how far do the second and third surveys differ where there have been no fires?**
 
@@ -39,11 +39,11 @@ What we will learn: to run one tool on a hundred files in batch mode, to combine
 
 ### Batch processing
 
-In the previous lesson one sheet required three tool runs: thinning, writing the coordinate reference system, and calculating height above ground. There are now 102 sheets, so there would be three hundred and six runs. Doing them one by one takes a long time, and with so many repetitions typing errors are almost inevitable.
+One sheet required three tool runs: thinning, writing the coordinate reference system, and calculating height above ground. There are now 102 sheets, so there would be three hundred and six runs. Doing them one by one takes a long time, and with so many repetitions typing errors are almost inevitable.
 
 Every QGIS tool has a batch mode, `Run as Batch Process…`. In this mode the tool window becomes a table. Each row of the table describes one run, and each column one parameter. The table is filled in once: one hundred and two input files, the same parameter values, one hundred and two names for the results. QGIS then executes the rows one after another without our involvement.
 
-In batch processing the order of work matters. First the method is checked on one file, with an understanding of every parameter; we did this in the previous lesson. Batch mode only repeats what has been checked. If an unchecked operation is run in batch mode, an error in a parameter will be repeated in all one hundred and two results.
+In batch processing the order of work matters. First the method is checked on one file, with an understanding of every parameter; we did this on one sheet. Batch mode only repeats what has been checked. If an unchecked operation is run in batch mode, an error in a parameter will be repeated in all one hundred and two results.
 
 ### Why thinning is not reproduced exactly
 
@@ -55,7 +55,7 @@ It follows that the thinned survey turns out slightly different on each run. In 
 
 ### A single scale for three dates
 
-In the previous lesson the class of a cell was determined by the number of point counters whose value is greater than zero:
+On one sheet the class of a cell was determined by the number of point counters whose value is greater than zero:
 
 | Class | What it means | Height of the highest vegetation point |
 |---|---|---|
@@ -98,11 +98,11 @@ The study plan speaks of unburnt land "with no changes on the orthophotos" [1]. 
 - **Unburnt land differs from burnt land.** It has not burnt for a reason: it has different slopes and a different use. In this lesson it serves only as a yardstick for comparing two surveys, not as a model of what the land would have been like without fires. The comparison with burn scars, taking aspect and slope into account, we make when we answer the questions of the study.
 - **The attribute "has not burnt" refers to our fire calendar.** The calendar begins in 1985 and does not contain small fires.
 - **The first survey.** From the ready-made height rasters we established that it hardly detects low vegetation. Today we express this as a number for unburnt land.
-- **The point classes were assigned automatically** (classification NPC01). This limitation of the previous lesson remains.
+- **The point classes were assigned automatically** (classification NPC01). This limitation remains.
 
 ## The whole path of the lesson as one story
 
-1. **We download** the remaining sheets of the third survey. In the previous lesson there were thirteen, along the outline of the burn scar; now we need all the sheets that contain study land.
+1. **We download** the remaining sheets of the third survey. Until now there were thirteen, along the outline of the burn scar; now we need all the sheets that contain study land.
 2. **We load** two orthophotos into the project, from 2020 and 2024, and check that the necessary layers are in place.
 3. **We thin** all the sheets in batch mode.
 4. **We write the coordinate reference system** in batch mode.
@@ -117,7 +117,7 @@ The study plan speaks of unburnt land "with no changes on the orthophotos" [1]. 
 13. **We examine** the largest unburnt piece on the 2020 and 2024 orthophotos.
 14. **We record** the result in the log.
 
-The order of the first steps differs from that of the previous lesson: there we first wrote the coordinate reference system and then thinned the sheet. Now we begin with thinning. A thinned file is five times smaller than the original, so the two following steps run faster and need less space. The order does not affect the result: writing the coordinate reference system changes only the description of the file and does not touch the points.
+The order of the first steps differs from that of the work on one sheet: there we first wrote the coordinate reference system and then thinned the sheet. Now we begin with thinning. A thinned file is five times smaller than the original, so the two following steps run faster and need less space. The order does not affect the result: writing the coordinate reference system changes only the description of the file and does not touch the points.
 
 Layer names in this lesson:
 
@@ -132,15 +132,15 @@ Layer names in this lesson:
 | `unburnt_parts` | the same, each piece separately |
 | `unburnt_class_2012`, `unburnt_class_2021`, `unburnt_class_2024` | tables: how many cells of each class lie on unburnt land |
 
-The `veg_class_2024` layer from the previous lesson, which covers one sheet, stays in the project. The new layer for the whole area is called `class_2024`.
+The `veg_class_2024` layer, which covers one sheet, stays in the project. The new layer for the whole area is called `class_2024`.
 
 ## How to do it
 
-All the tools are in the `Processing Toolbox` panel. The rule of the previous lesson still holds: we save a point cloud with the extension `.laz`, not `.copc.laz`.
+All the tools are in the `Processing Toolbox` panel. The earlier rule still holds: we save a point cloud with the extension `.laz`, not `.copc.laz`.
 
 ### Step 1. We download the remaining sheets
 
-**What we do and why.** In the previous lesson the CNIG site showed thirteen sheets, that is, only those touched by the outline of the burn scar. The study area is the whole 10 × 10 km square, so this time we upload the outline of the square to the site.
+**What we do and why.** The first time, the CNIG site showed thirteen sheets, that is, only those touched by the outline of the burn scar. The study area is the whole 10 × 10 km square, so this time we upload the outline of the square to the site.
 
 **Data**
 
@@ -161,7 +161,7 @@ The site accepts an outline in geographic coordinates, in degrees. We obtain it 
 | 5 | `Add saved file to map` | untick | the file is not needed in the project |
 | 6 | window | `OK` | the file is in the `work/` folder |
 
-Then we work on the site. The sequence of actions is the same as when we downloaded sheets in the previous lesson:
+Then we work on the site. The sequence of actions is the same as in the first download of sheets:
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|
@@ -174,9 +174,9 @@ Then we work on the site. The sequence of actions is the same as when we downloa
 
 More than a hundred files are awkward to download one at a time. The button below the list passes the whole list to a small program that runs on our computer and performs the download by itself. This requires an account on the site and the Open Web Start program installed: without an account, CNIG allows no more than twenty files to be downloaded [4]. The set-up is described in detail, with illustrations, in the CNIG manual, so we do not repeat it here: `ManualDescargaAutomatica_ES.pdf` [4]. For us the download took about two hours.
 
-The square touches 121 sheets. Study land is present on 102 of them; the other nineteen are covered by forest or lie at the edge of the square, where there is none of our land. You may also download all 121 sheets: the extra sheets do not affect the result and only lengthen the calculation. The thirteen sheets of the previous lesson are among the one hundred and two; there is no need to keep two identical files in the folder.
+The square touches 121 sheets. Study land is present on 102 of them; the other nineteen are covered by forest or lie at the edge of the square, where there is none of our land. You may also download all 121 sheets: the extra sheets do not affect the result and only lengthen the calculation. The thirteen sheets already downloaded are among the one hundred and two; there is no need to keep two identical files in the folder.
 
-**Check.** In Finder we open the folder `data/lidar3_<date>/` and select all the `.LAZ` files: there are 102 of them, about 5.6 GB in total. Next to the sheet `PNOA_2024_AST_688-4802_H29_NPC01.LAZ` lies its copy `PNOA_2024_AST_688-4802_H29_NPC01.copc.laz`, which QGIS created in the previous lesson. It is not a sheet. We move it to the folder `bustantigo/archive/`. Only the 102 `.LAZ` files should remain in the data folder: then in the third step we can select the whole contents of the folder. QGIS will create the copy again when it needs it.
+**Check.** In Finder we open the folder `data/lidar3_<date>/` and select all the `.LAZ` files: there are 102 of them, about 5.6 GB in total. Next to the sheet `PNOA_2024_AST_688-4802_H29_NPC01.LAZ` lies its copy `PNOA_2024_AST_688-4802_H29_NPC01.copc.laz`, which QGIS created when we worked with that sheet. It is not a sheet. We move it to the folder `bustantigo/archive/`. Only the 102 `.LAZ` files should remain in the data folder: then in the third step we can select the whole contents of the folder. QGIS will create the copy again when it needs it.
 
 **What we saw and what it means.** The sheets differ in size: the smallest takes up 29 MB, the largest more than 100 MB. More reflected pulses return from sheets with forest, so they contain more points.
 
@@ -253,7 +253,7 @@ On running time. For us one sheet took about a minute and a half, all the sheets
 
 ### Step 4. We write the coordinate reference system in batch mode
 
-**What we do and why.** In some of the CNIG sheets the coordinate reference system is written in the file, in others it is not; the sheet of the previous lesson did not have it. We write `EPSG:25829` into all the sheets without exception: for the sheets that already have it, this does no harm.
+**What we do and why.** In some of the CNIG sheets the coordinate reference system is written in the file, in others it is not; sheet 688-4802 did not have it. We write `EPSG:25829` into all the sheets without exception: for the sheets that already have it, this does no harm.
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|
@@ -293,11 +293,11 @@ The height is calculated for each sheet separately. At the edge of a sheet the g
 
 **Check.** The folder `work/lidar3_hag/` contains 102 files, about 1.5 GB in total.
 
-**What we saw and what it means.** In three batch runs all 102 sheets have gone through the same path that one sheet went through in three steps in the previous lesson.
+**What we saw and what it means.** In three batch runs all 102 sheets have gone through the same path that one sheet went through earlier in three steps.
 
 ### Step 6. We combine the sheets into a virtual point cloud
 
-**What we do and why.** We combine the 102 files into one layer, a virtual point cloud (VPC). This is a small file that lists the sheets and their boundaries. In the previous lesson it held one sheet; with one hundred and two sheets its purpose becomes obvious: the next tool receives the whole area as a single layer.
+**What we do and why.** We combine the 102 files into one layer, a virtual point cloud (VPC). This is a small file that lists the sheets and their boundaries. Until now it held one sheet; with one hundred and two sheets its purpose becomes obvious: the next tool receives the whole area as a single layer.
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|
@@ -307,7 +307,7 @@ The height is calculated for each sheet separately. At the edge of a sheet the g
 | 4 | `Virtual point cloud`, the `…` button | `Save to File…` → folder `bustantigo/work/`, name `hag_2024`, type `VPC files (*.vpc)` → `Save` | the path to `work/hag_2024.vpc` |
 | 5 | window | `Run`, then `Close` | a new layer `hag_2024` in the `Layers` panel |
 
-In the layer selection window, point clouds from the previous lesson may be ticked. These boxes must be unticked: only the 102 files from the `lidar3_hag` folder should be ticked in the list.
+In the layer selection window, point clouds of the single sheet may be ticked. These boxes must be unticked: only the 102 files from the `lidar3_hag` folder should be ticked in the list.
 
 **Check.** Right-click the `hag_2024` layer → `Zoom to Layer(s)`: the layer covers the whole `square_10km` square and extends slightly beyond it.
 
@@ -315,7 +315,7 @@ In the layer selection window, point clouds from the previous lesson may be tick
 
 ### Step 7. We count the points in the cells
 
-**What we do and why.** We build the same three point-count rasters as in the previous lesson, but for the whole area. The tool divides the work into squares a kilometre across and processes them in parallel; that is why it needs the virtual point cloud.
+**What we do and why.** We build the same three point-count rasters as for one sheet, but for the whole area. The tool divides the work into squares a kilometre across and processes them in parallel; that is why it needs the virtual point cloud.
 
 We set the origin of the grid at the point with coordinates `683000`, `4796000`. It lies south-west of all our sheets, and both coordinates are divisible without remainder by both 1000 and 2.5. So the calculation squares will coincide with the sheets, and the grid lines with the lines of the rasters `veg_height_2012` and `veg_height_2021`.
 
@@ -351,20 +351,20 @@ Each run takes a few minutes.
 
 **Check of the grid.** Right-click the `n_veg_all` layer → `Properties…` → `Information`. `Pixel Size` is `2.5,-2.5`, `Width` is `4400`, `Height` is `4400`. In the `Extent` line all four numbers are whole kilometres: `683000, 4796000 : 694000, 4807000`. We recalculate: (694,000 − 683,000) / 2.5 = 4,400 cells across and (4,807,000 − 4,796,000) / 2.5 = 4,400 cells up.
 
-**Check on cells.** We check the same two cells as in the previous lesson. The `Identify Features` tool, `Top Down` mode:
+**Check on cells.** We check the same two cells as on one sheet. The `Identify Features` tool, `Top Down` mode:
 
 | Place | `n_veg_all` | `n_h05_all` | `n_h5_all` |
 |---|---|---|---|
 | `688668.75,4801603.75` | 3 | 1 | 0 |
 | `688474,4801954`, centre of the burn scar | 2 | 0 | 0 |
 
-In the previous lesson these cells held the values `4`, `1`, `0` and `2`, `0`, `0`. The numbers may differ by one or two, because thinning has kept different points. For us the first cell gave `3`, `1`, `0`: one vegetation point fewer, but the same class – shrub.
+On one sheet these cells held the values `4`, `1`, `0` and `2`, `0`, `0`. The numbers may differ by one or two, because thinning has kept different points. For us the first cell gave `3`, `1`, `0`: one vegetation point fewer, but the same class – shrub.
 
-**What we saw and what it means.** The rasters look almost black, as in the previous lesson, so we read the values with the `Identify Features` tool rather than judging them from the image. Outside the sheets the cells have no values.
+**What we saw and what it means.** The rasters look almost black, as on one sheet, so we read the values with the `Identify Features` tool rather than judging them from the image. Outside the sheets the cells have no values.
 
 ### Step 8. We calculate the class of the cells of the third survey
 
-**What we do and why.** We apply the same expression as in the previous lesson: the class of a cell equals the number of counters whose value is greater than zero.
+**What we do and why.** We apply the same expression as for one sheet: the class of a cell equals the number of counters whose value is greater than zero.
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|
@@ -374,20 +374,20 @@ In the previous lesson these cells held the values `4`, `1`, `0` and `2`, `0`, `
 | 4 | `Calculated`, the `…` button | `Save to File…` → folder `bustantigo/work/`, name `class_2024`, type `TIF files (*.tif)` → `Save` | |
 | 5 | window | `Run`, then `Close` | the layer `class_2024` |
 
-We give the layer the same colours as in the previous lesson: right-click the `class_2024` layer → `Properties…` → `Symbology` → `Render type`: `Paletted/Unique values` → `Classify`; colours: `0` – grey, `1` – light yellow, `2` – orange, `3` – dark green → `OK`.
+We give the layer the same colours as the layer of one sheet has: right-click the `class_2024` layer → `Properties…` → `Symbology` → `Render type`: `Paletted/Unique values` → `Classify`; colours: `0` – grey, `1` – light yellow, `2` – orange, `3` – dark green → `OK`.
 
-**Check.** We compare the result with the sheet of the previous lesson. We tick the layers `class_2024` and `veg_class_2024`, zoom in to the centre of the burn scar and alternately untick and tick the upper layer. The pattern coincides; individual cells differ.
+**Check.** We compare the result with the raster of one sheet. We tick the layers `class_2024` and `veg_class_2024`, zoom in to the centre of the burn scar and alternately untick and tick the upper layer. The pattern coincides; individual cells differ.
 
-Then we compare the numbers. We ran the `Raster layer unique values report` tool for the `veg_class_2024` layer in the previous lesson. Alongside are the values for the same sheet in the new raster:
+Then we compare the numbers. We ran the `Raster layer unique values report` tool for the `veg_class_2024` layer earlier. Alongside are the values for the same sheet in the new raster:
 
-| Class | Previous lesson, sheet 688-4802 | Today, the same sheet |
+| Class | One sheet, 688-4802 | Whole area, the same sheet |
 |---|---|---|
 | 0 | 40,085 | 39,997 |
 | 1 | 100,657 | 100,753 |
 | 2 | 19,240 | 19,234 |
 | 3 | 18 | 16 |
 
-**What we saw and what it means.** Shrub occupies 19,240 cells of the sheet in the previous lesson and 19,234 cells today; in both cases this is 12.0% of the sheet. The numbers are close but not equal. This is a consequence of thinning not being reproduced exactly: the difference amounts to tenths of a per cent.
+**What we saw and what it means.** Shrub occupies 19,240 cells of the sheet in the first calculation and 19,234 cells in the second; in both cases this is 12.0% of the sheet. The numbers are close but not equal. This is a consequence of thinning not being reproduced exactly: the difference amounts to tenths of a per cent.
 
 The map of the whole area is read in the same way as the map of one sheet, but now the overall picture is visible: dark green areas of forest along the edges of the square, orange strips of shrub, yellow areas of low vegetation, and grey areas where the laser detected nothing higher than 15 cm.
 
@@ -616,10 +616,10 @@ Shares of the classes on the 1,175.8 ha of unburnt study land, from three survey
 
 ## Why we can trust it
 
-- **The method was checked on one sheet** before batch processing: this was done in the previous lesson.
+- **The method was checked on one sheet** before batch processing.
 - **Batch processing was checked by counting files:** 102 files at the input and 102 files after each step.
 - **The grid was checked from the raster properties:** the raster boundaries are whole kilometres, the cell is 2.5 m, the grid lines coincide with the rasters of the first two surveys.
-- **One sheet was compared with the previous lesson:** the difference amounts to tenths of a per cent, and its cause is known.
+- **One sheet was compared with the first calculation:** the difference amounts to tenths of a per cent, and its cause is known.
 - **The area of unburnt land was obtained in two ways,** by subtracting areas and by counting cells, and the results agreed.
 - **The limit was recorded before the answers:** we did not examine burnt land in this lesson.
 - **The piece for inspection was chosen by a rule,** the largest by area, before we looked at it.

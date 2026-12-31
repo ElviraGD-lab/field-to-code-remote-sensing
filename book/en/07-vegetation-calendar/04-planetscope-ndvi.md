@@ -6,7 +6,7 @@ title: "7.4 PlanetScope: spring and late summer"
 
 ## Where we are
 
-In the previous lesson each cell of the study land received a height class on the three dates of the laser survey. On unburnt land almost half the cells belong to the "low vegetation" class, and another quarter to the "no vegetation points" class.
+By this point each cell of the study land received a height class on the three dates of the laser survey. On unburnt land almost half the cells belong to the "low vegetation" class, and another quarter to the "no vegetation points" class.
 
 What lies in these cells, pasture or bare ground, cannot be determined from the laser survey. Yet it is precisely this that two questions of our study are about: whether pasture remains after fire and whether the share of bare ground increases.
 
@@ -164,7 +164,7 @@ The result of the selection is given in the table. The last column lists the day
 | Window | Day chosen | Days from the middle of the window | Conditions over the square | Days rejected |
 |---|---|---|---|---|
 | spring 2021 | 20 May 2021 | 5 | no clouds | – |
-| late summer 2021 | 25 August 2021 | 6 | no clouds | 31 August – a strip of haze inside the square; 28 August – reduced contrast over the whole square; 26 August – haze |
+| late summer 2021 | 25 August 2021 | 6 | no clouds | 31 August – a strip of haze inside the square; 28 August – reduced contrast over the whole square; 26 August – haze; 30 August, 3 and 4 September – clouds inside the square; 29 August – a strip of cloud or haze in the east of the square; 27 August and 5 September – the square is not fully covered (35% and 77%); 1 and 2 September – no scenes |
 | spring 2024 | 1 June 2024 | 17 | one small cloud with its shadow near the eastern edge | 9 May – cloud cover; 29 April – clouds inside the square |
 | late summer 2024 | 26 August 2024 | 5 | no clouds | 27 August – scattered clouds |
 | spring 2026 | 20 May 2026 | 5 | no clouds | – |

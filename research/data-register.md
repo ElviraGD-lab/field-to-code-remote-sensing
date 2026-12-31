@@ -271,6 +271,8 @@ Quality category in the metadata of the scenes (`quality_category`): `test` for 
 
 Days rejected closer to the middle of a window: 31 August 2021 (a streak of haze inside the square), 28 August 2021 (three scenes of an older instrument, pale over the whole square, clearness could not be judged), 26 August 2021 (haze in one of two passes); 9 May 2024 (cloudy), 29 April 2024 (clouds inside the square); 27 August 2024 (scattered clouds); 31 August 2026 (clouds over the square).
 
+Late summer 2021, the other days closer to the middle of the window than 25 August (catalogue looked through again on 31 December 2026, PlanetScope scenes over the same square): 30 August, 3 and 4 September (clouds inside the square); 29 August (a strip of cloud or haze in the east of the square); 27 August and 5 September (35% and 77% of the square covered); 1 and 2 September (no scenes).
+
 NDVI on the analysis grid (4001 × 4001 cells of 2.5 m); cells of the land of the study: 9,073,440.
 
 | Date | Cells of the land with a value | Median NDVI, land of the study | Median NDVI, unburnt land |

@@ -71,7 +71,7 @@ One raster cannot tell these two reasons apart. Let us remember this: further do
 
 The numbers are from the pages of the PNOA-LiDAR project [3]. When exactly the aircraft flew over Asturias we will read ourselves in step 4.
 
-Look at the second row. Half a point per square metre is one pulse per two square metres. A gorse bush one metre wide may simply not be touched by such a survey. With one point per metre the chances double. With five they are ten times higher.
+Look at the first row. Half a point per square metre is one pulse per two square metres. A gorse bush one metre wide may simply not be touched by such a survey. With one point per metre the chances double. With five they are ten times higher.
 
 From this comes the expectation that we write down before computing: **the first survey must see less low vegetation than the second, even if nothing has changed on the slope.** How much less, the numbers will show.
 
@@ -189,7 +189,7 @@ How to read the file name:
 
 Renaming a layer does not touch the file. The file on the disk keeps its CNIG name, so it can be checked against the source. The short name lives only in the QGIS project.
 
-First we prepare the workplace: the project already has many layers from the earlier lessons, and they will be in the way.
+First we prepare the workplace: the project already has many layers from the earlier work, and they will be in the way.
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|
@@ -471,7 +471,7 @@ Where 4001 comes from: the side of the square is 10,000 m, the cell is 2.5 m, 10
 
 **What we do and why.** Before counting, we look at the two surveys at one place. The eye often sees the main thing before the number does, and the number then shows how far the eye was right.
 
-We look at two points. The first is on the slope a kilometre west of the centre of the burnt area. The second is the centre of the 2026 burnt area itself, familiar from the earlier lessons.
+We look at two points. The first is on the slope a kilometre west of the centre of the burnt area. The second is the centre of the 2026 burnt area itself, already familiar to us.
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|

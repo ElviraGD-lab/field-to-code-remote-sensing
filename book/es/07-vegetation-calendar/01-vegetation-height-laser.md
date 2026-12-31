@@ -71,7 +71,7 @@ Con un solo ráster no se pueden distinguir las dos razones. Recordémoslo: más
 
 Los números son de las páginas del proyecto PNOA-LiDAR [3]. Cuándo voló exactamente el avión sobre Asturias lo leeremos nosotros en el paso 4.
 
-Miremos la segunda línea. Medio punto por metro cuadrado es un destello cada dos metros cuadrados. Un tojo de un metro de ancho puede quedar sin tocar en un vuelo así. Con un punto por metro, las probabilidades se doblan. Con cinco, son diez veces más.
+Miremos la primera línea. Medio punto por metro cuadrado es un destello cada dos metros cuadrados. Un tojo de un metro de ancho puede quedar sin tocar en un vuelo así. Con un punto por metro, las probabilidades se doblan. Con cinco, son diez veces más.
 
 De aquí sale la expectativa que apuntamos antes de calcular: **el primer vuelo tiene que ver menos vegetación baja que el segundo, aunque en la ladera no haya cambiado nada.** Cuánto menos, lo dirán los números.
 
@@ -189,7 +189,7 @@ Cómo se lee el nombre del fichero:
 
 Cambiar el nombre de la capa no toca el fichero. El fichero del disco conserva el nombre del CNIG, y así se puede cotejar con la fuente. El nombre corto vive solo en el proyecto de QGIS.
 
-Primero preparamos el lugar de trabajo: en el proyecto ya hay muchas capas de las lecciones anteriores, y van a estorbar.
+Primero preparamos el lugar de trabajo: en el proyecto ya hay muchas capas del trabajo anterior, y van a estorbar.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -471,7 +471,7 @@ De dónde sale 4001: el lado del cuadrado mide 10 000 m; la celda, 2,5 m; 10 000
 
 **Qué hacemos y para qué.** Antes de contar, miramos los dos vuelos en un mismo lugar. El ojo suele ver lo principal antes que el número, y el número dirá después cuánta razón tenía el ojo.
 
-Miramos en dos puntos. El primero está en la ladera, a un kilómetro al oeste del centro de la zona quemada. El segundo es el propio centro de la zona quemada de 2026, que conocemos de las lecciones anteriores.
+Miramos en dos puntos. El primero está en la ladera, a un kilómetro al oeste del centro de la zona quemada. El segundo es el propio centro de la zona quemada de 2026, que ya conocemos.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|

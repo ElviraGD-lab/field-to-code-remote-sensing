@@ -6,7 +6,7 @@ title: "7.3 Dónde hay matorral"
 
 ## Dónde estamos
 
-En la lección anterior recorrimos todo el camino en un solo kilómetro cuadrado. Diezmamos una hoja de la nube de puntos hasta dejar un punto por metro cuadrado, calculamos la altura de los puntos sobre el terreno, repartimos los puntos entre las celdas de una malla de 2,5 m y obtuvimos la clase de cada celda. El método está descrito paso a paso y comprobado. Ahora hay que aplicarlo a todas las hojas en las que hay terreno del estudio. Esas hojas son ciento dos.
+Hasta aquí recorrimos todo el camino en un solo kilómetro cuadrado. Diezmamos una hoja de la nube de puntos hasta dejar un punto por metro cuadrado, calculamos la altura de los puntos sobre el terreno, repartimos los puntos entre las celdas de una malla de 2,5 m y obtuvimos la clase de cada celda. El método está descrito paso a paso y comprobado. Ahora hay que aplicarlo a todas las hojas en las que hay terreno del estudio. Esas hojas son ciento dos.
 
 La pregunta de hoy: **¿dónde hay matorral, árboles y vegetación baja en el terreno del estudio en las tres fechas de vuelo, y cuánto difieren el segundo y el tercer vuelo allí donde no ha habido incendios?**
 
@@ -39,11 +39,11 @@ Lo que aprendemos a hacer: ejecutar una herramienta sobre un centenar de fichero
 
 ### El procesamiento por lotes
 
-En la lección anterior, una hoja necesitó tres ejecuciones de herramientas: el diezmado, la escritura del sistema de coordenadas y el cálculo de la altura sobre el terreno. Ahora las hojas son 102, es decir, serían trescientas seis ejecuciones. Hacerlas una a una lleva mucho tiempo, y con tantas repeticiones las erratas son casi inevitables.
+Una hoja necesitó tres ejecuciones de herramientas: el diezmado, la escritura del sistema de coordenadas y el cálculo de la altura sobre el terreno. Ahora las hojas son 102, es decir, serían trescientas seis ejecuciones. Hacerlas una a una lleva mucho tiempo, y con tantas repeticiones las erratas son casi inevitables.
 
 Cada herramienta de QGIS tiene un modo de procesamiento por lotes, `Run as Batch Process…`. En este modo, la ventana de la herramienta se convierte en una tabla. Cada fila de la tabla describe una ejecución, y cada columna, un parámetro. La tabla se rellena una sola vez: ciento dos ficheros de entrada, los mismos valores de los parámetros y ciento dos nombres para los resultados. Después, QGIS ejecuta las filas una tras otra sin que tengamos que intervenir.
 
-En el procesamiento por lotes importa el orden de trabajo. Primero, el método se comprueba con un solo fichero, entendiendo cada parámetro; eso lo hicimos en la lección anterior. El procesamiento por lotes solo repite lo ya comprobado. Si se ejecuta por lotes una operación sin comprobar, un error en un parámetro se repetirá en los ciento dos resultados.
+En el procesamiento por lotes importa el orden de trabajo. Primero, el método se comprueba con un solo fichero, entendiendo cada parámetro; eso lo hicimos con una sola hoja. El procesamiento por lotes solo repite lo ya comprobado. Si se ejecuta por lotes una operación sin comprobar, un error en un parámetro se repetirá en los ciento dos resultados.
 
 ### Por qué el diezmado no se reproduce exactamente
 
@@ -55,7 +55,7 @@ De ello se deduce que el vuelo diezmado sale un poco distinto en cada ejecución
 
 ### Una misma escala para las tres fechas
 
-En la lección anterior, la clase de una celda se determinaba por el número de contadores de puntos con un valor mayor que cero:
+En una sola hoja, la clase de una celda se determinaba por el número de contadores de puntos con un valor mayor que cero:
 
 | Clase | Qué significa | Altura del punto de vegetación más alto |
 |---|---|---|
@@ -98,11 +98,11 @@ El plan de la investigación habla de terreno no quemado «sin cambios en la ort
 - **El terreno no quemado es distinto del quemado.** No ha ardido por algo: tiene otras laderas y otro uso. En esta lección solo sirve como medida para comparar dos vuelos, no como muestra de cómo sería el terreno sin incendios. La comparación con las áreas quemadas, teniendo en cuenta la orientación y la pendiente, la haremos cuando respondamos a las preguntas de la investigación.
 - **El atributo «no ha ardido» se refiere a nuestro calendario del fuego.** El calendario empieza en 1985 y no contiene los incendios pequeños.
 - **El primer vuelo.** Con los rasters de altura ya hechos establecimos que casi no detecta la vegetación baja. Hoy lo expresaremos con un número para el terreno no quemado.
-- **Las clases de los puntos están asignadas automáticamente** (clasificación NPC01). Esta limitación de la lección anterior se mantiene.
+- **Las clases de los puntos están asignadas automáticamente** (clasificación NPC01). Esta limitación se mantiene.
 
 ## Todo el camino de la lección en un relato
 
-1. **Descargamos** las demás hojas del tercer vuelo. En la lección anterior eran trece, según el perímetro del área quemada; ahora hacen falta todas las hojas en las que hay terreno del estudio.
+1. **Descargamos** las demás hojas del tercer vuelo. Hasta ahora eran trece, según el perímetro del área quemada; ahora hacen falta todas las hojas en las que hay terreno del estudio.
 2. **Cargamos** en el proyecto dos ortofotos, de 2020 y de 2024, y comprobamos que las capas necesarias están en su sitio.
 3. **Diezmamos** todas las hojas por lotes.
 4. **Escribimos el sistema de coordenadas** por lotes.
@@ -117,7 +117,7 @@ El plan de la investigación habla de terreno no quemado «sin cambios en la ort
 13. **Examinamos** la parcela no quemada más grande en las ortofotos de 2020 y 2024.
 14. **Apuntamos** el resultado en el diario.
 
-El orden de los primeros pasos es distinto del de la lección anterior: allí primero escribimos el sistema de coordenadas y después diezmamos la hoja. Ahora empezamos por el diezmado. El fichero diezmado es cinco veces más pequeño que el original, así que los dos pasos siguientes se ejecutan más deprisa y ocupan menos espacio. El orden no influye en el resultado: escribir el sistema de coordenadas solo cambia la descripción del fichero y no toca los puntos.
+El orden de los primeros pasos es distinto del que seguimos con una sola hoja: allí primero escribimos el sistema de coordenadas y después diezmamos la hoja. Ahora empezamos por el diezmado. El fichero diezmado es cinco veces más pequeño que el original, así que los dos pasos siguientes se ejecutan más deprisa y ocupan menos espacio. El orden no influye en el resultado: escribir el sistema de coordenadas solo cambia la descripción del fichero y no toca los puntos.
 
 Nombres de las capas en esta lección:
 
@@ -132,15 +132,15 @@ Nombres de las capas en esta lección:
 | `unburnt_parts` | el mismo, cada parcela por separado |
 | `unburnt_class_2012`, `unburnt_class_2021`, `unburnt_class_2024` | tablas: cuántas celdas de cada clase hay en el terreno no quemado |
 
-La capa `veg_class_2024` de la lección anterior, que contiene una sola hoja, se queda en el proyecto. La capa nueva para toda la zona se llama `class_2024`.
+La capa `veg_class_2024`, que contiene una sola hoja, se queda en el proyecto. La capa nueva para toda la zona se llama `class_2024`.
 
 ## Cómo se hace
 
-Todas las herramientas están en el panel `Processing Toolbox`. Se mantiene la regla de la lección anterior: la nube de puntos se guarda con la extensión `.laz`, no `.copc.laz`.
+Todas las herramientas están en el panel `Processing Toolbox`. Se mantiene la regla de antes: la nube de puntos se guarda con la extensión `.laz`, no `.copc.laz`.
 
 ### Paso 1. Descargamos las demás hojas
 
-**Qué hacemos y para qué.** En la lección anterior, la web del CNIG mostró trece hojas, es decir, solo las que toca el perímetro del área quemada. La zona del estudio es todo el cuadrado de 10 × 10 km, así que ahora subimos a la web el perímetro del cuadrado.
+**Qué hacemos y para qué.** La primera vez, la web del CNIG mostró trece hojas, es decir, solo las que toca el perímetro del área quemada. La zona del estudio es todo el cuadrado de 10 × 10 km, así que ahora subimos a la web el perímetro del cuadrado.
 
 **Datos**
 
@@ -161,7 +161,7 @@ La web acepta el perímetro en coordenadas geográficas, en grados. Lo obtenemos
 | 5 | `Add saved file to map` | desmarcar la casilla | el fichero no hace falta en el proyecto |
 | 6 | ventana | `OK` | el fichero, en la carpeta `work/` |
 
-Después trabajamos en la web. Los pasos son los mismos que al descargar las hojas en la lección anterior:
+Después trabajamos en la web. Los pasos son los mismos que en la primera descarga de hojas:
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -174,9 +174,9 @@ Después trabajamos en la web. Los pasos son los mismos que al descargar las hoj
 
 Descargar más de cien ficheros uno a uno es incómodo. El botón de debajo de la lista pasa la lista entera a un pequeño programa que se ejecuta en nuestro ordenador y hace la descarga solo. Para ello hacen falta una cuenta en la web y tener instalado el programa Open Web Start: sin cuenta, el CNIG no permite descargar más de veinte ficheros [4]. La configuración está descrita con detalle, con ilustraciones, en el manual del CNIG, así que no la repetimos aquí: `ManualDescargaAutomatica_ES.pdf` [4]. A nosotros la descarga nos llevó unas dos horas.
 
-El cuadrado toca 121 hojas. Hay terreno del estudio en 102 de ellas; las diecinueve restantes están ocupadas por bosque o quedan en el borde del cuadrado, donde no hay terreno nuestro. También se pueden descargar las 121 hojas: las sobrantes no influyen en el resultado y solo alargan el cálculo. Las trece hojas de la lección anterior están entre las ciento dos; no hace falta tener dos ficheros iguales en la carpeta.
+El cuadrado toca 121 hojas. Hay terreno del estudio en 102 de ellas; las diecinueve restantes están ocupadas por bosque o quedan en el borde del cuadrado, donde no hay terreno nuestro. También se pueden descargar las 121 hojas: las sobrantes no influyen en el resultado y solo alargan el cálculo. Las trece hojas ya descargadas están entre las ciento dos; no hace falta tener dos ficheros iguales en la carpeta.
 
-**Comprobación.** En Finder abrimos la carpeta `data/lidar3_<date>/` y seleccionamos todos los ficheros `.LAZ`: son 102, con un volumen total de unos 5,6 GB. Junto a la hoja `PNOA_2024_AST_688-4802_H29_NPC01.LAZ` está su copia `PNOA_2024_AST_688-4802_H29_NPC01.copc.laz`, que QGIS creó en la lección anterior. No es una hoja. La movemos a la carpeta `bustantigo/archive/`. En la carpeta de datos deben quedar solo los 102 ficheros `.LAZ`: así, en el tercer paso se podrá seleccionar todo el contenido de la carpeta. QGIS creará de nuevo la copia cuando la necesite.
+**Comprobación.** En Finder abrimos la carpeta `data/lidar3_<date>/` y seleccionamos todos los ficheros `.LAZ`: son 102, con un volumen total de unos 5,6 GB. Junto a la hoja `PNOA_2024_AST_688-4802_H29_NPC01.LAZ` está su copia `PNOA_2024_AST_688-4802_H29_NPC01.copc.laz`, que QGIS creó al trabajar con esa hoja. No es una hoja. La movemos a la carpeta `bustantigo/archive/`. En la carpeta de datos deben quedar solo los 102 ficheros `.LAZ`: así, en el tercer paso se podrá seleccionar todo el contenido de la carpeta. QGIS creará de nuevo la copia cuando la necesite.
 
 **Qué vimos y qué significa.** El tamaño de las hojas varía: la más pequeña ocupa 29 MB, y la más grande, más de 100 MB. En las hojas con bosque vuelven más impulsos reflejados, así que tienen más puntos.
 
@@ -253,7 +253,7 @@ Sobre el tiempo de ejecución. A nosotros cada hoja nos llevó alrededor de minu
 
 ### Paso 4. Escribimos el sistema de coordenadas por lotes
 
-**Qué hacemos y para qué.** En parte de las hojas del CNIG el sistema de coordenadas está escrito en el fichero, y en otras no; en la hoja de la lección anterior no estaba. Escribimos `EPSG:25829` en todas las hojas: a las que ya lo tienen no les perjudica.
+**Qué hacemos y para qué.** En parte de las hojas del CNIG el sistema de coordenadas está escrito en el fichero, y en otras no; en la hoja 688-4802 no estaba. Escribimos `EPSG:25829` en todas las hojas: a las que ya lo tienen no les perjudica.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -293,11 +293,11 @@ La altura se calcula para cada hoja por separado. En el borde de una hoja, la su
 
 **Comprobación.** En la carpeta `work/lidar3_hag/` hay 102 ficheros, con un volumen total de unos 1,5 GB.
 
-**Qué vimos y qué significa.** Con tres ejecuciones por lotes, las 102 hojas han recorrido el mismo camino que, en la lección anterior, una sola hoja recorrió en tres pasos.
+**Qué vimos y qué significa.** Con tres ejecuciones por lotes, las 102 hojas han recorrido el mismo camino que antes una sola hoja recorrió en tres pasos.
 
 ### Paso 6. Reunimos las hojas en una nube de puntos virtual
 
-**Qué hacemos y para qué.** Reunimos los 102 ficheros en una sola capa, una nube de puntos virtual (virtual point cloud, VPC). Es un fichero pequeño en el que se enumeran las hojas y sus límites. En la lección anterior contenía una sola hoja; con ciento dos hojas, su finalidad se hace evidente: la herramienta siguiente recibe toda la zona como una sola capa.
+**Qué hacemos y para qué.** Reunimos los 102 ficheros en una sola capa, una nube de puntos virtual (virtual point cloud, VPC). Es un fichero pequeño en el que se enumeran las hojas y sus límites. Hasta ahora contenía una sola hoja; con ciento dos hojas, su finalidad se hace evidente: la herramienta siguiente recibe toda la zona como una sola capa.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -307,7 +307,7 @@ La altura se calcula para cada hoja por separado. En el borde de una hoja, la su
 | 4 | `Virtual point cloud`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `hag_2024`, tipo `VPC files (*.vpc)` → `Save` | la ruta a `work/hag_2024.vpc` |
 | 5 | ventana | `Run` y después `Close` | en el panel `Layers`, una capa nueva, `hag_2024` |
 
-En la ventana para elegir capas pueden estar marcadas nubes de puntos de la lección anterior. Esas marcas hay que quitarlas: en la lista solo deben estar marcados los 102 ficheros de la carpeta `lidar3_hag`.
+En la ventana para elegir capas pueden estar marcadas nubes de puntos de una sola hoja. Esas marcas hay que quitarlas: en la lista solo deben estar marcados los 102 ficheros de la carpeta `lidar3_hag`.
 
 **Comprobación.** Clic derecho en la capa `hag_2024` → `Zoom to Layer(s)`: la capa cubre todo el cuadrado `square_10km` y sobresale un poco de sus límites.
 
@@ -315,7 +315,7 @@ En la ventana para elegir capas pueden estar marcadas nubes de puntos de la lecc
 
 ### Paso 7. Contamos los puntos de las celdas
 
-**Qué hacemos y para qué.** Construimos los mismos tres rasters del número de puntos que en la lección anterior, pero para toda la zona. La herramienta divide el trabajo en cuadrados de un kilómetro y los procesa en paralelo; para eso necesita la nube de puntos virtual.
+**Qué hacemos y para qué.** Construimos los mismos tres rasters del número de puntos que para una sola hoja, pero para toda la zona. La herramienta divide el trabajo en cuadrados de un kilómetro y los procesa en paralelo; para eso necesita la nube de puntos virtual.
 
 El origen de la malla lo fijamos en el punto de coordenadas `683000`, `4796000`. Está al suroeste de todas nuestras hojas, y sus dos coordenadas se dividen exactamente tanto entre 1000 como entre 2,5. Por eso, los cuadrados de cálculo coincidirán con las hojas, y las líneas de la malla, con las de los rasters `veg_height_2012` y `veg_height_2021`.
 
@@ -351,20 +351,20 @@ Cada ejecución lleva unos minutos.
 
 **Comprobación de la malla.** Clic derecho en la capa `n_veg_all` → `Properties…` → `Information`. El valor de `Pixel Size` es `2.5,-2.5`; `Width`, `4400`, y `Height`, `4400`. En la línea `Extent`, los cuatro números son kilómetros enteros: `683000, 4796000 : 694000, 4807000`. Lo recalculamos: (694000 − 683000) / 2,5 = 4400 celdas de ancho y (4807000 − 4796000) / 2,5 = 4400 celdas de alto.
 
-**Comprobación en las celdas.** Comprobamos las mismas dos celdas que en la lección anterior. Herramienta `Identify Features`, modo `Top Down`:
+**Comprobación en las celdas.** Comprobamos las mismas dos celdas que en una sola hoja. Herramienta `Identify Features`, modo `Top Down`:
 
 | Lugar | `n_veg_all` | `n_h05_all` | `n_h5_all` |
 |---|---|---|---|
 | `688668.75,4801603.75` | 3 | 1 | 0 |
 | `688474,4801954`, centro del área quemada | 2 | 0 | 0 |
 
-En la lección anterior, estas celdas tenían los valores `4`, `1`, `0` y `2`, `0`, `0`. Los números pueden diferir en una o dos unidades, porque el diezmado ha dejado otros puntos. En nuestro caso, en la primera celda ha salido `3`, `1`, `0`: un punto de vegetación menos, y la misma clase, matorral.
+En una sola hoja, estas celdas tenían los valores `4`, `1`, `0` y `2`, `0`, `0`. Los números pueden diferir en una o dos unidades, porque el diezmado ha dejado otros puntos. En nuestro caso, en la primera celda ha salido `3`, `1`, `0`: un punto de vegetación menos, y la misma clase, matorral.
 
-**Qué vimos y qué significa.** Los rasters se ven casi negros, como en la lección anterior, así que los valores los leemos con la herramienta `Identify Features`, y no los estimamos por la imagen. Fuera de las hojas, las celdas no tienen valor.
+**Qué vimos y qué significa.** Los rasters se ven casi negros, como en una sola hoja, así que los valores los leemos con la herramienta `Identify Features`, y no los estimamos por la imagen. Fuera de las hojas, las celdas no tienen valor.
 
 ### Paso 8. Calculamos la clase de las celdas del tercer vuelo
 
-**Qué hacemos y para qué.** Aplicamos la misma expresión que en la lección anterior: la clase de la celda es igual al número de contadores con un valor mayor que cero.
+**Qué hacemos y para qué.** Aplicamos la misma expresión que para una sola hoja: la clase de la celda es igual al número de contadores con un valor mayor que cero.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -374,20 +374,20 @@ En la lección anterior, estas celdas tenían los valores `4`, `1`, `0` y `2`, `
 | 4 | `Calculated`, botón `…` | `Save to File…` → carpeta `bustantigo/work/`, nombre `class_2024`, tipo `TIF files (*.tif)` → `Save` | |
 | 5 | ventana | `Run` y después `Close` | la capa `class_2024` |
 
-Damos a la capa los mismos colores que en la lección anterior: clic derecho en la capa `class_2024` → `Properties…` → `Symbology` → `Render type`: `Paletted/Unique values` → `Classify`; colores: `0`, gris; `1`, amarillo claro; `2`, naranja; `3`, verde oscuro → `OK`.
+Damos a la capa los mismos colores que a la capa de una sola hoja: clic derecho en la capa `class_2024` → `Properties…` → `Symbology` → `Render type`: `Paletted/Unique values` → `Classify`; colores: `0`, gris; `1`, amarillo claro; `2`, naranja; `3`, verde oscuro → `OK`.
 
-**Comprobación.** Comparamos el resultado con la hoja de la lección anterior. Marcamos las capas `class_2024` y `veg_class_2024`, nos acercamos al centro del área quemada y desmarcamos y volvemos a marcar varias veces la capa de arriba. El dibujo coincide; difieren celdas sueltas.
+**Comprobación.** Comparamos el resultado con el raster de una sola hoja. Marcamos las capas `class_2024` y `veg_class_2024`, nos acercamos al centro del área quemada y desmarcamos y volvemos a marcar varias veces la capa de arriba. El dibujo coincide; difieren celdas sueltas.
 
-Después comparamos los números. La herramienta `Raster layer unique values report` para la capa `veg_class_2024` la ejecutamos en la lección anterior. Al lado están los valores de la misma hoja en el raster nuevo:
+Después comparamos los números. La herramienta `Raster layer unique values report` para la capa `veg_class_2024` ya la ejecutamos. Al lado están los valores de la misma hoja en el raster nuevo:
 
-| Clase | Lección anterior, hoja 688-4802 | Hoy, la misma hoja |
+| Clase | Una sola hoja, 688-4802 | Toda la zona, la misma hoja |
 |---|---|---|
 | 0 | 40 085 | 39 997 |
 | 1 | 100 657 | 100 753 |
 | 2 | 19 240 | 19 234 |
 | 3 | 18 | 16 |
 
-**Qué vimos y qué significa.** El matorral ocupa 19 240 celdas de la hoja en la lección anterior y 19 234 celdas hoy; en los dos casos es el 12,0 % de la hoja. Los números son próximos, pero no iguales. Es consecuencia de que el diezmado no se reproduce exactamente: la diferencia es de décimas de punto.
+**Qué vimos y qué significa.** El matorral ocupa 19 240 celdas de la hoja en el primer cálculo y 19 234 celdas en el segundo; en los dos casos es el 12,0 % de la hoja. Los números son próximos, pero no iguales. Es consecuencia de que el diezmado no se reproduce exactamente: la diferencia es de décimas de punto.
 
 El mapa de toda la zona se lee igual que el de una hoja, pero ahora se ve el conjunto: manchas verde oscuro de bosque en los bordes del cuadrado, franjas naranjas de matorral, zonas amarillas de vegetación baja y zonas grises donde el láser no ha detectado nada por encima de 15 cm.
 
@@ -616,10 +616,10 @@ Proporciones de las clases en el terreno no quemado del estudio, de 1175,8 ha, s
 
 ## Por qué podemos fiarnos
 
-- **El método se comprobó en una sola hoja** antes del procesamiento por lotes: se hizo en la lección anterior.
+- **El método se comprobó en una sola hoja** antes del procesamiento por lotes.
 - **El procesamiento por lotes se ha comprobado contando ficheros:** 102 ficheros a la entrada y 102 ficheros después de cada paso.
 - **La malla se ha comprobado con las propiedades del raster:** los límites de los rasters son kilómetros enteros, la celda mide 2,5 m y las líneas de la malla coinciden con las de los rasters de los dos primeros vuelos.
-- **Una hoja se ha cotejado con la lección anterior:** la diferencia es de décimas de punto, y su causa se conoce.
+- **Una hoja se ha cotejado con el primer cálculo:** la diferencia es de décimas de punto, y su causa se conoce.
 - **La superficie del terreno no quemado se ha obtenido de dos maneras,** restando superficies y contando celdas, y los resultados coinciden.
 - **El límite está apuntado antes de las respuestas:** en esta lección no hemos examinado el terreno quemado.
 - **La parcela para el examen se eligió con una regla,** la más grande por superficie, antes de examinarla.

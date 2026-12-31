@@ -6,7 +6,7 @@ title: "7.2 The point cloud of the third survey"
 
 ## Where we are
 
-In the previous lesson we took the ready-made vegetation height rasters and found the main thing: on the land of the study the first survey found something above the ground on 7.7 % of the area, the second on 60.8 %. We decided that the answer about the return of shrub will stand on the second and third surveys.
+Before this we took the ready-made vegetation height rasters and found the main thing: on the land of the study the first survey found something above the ground on 7.7 % of the area, the second on 60.8 %. We decided that the answer about the return of shrub will stand on the second and third surveys.
 
 The third survey was flown over Asturias from May 2024 to February 2026. It is five times denser than the second: five points per square metre instead of one. But there is no ready-made vegetation height raster for it yet. IGN has published what such rasters are made from – the point cloud.
 
@@ -16,7 +16,7 @@ The question of the lesson: **how do we get vegetation height from a point cloud
 
 We need the shrub at the third date – as close as possible to the fire of 2026. It is the last thing the aircraft saw on the slope before the fire.
 
-But the previous lesson taught us caution: the denser the survey, the more low vegetation it finds. If we simply compute shrub from five points per metre and compare it with the second survey, we will again take the difference between instruments for growth. So the plan says: the points of the third survey are first thinned to the density of the second, one point per square metre, and only then is the height computed [1].
+But the ready-made height rasters taught us caution: the denser the survey, the more low vegetation it finds. If we simply compute shrub from five points per metre and compare it with the second survey, we will again take the difference between instruments for growth. So the plan says: the points of the third survey are first thinned to the density of the second, one point per square metre, and only then is the height computed [1].
 
 ## What we will have at the end
 
@@ -32,7 +32,7 @@ What we learn: to read a point cloud, to compute height above the ground, to thi
 
 ## Before we start
 
-- QGIS with the project `bustantigo/project_qgis/bustantigo.qgz`. The project must have the layers of the previous lesson: `veg_height_2021`, `shrub_2021`, and also `square_10km`, `land_10km` and the outline of the burnt area, `effis_294223`.
+- QGIS with the project `bustantigo/project_qgis/bustantigo.qgz`. The project must have the layers made from the ready-made height rasters: `veg_height_2021`, `shrub_2021`, and also `square_10km`, `land_10km` and the outline of the burnt area, `effis_294223`.
 - The file `work/effis_294223_wgs84.geojson` – the outline of the burnt area in degrees, for the search on the CNIG site.
 - About 1 GB of disk space: 0.9 GB for the sheets and about 120 MB for the working files.
 - A calculator.
@@ -42,7 +42,7 @@ What we learn: to read a point cloud, to compute height above the ground, to thi
 
 ### What a point cloud is
 
-In the previous lesson we saw how a laser on an aircraft measures height: pulse, return, travel time. Every return gives a point with three coordinates. All the points together are the point cloud.
+We have already seen how a laser on an aircraft measures height: pulse, return, travel time. Every return gives a point with three coordinates. All the points together are the point cloud.
 
 The height raster we worked with is an already processed result: someone decided which points count as vegetation and wrote one number into each cell. In the cloud nothing has been decided for us. The points themselves lie there, millions of them, and each has, besides the coordinates, several properties. We need three:
 
@@ -119,7 +119,7 @@ And we read the class:
 
 Look at the last column of numbers. The class is simply the number of counters that are greater than zero: none – class 0, one – class 1, two – class 2, three – class 3. We will use this in the raster calculator.
 
-Class 0 here is the same as an empty cell in the rasters of the previous lesson: the laser found nothing more than 15 cm above the ground.
+Class 0 here is the same as an empty cell in the ready-made height rasters: the laser found nothing more than 15 cm above the ground.
 
 ### One grid with the earlier rasters
 
@@ -136,7 +136,7 @@ The grid lines of our rasters run along coordinates that are multiples of 2.5 m.
 
 ## The whole path of the lesson as one story
 
-The order is the same as in the previous lesson: download – load – check – work.
+The order is the same as with the ready-made height rasters: download – load – check – work.
 
 1. **We download** the sheets of the point cloud of the third survey that the outline of the burnt area touches: there are thirteen.
 2. **We load** one sheet into the project, the one with the centre of the burnt area, and give the layer a short name.
@@ -240,7 +240,7 @@ The files differ in size, although the sheets have the same area. This is not an
 
 ### Step 2. We load the sheet into the project and give it a short name
 
-**What we do and why.** In the lesson we work with one sheet, so we load one file. The other twelve stay in the folder. As in the previous lesson, we give the layer a short name at once; the file on the disk keeps its own.
+**What we do and why.** In the lesson we work with one sheet, so we load one file. The other twelve stay in the folder. As before, we give the layer a short name at once; the file on the disk keeps its own.
 
 First we prepare the workplace:
 
@@ -332,7 +332,7 @@ Under the table there is a small line: `Note: The displayed statistics are estim
 
 The sheet is ours: its edges agree with what we read in the file name.
 
-The file has no coordinate reference system. We know it from the name: `H29` is UTM zone 29, and Spanish data are in the ETRS89 system. This is `EPSG:25829`, the same as the rasters of the previous lesson have. We write it in at the next step.
+The file has no coordinate reference system. We know it from the name: `H29` is UTM zone 29, and Spanish data are in the ETRS89 system. This is `EPSG:25829`, the same as the ready-made height rasters have. We write it in at the next step.
 
 And the classes. About half of the points are ground, more than a third are low vegetation below a metre. Medium and high vegetation together are about one per cent. This table already shows what kind of slope it was before the fire of 2026: almost everything that grew on it was below a metre.
 
@@ -403,8 +403,8 @@ What this number is. Laser survey instruments count time in seconds by the clock
 
 | No. | What we compute | Operation | Result |
 |---|---|---|---|
-| 1 | seconds from 6 January 1980 | 405,702,443 + 1,000,000,000 | 1,405,702,443 |
-| 2 | days (a day has 86,400 seconds) | 1,405,702,443 / 86,400 | 16,269.7 |
+| 1 | seconds from 6 January 1980 | 405,702,442 + 1,000,000,000 | 1,405,702,442 |
+| 2 | days (a day has 86,400 seconds) | 1,405,702,442 / 86,400 | 16,269.7 |
 | 3 | years (a year has 365.25 days on average) | 16,269.7 / 365.25 | 44.54 |
 | 4 | year | 1980.01 + 44.54 | 2024.55 |
 
@@ -415,7 +415,7 @@ We add to `bustantigo/log.txt`:
 ```
 ## Third laser survey: flight date of sheet 688-4802 — <date>
 - GpsTime of points near 688474, 4801954: about 405702442 (adjusted standard GPS time); Identify Results shows 2024-07-22T16:54Z
-- 405702443 + 1000000000 s from 6 January 1980 = 22 July 2024
+- 405702442 + 1000000000 s from 6 January 1980 = 22 July 2024
 - the date is written before any vegetation height of this survey is read
 ```
 
@@ -523,7 +523,7 @@ Four parameters are the same in all three runs:
 
 | Parameter | Value | Why |
 |---|---|---|
-| `Resolution of the density raster` | `2.5` | 2.5 m cell, as in the rasters of the previous lesson |
+| `Resolution of the density raster` | `2.5` | 2.5 m cell, as in the ready-made height rasters |
 | `Tile size for parallel runs` | `1000` | the tool works in squares of 1000 m; our sheet is exactly one such square |
 | `X origin of a tile for parallel runs` | `688000` | the west edge of the sheet; the number is a multiple of 2.5 – the grid lines will coincide with those of the earlier rasters |
 | `Y origin of a tile for parallel runs` | `4801000` | the south edge of the sheet; also a multiple of 2.5 |
@@ -600,7 +600,7 @@ If `Width` came out as `401` and the edges are fractional numbers like 687999.8,
 
 **What we saw and what it means.** The first cell has four vegetation points, and one of them is at half a metre or higher: the highest point is not lower than 0.5 m and is below 5 m – this is shrub. The centre of the burnt area has two vegetation points, both below half a metre: low.
 
-Let us recall the previous lesson: in this same cell at the centre of the burnt area neither of the earlier surveys found anything. Now there are two points of low vegetation. Let us keep this for the section "What we got".
+Let us recall the ready-made height rasters: in this same cell at the centre of the burnt area neither of the earlier surveys found anything. Now there are two points of low vegetation. Let us keep this for the section "What we got".
 
 On the map all three rasters are almost black, and this does not mean they are empty. QGIS stretches the shades from the smallest number to the greatest, and the greatest is tens of points in a few cells. Ordinary cells with two to five points look black next to them. So we read the numbers with the `Identify Features` tool, not by eye.
 
@@ -637,7 +637,7 @@ Let us check by hand on our two cells and on two more:
 
 Now the map reads at a glance. Most of the sheet is light yellow: low. Orange patches and bands of shrub run across it. Grey lies in large patches, most of all in the middle of the sheet. The grey patches are places where the laser found nothing more than 15 cm high: there may be a track, rock, bare ground or grass lower than a hand. Dark green is almost impossible to find.
 
-Let us switch on `shrub_2021` of the previous lesson under it and compare by eye, unticking and ticking `veg_class_2024` in turn. See whether the places of shrub coincide in the two surveys. We will compare them by numbers in the next lesson, at three dates at once.
+Let us switch on `shrub_2021`, the shrub of the second survey, under it and compare by eye, unticking and ticking `veg_class_2024` in turn. See whether the places of shrub coincide in the two surveys. We will compare them by numbers when we apply the method to the whole area, at three dates at once.
 
 ![Figure 9. The veg_class_2024 layer in four colours: grey – no vegetation points, yellow – low, orange – shrub.](../../images/ch07-02-09-veg-class.jpg)
 
@@ -649,7 +649,7 @@ Let us switch on `shrub_2021` of the previous lesson under it and compare by eye
 
 ### Step 11. We compute the areas of the classes
 
-**What we do and why.** We count how many cells there are in each class. In the previous lesson we counted inside the polygons of the land of the study. Here it is simpler: we count over the whole sheet, and there is a ready-made tool for that – `Raster layer unique values report`. It lists all the values of the raster and says how many cells have each.
+**What we do and why.** We count how many cells there are in each class. With the ready-made height rasters we counted inside the polygons of the land of the study. Here it is simpler: we count over the whole sheet, and there is a ready-made tool for that – `Raster layer unique values report`. It lists all the values of the raster and says how many cells have each.
 
 | No. | Where | What to do | What you should get |
 |---|---|---|---|
@@ -731,9 +731,9 @@ One square kilometre around the centre of the burnt area, 22 July 2024, the surv
 
 **A year and eight months before the fire this was a low slope.** Almost two thirds of the sheet is vegetation below half a metre. Shrub above half a metre is on one eighth. There are no trees: eighteen cells per hundred hectares.
 
-**The laser sees three quarters of the sheet.** In three cells out of four at least one vegetation point was found. Let us recall the previous lesson: at the centre of the burnt area neither of the earlier surveys found anything, and here there are two points of low vegetation in the cell. The slope was not bare. It was low.
+**The laser sees three quarters of the sheet.** In three cells out of four at least one vegetation point was found. Let us recall the ready-made height rasters: at the centre of the burnt area neither of the earlier surveys found anything, and here there are two points of low vegetation in the cell. The slope was not bare. It was low.
 
-**This is not yet a comparison with the second survey.** We have one sheet and one class at one date. How much shrub there was on this same sheet in the second survey and how much in the first, we will compute in the next lesson – in one way at three dates and, first, on land that did not burn.
+**This is not yet a comparison with the second survey.** We have one sheet and one class at one date. How much shrub there was on this same sheet in the second survey and how much in the first, we will compute when we apply the method to the whole area – in one way at three dates and, first, on land that did not burn.
 
 **What this gives the study.** We have a method that is checked on one sheet and written down step by step: coordinate reference system, thinning, height above the ground, count of points on the common grid, class. All the other sheets of the study area are computed in the same way, with the same numbers in the windows. One thing changes: all the sheets go into the table of contents at once.
 
@@ -815,7 +815,7 @@ The clock of a laser instrument runs on the time of the GPS satellites, and that
 
 ## Exercise
 
-Measure for yourself how much shrub a sparse survey "hides". Repeat steps 7–11 without thinning: in step 7 choose `pc3_crs` instead of `pc3_thin` in `Input layer`. Give these names: `pc3_full_hag`, `pc3_full_hag_vpc`, `n_veg_full`, `n_h05_full`, `n_h5_full`, `veg_class_full`. Compare the shares of the classes with the thinned survey. What has changed, and what does it say about the conclusion of the previous lesson?
+Measure for yourself how much shrub a sparse survey "hides". Repeat steps 7–11 without thinning: in step 7 choose `pc3_crs` instead of `pc3_thin` in `Input layer`. Give these names: `pc3_full_hag`, `pc3_full_hag_vpc`, `n_veg_full`, `n_h05_full`, `n_h5_full`, `veg_class_full`. Compare the shares of the classes with the thinned survey. What has changed, and what does it say about the conclusion drawn from the ready-made height rasters?
 
 :::{dropdown} Answer
 With all the points, 5.3 per square metre, we get this.
@@ -829,7 +829,7 @@ With all the points, 5.3 per square metre, we get this.
 
 This is one and the same slope, one and the same flight, one and the same day. Only the number of points differs. And there is almost twice as much shrub: 21.8 % against 12.0 %. And the places where "there is nothing" are a third as many: 8.1 % against 25.1 %.
 
-This is the price of density, measured directly. In the previous lesson we only supposed that a sparse survey misses low vegetation – now we see it as a number. And it is the answer to the question of why to thin: without thinning the third survey shows almost twice as much shrub as it does itself with one point per metre – on the same slope, on the same day.
+This is the price of density, measured directly. From the ready-made height rasters we only supposed that a sparse survey misses low vegetation – now we see it as a number. And it is the answer to the question of why to thin: without thinning the third survey shows almost twice as much shrub as it does itself with one point per metre – on the same slope, on the same day.
 
 Density hardly touches the trees: 18 and 22 cells. A large object is seen by any survey.
 :::

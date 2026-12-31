@@ -6,7 +6,7 @@ title: "7.2 La nube de puntos del tercer vuelo"
 
 ## Dónde estamos
 
-En la lección anterior tomamos los rásteres ya hechos de la altura de la vegetación y encontramos lo principal: en el terreno del estudio, el primer vuelo encontró algo por encima del suelo en el 7,7 % de la superficie; el segundo, en el 60,8 %. Decidimos que la respuesta sobre la vuelta del matorral se apoyará en el segundo y el tercer vuelo.
+Hasta aquí tomamos los rásteres ya hechos de la altura de la vegetación y encontramos lo principal: en el terreno del estudio, el primer vuelo encontró algo por encima del suelo en el 7,7 % de la superficie; el segundo, en el 60,8 %. Decidimos que la respuesta sobre la vuelta del matorral se apoyará en el segundo y el tercer vuelo.
 
 El tercer vuelo se hizo sobre Asturias de mayo de 2024 a febrero de 2026. Es cinco veces más denso que el segundo: cinco puntos por metro cuadrado en lugar de uno. Pero todavía no hay un ráster ya hecho de la altura de la vegetación. El IGN ha publicado aquello con lo que se hacen esos rásteres: la nube de puntos.
 
@@ -16,7 +16,7 @@ La pregunta de la lección: **¿cómo sacamos nosotros la altura de la vegetaci�
 
 Necesitamos el matorral en la tercera fecha, lo más cerca posible del incendio de 2026. Es lo último que el avión vio en la ladera antes del fuego.
 
-Pero la lección anterior nos enseñó a ser prudentes: cuanto más denso es el vuelo, más vegetación baja encuentra. Si calculamos sin más el matorral con cinco puntos por metro y lo comparamos con el segundo vuelo, volveremos a tomar la diferencia entre aparatos por crecimiento. Por eso en el plan está escrito: los puntos del tercer vuelo primero se aclaran hasta la densidad del segundo, un punto por metro cuadrado, y solo después se calcula la altura [1].
+Pero los rásteres de altura ya hechos nos enseñaron a ser prudentes: cuanto más denso es el vuelo, más vegetación baja encuentra. Si calculamos sin más el matorral con cinco puntos por metro y lo comparamos con el segundo vuelo, volveremos a tomar la diferencia entre aparatos por crecimiento. Por eso en el plan está escrito: los puntos del tercer vuelo primero se aclaran hasta la densidad del segundo, un punto por metro cuadrado, y solo después se calcula la altura [1].
 
 ## Qué tendremos al final
 
@@ -32,7 +32,7 @@ Qué aprendemos: a leer una nube de puntos, a calcular la altura sobre el terren
 
 ## Preparación
 
-- QGIS con el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el proyecto tienen que estar las capas de la lección anterior: `veg_height_2021`, `shrub_2021` y también `square_10km`, `land_10km` y el contorno de la zona quemada, `effis_294223`.
+- QGIS con el proyecto `bustantigo/project_qgis/bustantigo.qgz`. En el proyecto tienen que estar las capas obtenidas de los rásteres de altura ya hechos: `veg_height_2021`, `shrub_2021` y también `square_10km`, `land_10km` y el contorno de la zona quemada, `effis_294223`.
 - El fichero `work/effis_294223_wgs84.geojson`: el contorno de la zona quemada en grados, para buscar en la página del CNIG.
 - Alrededor de 1 GB de espacio en el disco: 0,9 GB las hojas y unos 120 MB los ficheros de trabajo.
 - Una calculadora.
@@ -42,7 +42,7 @@ Qué aprendemos: a leer una nube de puntos, a calcular la altura sobre el terren
 
 ### Qué es una nube de puntos
 
-En la lección anterior vimos cómo mide la altura un láser desde un avión: destello, retorno, tiempo de viaje. Cada retorno da un punto con tres coordenadas. Todos los puntos juntos son la nube de puntos (point cloud).
+Ya vimos cómo mide la altura un láser desde un avión: destello, retorno, tiempo de viaje. Cada retorno da un punto con tres coordenadas. Todos los puntos juntos son la nube de puntos (point cloud).
 
 El ráster de altura con el que trabajamos es un resultado ya elaborado: alguien decidió qué puntos son vegetación y anotó en cada celda un solo número. En la nube nadie ha decidido nada por nosotros. Allí están los propios puntos, millones, y cada uno lleva anotadas, además de las coordenadas, varias propiedades. Nos hacen falta tres:
 
@@ -119,7 +119,7 @@ Y leemos la clase:
 
 Miremos la última columna de números. La clase es sencillamente la cantidad de contadores que son mayores que cero: ninguno, clase 0; uno, clase 1; dos, clase 2; tres, clase 3. Lo aprovecharemos en la calculadora ráster.
 
-La clase 0 es aquí lo mismo que la celda vacía en los rásteres de la lección anterior: el láser no encontró nada a más de 15 cm del suelo.
+La clase 0 es aquí lo mismo que la celda vacía en los rásteres de altura ya hechos: el láser no encontró nada a más de 15 cm del suelo.
 
 ### Una sola malla con los rásteres anteriores
 
@@ -136,7 +136,7 @@ Las líneas de la malla de nuestros rásteres pasan por coordenadas múltiplos d
 
 ## Todo el camino de la lección en un relato
 
-El orden es el mismo que en la lección anterior: descargar, cargar, comprobar, trabajar.
+El orden es el mismo que con los rásteres de altura ya hechos: descargar, cargar, comprobar, trabajar.
 
 1. **Descargamos** las hojas de la nube de puntos del tercer vuelo que toca el contorno de la zona quemada: son trece.
 2. **Cargamos** en el proyecto una hoja, la del centro de la zona quemada, y damos a la capa un nombre corto.
@@ -240,7 +240,7 @@ Los ficheros tienen tamaños distintos, aunque las hojas tienen la misma superfi
 
 ### Paso 2. Cargamos la hoja en el proyecto y le damos un nombre corto
 
-**Qué hacemos y para qué.** En la lección trabajamos con una hoja, así que cargamos un fichero. Los otros doce se quedan en la carpeta. Como en la lección anterior, damos enseguida a la capa un nombre corto; el fichero del disco conserva el suyo.
+**Qué hacemos y para qué.** En la lección trabajamos con una hoja, así que cargamos un fichero. Los otros doce se quedan en la carpeta. Como antes, damos enseguida a la capa un nombre corto; el fichero del disco conserva el suyo.
 
 Primero preparamos el lugar de trabajo:
 
@@ -332,7 +332,7 @@ Debajo de la tabla hay una línea pequeña: `Note: The displayed statistics are 
 
 La hoja es la nuestra: sus bordes coinciden con lo que leímos en el nombre del fichero.
 
-El fichero no tiene sistema de coordenadas. Lo sabemos por el nombre: `H29` es el huso UTM 29, y los datos españoles están en el sistema ETRS89. Es `EPSG:25829`, el mismo que el de los rásteres de la lección anterior. Lo anotamos en el paso siguiente.
+El fichero no tiene sistema de coordenadas. Lo sabemos por el nombre: `H29` es el huso UTM 29, y los datos españoles están en el sistema ETRS89. Es `EPSG:25829`, el mismo que el de los rásteres de altura ya hechos. Lo anotamos en el paso siguiente.
 
 Y las clases. Cerca de la mitad de los puntos son suelo; más de un tercio, vegetación baja de menos de un metro. La vegetación media y la alta suman alrededor del uno por ciento. Ya con esta tabla se ve qué ladera era antes del incendio de 2026: casi todo lo que crecía en ella medía menos de un metro.
 
@@ -403,8 +403,8 @@ Qué número es. Los aparatos de vuelo láser cuentan el tiempo en segundos seg�
 
 | N.º | Qué calculamos | Operación | Resultado |
 |---|---|---|---|
-| 1 | segundos desde el 6 de enero de 1980 | 405 702 443 + 1 000 000 000 | 1 405 702 443 |
-| 2 | días (un día tiene 86 400 segundos) | 1 405 702 443 / 86 400 | 16 269,7 |
+| 1 | segundos desde el 6 de enero de 1980 | 405 702 442 + 1 000 000 000 | 1 405 702 442 |
+| 2 | días (un día tiene 86 400 segundos) | 1 405 702 442 / 86 400 | 16 269,7 |
 | 3 | años (un año tiene de media 365,25 días) | 16 269,7 / 365,25 | 44,54 |
 | 4 | año | 1980,01 + 44,54 | 2024,55 |
 
@@ -415,7 +415,7 @@ Añadimos a `bustantigo/log.txt`:
 ```
 ## Third laser survey: flight date of sheet 688-4802 — <date>
 - GpsTime of points near 688474, 4801954: about 405702442 (adjusted standard GPS time); Identify Results shows 2024-07-22T16:54Z
-- 405702443 + 1000000000 s from 6 January 1980 = 22 July 2024
+- 405702442 + 1000000000 s from 6 January 1980 = 22 July 2024
 - the date is written before any vegetation height of this survey is read
 ```
 
@@ -523,7 +523,7 @@ Cuatro parámetros son iguales en los tres lanzamientos:
 
 | Parámetro | Valor | Por qué |
 |---|---|---|
-| `Resolution of the density raster` | `2.5` | celda de 2,5 m, como en los rásteres de la lección anterior |
+| `Resolution of the density raster` | `2.5` | celda de 2,5 m, como en los rásteres de altura ya hechos |
 | `Tile size for parallel runs` | `1000` | la herramienta calcula por cuadrados de 1000 m; nuestra hoja es justo uno de esos cuadrados |
 | `X origin of a tile for parallel runs` | `688000` | el borde oeste de la hoja; el número es múltiplo de 2,5: las líneas de la malla coincidirán con las de los rásteres anteriores |
 | `Y origin of a tile for parallel runs` | `4801000` | el borde sur de la hoja; también es múltiplo de 2,5 |
@@ -600,7 +600,7 @@ Si `Width` ha salido `401` y los bordes son números con decimales como 687999,8
 
 **Qué vimos y qué significa.** En la primera celda hay cuatro puntos de vegetación, y uno de ellos está a medio metro o más: el punto más alto no baja de 0,5 m y no llega a 5 m; es matorral. En el centro de la zona quemada hay dos puntos de vegetación, los dos por debajo de medio metro: bajo.
 
-Recordemos la lección anterior: en esta misma celda del centro de la zona quemada, ninguno de los dos vuelos anteriores encontró nada. Ahora hay dos puntos de vegetación baja. Lo guardamos para el apartado «Qué ha salido».
+Recordemos los rásteres de altura ya hechos: en esta misma celda del centro de la zona quemada, ninguno de los dos vuelos anteriores encontró nada. Ahora hay dos puntos de vegetación baja. Lo guardamos para el apartado «Qué ha salido».
 
 En el mapa, los tres rásteres son casi negros, y eso no quiere decir que estén vacíos. QGIS reparte los tonos entre el número más pequeño y el más grande, y el más grande son decenas de puntos en unas pocas celdas. Las celdas corrientes, con dos a cinco puntos, a su lado parecen negras. Por eso los números se leen con la herramienta `Identify Features`, no a ojo.
 
@@ -637,7 +637,7 @@ Lo comprobamos a mano en nuestras dos celdas y en otras dos:
 
 Ahora el mapa se lee de un vistazo. Lo que más hay en la hoja es amarillo claro: bajo. Sobre él van manchas y franjas naranjas de matorral. Lo gris está en manchas grandes, sobre todo en el centro de la hoja. Las manchas grises son lugares donde el láser no encontró nada a más de 15 cm: puede haber un camino, piedra, suelo desnudo o hierba de menos de un palmo. Verde oscuro casi no se encuentra.
 
-Encendemos debajo `shrub_2021`, de la lección anterior, y comparamos con los ojos, quitando y poniendo por turno la marca de `veg_class_2024`. Mira si los lugares de matorral coinciden en los dos vuelos. Con números los compararemos en la lección siguiente, en las tres fechas a la vez.
+Encendemos debajo `shrub_2021`, el matorral del segundo vuelo, y comparamos con los ojos, quitando y poniendo por turno la marca de `veg_class_2024`. Mira si los lugares de matorral coinciden en los dos vuelos. Con números los compararemos cuando apliquemos el método a toda la zona, en las tres fechas a la vez.
 
 ![Figura 9. La capa veg_class_2024 en cuatro colores: gris, sin puntos de vegetación; amarillo, bajo; naranja, matorral.](../../images/ch07-02-09-veg-class.jpg)
 
@@ -649,7 +649,7 @@ Encendemos debajo `shrub_2021`, de la lección anterior, y comparamos con los oj
 
 ### Paso 11. Calculamos las superficies de las clases
 
-**Qué hacemos y para qué.** Contamos cuántas celdas hay en cada clase. En la lección anterior contamos dentro de los polígonos del terreno del estudio. Aquí es más sencillo: contamos en toda la hoja, y para eso hay una herramienta hecha, `Raster layer unique values report`. Enumera todos los valores del ráster y dice cuántas celdas tiene cada uno.
+**Qué hacemos y para qué.** Contamos cuántas celdas hay en cada clase. Con los rásteres de altura ya hechos contamos dentro de los polígonos del terreno del estudio. Aquí es más sencillo: contamos en toda la hoja, y para eso hay una herramienta hecha, `Raster layer unique values report`. Enumera todos los valores del ráster y dice cuántas celdas tiene cada uno.
 
 | N.º | Dónde | Qué hacer | Qué debe salir |
 |---|---|---|---|
@@ -731,9 +731,9 @@ Un kilómetro cuadrado alrededor del centro de la zona quemada, el 22 de julio d
 
 **Un año y ocho meses antes del incendio era una ladera baja.** Casi dos tercios de la hoja son vegetación de menos de medio metro. El matorral de más de medio metro ocupa una octava parte. No hay árboles: dieciocho celdas en cien hectáreas.
 
-**El láser ve tres cuartas partes de la hoja.** En tres celdas de cada cuatro apareció al menos un punto de vegetación. Recordemos la lección anterior: en el centro de la zona quemada, ninguno de los dos vuelos anteriores encontró nada, y aquí hay dos puntos de vegetación baja en la celda. La ladera no estaba desnuda. Era baja.
+**El láser ve tres cuartas partes de la hoja.** En tres celdas de cada cuatro apareció al menos un punto de vegetación. Recordemos los rásteres de altura ya hechos: en el centro de la zona quemada, ninguno de los dos vuelos anteriores encontró nada, y aquí hay dos puntos de vegetación baja en la celda. La ladera no estaba desnuda. Era baja.
 
-**Todavía no es una comparación con el segundo vuelo.** Tenemos una hoja y una clase en una fecha. Cuánto matorral había en esta misma hoja en el segundo vuelo y cuánto en el primero lo calcularemos en la lección siguiente: con un mismo método en las tres fechas y, primero, en terreno que no ardió.
+**Todavía no es una comparación con el segundo vuelo.** Tenemos una hoja y una clase en una fecha. Cuánto matorral había en esta misma hoja en el segundo vuelo y cuánto en el primero lo calcularemos cuando apliquemos el método a toda la zona: con un mismo método en las tres fechas y, primero, en terreno que no ardió.
 
 **Qué aporta a la investigación.** Tenemos un método comprobado en una hoja y escrito paso a paso: sistema de coordenadas, aclarado, altura sobre el terreno, recuento de puntos en la malla común, clase. Con el mismo método y los mismos números en las ventanas se calculan todas las demás hojas de la zona. Cambia una cosa: en el índice entran todas las hojas a la vez.
 
@@ -815,7 +815,7 @@ El reloj del aparato láser va con el tiempo de los satélites GPS, que no coinc
 
 ## Ejercicio
 
-Mide tú cuánto matorral «esconde» un vuelo ralo. Repite los pasos 7–11 sin aclarar: en el paso 7, en `Input layer`, elige `pc3_crs` en lugar de `pc3_thin`. Pon estos nombres: `pc3_full_hag`, `pc3_full_hag_vpc`, `n_veg_full`, `n_h05_full`, `n_h5_full`, `veg_class_full`. Compara las partes de las clases con las del vuelo aclarado. ¿Qué ha cambiado y qué dice eso de la conclusión de la lección anterior?
+Mide tú cuánto matorral «esconde» un vuelo ralo. Repite los pasos 7–11 sin aclarar: en el paso 7, en `Input layer`, elige `pc3_crs` en lugar de `pc3_thin`. Pon estos nombres: `pc3_full_hag`, `pc3_full_hag_vpc`, `n_veg_full`, `n_h05_full`, `n_h5_full`, `veg_class_full`. Compara las partes de las clases con las del vuelo aclarado. ¿Qué ha cambiado y qué dice eso de la conclusión sacada de los rásteres de altura ya hechos?
 
 :::{dropdown} Respuesta
 Con todos los puntos, 5,3 por metro cuadrado, sale esto.
@@ -829,7 +829,7 @@ Con todos los puntos, 5,3 por metro cuadrado, sale esto.
 
 Es la misma ladera, el mismo vuelo, el mismo día. Solo cambia el número de puntos. Y el matorral pasa a ser casi el doble: 21,8 % frente a 12,0 %. Y los lugares donde «no hay nada», la tercera parte: 8,1 % frente a 25,1 %.
 
-Este es el precio de la densidad, medido directamente. En la lección anterior solo supusimos que un vuelo ralo se deja vegetación baja; ahora lo vemos con un número. Y es la respuesta a la pregunta de para qué aclarar: sin aclarar, el tercer vuelo muestra casi el doble de matorral que él mismo con un punto por metro, en la misma ladera y el mismo día.
+Este es el precio de la densidad, medido directamente. Con los rásteres de altura ya hechos solo supusimos que un vuelo ralo se deja vegetación baja; ahora lo vemos con un número. Y es la respuesta a la pregunta de para qué aclarar: sin aclarar, el tercer vuelo muestra casi el doble de matorral que él mismo con un punto por metro, en la misma ladera y el mismo día.
 
 A los árboles la densidad casi no les afecta: 18 y 22 celdas. Un objeto grande lo ve cualquier vuelo.
 :::
